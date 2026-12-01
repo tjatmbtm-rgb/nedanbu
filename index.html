@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ねだん部｜2026年12月 値上げ・価格改定・お得配布の結論まとめ</title>
+<meta name="description" content="2026年12月の値上げ・価格改定・無料配布を「結局どうなる？」でまとめた一覧。名鉄バス、SoftBank光・Air、味の素、電気料金など。">
+<style>
+  :root{
+    --bg:#f1f5f9;
+    --card:#ffffff;
+    --line:#e2e8f0;
+    --line-2:#cbd5e1;
+    --ink:#0f172a;
+    --ink-2:#475569;
+    --ink-3:#64748b;
+    --green:#15803d;
+    --green-dark:#166534;
+    --green-bg:#ecfdf5;
+    --green-line:#bbf7d0;
+    --red:#dc2626;
+    --red-bg:#fef2f2;
+    --red-line:#fecaca;
+    --amber:#b45309;
+    --amber-bg:#fffbeb;
+    --amber-line:#fde68a;
+    --blue:#1d4ed8;
+    --blue-bg:#eff6ff;
+    --blue-line:#bfdbfe;
+    --slate-bg:#f8fafc;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.18);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",YuGothic,Meiryo,system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font-family:inherit}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ---------- header ---------- */
+  .site-header{
+    background:#fff;
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:12px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand:hover{text-decoration:none}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;
+    background:var(--green);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:800;
+    letter-spacing:-.02em;
+    box-shadow:0 4px 12px -4px rgba(21,128,61,.55);
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.25}
+  .brand-name{font-size:20px;font-weight:800;letter-spacing:.04em}
+  .brand-sub{font-size:11.5px;color:var(--ink-3);font-weight:600;letter-spacing:.02em}
+  .header-links{display:flex;align-items:center;gap:10px}
+  .x-link{
+    display:inline-flex;align-items:center;gap:7px;
+    border:1px solid var(--line-2);
+    border-radius:999px;
+    padding:7px 14px 7px 11px;
+    font-size:13px;font-weight:700;color:var(--ink);
+    background:#fff;
+    transition:border-color .15s, background .15s;
+  }
+  .x-link:hover{text-decoration:none;border-color:var(--green);background:var(--green-bg)}
+  .x-link svg{width:15px;height:15px;fill:var(--ink)}
+  .header-month{
+    font-size:12.5px;font-weight:700;color:var(--green-dark);
+    background:var(--green-bg);border:1px solid var(--green-line);
+    border-radius:999px;padding:5px 11px;white-space:nowrap;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:1180px;
+    margin:0 auto;
+    padding:44px 24px 26px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:800;letter-spacing:.06em;
+    color:var(--green-dark);
+    background:var(--green-bg);
+    border:1px solid var(--green-line);
+    padding:5px 12px;border-radius:999px;
+    margin-bottom:16px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(26px,4vw,42px);
+    line-height:1.3;
+    font-weight:800;
+    letter-spacing:-.02em;
+    word-break:auto-phrase;
+    line-break:strict;
+    overflow-wrap:break-word;
+    text-wrap:pretty;
+  }
+  h1 .nw{white-space:nowrap}
+  h1 .accent{
+    color:var(--green);
+    background:linear-gradient(transparent 68%, var(--green-line) 68%);
+  }
+  .hero-lead{
+    margin:0 0 22px;
+    color:var(--ink-2);
+    font-size:15px;
+    max-width:720px;
+  }
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px}
+  .stat{
+    background:#fff;border:1px solid var(--line);
+    border-radius:14px;
+    padding:10px 16px;
+    display:flex;align-items:baseline;gap:7px;
+    box-shadow:0 1px 2px rgba(15,23,42,.03);
+  }
+  .stat-num{font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat-num.red{color:var(--red)}
+  .stat-label{font-size:12px;color:var(--ink-3);font-weight:600}
+
+  /* ---------- sections ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .section-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:16px;margin:34px 0 14px;
+  }
+  .section-title{
+    margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;
+    display:flex;align-items:center;gap:9px;
+  }
+  .section-title .bar{width:5px;height:20px;border-radius:3px;background:var(--green);display:inline-block}
+  .section-note{font-size:12px;color:var(--ink-3);margin:0}
+
+  /* ---------- highlight cards ---------- */
+  .picks{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:14px;
+  }
+  .pick{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 18px 14px;
+    cursor:pointer;
+    text-align:left;
+    display:flex;flex-direction:column;gap:6px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  }
+  .pick::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:var(--green);
+  }
+  .pick[data-tone="red"]::before{background:var(--red)}
+  .pick[data-tone="amber"]::before{background:#f59e0b}
+  .pick[data-tone="amber"] .pick-fig .to{color:var(--amber);font-weight:800}
+  .pick[data-tone="red"] .pick-fig .to{color:var(--red);font-weight:700}
+  .pick:hover,.pick:focus-visible{
+    transform:translateY(-2px);
+    border-color:var(--green-line);
+    box-shadow:0 1px 2px rgba(15,23,42,.04), 0 16px 32px -18px rgba(15,23,42,.32);
+    outline:none;
+  }
+  .pick-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .pick-fig{
+    font-size:23px;font-weight:800;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+    display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+  }
+  .pick-fig .to{color:var(--ink-3);font-size:17px;font-weight:700}
+  .pick-title{font-size:14.5px;font-weight:700;line-height:1.55}
+  .pick-sub{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+  .pick-more{
+    margin-top:auto;padding-top:10px;
+    font-size:12px;font-weight:800;color:var(--green);
+    display:flex;align-items:center;gap:5px;
+  }
+
+  /* ---------- badges ---------- */
+  .badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11.5px;font-weight:800;line-height:1.2;
+    padding:4px 9px;border-radius:999px;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .badge.k-up{color:var(--red);background:var(--red-bg);border-color:var(--red-line)}
+  .badge.k-down{color:var(--green-dark);background:var(--green-bg);border-color:var(--green-line)}
+  .badge.k-free{color:var(--amber);background:var(--amber-bg);border-color:var(--amber-line)}
+  .badge.k-change{color:var(--blue);background:var(--blue-bg);border-color:var(--blue-line)}
+  .badge.k-new{color:var(--ink-2);background:var(--slate-bg);border-color:var(--line-2)}
+  .badge.soft{background:#fff;border-color:var(--line);color:var(--ink-3);font-weight:700}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(241,245,249,.93);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .toolbar-inner{max-width:1180px;margin:0 auto;padding:12px 24px}
+  .search-row{display:flex;gap:10px;align-items:center}
+  .search-wrap{position:relative;flex:1;min-width:0}
+  .search-wrap svg{
+    position:absolute;left:14px;top:50%;transform:translateY(-50%);
+    width:17px;height:17px;stroke:var(--ink-3);fill:none;stroke-width:2;
+    pointer-events:none;
+  }
+  #search{
+    width:100%;height:44px;
+    border:1px solid var(--line-2);border-radius:12px;
+    background:#fff;
+    padding:0 40px 0 40px;
+    font-size:14.5px;color:var(--ink);
+    font-family:inherit;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  #search::placeholder{color:#94a3b8}
+  #search:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(21,128,61,.14)}
+  .search-clear{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    width:26px;height:26px;border-radius:50%;
+    border:0;background:#eef2f7;color:var(--ink-2);
+    font-size:14px;line-height:1;cursor:pointer;
+    display:none;align-items:center;justify-content:center;
+  }
+  .search-clear.show{display:flex}
+  .search-clear:hover{background:#e2e8f0}
+  .sort-select{
+    height:44px;border:1px solid var(--line-2);border-radius:12px;
+    background:#fff;color:var(--ink);
+    padding:0 12px;font-size:13px;font-weight:600;font-family:inherit;
+    cursor:pointer;outline:none;white-space:nowrap;
+  }
+  .sort-select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(21,128,61,.14)}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pill{
+    border:1px solid var(--line-2);background:#fff;color:var(--ink-2);
+    border-radius:999px;padding:7px 14px;
+    font-size:12.5px;font-weight:700;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;
+    transition:all .14s ease;
+  }
+  .pill:hover{border-color:var(--green);color:var(--green-dark)}
+  .pill .count{font-size:11px;color:var(--ink-3);font-weight:700;font-variant-numeric:tabular-nums}
+  .pill[aria-pressed="true"]{
+    background:var(--green);border-color:var(--green);color:#fff;
+    box-shadow:0 4px 12px -6px rgba(21,128,61,.7);
+  }
+  .pill[aria-pressed="true"] .count{color:rgba(255,255,255,.8)}
+
+  /* ---------- result meta ---------- */
+  .result-meta{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;margin:20px 0 10px;
+    font-size:12.5px;color:var(--ink-3);
+  }
+  .result-meta strong{color:var(--ink);font-size:13px}
+
+  /* ---------- table ---------- */
+  .table-wrap{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .t-head,.row{
+    display:grid;
+    grid-template-columns:104px minmax(210px,1.55fr) minmax(130px,.85fr) minmax(190px,1fr) 128px;
+    gap:14px;
+    align-items:center;
+    padding:14px 18px;
+  }
+  .t-head{
+    background:var(--slate-bg);
+    border-bottom:1px solid var(--line);
+    font-size:11.5px;font-weight:800;color:var(--ink-3);
+    letter-spacing:.02em;
+    padding-top:11px;padding-bottom:11px;
+  }
+  .row{
+    border-top:1px solid var(--line);
+    cursor:pointer;
+    transition:background .12s ease;
+    outline:none;
+  }
+  .row:first-of-type{border-top:0}
+  .row:hover,.row:focus-visible{background:#f8fafc}
+  .row:focus-visible{box-shadow:inset 3px 0 0 var(--green)}
+  .d-main{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+  .d-note{font-size:10.5px;color:var(--ink-3);line-height:1.45;margin-top:3px}
+  .c-title{font-size:14px;font-weight:700;line-height:1.5}
+  .c-sub{font-size:11.5px;color:var(--ink-3);line-height:1.5;margin-top:3px}
+  .c-maker{font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.45}
+  .price{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35}
+  .price .to{color:var(--ink-3);font-weight:700;margin:0 3px;font-size:12px}
+  .price .prefix{font-size:11.5px;font-weight:800;color:var(--ink-3);margin-right:5px}
+  .price .after{color:var(--ink)}
+  .price-sub{font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:2px}
+  .cell-badge{justify-self:start}
+
+  /* ---------- mobile cards ---------- */
+  .card-list{display:none;flex-direction:column;gap:10px}
+  .mcard{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:14px 15px;cursor:pointer;text-align:left;
+    box-shadow:0 1px 2px rgba(15,23,42,.03);
+    display:flex;flex-direction:column;gap:7px;
+    outline:none;
+    transition:border-color .14s, background .14s;
+  }
+  .mcard:hover,.mcard:focus-visible{border-color:var(--green-line);background:#fcfefd}
+  .mcard:focus-visible{box-shadow:0 0 0 3px rgba(21,128,61,.14)}
+  .mcard-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .mcard-date{
+    font-size:11.5px;font-weight:800;color:var(--ink-2);
+    font-variant-numeric:tabular-nums;
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .mcard-date span{font-weight:600;color:var(--ink-3);font-size:10.5px}
+  .mcard-title{font-size:14.5px;font-weight:700;line-height:1.5}
+  .mcard-maker{font-size:12px;color:var(--ink-3);margin-top:-2px}
+  .mcard-price{
+    font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;
+    padding-top:6px;border-top:1px dashed var(--line);
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;
+  }
+  .mcard-price .before{color:var(--ink-3);font-size:12.5px;font-weight:700}
+  .mcard-price .prefix{color:var(--ink-3);font-size:11.5px;font-weight:800;margin-right:2px}
+  .mcard-price .to{color:#94a3b8;font-size:11px}
+  .mcard-price .after{color:var(--ink)}
+  .mcard-price .delta{font-size:11.5px;font-weight:700;color:var(--ink-3);margin-left:auto}
+  .mcard-price .delta.up{color:var(--red)}
+  .mcard-price .delta.down{color:var(--green)}
+  .mcard-concl{
+    font-size:12px;color:var(--ink-2);line-height:1.55;
+    padding-left:9px;border-left:3px solid var(--green-line);
+  }
+
+  /* ---------- empty ---------- */
+  .empty{
+    display:none;
+    background:#fff;border:1px dashed var(--line-2);border-radius:var(--radius);
+    padding:48px 20px;text-align:center;
+  }
+  .empty.show{display:block}
+  .empty-icon{font-size:30px;margin-bottom:8px}
+  .empty h3{margin:0 0 6px;font-size:15.5px}
+  .empty p{margin:0 0 16px;font-size:13px;color:var(--ink-3)}
+  .btn-reset{
+    border:1px solid var(--green);background:#fff;color:var(--green-dark);
+    border-radius:999px;padding:9px 20px;font-size:13px;font-weight:800;cursor:pointer;
+  }
+  .btn-reset:hover{background:var(--green-bg)}
+
+  /* ---------- footer ---------- */
+  .site-footer{
+    margin-top:56px;
+    background:#fff;border-top:1px solid var(--line);
+  }
+  .footer-inner{
+    max-width:1180px;margin:0 auto;padding:30px 24px 40px;
+    display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;
+    font-size:12px;color:var(--ink-3);line-height:1.8;
+  }
+  .footer-inner>div{flex:1 1 380px;min-width:0}
+  .footer-inner p{margin:0 0 4px}
+  .footer-brand{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+  .footer-brand .brand-mark{width:28px;height:28px;border-radius:8px;font-size:15px}
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(15,23,42,.55);
+    -webkit-backdrop-filter:blur(3px);
+    backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;
+    padding:16px;
+  }
+  .overlay.open{display:flex}
+  .modal{
+    width:min(660px,100%);
+    max-height:min(88vh,880px);
+    background:#fff;border-radius:20px;
+    box-shadow:0 30px 70px -20px rgba(15,23,42,.5);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+    animation:pop .18s ease-out;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+  .modal-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 16px 13px 18px;
+    border-bottom:1px solid var(--line);
+    background:#fff;flex:0 0 auto;
+  }
+  .modal-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .m-date{font-size:12px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .m-close{
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-2);
+    font-size:15px;cursor:pointer;line-height:1;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .m-close:hover{background:#eef2f7;color:var(--ink)}
+  .modal-body{padding:20px 22px 22px;overflow:auto;flex:1 1 auto}
+  .modal-body h2{margin:0 0 4px;font-size:19px;line-height:1.5;font-weight:800;letter-spacing:-.01em;word-break:auto-phrase;line-break:strict}
+  .m-maker{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+  .m-price{
+    background:var(--green-bg);
+    border:1px solid var(--green-line);
+    border-radius:14px;
+    padding:16px 14px;
+    text-align:center;
+    margin-bottom:16px;
+  }
+  .m-price .label{
+    display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--green);
+    border-radius:999px;padding:2px 10px;margin-bottom:8px;
+  }
+  .m-price .vals{
+    font-size:clamp(20px,5vw,27px);font-weight:800;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+    display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
+  }
+  .m-price .vals .from{color:var(--ink-2)}
+  .m-price .vals .to{color:var(--green);font-size:.72em}
+  .m-price .vals .after{color:var(--ink);font-weight:800}
+  .m-price .vals .prefix{font-size:13px;font-weight:700;color:var(--ink-3);margin-right:2px}
+  .m-price .delta{margin-top:7px;font-size:13px;font-weight:700;color:var(--ink-2)}
+  .m-price .delta.up{color:var(--red)}
+  .m-price .delta.down{color:var(--green-dark)}
+  .m-concl{
+    background:var(--green-bg);
+    border:1px solid var(--green-line);
+    border-left:5px solid var(--green);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:18px;
+  }
+  .m-concl .tag{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:800;letter-spacing:.03em;
+    color:var(--green-dark);
+    margin-bottom:5px;
+  }
+  .m-concl p{margin:0;font-size:14.5px;line-height:1.75;font-weight:600;color:#14532d}
+  .m-label2{
+    font-size:11.5px;font-weight:800;letter-spacing:.05em;color:var(--ink-3);
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:7px;
+  }
+  .m-label2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .m-detail{margin:0 0 18px;padding:0;list-style:none}
+  .m-detail li{
+    position:relative;padding-left:18px;margin-bottom:7px;
+    font-size:13.5px;line-height:1.7;color:var(--ink-2);
+  }
+  .m-detail li::before{
+    content:"";position:absolute;left:3px;top:.68em;
+    width:5px;height:5px;border-radius:50%;background:var(--green-line);
+    border:1px solid var(--green);
+  }
+  .m-detail li strong{color:var(--ink);font-weight:800}
+  .m-source{
+    font-size:12px;color:var(--ink-3);
+    padding-top:12px;border-top:1px solid var(--line);
+    line-height:1.7;word-break:break-all;
+  }
+  .m-source a{font-weight:700}
+  .modal-foot{
+    flex:0 0 auto;
+    display:flex;gap:10px;
+    padding:13px 18px;
+    border-top:1px solid var(--line);
+    background:var(--slate-bg);
+  }
+  .btn-copy,.btn-ghost{
+    border-radius:12px;padding:11px 16px;font-size:13.5px;font-weight:800;
+    cursor:pointer;font-family:inherit;
+  }
+  .btn-copy{
+    flex:1;border:0;background:var(--green);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    box-shadow:0 6px 16px -8px rgba(21,128,61,.9);
+    transition:background .14s;
+  }
+  .btn-copy:hover{background:var(--green-dark)}
+  .btn-ghost{border:1px solid var(--line-2);background:#fff;color:var(--ink-2)}
+  .btn-ghost:hover{background:#fff;border-color:var(--ink-3);color:var(--ink)}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);
+    background:#0f172a;color:#fff;
+    font-size:13px;font-weight:700;
+    padding:11px 20px;border-radius:999px;
+    opacity:0;pointer-events:none;
+    transition:opacity .2s, transform .2s;
+    z-index:200;
+    box-shadow:0 12px 30px -10px rgba(15,23,42,.6);
+    display:flex;align-items:center;gap:8px;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .table-wrap{display:none}
+    .card-list{display:flex}
+    .t-head{display:none}
+  }
+  @media (max-width:700px){
+    .header-inner{padding:10px 16px}
+    .brand-mark{width:34px;height:34px;border-radius:10px;font-size:18px}
+    .brand-name{font-size:18px}
+    .brand-sub{display:none}
+    .header-month{display:none}
+    .x-link{padding:6px 12px 6px 10px;font-size:12px}
+    .hero{padding:26px 16px 16px}
+    .hero-lead{font-size:13.5px;margin-bottom:18px}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .stat{padding:9px 11px;border-radius:12px;flex-direction:column;align-items:flex-start;gap:0;min-width:0}
+    .stat-num{font-size:18px;line-height:1.3}
+    .stat-label{font-size:10.5px;line-height:1.4}
+    .wrap{padding:0 16px}
+    .toolbar-inner{padding:10px 16px}
+    .section-head{margin:26px 0 12px;flex-direction:column;align-items:flex-start;gap:4px}
+    .picks{grid-template-columns:1fr}
+    .pick{padding:16px}
+    .pick-fig{font-size:20px}
+    .sort-select{font-size:12px;padding:0 6px;max-width:104px}
+    #search{font-size:16px;height:42px;padding:0 32px 0 34px}
+    .search-wrap svg{left:11px;width:16px;height:16px}
+    .sort-select{height:42px}
+    .pills{gap:6px;margin-top:9px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-right:-16px;padding-right:16px}
+    .pills::-webkit-scrollbar{display:none}
+    .pill{padding:6px 11px;font-size:12px;flex:0 0 auto}
+    .result-meta{margin:16px 0 8px;font-size:11.5px}
+    .overlay{padding:0;align-items:flex-end}
+    .modal{max-height:93vh;border-radius:18px 18px 0 0;width:100%}
+    .modal-body{padding:16px 16px 20px}
+    .modal-foot{padding:11px 14px;padding-bottom:calc(11px + env(safe-area-inset-bottom))}
+    .site-footer{margin-top:36px}
+    .footer-inner{padding:24px 16px 32px;flex-direction:column;gap:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#" aria-label="ねだん部 ホーム">
+      <span class="brand-mark" aria-hidden="true">¥</span>
+      <span class="brand-text">
+        <span class="brand-name">ねだん部</span>
+        <span class="brand-sub">値上げ・価格改定・お得配布の結論まとめ</span>
+      </span>
+    </a>
+    <div class="header-links">
+      <span class="header-month num">2026年12月</span>
+      <a class="x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.3 8.3L23.2 22h-6.7l-5.2-6.8L5.3 22H2.2l7.8-8.9L1.4 2h6.9l4.7 6.2L18.9 2Zm-1.1 18h1.7L7.9 3.8H6.1L17.8 20Z"/></svg>
+        <span>@nedanbu</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>2026年12月・値上げカレンダー</span>
+    <h1>今月、何がいくら上がる？<br><span class="accent">結論から</span>わかる12月の<span class="nw">値上げ</span>・<span class="nw">お得情報</span></h1>
+    <p class="hero-lead">
+      12月の値上げ・価格改定・無料配布をひとつの表に。「結局どうなるか」と「いくら増えるか」を先に書いています。気になる行をタップすると、注意点とそのまま使える要約が出ます。
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num num" id="stat-count">—</span><span class="stat-label">件を掲載</span></div>
+      <div class="stat"><span class="stat-num num" id="stat-makers">—</span><span class="stat-label">社・店舗</span></div>
+      <div class="stat"><span class="stat-num num red" id="stat-max">—</span><span class="stat-label">今月の最大改定率</span></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title"><span class="bar" aria-hidden="true"></span>今月の注目・結論ピックアップ</h2>
+      <p class="section-note">まずはこの3件だけ押さえればOK</p>
+    </div>
+    <div class="picks" id="picks"></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg>
+          <input id="search" type="search" autocomplete="off" placeholder="商品名・企業名・キーワードで検索（例：名鉄、光、味の素）" aria-label="キーワード検索">
+          <button class="search-clear" id="search-clear" type="button" aria-label="検索をクリア">✕</button>
+        </div>
+        <select class="sort-select" id="sort" aria-label="並び替え">
+          <option value="date">実施日順</option>
+          <option value="rate-desc">改定率が高い順</option>
+          <option value="rate-asc">改定率が低い順</option>
+        </select>
+      </div>
+      <div class="pills" id="pills" role="group" aria-label="カテゴリで絞り込み"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="result-meta">
+      <span id="result-count"><strong>—</strong> 件</span>
+      <span>※税込・税抜は各項目の表記に準拠／2026年12月2日時点の公表情報</span>
+    </div>
+
+    <div class="table-wrap" id="table-wrap">
+      <div class="t-head" role="row">
+        <div>実施日</div>
+        <div>内容・商品名</div>
+        <div>企業／場所</div>
+        <div>改定前 → 改定後</div>
+        <div>変化・結論</div>
+      </div>
+      <div id="table-body"></div>
+    </div>
+
+    <div class="card-list" id="card-list"></div>
+
+    <div class="empty" id="empty">
+      <div class="empty-icon" aria-hidden="true">🔍</div>
+      <h3>該当する項目がありません</h3>
+      <p>キーワードを短くするか、カテゴリを「すべて」に戻してみてください。</p>
+      <button class="btn-reset" id="reset" type="button">条件をリセット</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">¥</span>
+        <strong style="font-size:14px;color:var(--ink)">ねだん部</strong>
+      </div>
+      <p>値上げ・価格改定・無料配布を「結局どうなる？」でまとめています。</p>
+      <p>出典：各社公表資料／<a href="https://bukumee.com/2026/12/" target="_blank" rel="noopener">ブクミー 2026年12月の値上げ一覧</a></p>
+    </div>
+    <div>
+      <p>X：<a href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu</a></p>
+      <p>掲載内容は2026年12月2日時点の公表情報です。実施日・価格・条件は変更される場合があるため、購入・契約前に公式発表をご確認ください。</p>
+      <p style="color:#94a3b8">プロトタイプ版（デザイン確認用）</p>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <div class="modal-bar">
+      <div class="modal-badges">
+        <span class="badge" id="m-kind"></span>
+        <span class="m-date" id="m-date"></span>
+      </div>
+      <button class="m-close" id="m-close" type="button" aria-label="閉じる">✕</button>
+    </div>
+    <div class="modal-body">
+      <h2 id="m-title"></h2>
+      <div class="m-maker" id="m-maker"></div>
+      <div class="m-price">
+        <div class="label" id="m-price-label">改定前 → 改定後</div>
+        <div class="vals num">
+          <span class="from" id="m-before"></span>
+          <span class="to" id="m-arrow" aria-hidden="true">→</span>
+          <span class="after" id="m-after"></span>
+        </div>
+        <div class="delta" id="m-delta"></div>
+      </div>
+      <div class="m-concl">
+        <div class="tag">✅ 結論（結局どうなる？）</div>
+        <p id="m-concl"></p>
+      </div>
+      <div class="m-label2">詳細・注意点</div>
+      <ul class="m-detail" id="m-detail"></ul>
+      <div class="m-source" id="m-source"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-copy" id="m-copy" type="button">
+        <span aria-hidden="true">📋</span><span>結論をコピー</span>
+      </button>
+      <button class="btn-ghost" id="m-close2" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">コピーしました</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ITEMS = [
+    {
+      id: "meitetsu-bus",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "請求・利用分から（長島温泉線は12/14〜）",
+      title: "路線バス 運賃改定（初乗り190円→210円）",
+      maker: "名鉄バス",
+      cats: ["値上げ・改定", "交通"],
+      kind: "値上げ",
+      before: "190円",
+      after: "210円",
+      delta: "+20円（+10.5%）",
+      impact: "月40回で +800〜2,400円",
+      rate: 10.5,
+      concl: "初乗り+20円。毎日乗る人は月800〜2,400円の負担増",
+      conclusion: "初乗りは190円→210円。通勤・通学で週5往復（月40回）なら月+800円、片道+60円の区間なら月+2,400円の負担増です。定期券・IC割引・シルバーパスは改定後の額を先に確認しておくのが安全。",
+      detail: [
+        "初乗り（大人・片道）は<strong>190円→210円</strong>。対キロ区間は一部+30〜60円（藤が丘〜愛知学院大学前 290→320円、名鉄BC〜安松 360→420円）。",
+        "名古屋長島線（名鉄BC〜なばなの里 1,200→1,300円、〜長島温泉 1,400→1,500円）は<strong>12月14日から</strong>の適用。",
+        "シルバーパス65 1カ月 7,000→8,000円、ゴールドパス70 1カ月 5,500→6,500円。",
+        "週5往復（月40回）で月+800円、片道+60円の区間なら月+2,400円。年間では約1〜3万円の差になります。"
+      ],
+      source: { label: "ブクミー 2026年12月の値上げ一覧", url: "https://bukumee.com/2026/12/" }
+    },
+    {
+      id: "aikatsu-santa",
+      date: "2026-12-01",
+      dateLabel: "12/1〜12/31",
+      dateNote: "配布期間",
+      title: "アイカツ！ ホワイトサンタカード 無料配布",
+      maker: "バンダイナムコ クロスストア（秋葉原・名古屋・京都）",
+      cats: ["無料配布・お得"],
+      kind: "無料配布",
+      before: "購入不要",
+      pricePrefix: "配布条件",
+      after: "無料・1人1セット",
+      delta: "秋葉原は12/2配布中止",
+      impact: "カード2枚・購入不要",
+      rate: null,
+      concl: "秋葉原は12/3から整理券。名古屋・京都は出発前に公式X確認",
+      conclusion: "カードは購入不要・1人1セットで無料。ただし秋葉原店は12月2日(水)の配布を中止し、12月3日(木)からは事前デジタル整理券制（当日並び不可）に変わります。名古屋・京都は12月2日以降も予告なく入場規制・場所変更があるため、出発前の公式X確認が必須です。",
+      detail: [
+        "ホワイトサンタカード2枚は<strong>購入不要・1人1セット</strong>。",
+        "秋葉原店は12月2日(水)の配布を<strong>中止</strong>。12月3日(木)からは「事前デジタル整理券制」で、当日並んで受け取ることはできません。",
+        "名古屋・京都は12月2日以降も予告なく入場規制・場所変更あり。<strong>受け取りは「オフィシャルストア側レジ」のみ</strong>。",
+        "購入特典の別カードは1会計2,000円ごと。枚数に限りがあり、無くなり次第終了（在庫数は非公表）。"
+      ],
+      source: { label: "バンダイナムコ クロスストア 公式X・店頭告知", url: "" }
+    },
+    {
+      id: "sb-hikari-family",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "請求・利用分から",
+      title: "SoftBank 光 ファミリー 自動更新なしプラン",
+      maker: "ソフトバンク",
+      cats: ["値上げ・改定", "通信・電気"],
+      kind: "値上げ",
+      before: "6,930円",
+      after: "7,260円",
+      delta: "+330円（+4.8%）",
+      impact: "+330円/月（年+3,960円）",
+      rate: 4.8,
+      concl: "月+330円。自動更新ありとの差額を確認",
+      conclusion: "戸建て向け「ファミリー」の自動更新なしプランが月+330円。年間では+3,960円です。自動更新なしを選んでいる人は、自動更新ありとの差額と違約金の有無を一度計算しておくと判断しやすいです。",
+      detail: [
+        "税込 <strong>6,930円→7,260円</strong>（+330円／+4.8%）。",
+        "12月の請求・利用分から適用。",
+        "年間では<strong>+3,960円</strong>の負担増。",
+        "「自動更新なし」は縛りがない代わりに割高な設計。長期で使うなら自動更新ありとの差額、解約時の違約金を合わせて比較を。"
+      ],
+      source: { label: "ブクミー：SoftBank 光 ファミリー", url: "https://bukumee.com/p/softbank-hikari-family-no-renewal/" }
+    },
+    {
+      id: "sb-hikari-mansion",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "請求・利用分から",
+      title: "SoftBank 光 マンション 自動更新なしプラン",
+      maker: "ソフトバンク",
+      cats: ["値上げ・改定", "通信・電気"],
+      kind: "値上げ",
+      before: "5,390円",
+      after: "5,720円",
+      delta: "+330円（+6.1%）",
+      impact: "+330円/月（年+3,960円）",
+      rate: 6.1,
+      concl: "月+330円。マンションタイプも同額アップ",
+      conclusion: "マンション向けの自動更新なしプランも月+330円で、改定率は6.1%とファミリーより高めです。集合住宅で光を使っている人は、同じ建物の他社プランが出ているかもあわせて確認すると比較になります。",
+      detail: [
+        "税込 <strong>5,390円→5,720円</strong>（+330円／+6.1%）。",
+        "12月の請求・利用分から適用。",
+        "年間では<strong>+3,960円</strong>。",
+        "マンションタイプは建物ごとに使える回線・料金が違うため、管理会社や他社の集合住宅プランも選択肢に入ります。"
+      ],
+      source: { label: "ブクミー：SoftBank 光 マンション", url: "https://bukumee.com/p/softbank-hikari-mansion-no-renewal/" }
+    },
+    {
+      id: "sb-air",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "請求・利用分から",
+      title: "SoftBank Air 契約期間なしプラン",
+      maker: "ソフトバンク",
+      cats: ["値上げ・改定", "通信・電気"],
+      kind: "値上げ",
+      before: "6,578円",
+      after: "6,908円",
+      delta: "+330円（+5.0%）",
+      impact: "+330円/月（年+3,960円）",
+      rate: 5.0,
+      concl: "月+330円。置くだけWi-Fiも値上げ",
+      conclusion: "工事不要の「置くだけWi-Fi」も月+330円で5.0%の改定。光と合わせて、自宅のネット代が年間4,000円前後上がる計算になります。",
+      detail: [
+        "税込 <strong>6,578円→6,908円</strong>（+330円／+5.0%）。",
+        "12月の請求・利用分から適用。",
+        "年間では<strong>+3,960円</strong>。",
+        "契約期間なしプランは端末代が分割で乗っている場合があるので、請求明細で内訳を確認しておくと安全です。"
+      ],
+      source: { label: "ブクミー：SoftBank Air", url: "https://bukumee.com/p/softbank-air-no-term/" }
+    },
+    {
+      id: "sb-air-4g5g",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "請求・利用分から",
+      title: "SoftBank Air 4G/5G共通プラン",
+      maker: "ソフトバンク",
+      cats: ["値上げ・改定", "通信・電気"],
+      kind: "値上げ",
+      before: "5,368円",
+      after: "5,698円",
+      delta: "+330円（+6.1%）",
+      impact: "+330円/月",
+      rate: 6.1,
+      concl: "月+330円。契約期間ありの人は対象を確認",
+      conclusion: "4G/5G共通プランも月+330円。Airはプランによって対象・対象外があるので、自分の請求書のプラン名を先に確認してください。",
+      detail: [
+        "税込 <strong>5,368円→5,698円</strong>（+330円／+6.1%）。",
+        "12月の請求・利用分から適用。",
+        "同じAirでも「契約期間なし」と「4G/5G共通」で改定率が違います（5.0%と6.1%）。",
+        "請求書のプラン名がどちらか分からない場合は、My SoftBankの契約内容で確認できます。"
+      ],
+      source: { label: "ブクミー：SoftBank Air 4G/5G共通", url: "https://bukumee.com/p/softbank-air-4g5g/" }
+    },
+    {
+      id: "ahamo",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "請求・利用分から",
+      title: "ahamo 料金ステップ1（40GB以下）",
+      maker: "NTTドコモ",
+      cats: ["値上げ・改定", "通信・電気"],
+      kind: "改定",
+      before: "—",
+      pricePrefix: "改定後",
+      after: "2,850円",
+      delta: "税抜・40GB以下",
+      impact: "税込 3,135円",
+      rate: null,
+      concl: "40GB以下なら税抜2,850円。まず自分のステップを確認",
+      conclusion: "ahamoの段階制料金のステップ1が税抜2,850円（40GB以下）に。税込では3,135円で、ユニバーサルサービス料などは別途です。毎月のデータ使用量がどのステップに入るかで請求額が変わるので、まず直近3カ月の使用量を見てください。",
+      detail: [
+        "改定後のステップ1は<strong>税抜2,850円（40GB以下）</strong>。税込換算で3,135円。",
+        "12月の請求・利用分から適用。",
+        "ステップは毎月のデータ使用量で決まるため、動画視聴が多い月は上のステップになる可能性があります。",
+        "ahamoはオンライン専用。プラン変更・オプションはMy docomoで確認できます。"
+      ],
+      source: { label: "ブクミー：ahamo", url: "https://bukumee.com/p/docomo-ahamo/" }
+    },
+    {
+      id: "ajinomoto-umami",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "納品分から",
+      title: "うま味調味料「味の素」・アジシオ・瀬戸のほんじお・パルスイート",
+      maker: "味の素",
+      cats: ["値上げ・改定", "食品・飲料"],
+      kind: "値上げ",
+      before: "—",
+      pricePrefix: "改定率",
+      after: "5〜15%",
+      delta: "改定率 5〜15%",
+      impact: "定番調味料4品",
+      rate: 15,
+      rateLabel: "5〜15%",
+      concl: "5〜15%。まとめ買いは12月中に",
+      conclusion: "味の素の看板調味料4品が5〜15%の値上げ。値上げ率は商品ごとに幅があるため、家で使う頻度が高いもの（アジシオ、パルスイートなど）を絞って、12月中にまとめ買いしておくと差が出ます。",
+      detail: [
+        "対象は<strong>うま味調味料「味の素」・アジシオ・瀬戸のほんじお・パルスイート</strong>の4品。",
+        "改定率は<strong>5〜15%</strong>（商品により異なる）。",
+        "12月1日納品分から。店頭在庫は順次切り替わるため、店によっては12月前半も旧価格が残ります。",
+        "保存期間が長い商品なので、使う量が読めるものは早めの購入が有利です。"
+      ],
+      source: { label: "ブクミー：味の素", url: "https://bukumee.com/p/ajinomoto-aji-no-moto/" }
+    },
+    {
+      id: "ajinomoto-pure-select",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "納品分から",
+      title: "ピュアセレクト マヨネーズ・コクうま65%カット・サラリア",
+      maker: "味の素",
+      cats: ["値上げ・改定", "食品・飲料"],
+      kind: "値上げ",
+      before: "—",
+      pricePrefix: "改定率",
+      after: "6〜10%",
+      delta: "改定率 6〜10%",
+      impact: "マヨネーズ系3品",
+      rate: 10,
+      rateLabel: "6〜10%",
+      concl: "6〜10%。マヨネーズは1本ストックを",
+      conclusion: "ピュアセレクトのマヨネーズ系3品が6〜10%の値上げ。マヨネーズは冷蔵で日持ちし、セール頻度も高い商品なので、特売のタイミングで1本多めに買っておくのが現実的です。",
+      detail: [
+        "対象は<strong>ピュアセレクト マヨネーズ、コクうま65%カロリーカット（360g）、サラリア（210g）</strong>。",
+        "改定率は<strong>6〜10%</strong>。",
+        "12月1日納品分から。",
+        "容量は変わらない値上げなので、内容量あたりの価格で見ると差が分かりやすいです。"
+      ],
+      source: { label: "ブクミー：ピュアセレクト", url: "https://bukumee.com/p/ajinomoto-pure-select-mayonnaise/" }
+    },
+    {
+      id: "ajinomoto-frozen",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "納品分から",
+      title: "業務用冷凍食品（餃子・炒飯など）",
+      maker: "味の素冷凍食品",
+      cats: ["値上げ・改定", "食品・飲料"],
+      kind: "値上げ",
+      before: "—",
+      pricePrefix: "改定率",
+      after: "1〜6%",
+      delta: "改定率 1〜6%",
+      impact: "業務用のみ",
+      rate: 6,
+      rateLabel: "1〜6%",
+      concl: "1〜6%。家庭用は対象外の可能性",
+      conclusion: "業務用冷凍食品が1〜6%の値上げ。家庭用の同名商品とは価格改定の対象が違うことがあるので、スーパーで買う分には影響が小さい場合もあります。外食・弁当店の価格にじわっと効いてきます。",
+      detail: [
+        "対象は<strong>業務用冷凍食品</strong>（餃子・炒飯・から揚げなど）。",
+        "改定率は<strong>1〜6%</strong>と比較的小幅。",
+        "12月1日納品分から。",
+        "業務用は飲食店・給食向け。家庭用の同ブランド商品は別途の改定状況を確認してください。"
+      ],
+      source: { label: "ブクミー：味の素冷凍食品", url: "https://bukumee.com/p/ajinomoto-frozen-foodservice/" }
+    },
+    {
+      id: "meiji-savas",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "出荷分から",
+      title: "ザバス MILK PROTEIN ほか 各種（430ml/200ml）",
+      maker: "明治",
+      cats: ["値上げ・改定", "食品・飲料"],
+      kind: "値上げ",
+      before: "—",
+      pricePrefix: "改定率",
+      after: "6〜11%",
+      delta: "改定率 6〜11%",
+      impact: "ドリンク7品",
+      rate: 11,
+      rateLabel: "6〜11%",
+      concl: "6〜11%。定期購入は価格改定の連絡を確認",
+      conclusion: "ザバスのプロテインドリンク7品が6〜11%の値上げ。コンビニ・自販機でよく買う人は1本あたり十数円の差でも月にすると効きます。ネットの定期購入は申込時価格のままか、改定連絡が来るかが分かれるので規約を確認。",
+      detail: [
+        "対象は<strong>MILK PROTEIN 脂肪0（430ml/200ml）、SOY PROTEIN 糖類0 ココア、Shape&Beauty、ジュニアPROTEIN、MILK PROTEIN +Yellow Vegetable、BIOPRO（300ml）</strong>。",
+        "改定率は<strong>6〜11%</strong>。",
+        "12月1日出荷分から。店頭に並ぶのは出荷後なので、12月上旬は旧価格の店もあります。",
+        "定期購入は「申込時価格が適用されるか」を規約で確認すると安心です。"
+      ],
+      source: { label: "ブクミー：ザバス", url: "https://bukumee.com/p/meiji-savas-milk-protein-430ml/" }
+    },
+    {
+      id: "kabaya",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "納品分から",
+      title: "タフグミ・塩分チャージタブレッツ",
+      maker: "カバヤ食品",
+      cats: ["値上げ・改定", "食品・飲料"],
+      kind: "値上げ",
+      before: "—",
+      pricePrefix: "改定率",
+      after: "3〜9%",
+      delta: "改定率 3〜9%",
+      impact: "グミ・タブレット5品",
+      rate: 9,
+      rateLabel: "3〜9%",
+      concl: "3〜9%。1個単位では小さいが定番商品",
+      conclusion: "タフグミ各種と塩分チャージタブレッツが3〜9%の値上げ。1個あたりの差は小さいものの、部活や仕事中の常備品にしている人は箱買いの単価が上がります。",
+      detail: [
+        "対象は<strong>タフグミ、タフグミ MEGA、タフグミ PROTEIN、塩分チャージタブレッツ、同 塩レモン</strong>。",
+        "改定率は<strong>3〜9%</strong>。",
+        "12月1日納品分から。",
+        "まとめ買いするなら、内容量が変わっていないかも一緒に確認すると損をしません。"
+      ],
+      source: { label: "ブクミー：カバヤ食品", url: "https://bukumee.com/p/kabaya-tough-gummy/" }
+    },
+    {
+      id: "hokkaido-gas",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "請求・利用分から",
+      title: "北ガスの電気 従量電灯Bプラス（30A・230kWh/月モデル）",
+      maker: "北海道ガス",
+      cats: ["値上げ・改定", "通信・電気"],
+      kind: "値上げ",
+      before: "9,800円",
+      after: "10,281円",
+      delta: "+481円（+4.9%）",
+      impact: "+481円/月（年+5,772円）",
+      rate: 4.9,
+      concl: "モデルで月+481円。冬は使用量が増えて効く",
+      conclusion: "北海道ガスの電気は30A・230kWh/月のモデルで月+481円。冬に暖房で電気を多く使う家庭は、モデルより使用量が多い分だけ差額も大きくなります。12月の請求明細で使用量と単価を確認しておくと次の一手を決めやすいです。",
+      detail: [
+        "モデルケース（30A・230kWh/月）で税込 <strong>9,800円→10,281円</strong>（+481円／+4.9%）。",
+        "12月の請求・利用分から適用。",
+        "年間では<strong>+5,772円</strong>（同じ使用量の場合）。",
+        "北海道は冬の使用量が増えるため、実際の年間差はモデル試算より大きくなる可能性があります。"
+      ],
+      source: { label: "ブクミー：北海道ガス", url: "https://bukumee.com/p/hokkaido-gas-juryo-dento-b-plus-model/" }
+    },
+    {
+      id: "muroran-gas",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "請求・利用分から",
+      title: "むろでん得得 基本料金（30A）",
+      maker: "室蘭ガス",
+      cats: ["値上げ・改定", "通信・電気"],
+      kind: "値上げ",
+      before: "1,254円",
+      after: "1,716.3円",
+      delta: "+462.3円（+36.9%）",
+      impact: "基本料金だけで +36.9%",
+      rate: 36.9,
+      concl: "基本料金が36.9%増。今月いちばん大きい改定率",
+      conclusion: "室蘭ガスの「むろでん得得」は基本料金（30A）が1,254円→1,716.3円で+36.9%。基本料金だけで月+462.3円、年+5,547.6円です。使う量が少ない家庭ほど、基本料金の比率が上がるので影響が重くなります。",
+      detail: [
+        "基本料金（30A）は税込 <strong>1,254円→1,716.3円</strong>（+462.3円／+36.9%）。",
+        "12月の請求・利用分から適用。",
+        "基本料金だけで年間<strong>+5,547.6円</strong>。",
+        "同じ室蘭ガスの「むろでん得得プラス」モデル（30A・230kWh）は9,800→10,281円（+4.9%）で、基本料金の改定率の高さが目立ちます。"
+      ],
+      source: { label: "ブクミー：室蘭ガス", url: "https://bukumee.com/p/murogas-muroden-tokutoku-basic-30a/" }
+    },
+    {
+      id: "koagas-denki",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "請求・利用分から",
+      title: "コーアガスでんき ハッピーS（30A・260kWh/月モデル）",
+      maker: "コーアガス日本",
+      cats: ["値上げ・改定", "通信・電気"],
+      kind: "値上げ",
+      before: "7,186円",
+      after: "7,534円",
+      delta: "+348円（+4.84%）",
+      impact: "+348円/月",
+      rate: 4.84,
+      concl: "月+348円。ガスとセット割の有無を確認",
+      conclusion: "コーアガスでんきのハッピーSはモデルケースで月+348円。ガスとのセット割引がある場合は、割引後の金額で比較しないと実際の負担が見えにくいので注意です。",
+      detail: [
+        "モデルケース（30A・260kWh/月）で税込 <strong>7,186円→7,534円</strong>（+348円／+4.84%）。",
+        "12月の請求・利用分から適用。",
+        "Bプランも7,128→7,476円（+4.88%）とほぼ同じ幅で改定。",
+        "セット割・口座振替割などの適用後の金額で確認するのがおすすめです。"
+      ],
+      source: { label: "ブクミー：コーアガスでんき", url: "https://bukumee.com/p/koagas-denki-happy-s-model/" }
+    },
+    {
+      id: "axxzia-gel",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "出荷分から",
+      title: "エイジーセオリー ディープクレンジングジェル 120g",
+      maker: "アクシージア",
+      cats: ["値上げ・改定", "日用品"],
+      kind: "値上げ",
+      before: "5,280円",
+      after: "6,600円",
+      delta: "+1,320円（+25.0%）",
+      impact: "+1,320円/本",
+      rate: 25.0,
+      concl: "25%アップ。定期購入は次回分の金額を確認",
+      conclusion: "クレンジングジェルが5,280円→6,600円で+25.0%。化粧品の25%は大きく、定期便で買っている人は次回請求額が変わる前に、解約・休止の条件を確認しておくと安心です。",
+      detail: [
+        "税込 <strong>5,280円→6,600円</strong>（+1,320円／+25.0%）。120g。",
+        "12月1日出荷分から。",
+        "同じアクシージアのスキンケアも同時に改定（モイスチャライジングローション 6,820→7,700円、+12.9%）。",
+        "定期購入は「いつからの金額が適用されるか」を規約で確認。"
+      ],
+      source: { label: "ブクミー：アクシージア", url: "https://bukumee.com/p/agtheory-deep-cleansing-gel-120g/" }
+    },
+    {
+      id: "axxzia-sheet",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "出荷分から",
+      title: "ビューティーアイズ エッセンスシート プレミアムプラス 60枚",
+      maker: "アクシージア",
+      cats: ["値上げ・改定", "日用品"],
+      kind: "値上げ",
+      before: "9,900円",
+      after: "11,000円",
+      delta: "+1,100円（+11.1%）",
+      impact: "+1,100円/箱",
+      rate: 11.1,
+      concl: "11.1%アップ。1枚あたり+18.3円",
+      conclusion: "目元シートが9,900円→11,000円で+11.1%。60枚入りなので1枚あたり約18.3円の値上がりです。まとめ買いのセット価格が出ているなら、12月中に確保しておく価値があります。",
+      detail: [
+        "税込 <strong>9,900円→11,000円</strong>（+1,100円／+11.1%）。60枚入り。",
+        "同シリーズの「プラス 60枚入り」は7,040→7,700円（+9.4%）。",
+        "12月1日出荷分から。",
+        "1枚あたりでは165円→約183.3円（+約18.3円）。"
+      ],
+      source: { label: "ブクミー：アクシージア", url: "https://bukumee.com/p/axxzia-beauty-eyes-essence-sheet-premium-plus-60/" }
+    },
+    {
+      id: "rohto",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "出荷分から",
+      title: "目薬（Vロート・ロートリセb・ロートジーb ほか）",
+      maker: "ロート製薬",
+      cats: ["値上げ・改定", "日用品"],
+      kind: "値上げ",
+      before: "—",
+      pricePrefix: "改定率",
+      after: "5〜21%",
+      delta: "目薬5〜10%／Cキューブ15〜21%",
+      impact: "目薬 5〜10%／Cキューブ 15〜21%",
+      rate: 21,
+      rateLabel: "5〜21%",
+      concl: "目薬は5〜10%。コンタクト系は15〜21%と大きめ",
+      conclusion: "目薬の定番品は5〜10%、コンタクトケアのCキューブ一部は15〜21%の値上げ。ドラッグストアの特売やまとめ買い対象になりやすい商品なので、使う銘柄が決まっているなら12月中の購入が有利です。",
+      detail: [
+        "目薬（<strong>新V・ロート、Vロートプレミアム、ロートリセb、ロートジーb、Vロートゴールド40、ロートCキューブa、ロートデジアイa</strong>）は5〜10%。",
+        "<strong>ロートCキューブ オーツーワン（120mL×2本）、モイスクッションd</strong>は15〜21%。",
+        "12月1日出荷分から。",
+        "目薬は使用期限が長めなので、定番品のストック購入と相性がいいです。"
+      ],
+      source: { label: "ブクミー 2026年12月の値上げ一覧", url: "https://bukumee.com/2026/12/" }
+    },
+    {
+      id: "fukuyama-ebag",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "新料金",
+      title: "イーバッグ（大・中・小）新料金",
+      maker: "福山通運",
+      cats: ["値上げ・改定", "交通"],
+      kind: "新料金",
+      before: "—",
+      pricePrefix: "新料金",
+      after: "大30円／中25円／小20円",
+      delta: "税抜・1枚",
+      impact: "繰り返し使える宅配袋",
+      rate: null,
+      concl: "1枚30円の有料化。フリマ発送は資材費を上乗せ",
+      conclusion: "福山通運の繰り返し使える宅配袋「イーバッグ」が有料になります。大30円・中25円・小20円（税抜）で、フリマの発送に使っている人は送料計算に資材費を足しておく必要があります。",
+      detail: [
+        "新料金は<strong>大30円／中25円／小20円（税抜・1枚）</strong>。",
+        "12月1日から。",
+        "繰り返し使えるタイプの袋で、サイズは3種類。",
+        "メルカリ・ヤフオクなどの発送で使う場合は、送料に資材費を上乗せするか、ほかの資材に切り替えるかの判断が必要です。"
+      ],
+      source: { label: "ブクミー：福山通運", url: "https://bukumee.com/p/fukuyama-transporting-ebag-large/" }
+    },
+    {
+      id: "fujikyu-bus",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "乗車分から",
+      title: "路線バス 初乗運賃（富士急シティバス・モビリティ・静岡バス）",
+      maker: "富士急シティバス／富士急モビリティ／富士急静岡バス",
+      cats: ["値上げ・改定", "交通"],
+      kind: "値上げ",
+      before: "180円",
+      after: "220円",
+      delta: "+40円（+22.2%）",
+      impact: "通勤定期 7,560→9,240円",
+      rate: 22.2,
+      concl: "初乗り+40円。定期は月+1,680円",
+      conclusion: "富士急グループ3社の路線バスが初乗り180円→220円で+22.2%。通勤定期（1カ月）は7,560円→9,240円で月+1,680円、通学定期は6,480円→7,560円です。通学で使う人は学割・自治体補助の有無を確認しておくと安心です。",
+      detail: [
+        "初乗運賃（片道）は<strong>180円→220円</strong>（+40円／+22.2%）。3社共通の水準。",
+        "通勤定期（1カ月・初乗区間）7,560→9,240円、通学定期（1カ月）6,480→7,560円。",
+        "沼津駅〜ららぽーと沼津 330→390円、三島駅〜裾野駅 400→460円など区間運賃も改定。",
+        "平均改定率はシティバス18.4%、モビリティ17.3%、静岡バス18%。"
+      ],
+      source: { label: "ブクミー：富士急シティバス", url: "https://bukumee.com/p/fujikyu-citybus-initial-fare/" }
+    },
+    {
+      id: "tokushima-bus",
+      date: "2026-12-01",
+      dateLabel: "12/1",
+      dateNote: "現金・券売機払い",
+      title: "徳島空港リムジンバス 運賃",
+      maker: "徳島バス",
+      cats: ["値上げ・改定", "交通"],
+      kind: "値上げ",
+      before: "800円",
+      after: "1,000円",
+      delta: "+200円（+25.0%）",
+      impact: "+25.0%",
+      rate: 25.0,
+      concl: "800円→1,000円。空港アクセスが+25%",
+      conclusion: "徳島空港リムジンバスが800円→1,000円で+25.0%。空港までの往復で年数回使う人なら、年間の交通費が数千円変わります。現金・券売機での支払いが対象です。",
+      detail: [
+        "運賃は<strong>800円→1,000円</strong>（+200円／+25.0%）。",
+        "現金・券売機での支払い分が対象。",
+        "12月1日から。",
+        "ICカード・企画乗車券の扱いは別途なので、定期利用や回数券があるかは窓口で確認を。"
+      ],
+      source: { label: "ブクミー 2026年12月の値上げ一覧", url: "https://bukumee.com/2026/12/" }
+    },
+    {
+      id: "mieto-bus",
+      date: "2026-12-14",
+      dateLabel: "12/14",
+      dateNote: "請求・利用分から",
+      title: "路線バス 初乗運賃（200円→210円）",
+      maker: "三重交通",
+      cats: ["値上げ・改定", "交通"],
+      kind: "値上げ",
+      before: "200円",
+      after: "210円",
+      delta: "+10円（+5.0%）",
+      impact: "平均 +5.7%",
+      rate: 5.0,
+      concl: "12/14から+10円。名鉄バスと日が違うので注意",
+      conclusion: "三重交通は12月14日から初乗り200円→210円。同じ三重・愛知エリアでも名鉄バスは12月1日からなので、乗り継ぎで使う人は適用日の違いに注意してください。",
+      detail: [
+        "初乗運賃（大人）は<strong>200円→210円</strong>（+10円／+5.0%）。",
+        "普通運賃の平均改定率は<strong>+5.7%</strong>。",
+        "津市地帯制 一区 240→250円、伊勢市駅前〜ララパーク 240→260円。",
+        "伊勢鳥羽みちくさきっぷ（1DAY）1,300→1,400円、セーフティパス1カ月 5,000→5,500円。"
+      ],
+      source: { label: "ブクミー 2026年12月の値上げ一覧", url: "https://bukumee.com/2026/12/" }
+    },
+    {
+      id: "topvalu-tea",
+      date: "2026-12-02",
+      dateLabel: "12/2",
+      dateNote: "店頭で",
+      title: "トップバリュ ベストプライス 緑茶（525ml／2L）値下げ",
+      maker: "イオン",
+      cats: ["無料配布・お得", "食品・飲料"],
+      kind: "値下げ",
+      before: "68円",
+      after: "58円",
+      delta: "−10円（−14.7%）",
+      impact: "2Lは 138→118円",
+      rate: -14.7,
+      concl: "緑茶4品が約15%値下げ。12/2から店頭で",
+      conclusion: "イオンのPB緑茶4品が値下げ。525mlは68円→58円（−14.7%）、2Lは138円→118円（−14.5%）です。毎日飲むなら1本10〜20円の差が効くので、12月2日以降の店頭価格を確認してみてください。",
+      detail: [
+        "対象は<strong>有機抹茶入り緑茶・深蒸し茶入り濃い緑茶の525ml／2L</strong>の4品。",
+        "525ml 68→58円、2L 138→118円（税抜）。",
+        "12月2日から店頭で適用。",
+        "PBの値下げは店舗・在庫で切り替わり時期が前後することがあります。"
+      ],
+      source: { label: "ブクミー 2026年12月の値上げ一覧", url: "https://bukumee.com/2026/12/" }
+    }
+  ];
+
+  var CATS = ["すべて", "値上げ・改定", "無料配布・お得", "交通", "通信・電気", "食品・飲料", "日用品"];
+
+  var KIND_CLASS = {
+    "値上げ": "k-up",
+    "値下げ": "k-down",
+    "無料配布": "k-free",
+    "改定": "k-change",
+    "新料金": "k-new"
+  };
+
+  var state = { cat: "すべて", q: "", sort: "date" };
+
+  var el = {
+    picks: document.getElementById("picks"),
+    pills: document.getElementById("pills"),
+    tableBody: document.getElementById("table-body"),
+    cardList: document.getElementById("card-list"),
+    count: document.getElementById("result-count"),
+    empty: document.getElementById("empty"),
+    search: document.getElementById("search"),
+    searchClear: document.getElementById("search-clear"),
+    sort: document.getElementById("sort"),
+    overlay: document.getElementById("overlay"),
+    mKind: document.getElementById("m-kind"),
+    mDate: document.getElementById("m-date"),
+    mTitle: document.getElementById("m-title"),
+    mMaker: document.getElementById("m-maker"),
+    mBefore: document.getElementById("m-before"),
+    mAfter: document.getElementById("m-after"),
+    mDelta: document.getElementById("m-delta"),
+    mPriceLabel: document.getElementById("m-price-label"),
+    mConcl: document.getElementById("m-concl"),
+    mDetail: document.getElementById("m-detail"),
+    mSource: document.getElementById("m-source"),
+    mCopy: document.getElementById("m-copy"),
+    toast: document.getElementById("toast"),
+    statCount: document.getElementById("stat-count"),
+    statMakers: document.getElementById("stat-makers"),
+    statMax: document.getElementById("stat-max")
+  };
+
+  var currentId = null;
+  var lastFocused = null;
+
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtRate(r){
+    if (r == null) return "";
+    var v = (Math.round(r * 10) / 10).toFixed(1);
+    return (r > 0 ? "+" : "") + v.replace("-", "−") + "%";
+  }
+
+  function badgeHTML(item){
+    var cls = KIND_CLASS[item.kind] || "k-new";
+    var label = item.kind;
+    if (item.rate != null && item.kind !== "無料配布" && item.kind !== "新料金") {
+      var rateTxt = item.rateLabel ? "+" + item.rateLabel : fmtRate(item.rate);
+      label += " " + rateTxt;
+    }
+    return '<span class="badge ' + cls + '">' + esc(label) + "</span>";
+  }
+
+  function itemHaystack(item){
+    return [
+      item.title,
+      item.maker,
+      item.cats.join(" "),
+      item.kind,
+      item.concl,
+      item.dateLabel,
+      item.dateNote,
+      item.detail.join(" ").replace(/<[^>]*>/g, "")
+    ].join(" ").toLowerCase();
+  }
+
+  function matches(item){
+    if (state.cat !== "すべて" && item.cats.indexOf(state.cat) === -1) return false;
+    var q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = itemHaystack(item);
+    return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+  }
+
+  function sorted(list){
+    var out = list.slice();
+    out.sort(function(a, b){
+      if (state.sort === "date") {
+        if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+        return (b.rate == null ? -999 : b.rate) - (a.rate == null ? -999 : a.rate);
+      }
+      // 改定率のない項目（無料配布・新料金など）は順序に関係なく末尾へ
+      if (a.rate == null && b.rate == null) return a.date < b.date ? -1 : 1;
+      if (a.rate == null) return 1;
+      if (b.rate == null) return -1;
+      if (state.sort === "rate-asc") return a.rate - b.rate;
+      return b.rate - a.rate;
+    });
+    return out;
+  }
+
+  function priceMainHTML(item){
+    if (item.pricePrefix) {
+      return '<span class="prefix">' + esc(item.pricePrefix) + '</span><span class="after">' + esc(item.after) + "</span>";
+    }
+    return esc(item.before) + '<span class="to">→</span><span class="after">' + esc(item.after) + "</span>";
+  }
+
+  function rowHTML(item){
+    return '<div class="row" role="button" tabindex="0" data-id="' + esc(item.id) + '" aria-label="' + esc(item.title) + 'の詳細を開く">' +
+      '<div><div class="d-main num">' + esc(item.dateLabel) + '</div><div class="d-note">' + esc(item.dateNote) + "</div></div>" +
+      '<div><div class="c-title">' + esc(item.title) + '</div><div class="c-sub">' + esc(item.concl) + "</div></div>" +
+      '<div class="c-maker">' + esc(item.maker) + "</div>" +
+      '<div><div class="price num">' + priceMainHTML(item) + "</div>" +
+        '<div class="price-sub">' + esc(item.impact) + "</div></div>" +
+      '<div class="cell-badge">' + badgeHTML(item) + "</div>" +
+    "</div>";
+  }
+
+  function cardHTML(item){
+    // 改定率だけの項目は左側に率が出るので、右側は影響の目安を出す（重複回避）
+    var rightTxt = item.pricePrefix === "改定率" ? item.impact : item.delta;
+    var isDelta = rightTxt === item.delta;
+    var deltaCls = isDelta && item.rate != null ? (item.rate > 0 ? "up" : (item.rate < 0 ? "down" : "")) : "";
+    return '<div class="mcard" role="button" tabindex="0" data-id="' + esc(item.id) + '" aria-label="' + esc(item.title) + 'の詳細を開く">' +
+      '<div class="mcard-top"><div class="mcard-date num">' + esc(item.dateLabel) + "<span>" + esc(item.dateNote) + "</span></div>" +
+      badgeHTML(item) + "</div>" +
+      '<div class="mcard-title">' + esc(item.title) + "</div>" +
+      '<div class="mcard-maker">' + esc(item.maker) + "</div>" +
+      '<div class="mcard-price num">' + priceMainHTML(item) +
+        '<span class="delta ' + deltaCls + '">' + esc(rightTxt) + "</span></div>" +
+      '<div class="mcard-concl">結論：' + esc(item.concl) + "</div>" +
+    "</div>";
+  }
+
+  function renderPicks(){
+    var picks = [
+      { id: "meitetsu-bus", tone: "red", badge: "12/1 値上げ", fig: '190円<span class="to">→</span>210円', sub: "+20円／+10.5%。月40回で+800〜2,400円。なばなの里・長島温泉線は12/14から+100円。" },
+      { id: "aikatsu-santa", tone: "amber", badge: "12/2 配布変更", fig: '秋葉原 12/2<span class="to">配布中止</span>', sub: "12/3から事前デジタル整理券制。名古屋・京都はオフィシャルストア側レジで受け取り。" },
+      { id: "sb-hikari-family", tone: "green", badge: "12/1 通信", fig: '6,930円<span class="to">→</span>7,260円', sub: "SoftBank光 ファミリー +330円/月。Airも同時に+330円、年+3,960円の負担増。" }
+    ];
+    el.picks.innerHTML = picks.map(function(p){
+      var it = ITEMS.filter(function(x){ return x.id === p.id; })[0];
+      if (!it) return "";
+      return '<button class="pick" type="button" data-id="' + esc(p.id) + '" data-tone="' + p.tone + '">' +
+        '<div class="pick-top"><span class="badge soft">' + esc(p.badge) + "</span></div>" +
+        '<div class="pick-fig num">' + p.fig + "</div>" +
+        '<div class="pick-title">' + esc(it.title) + "</div>" +
+        '<div class="pick-sub">' + p.sub + "</div>" +
+        '<div class="pick-more">結論と注意点を見る <span aria-hidden="true">→</span></div>' +
+      "</button>";
+    }).join("");
+  }
+
+  function renderPills(){
+    el.pills.innerHTML = CATS.map(function(c){
+      var n = c === "すべて" ? ITEMS.length : ITEMS.filter(function(i){ return i.cats.indexOf(c) !== -1; }).length;
+      return '<button class="pill" type="button" data-cat="' + esc(c) + '" aria-pressed="' + (state.cat === c) + '">' +
+        esc(c) + '<span class="count num">' + n + "</span></button>";
+    }).join("");
+  }
+
+  function render(){
+    var list = sorted(ITEMS.filter(matches));
+
+    el.tableBody.innerHTML = list.map(rowHTML).join("");
+    el.cardList.innerHTML = list.map(cardHTML).join("");
+
+    el.count.innerHTML = "<strong>" + list.length + "</strong> 件" +
+      (state.cat !== "すべて" ? "／" + esc(state.cat) : "") +
+      (state.q.trim() ? "／「" + esc(state.q.trim()) + "」の検索結果" : "");
+
+    var isEmpty = list.length === 0;
+    el.empty.classList.toggle("show", isEmpty);
+    document.getElementById("table-wrap").style.display = isEmpty ? "none" : "";
+    el.cardList.style.display = isEmpty ? "none" : "";
+
+    el.searchClear.classList.toggle("show", state.q.length > 0);
+  }
+
+  function renderStats(){
+    el.statCount.textContent = ITEMS.length;
+    var makers = {};
+    ITEMS.forEach(function(i){ makers[i.maker] = true; });
+    el.statMakers.textContent = Object.keys(makers).length;
+    var max = 0;
+    ITEMS.forEach(function(i){ if (i.rate != null && i.rate > max) max = i.rate; });
+    el.statMax.textContent = "+" + (Math.round(max * 10) / 10).toFixed(1) + "%";
+  }
+
+  /* ---- modal ---- */
+  function openModal(id){
+    var it = ITEMS.filter(function(x){ return x.id === id; })[0];
+    if (!it) return;
+    currentId = id;
+    lastFocused = document.activeElement;
+
+    el.mKind.className = "badge " + (KIND_CLASS[it.kind] || "k-new");
+    el.mKind.textContent = it.kind;
+    el.mDate.textContent = it.dateLabel + "・" + it.dateNote;
+    el.mTitle.textContent = it.title;
+    el.mMaker.textContent = it.maker;
+
+    var hasPrefix = !!it.pricePrefix;
+    el.mPriceLabel.textContent = hasPrefix ? it.pricePrefix : "改定前 → 改定後";
+    el.mBefore.textContent = hasPrefix ? "" : it.before;
+    el.mBefore.style.display = hasPrefix ? "none" : "";
+    document.getElementById("m-arrow").style.display = hasPrefix ? "none" : "";
+    el.mAfter.textContent = it.after;
+    el.mDelta.textContent = it.pricePrefix === "改定率" ? it.impact : it.delta;
+    el.mDelta.className = "delta " + (it.rate != null ? (it.rate > 0 ? "up" : (it.rate < 0 ? "down" : "")) : "");
+
+    el.mConcl.textContent = it.conclusion;
+
+    el.mDetail.innerHTML = it.detail.map(function(d){
+      return "<li>" + d + "</li>";
+    }).join("");
+
+    if (it.source && it.source.url) {
+      el.mSource.innerHTML = '出典：<a href="' + esc(it.source.url) + '" target="_blank" rel="noopener">' +
+        esc(it.source.label) + "</a>";
+    } else if (it.source) {
+      el.mSource.textContent = "出典：" + it.source.label;
+    } else {
+      el.mSource.textContent = "";
+    }
+
+    el.overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("m-close").focus();
+  }
+
+  function closeModal(){
+    if (!el.overlay.classList.contains("open")) return;
+    el.overlay.classList.remove("open");
+    document.body.style.overflow = "";
+    currentId = null;
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  function summaryText(it){
+    var lines = [];
+    lines.push("【ねだん部】" + it.title);
+    lines.push("企業・場所：" + it.maker);
+    lines.push("実施：" + it.dateLabel + "（" + it.dateNote + "）");
+    lines.push((it.pricePrefix ? it.pricePrefix + " " : it.before + " → ") + it.after + "（" + it.delta + "）");
+    lines.push("結論：" + it.conclusion);
+    lines.push("詳細：" + it.detail.map(function(d){ return d.replace(/<[^>]*>/g, ""); }).join(" / "));
+    if (it.source && it.source.url) lines.push("出典：" + it.source.url);
+    return lines.join("\n");
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(showToast, function(){ fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) showToast();
+    else showToast("コピーできませんでした");
+  }
+
+  var toastTimer = null;
+  function showToast(msg){
+    el.toast.textContent = msg || "コピーしました";
+    el.toast.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.toast.classList.remove("show"); }, 1800);
+  }
+
+  /* ---- events ---- */
+  el.picks.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-id]");
+    if (btn) openModal(btn.getAttribute("data-id"));
+  });
+
+  function delegatedOpen(container){
+    container.addEventListener("click", function(e){
+      var t = e.target.closest("[data-id]");
+      if (t) openModal(t.getAttribute("data-id"));
+    });
+    container.addEventListener("keydown", function(e){
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var t = e.target.closest("[data-id]");
+      if (!t) return;
+      e.preventDefault();
+      openModal(t.getAttribute("data-id"));
+    });
+  }
+  delegatedOpen(el.tableBody);
+  delegatedOpen(el.cardList);
+
+  el.pills.addEventListener("click", function(e){
+    var b = e.target.closest("[data-cat]");
+    if (!b) return;
+    state.cat = b.getAttribute("data-cat");
+    renderPills();
+    render();
+  });
+
+  var searchTimer = null;
+  el.search.addEventListener("input", function(){
+    var v = el.search.value;
+    if (searchTimer) clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      state.q = v;
+      render();
+    }, 90);
+  });
+  el.search.addEventListener("keydown", function(e){
+    if (e.key === "Escape") {
+      el.search.value = "";
+      state.q = "";
+      render();
+    }
+  });
+  el.searchClear.addEventListener("click", function(){
+    el.search.value = "";
+    state.q = "";
+    render();
+    el.search.focus();
+  });
+
+  el.sort.addEventListener("change", function(){
+    state.sort = el.sort.value;
+    render();
+  });
+
+  document.getElementById("reset").addEventListener("click", function(){
+    state = { cat: "すべて", q: "", sort: "date" };
+    el.search.value = "";
+    el.sort.value = "date";
+    renderPills();
+    render();
+  });
+
+  document.getElementById("m-close").addEventListener("click", closeModal);
+  document.getElementById("m-close2").addEventListener("click", closeModal);
+  el.overlay.addEventListener("click", function(e){
+    if (e.target === el.overlay) closeModal();
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeModal();
+    if (e.key === "Tab" && el.overlay.classList.contains("open")) {
+      var focusables = el.overlay.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  });
+
+  el.mCopy.addEventListener("click", function(){
+    var it = ITEMS.filter(function(x){ return x.id === currentId; })[0];
+    if (!it) return;
+    copyText(summaryText(it));
+  });
+
+  // モバイルでは検索欄が狭いのでプレースホルダを短くする
+  var mq = window.matchMedia("(max-width: 700px)");
+  function syncPlaceholder(){
+    el.search.setAttribute("placeholder", mq.matches
+      ? "商品名・企業名で検索"
+      : "商品名・企業名・キーワードで検索（例：名鉄、光、味の素）");
+  }
+  syncPlaceholder();
+  if (mq.addEventListener) mq.addEventListener("change", syncPlaceholder);
+
+  renderPicks();
+  renderPills();
+  render();
+  renderStats();
+
+  // 検索ヒットのハイライト用に、URLの #id で直接開けるように
+  if (location.hash) {
+    var hid = location.hash.replace("#", "");
+    if (ITEMS.some(function(i){ return i.id === hid; })) openModal(hid);
+  }
+})();
+</script>
+</body>
+</html>
