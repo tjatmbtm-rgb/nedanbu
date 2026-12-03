@@ -288,6 +288,11 @@
       .share-preview .save-hint { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 10px; padding: 9px 11px; font-size: .84rem; line-height: 1.6; margin: 0 0 10px; font-weight: 700; }
       .share-preview .share-status { font-size: .82rem; color: var(--ink-soft); margin: 8px 0 0; min-height: 1.4em; }
       a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+      .note-cta { margin-top: 22px; background: var(--panel); border: 2px solid var(--pink); border-radius: 16px; box-shadow: var(--shadow); padding: 16px; text-align: center; }
+      .note-cta h2 { margin-bottom: 6px; }
+      .note-cta p { font-size: .84rem; color: var(--ink-soft); margin: 0 0 12px; line-height: 1.6; }
+      .note-cta .btn { width: 100%; max-width: 560px; min-height: 52px; font-size: .98rem; border-radius: 999px; padding: 12px 20px; }
+      @media (max-width: 480px) { .note-cta { padding: 14px 12px; } .note-cta .btn { font-size: .92rem; } }
 
       /* モーダル・トースト */
       .modal-back {
@@ -315,7 +320,7 @@
       footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 14px; font-size: .8rem; color: var(--ink-soft); }
       footer p { margin: 4px 0; }
       @media print {
-        .filters, .card-actions, .tool-row, .save-note, .add-sec, .backup-sec, .share-sec { display: none !important; }
+        .filters, .card-actions, .tool-row, .save-note, .add-sec, .backup-sec, .share-sec, .note-cta { display: none !important; }
         body { background: #fff; }
       }
     </style>
@@ -470,6 +475,12 @@
           </div>
           <p class="tool-note">「バックアップを読み込む」と、いまの記録は読み込んだ内容に置き換わります。CSVは表計算アプリで開ける所持リストです。</p>
         </div>
+      </section>
+
+      <section class="block note-cta" aria-label="note記事へのリンク">
+        <h2>📖 ねだん部のnote記事</h2>
+        <p>このツールの作者・ねだん部が、筐体で引く場合とフリマで買う場合の損得を計算した記事です。</p>
+        <a class="btn" href="https://note.com/nedanbu/n/nadf5ba16c8ea" target="_blank" rel="noopener noreferrer">並ぶ vs 買う、どっちが得か計算した記事はこちら（note）→</a>
       </section>
 
       <footer>
