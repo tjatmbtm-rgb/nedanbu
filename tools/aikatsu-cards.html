@@ -1170,7 +1170,7 @@ state.counts[c.id] = v; save(false); refreshCard(c); refreshDash(); applyFilter(
 });
 plus.addEventListener("click", function () {
 var v = countOf(c) + 1; if (v > 999) v = 999;
-state.counts[c.id] = v; save(false); refreshCard(c); refreshDash();
+state.counts[c.id] = v; save(false); refreshCard(c); refreshDash(); applyFilter();
 });
 stepper.appendChild(minus); stepper.appendChild(cnt); stepper.appendChild(plus);
 actions.appendChild(stepper);
@@ -1343,11 +1343,14 @@ sections.forEach(refreshSectionProg);
 var curFilter = "all";
 var searchEl = document.getElementById("searchBox");
 var rarityEl = document.getElementById("rarityFilter");
-/* 全角英数字・全角ハイフンを半角にそろえてから比べる（IMEの全角入力でも番号検索が効くように） */
+/* 検索の表記ゆれを吸収してから比べる：NFKCで全角英数字・半角カナ・全角ハイフンを統一し、
+   ひらがなはカタカナにそろえ（「おーろら」でも「オーロラ」に、「イチゴ」でも「いちご」に当たるように）、
+   空白とハイフンは取り除く（「E1 30」のような区切り違いでも番号検索が効くように） */
 function normSearch(s) {
-return String(s == null? "": s).replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (ch) {
-return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
-}).replace(/[－‐ー]/g, "-").toLowerCase();
+var t = String(s == null? "": s);
+if (t.normalize) { try { t = t.normalize("NFKC"); } catch (e) {} }
+t = t.replace(/[ぁ-ゖ]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) + 0x60); });
+return t.toLowerCase().replace(/[\s\-‐–—]/g, "");
 }
 function applyFilter() {
 var q = normSearch(searchEl.value.replace(/^\s+|\s+$/g, ""));
@@ -1473,15 +1476,17 @@ return "・" + (c.no? c.no + " ": "") + displayName(c) + (c.parallel? "（パラ
 }).join("\n");
 function done() { toast("未所持リスト（" + miss.length + "種）をコピーしました");}
 if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done();});
-} else { fallbackCopy(text); done();}
+navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy(text)) done(); else toast("コピーできませんでした");});
+} else { if (fallbackCopy(text)) done(); else toast("コピーできませんでした");}
 });
 function fallbackCopy(text) {
 var ta = document.createElement("textarea");
 ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
 document.body.appendChild(ta); ta.select();
-try { document.execCommand("copy");} catch (e) {}
+var ok = false;
+try { ok = document.execCommand("copy");} catch (e) {}
 document.body.removeChild(ta);
+return ok;
 }
 document.getElementById("importFile").addEventListener("change", function (ev) {
 var file = ev.target.files && ev.target.files[0];
@@ -1684,14 +1689,16 @@ document.getElementById("dlShare").addEventListener("click", function () {
       var img = document.getElementById("sharePreviewImg");
       var dl = document.getElementById("dlShareImg");
       var status = document.getElementById("shareStatus");
-      var src = dataUrl;
+      var objUrl = null;
       if (blob) {
         if (window.__shareObjUrl) { try { URL.revokeObjectURL(window.__shareObjUrl); } catch (e) {} }
         window.__shareObjUrl = URL.createObjectURL(blob);
-        src = window.__shareObjUrl;
+        objUrl = window.__shareObjUrl;
       }
-      img.src = src;
-      dl.href = src;
+      /* プレビュー画像は data URL を優先する（アプリ内ブラウザでは blob URL の画像が
+         表示・長押し保存できないことがあるため）。ダウンロードリンクは blob URL を使う */
+      img.src = dataUrl || objUrl || "";
+      dl.href = objUrl || dataUrl || "#";
       dl.setAttribute("download", filename);
       wrap.classList.add("show");
       if (status) status.textContent = "画像ができました。下の画像を長押しして保存するか、「画像をダウンロード」を押してください。";
@@ -1795,8 +1802,8 @@ document.getElementById("copyPost").addEventListener("click", function () {
     "#アイカツ #アイカツアンコール #データカードダス";
   function done() { toast("投稿文（テキスト）をコピーしました。画像はプレビューから保存してください"); }
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
-  } else { fallbackCopy(text); done(); }
+    navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy(text)) done(); else toast("コピーできませんでした"); });
+  } else { if (fallbackCopy(text)) done(); else toast("コピーできませんでした"); }
 });
 
 /* ---------- 初期表示 ---------- */
