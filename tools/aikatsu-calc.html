@@ -226,6 +226,33 @@
       .closing .maru { font-weight: 900; font-size: 1.1rem; display: block; margin-bottom: 6px; }
       .closing p { margin: 0 0 8px; }
       .closing p:last-child { margin-bottom: 0; }
+      .note-cta {
+        margin: 0 0 30px;
+        background: var(--card);
+        border: 2.5px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 20px 18px 22px;
+        text-align: center;
+      }
+      .note-cta .note-cta-label {
+        font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 0.78rem;
+        background: var(--green); color: #fff; border-radius: 999px; padding: 3px 12px;
+        display: inline-block; margin-bottom: 10px;
+      }
+      @media (prefers-color-scheme: dark) { .note-cta .note-cta-label { color: #0c2418; } }
+      .note-cta p { margin: 0 0 6px; font-size: 0.92rem; color: var(--ink-soft); }
+      .note-cta .note-cta-title { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 1.05rem; color: var(--ink); margin: 0 0 16px; line-height: 1.45; }
+      .note-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 1rem; line-height: 1.4;
+        text-decoration: none; cursor: pointer; min-height: 56px; width: 100%; max-width: 560px;
+        padding: 12px 22px; border-radius: 999px;
+        border: 2.5px solid var(--line); background: var(--pink); color: #fff; box-shadow: 3px 3px 0 var(--line);
+      }
+      .note-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+      @media (prefers-color-scheme: dark) { .note-btn { color: #2a0e1a; } }
+      .note-btn .arrow { font-weight: 900; }
     </style>
   </head>
   <body>
@@ -420,6 +447,12 @@
           <li>時給換算は0円〜20,000円まで幅広く入れられます（プリセットは0円〜10,000円、スライダーは0〜10,000円）。自分の働き方や「休みの時間の値段」の感覚に合わせて選んでください。</li>
           <li>「期待値」は平均の話です。運が良ければ数回で出ますし、期待回数を超えても出ないこともあります。</li>
         </ul>
+      </section>
+
+      <section class="note-cta" aria-label="note記事へのリンク">
+        <span class="note-cta-label">ねだん部 ・ note</span>
+        <p class="note-cta-title">アイカツ！アンコール、並んで引く vs フリマで買う、どっちが得か計算した</p>
+        <a class="note-btn" href="https://note.com/nedanbu/n/nadf5ba16c8ea" target="_blank" rel="noopener noreferrer">この計算の考え方を解説した記事はこちら（note）<span class="arrow" aria-hidden="true">→</span></a>
       </section>
 
       <div class="closing">
