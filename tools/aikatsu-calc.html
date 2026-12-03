@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>損得計算ミニアプリ｜並ぶ？買う？アイカツ！アンコール</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+      :root {
+        --bg: #fdf3e7;
+        --bg-line: rgba(180, 120, 60, 0.10);
+        --card: #fffdf9;
+        --ink: #2e2233;
+        --ink-soft: #6d5f72;
+        --line: #2e2233;
+        --pink: #e8437e;
+        --pink-soft: #fde3ee;
+        --sky: #1f8fb8;
+        --sky-soft: #e0f2f8;
+        --green: #178a5c;
+        --green-soft: #ddf3e8;
+        --amber: #b97a12;
+        --amber-soft: #fdf0d3;
+        --shadow: 5px 5px 0 rgba(46, 34, 51, 0.9);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1b1520;
+          --bg-line: rgba(255, 255, 255, 0.05);
+          --card: #2a2133;
+          --ink: #f7eef4;
+          --ink-soft: #c4b3c6;
+          --line: #0d0a10;
+          --pink: #ff7aa8;
+          --pink-soft: #472233;
+          --sky: #5cc3e6;
+          --sky-soft: #17394a;
+          --green: #4ecb8f;
+          --green-soft: #173d2c;
+          --amber: #f0b64f;
+          --amber-soft: #453311;
+          --shadow: 5px 5px 0 rgba(0, 0, 0, 0.85);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", system-ui, sans-serif;
+        background:
+          repeating-linear-gradient(to bottom, transparent 0 31px, var(--bg-line) 31px 32px),
+          var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 56px; }
+      h1, h2, h3, .maru { font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; }
+      h1 { font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 900; line-height: 1.25; margin: 6px 0 10px; letter-spacing: 0.01em; }
+      h1 .q { color: var(--pink); }
+      .lead { font-size: 1rem; color: var(--ink-soft); margin: 0 0 22px; max-width: 40em; }
+      .lead strong { color: var(--ink); }
+      section.card {
+        background: var(--card);
+        border: 2.5px solid var(--line);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 20px 18px 22px;
+        margin: 0 0 30px;
+      }
+      .sec-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+      .sec-head h2 { font-size: 1.35rem; font-weight: 900; margin: 0; }
+      .sec-head .tag {
+        font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 0.78rem;
+        background: var(--pink); color: #fff; border-radius: 999px; padding: 3px 10px;
+      }
+      @media (prefers-color-scheme: dark) { .sec-head .tag { color: #2a0e1a; } }
+      .sec-sub { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 16px; }
+
+      /* ---- inputs ---- */
+      .plist { display: grid; gap: 8px; margin: 0 0 10px; }
+      .prow { display: flex; align-items: stretch; gap: 8px; }
+      .pname {
+        flex: 1 1 auto; min-width: 0; text-align: left; font: inherit; cursor: pointer;
+        background: var(--card); color: var(--ink);
+        border: 2px solid var(--line); border-radius: 12px;
+        padding: 8px 12px; min-height: 48px; line-height: 1.35;
+      }
+      .pname-main { display: block; font-weight: 900; font-size: 0.95rem; }
+      .pname-sub { display: block; font-weight: 500; color: var(--ink-soft); font-size: 0.75rem; }
+      .prow.selected .pname { background: var(--pink-soft); border-color: var(--pink); box-shadow: 2px 2px 0 var(--pink); }
+      .pprice { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+      .pprice input {
+        width: 106px; font: inherit; font-size: 1rem; font-weight: 700; text-align: right;
+        padding: 8px; border: 2px solid var(--line); border-radius: 10px;
+        background: var(--card); color: var(--ink); min-height: 48px; font-variant-numeric: tabular-nums;
+      }
+      .pprice .suffix { font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+      @media (max-width: 480px) {
+        .pprice input { width: 88px; }
+        .pname-main { font-size: 0.87rem; }
+        .pname-sub { font-size: 0.7rem; }
+      }
+      .plist-note { font-size: 0.82rem; color: var(--ink-soft); margin: 0 0 8px; }
+      .reset-btn {
+        font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; min-height: 36px;
+        padding: 4px 12px; border-radius: 999px; border: 2px solid var(--line);
+        background: var(--card); color: var(--ink); margin-bottom: 18px;
+      }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+      @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+      .field label { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+      .field label .unit { color: var(--ink-soft); font-weight: 500; font-size: 0.8rem; }
+      .numrow { display: flex; align-items: center; gap: 8px; }
+      .numrow input[type="number"] {
+        width: 100%; font: inherit; font-size: 1.15rem; font-weight: 700; text-align: right;
+        padding: 8px 12px; border: 2px solid var(--line); border-radius: 10px;
+        background: var(--card); color: var(--ink); font-variant-numeric: tabular-nums; min-height: 48px;
+      }
+      .numrow .suffix { font-weight: 700; white-space: nowrap; }
+      input[type="range"] { width: 100%; accent-color: var(--pink); height: 36px; margin: 2px 0 0; cursor: pointer; }
+      .mini-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+      .mini-chips button {
+        font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; min-height: 36px;
+        padding: 4px 12px; border-radius: 999px; border: 2px solid var(--line);
+        background: var(--card); color: var(--ink);
+      }
+      .mini-chips button[aria-pressed="true"] { background: var(--sky-soft); border-color: var(--sky); box-shadow: 2px 2px 0 var(--sky); }
+
+      /* ---- result ---- */
+      .result { margin-top: 22px; border-top: 2px dashed var(--ink-soft); padding-top: 18px; }
+      .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; }
+      @media (max-width: 560px) { .vs { grid-template-columns: 1fr; } .vs .vs-mark { text-align: center; transform: rotate(90deg); margin: -2px auto; } }
+      .vs-box { border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+      .vs-box.line-cost { background: var(--sky-soft); }
+      .vs-box.buy-cost { background: var(--pink-soft); }
+      .vs-box .cap { font-size: 0.82rem; font-weight: 700; }
+      .vs-box .big { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+      .vs-box .big small { font-size: 0.95rem; font-weight: 700; }
+      .vs-mark { align-self: center; font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 1.2rem; color: var(--ink-soft); }
+      .bar { display: flex; height: 16px; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; margin: 14px 0 6px; background: var(--card); }
+      .bar span { display: block; height: 100%; }
+      .bar .b-play { background: var(--sky); }
+      .bar .b-wait { background: var(--amber); }
+      .bar .b-trans { background: var(--pink); }
+      .bar-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+      .bar-legend b { color: var(--ink); }
+      .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+      .verdict {
+        margin-top: 16px; border: 2.5px solid var(--line); border-radius: 14px;
+        padding: 14px 16px; font-family: "Zen Maru Gothic", sans-serif;
+      }
+      .verdict .v-main { font-size: clamp(1.25rem, 4.5vw, 1.6rem); font-weight: 900; line-height: 1.35; }
+      .verdict .v-sub { font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; font-size: 0.92rem; margin-top: 4px; }
+      .verdict.buy { background: var(--pink-soft); }
+      .verdict.line { background: var(--green-soft); }
+      .verdict.even { background: var(--amber-soft); }
+      .maxwait { margin-top: 12px; font-size: 0.95rem; background: var(--card); border: 2px dashed var(--ink-soft); border-radius: 12px; padding: 10px 14px; }
+      .maxwait b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+
+      .snipe-cases { display: grid; gap: 18px; margin-top: 14px; }
+      .snipe-case { border: 2px solid var(--line); border-radius: 14px; padding: 14px 14px 16px; }
+      .snipe-case.case-any { background: var(--sky-soft); }
+      .snipe-case.case-aim { background: var(--pink-soft); border-width: 2.5px; }
+      .snipe-case h4 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 1.02rem; margin: 0 0 4px; line-height: 1.4; }
+      .snipe-case .case-note { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 6px; }
+      .snipe-case .case-note strong { color: var(--ink); }
+      .snipe-case .stats { margin-top: 10px; }
+      .snipe-case .verdict { margin-top: 12px; background: var(--card); }
+      .snipe-case .maxwait { background: var(--card); }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+      @media (max-width: 620px) { .stats { grid-template-columns: 1fr 1fr; } }
+      .stat { border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--card); }
+      .stat .cap { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; }
+      .stat .val { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 1.25rem; font-variant-numeric: tabular-nums; line-height: 1.3; }
+      .stat .val small { font-size: 0.8rem; font-weight: 700; }
+
+      /* ---- chart card (image export target: always light) ---- */
+      .chart-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 18px; }
+      #chartCard {
+        background: #fffdf9; color: #2e2233; border: 2.5px solid #2e2233; border-radius: 18px;
+        padding: 26px 24px 20px; max-width: 760px; min-width: 620px; margin: 0 auto;
+        font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+      }
+      #chartCard h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 1.45rem; margin: 0 0 4px; line-height: 1.35; }
+      #chartCard .assump { font-size: 0.85rem; color: #6d5f72; margin: 0 0 14px; }
+      #chartCard table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      #chartCard th, #chartCard td { border: 2px solid #2e2233; padding: 10px 8px; text-align: right; }
+      #chartCard th { background: #fde3ee; font-size: 0.88rem; text-align: center; }
+      #chartCard th:first-child { text-align: left; }
+      #chartCard td:first-child { text-align: left; font-weight: 700; font-size: 0.92rem; }
+      #chartCard td { font-weight: 900; font-size: 1.05rem; }
+      #chartCard td small { display: block; font-weight: 500; font-size: 0.72rem; color: #6d5f72; }
+      #chartCard .row2 td { background: #fdf6ec; }
+      #chartCard .vrows { margin-top: 16px; display: grid; gap: 8px; }
+      #chartCard .vrow { display: flex; gap: 6px 10px; align-items: baseline; flex-wrap: wrap; border: 2px solid #2e2233; border-radius: 12px; padding: 9px 12px; font-size: 0.92rem; }
+      #chartCard .vrow .name { font-weight: 700; flex: 1 1 150px; }
+      #chartCard .vrow .desc { flex: 1 1 230px; }
+      #chartCard .vrow .price { font-weight: 900; white-space: nowrap; }
+      #chartCard .badge { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 0.82rem; border-radius: 999px; padding: 2px 10px; white-space: nowrap; color: #fff; }
+      #chartCard .badge.buy { background: #e8437e; }
+      #chartCard .badge.line { background: #178a5c; }
+      #chartCard .badge.even { background: #b97a12; }
+      #chartCard .foot { margin-top: 14px; font-size: 0.75rem; color: #6d5f72; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .dl-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+      .dl-btn {
+        font: inherit; font-weight: 900; font-family: "Zen Maru Gothic", sans-serif; font-size: 1rem;
+        cursor: pointer; min-height: 52px; padding: 10px 22px; border-radius: 999px;
+        border: 2.5px solid var(--line); background: var(--pink); color: #fff; box-shadow: 3px 3px 0 var(--line);
+      }
+      .dl-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+      @media (prefers-color-scheme: dark) { .dl-btn { color: #2a0e1a; } }
+      .dl-note { font-size: 0.85rem; color: var(--ink-soft); }
+      .dl-status { font-size: 0.88rem; font-weight: 700; min-height: 1.4em; }
+
+      .notes { font-size: 0.9rem; color: var(--ink-soft); }
+      .notes li { margin-bottom: 6px; }
+      .closing {
+        border: 2.5px solid var(--line); border-radius: 18px; background: var(--amber-soft);
+        padding: 18px; font-size: 0.98rem; box-shadow: var(--shadow);
+      }
+      .closing .maru { font-weight: 900; font-size: 1.1rem; display: block; margin-bottom: 6px; }
+      .closing p { margin: 0 0 8px; }
+      .closing p:last-child { margin-bottom: 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>並ぶ？<span class="q">買う？</span><br />損得計算機</h1>
+      <p class="lead">
+        「アイカツ！アンコール」の筐体（<strong>1プレイ100円・カード1枚</strong>）に並ぶか、欲しいカードをメルカリで買うか。
+        待ち時間と自分の時給換算を入れるだけで、<strong>「並ぶコスト vs メルカリ価格」</strong>の損得がその場で出ます。
+        対象カードは<strong>第1弾パラレル全12種</strong>から選べて、価格は1枚ごとに書き換えられます。
+        <strong>第2弾パラレルも追加予定</strong>です（発売・相場が分かり次第、このページに載せます）。
+      </p>
+
+      <!-- ============ 計算機 ============ -->
+      <section class="card" aria-labelledby="calcTitle">
+        <div class="sec-head"><span class="tag">その1</span><h2 id="calcTitle">損得計算機</h2></div>
+        <p class="sec-sub">欲しいカードを選ぶ → 条件を入れる → 判定が下に出ます。価格は各カードの行でそのまま書き換えられます。</p>
+
+        <p class="sec-sub" style="margin-bottom:8px;">第1弾のパラレルは<strong>全12種</strong>（公式カードリスト：E1-01〜04／E1-30〜36／E1-50）。カード名をタップすると、そのカードの価格で計算します。価格は自動更新されないので、メルカリで見た最新の価格に書き換えて使ってください。<strong>第2弾のパラレルも追加予定</strong>です。</p>
+        <div class="plist" id="cardList" role="group" aria-label="パラレル全12種の価格リスト"></div>
+        <p class="plist-note">初期値は2026年11〜12月調査の相場の目安です。書き換えた価格は、下の早見表にもそのまま反映されます。</p>
+        <button type="button" class="reset-btn" id="resetPrices">価格を初期値に戻す</button>
+
+        <div class="grid">
+          <div class="field">
+            <label for="price">欲しいカードのメルカリ価格 <span class="unit">選択中のカードと連動・送料込みで</span></label>
+            <div class="numrow"><input type="number" id="price" inputmode="numeric" min="0" step="10" value="11000" /><span class="suffix">円</span></div>
+          </div>
+          <div class="field">
+            <label for="hourly">自分の時給換算 <span class="unit">0円〜自由入力OK・幅広く選べます</span></label>
+            <div class="numrow"><input type="number" id="hourly" inputmode="numeric" min="0" max="20000" step="50" value="1200" /><span class="suffix">円/時</span></div>
+            <input type="range" id="hourlyRange" min="0" max="10000" step="100" value="1200" aria-label="時給換算スライダー" />
+            <div class="mini-chips" role="group" aria-label="時給換算プリセット">
+              <button type="button" data-hourly="0">0円</button>
+              <button type="button" data-hourly="500">500円</button>
+              <button type="button" data-hourly="800">800円</button>
+              <button type="button" data-hourly="1000">1,000円</button>
+              <button type="button" data-hourly="1200" aria-pressed="true">1,200円</button>
+              <button type="button" data-hourly="1500">1,500円</button>
+              <button type="button" data-hourly="2000">2,000円</button>
+              <button type="button" data-hourly="2500">2,500円</button>
+              <button type="button" data-hourly="3000">3,000円</button>
+              <button type="button" data-hourly="4000">4,000円</button>
+              <button type="button" data-hourly="5000">5,000円</button>
+              <button type="button" data-hourly="8000">8,000円</button>
+              <button type="button" data-hourly="10000">10,000円</button>
+            </div>
+            <p style="font-size:0.82rem;color:var(--ink-soft);margin:6px 0 0;">学生・主婦（夫）の方は低め、社会人・高時給の方は高めなど、自分の感覚でOK。スライダーは0〜10,000円、数字を直接入れれば20,000円まで計算できます。「時間をタダと考える」場合は0円でどうぞ。</p>
+          </div>
+          <div class="field">
+            <label for="wait">待ち時間（1回並ぶごと） <span class="unit">今の行列の見込み</span></label>
+            <div class="numrow"><input type="number" id="wait" inputmode="numeric" min="0" max="600" step="5" value="60" /><span class="suffix">分</span></div>
+            <input type="range" id="waitRange" min="0" max="240" step="5" value="60" aria-label="待ち時間スライダー" />
+          </div>
+          <div class="field">
+            <label for="limit">1回の枚数制限 <span class="unit">店舗ルールの上限</span></label>
+            <div class="numrow"><input type="number" id="limit" inputmode="numeric" min="1" max="20" step="1" value="10" /><span class="suffix">枚（プレイ）</span></div>
+            <input type="range" id="limitRange" min="1" max="20" step="1" value="10" aria-label="枚数制限スライダー" />
+          </div>
+          <div class="field">
+            <label for="transport">交通費（1回通うごと・往復） <span class="unit">なければ0</span></label>
+            <div class="numrow"><input type="number" id="transport" inputmode="numeric" min="0" step="10" value="0" /><span class="suffix">円</span></div>
+          </div>
+        </div>
+
+        <!-- かんたん比較 -->
+        <div class="result" aria-live="polite">
+          <h3 class="maru" style="margin:0 0 10px;font-size:1.05rem;">① 1回並ぶコスト vs メルカリ価格</h3>
+          <div class="vs">
+            <div class="vs-box line-cost">
+              <div class="cap">並ぶコスト（1回分）</div>
+              <div class="big"><span id="lineCost">0</span><small> 円</small></div>
+            </div>
+            <div class="vs-mark">VS</div>
+            <div class="vs-box buy-cost">
+              <div class="cap">メルカリで買う</div>
+              <div class="big"><span id="buyCost">0</span><small> 円</small></div>
+            </div>
+          </div>
+          <div class="bar" aria-hidden="true"><span class="b-play" id="barPlay"></span><span class="b-wait" id="barWait"></span><span class="b-trans" id="barTrans"></span></div>
+          <p class="bar-legend">
+            <span><span class="dot" style="background:var(--sky)"></span>プレイ代 <b id="legPlay">0円</b></span>
+            <span><span class="dot" style="background:var(--amber)"></span>待ち時間コスト <b id="legWait">0円</b></span>
+            <span><span class="dot" style="background:var(--pink)"></span>交通費 <b id="legTrans">0円</b></span>
+          </p>
+          <div class="verdict" id="verdict1">
+            <div class="v-main" id="verdict1Main"></div>
+            <div class="v-sub" id="verdict1Sub"></div>
+          </div>
+          <p class="maxwait" id="maxWait"></p>
+        </div>
+
+        <!-- 狙い撃ち -->
+        <div class="result">
+          <h3 class="maru" style="margin:0 0 6px;font-size:1.05rem;">② 狙い撃ち（確率込み・期待値）― 2つの基準を分けて表示</h3>
+          <p class="sec-sub" style="margin-bottom:10px;">「パラレルなら何でもいい場合」と「推しの1枚を狙う場合」は確率がまったく違うので、混ぜずに分けて計算します。排出率は公式未公表のため、ここでは<strong>パラレル全体の排出率を仮に1%と置きます</strong>。記事の判定は、後者の<strong>「推しの1枚」基準</strong>で統一しています。</p>
+          <div class="mini-chips" role="group" aria-label="排出率プリセット" style="margin:0 0 10px;">
+            <button type="button" data-rate="1" aria-pressed="true">パラレル全体 仮に約1%</button>
+            <button type="button" data-rate="4">ER 約4%</button>
+            <button type="button" data-rate="10">PR 約10%</button>
+          </div>
+          <div class="field" style="max-width:340px;">
+            <label for="rate">パラレル全体が出る確率（仮置き） <span class="unit">推しの1枚はこれを12種で割ります</span></label>
+            <div class="numrow"><input type="number" id="rate" inputmode="decimal" min="0.01" max="100" step="0.1" value="1" /><span class="suffix">%</span></div>
+          </div>
+          <p style="font-size:0.85rem;color:var(--ink-soft);margin:8px 0 0;">途中で引いた他のカードの価値は、この計算では差し引いていません（全部をコストとして見た数字です）。</p>
+
+          <div class="snipe-cases">
+            <div class="snipe-case case-any">
+              <h4>ケースA｜パラレルなら何でもいい場合</h4>
+              <p class="case-note">確率：<strong id="rateAnyLabel">約1%</strong>（パラレル全体）／当たるまでの平均プレイ数とコストです。「どれか1枚出れば嬉しい」人向けの基準で、<strong>推しの1枚の判定には使いません</strong>。</p>
+              <div class="stats">
+                <div class="stat"><div class="cap">当たるまでの期待プレイ数</div><div class="val"><span id="expPlays">0</span><small> 回</small></div></div>
+                <div class="stat"><div class="cap">通う回数（上限あり）</div><div class="val"><span id="expTrips">0</span><small> 回</small></div></div>
+                <div class="stat"><div class="cap">合計の待ち時間</div><div class="val" id="expWait">0</div></div>
+                <div class="stat"><div class="cap">総実質コスト（期待値）</div><div class="val"><span id="expCost">0</span><small> 円</small></div></div>
+              </div>
+              <div class="verdict" id="verdict2">
+                <div class="v-main" id="verdict2Main"></div>
+                <div class="v-sub" id="verdict2Sub"></div>
+              </div>
+              <p class="maxwait" id="maxWaitAny"></p>
+            </div>
+
+            <div class="snipe-case case-aim">
+              <h4>ケースB｜推しの1枚を狙う場合（記事の判定はこちら）</h4>
+              <p class="case-note">パラレル全12種が均等に出ると仮定すると、推しの1枚の確率は <strong>約0.083%</strong>（全体 約1% ÷ 12種）。平均 <strong>1,200プレイ</strong>かかり、カード代だけで <strong>約12万円</strong>になります。</p>
+              <div class="stats">
+                <div class="stat"><div class="cap">推しの1枚の確率</div><div class="val" id="rateAimLabel">約0.083<small>%</small></div></div>
+                <div class="stat"><div class="cap">当たるまでの期待プレイ数</div><div class="val"><span id="expPlaysAim">0</span><small> 回</small></div></div>
+                <div class="stat"><div class="cap">通う回数（上限あり）</div><div class="val"><span id="expTripsAim">0</span><small> 回</small></div></div>
+                <div class="stat"><div class="cap">カード代だけ（期待値）</div><div class="val"><span id="expPlayCostAim">0</span><small> 円</small></div></div>
+                <div class="stat"><div class="cap">合計の待ち時間</div><div class="val" id="expWaitAim">0</div></div>
+                <div class="stat"><div class="cap">総実質コスト（期待値）</div><div class="val"><span id="expCostAim">0</span><small> 円</small></div></div>
+              </div>
+              <div class="verdict" id="verdictAim">
+                <div class="v-main" id="verdictAimMain"></div>
+                <div class="v-sub" id="verdictAimSub"></div>
+              </div>
+              <p class="maxwait" id="maxWaitAim"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 早見表 ============ -->
+      <section class="card" aria-labelledby="chartTitle">
+        <div class="sec-head"><span class="tag">その2</span><h2 id="chartTitle">損益早見表（note用画像）</h2></div>
+        <p class="sec-sub">下の表はそのまま画像として保存して、note記事に貼れます。前提の時給換算・枚数制限と、全12種の価格は、上の計算機で入れた数字が反映されます。</p>
+
+        <div class="chart-scroll">
+        <div id="chartCard">
+          <h3>アイカツ！アンコール「並ぶ vs 買う」損益早見表</h3>
+          <p class="assump" id="chartAssump"></p>
+          <table>
+            <thead>
+              <tr><th>狙い方（期待値）</th><th>待ち0分</th><th>待ち30分</th><th>待ち1時間</th><th>待ち2時間</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>パラレルなら何でもOK<small>排出率 約1%／当たるまで約100プレイ</small></td>
+                <td id="c10">–</td><td id="c11">–</td><td id="c12">–</td><td id="c13">–</td>
+              </tr>
+              <tr class="row2">
+                <td>推しのパラレル1種<small>確率 約0.083%（全体 約1%÷12種が均等と仮定）／当たるまで平均約1,200プレイ・カード代約12万円</small></td>
+                <td id="c20">–</td><td id="c21">–</td><td id="c22">–</td><td id="c23">–</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="vrows" id="chartVerdicts"></div>
+          <div class="foot">
+            <span>実質コスト＝プレイ代＋（待ち時間×時給換算）＋交通費で計算。排出率は公式未公表のため、パラレル全体を仮に1%と置き、推しの1枚は12種均等で約0.083%と仮定。途中で引いた他のカードの価値は差し引いていません。</span>
+            <span>ねだん部 @nedanbu</span>
+          </div>
+        </div>
+        </div>
+
+        <div class="dl-row">
+          <button type="button" class="dl-btn" id="dlBtn">この表を画像（PNG）で保存</button>
+          <span class="dl-note">保存した画像をnote記事に貼るだけ。</span>
+        </div>
+        <p class="dl-status" id="dlStatus" aria-live="polite"></p>
+      </section>
+
+      <!-- ============ 前提 ============ -->
+      <section class="card" aria-labelledby="noteTitle">
+        <div class="sec-head"><h2 id="noteTitle" style="font-size:1.15rem;">計算の前提</h2></div>
+        <ul class="notes" style="margin:0;padding-left:1.2em;">
+          <li>プレイ代は公式FAQベースで<strong>1プレイ100円＝カード1枚</strong>。カードのみの追加購入も1枚100円で、店舗ごとに1回の上限（10枚・20枚など）が設定されることがあります。</li>
+          <li>排出率は<strong>公式未公表</strong>です。ここでは<strong>パラレル全体の排出率を仮に1%と置き</strong>、全12種が均等に出ると仮定して、推しの1枚の確率を約0.083%（1%÷12種）・平均1,200プレイ＝カード代約12万円と計算しています。実際の確率はこの通りとは限りません。また、途中で引いた他のカードの価値は計算に入れていません。</li>
+          <li>天の川コズミックワンショルダーの初期価格4,200円は、メルカリの成約例（4,200円／おまけ付き4,100円）に基づく目安です。</li>
+          <li>掲載カードは第1弾パラレル全12種（公式カードリストのE1-01〜04／E1-30〜36／E1-50）。価格の初期値は2026年11〜12月時点の調査ベースの目安です（オデットスワンは成約55,555円の実例があり、60,000円で計算）。相場は変動し、このページでは自動更新されないので、使う前にメルカリで最新を確認し、各カードの価格欄に書き換えてください。<strong>第2弾パラレルも追加予定</strong>です。</li>
+          <li>時給換算は0円〜20,000円まで幅広く入れられます（プリセットは0円〜10,000円、スライダーは0〜10,000円）。自分の働き方や「休みの時間の値段」の感覚に合わせて選んでください。</li>
+          <li>「期待値」は平均の話です。運が良ければ数回で出ますし、期待回数を超えても出ないこともあります。</li>
+        </ul>
+      </section>
+
+      <div class="closing">
+        <span class="maru">数字の外側の話</span>
+        <p>計算すると、人気のパラレルは「買った方が得」になることが多いです。でも、筐体の前に並んで、自分の手で引いた1枚の重さは、この計算には入っていません。何にも変えられないプライスレスな気持ち、というのも正直よく分かります。</p>
+        <p>ただ「知らずに損する」のと「分かった上で並ぶ」のは違う。並ぶなら、数字を知った上で並んでほしい——その判断材料として使ってください。</p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var priceEl = $("price"), hourlyEl = $("hourly"), hourlyRange = $("hourlyRange"), waitEl = $("wait"), waitRange = $("waitRange"),
+            limitEl = $("limit"), limitRange = $("limitRange"), transEl = $("transport"), rateEl = $("rate");
+
+        function num(el, fallback) {
+          var v = parseFloat(el.value);
+          return isNaN(v) || v < 0 ? fallback : v;
+        }
+        function yen(v) { return Math.round(v).toLocaleString("ja-JP"); }
+        function fmtWait(min) {
+          min = Math.round(min);
+          if (min < 60) return min + "分";
+          var h = Math.floor(min / 60), m = min % 60;
+          return m === 0 ? h + "時間" : h + "時間" + m + "分";
+        }
+
+        function compute() {
+          var price = num(priceEl, 0);
+          var hourly = num(hourlyEl, 0);
+          var wait = num(waitEl, 0);
+          var limit = Math.min(20, Math.max(1, Math.floor(num(limitEl, 1))));
+          var trans = num(transEl, 0);
+          var rate = Math.max(0.01, num(rateEl, 1));
+
+          /* --- ① simple --- */
+          var playCost = limit * 100;
+          var waitCost = (wait / 60) * hourly;
+          var lineCost = playCost + waitCost + trans;
+          $("lineCost").textContent = yen(lineCost);
+          $("buyCost").textContent = yen(price);
+          $("legPlay").textContent = yen(playCost) + "円（" + limit + "枚）";
+          $("legWait").textContent = yen(waitCost) + "円（" + fmtWait(wait) + "）";
+          $("legTrans").textContent = yen(trans) + "円";
+          var total = Math.max(lineCost, 1);
+          $("barPlay").style.width = (playCost / total * 100) + "%";
+          $("barWait").style.width = (waitCost / total * 100) + "%";
+          $("barTrans").style.width = (trans / total * 100) + "%";
+
+          var diff = price - lineCost;
+          var v1 = $("verdict1");
+          if (price <= 0) {
+            v1.className = "verdict even";
+            $("verdict1Main").textContent = "メルカリ価格を入れてください";
+            $("verdict1Sub").textContent = "上のプリセットから選ぶか、価格を直接入力すると判定が出ます。";
+          } else if (Math.abs(diff) < 500) {
+            v1.className = "verdict even";
+            $("verdict1Main").textContent = "ほぼ互角（差は" + yen(Math.abs(diff)) + "円）";
+            $("verdict1Sub").textContent = "この条件なら、並ぶ楽しさ込みで選んでOKなラインです。";
+          } else if (diff > 0) {
+            v1.className = "verdict line";
+            $("verdict1Main").textContent = "並ぶ方が " + yen(diff) + " 円お得";
+            $("verdict1Sub").textContent = "1回で上限まで遊んでも、メルカリで買うより安く済みます（ただし出るカードはランダムです）。";
+          } else {
+            v1.className = "verdict buy";
+            $("verdict1Main").textContent = "買った方が " + yen(-diff) + " 円お得";
+            $("verdict1Sub").textContent = "並ぶコストだけでメルカリ価格を超えています。その時間、別のことに使えます。";
+          }
+
+          var mw = $("maxWait");
+          if (hourly > 0 && price > 0) {
+            var maxMin = (price - playCost - trans) / hourly * 60;
+            if (maxMin < 0) {
+              mw.innerHTML = "並んでいい時間の上限（1回あたり）：<b>0分</b> ― プレイ代＋交通費だけで、もうメルカリ価格を超えています。";
+            } else {
+              mw.innerHTML = "並んでいい時間の上限（1回あたり）：<b>約" + fmtWait(maxMin) + "まで</b> ― これは「1回並ぶごと」の上限です。店頭ではこの数字で判断してください（合計時間ではありません）。";
+            }
+          } else {
+            mw.innerHTML = "並んでいい時間の上限（1回あたり）：時給換算を入れると計算できます。";
+          }
+
+          /* --- ② snipe: ケースA（何でもいい）とケースB（推しの1枚）を分ける --- */
+          function snipeCalc(ratePct) {
+            var plays = 100 / ratePct;
+            var playCostS = plays * 100;
+            var tripsS = Math.ceil(plays / limit);
+            var totalWaitS = wait * tripsS;
+            var costS = playCostS + (totalWaitS / 60) * hourly + trans * tripsS;
+            var maxTotalMin = null, maxPerTripMin = null;
+            if (hourly > 0) {
+              maxTotalMin = (price - playCostS - trans * tripsS) / hourly * 60;
+              maxPerTripMin = tripsS > 0 ? maxTotalMin / tripsS : null;
+            }
+            return { plays: plays, playCost: playCostS, trips: tripsS, totalWait: totalWaitS, cost: costS, maxTotalMin: maxTotalMin, maxPerTripMin: maxPerTripMin };
+          }
+          function fmtRate(r) {
+            return r >= 0.1 ? (Math.round(r * 10) / 10) : (Math.round(r * 1000) / 1000);
+          }
+          function renderSnipeVerdict(vEl, mainEl, subEl, result, label) {
+            var diffS = price - result.cost;
+            if (price <= 0) {
+              vEl.className = "verdict even";
+              mainEl.textContent = "メルカリ価格を入れると判定が出ます";
+              subEl.textContent = "";
+            } else if (Math.abs(diffS) < 500) {
+              vEl.className = "verdict even";
+              mainEl.textContent = label + "ではほぼ互角（差は" + yen(Math.abs(diffS)) + "円）";
+              subEl.textContent = "期待値は平均の話です。運次第で大きく前後します。";
+            } else if (diffS > 0) {
+              vEl.className = "verdict line";
+              mainEl.textContent = label + "では並ぶ方が " + yen(diffS) + " 円お得（期待値）";
+              subEl.textContent = "ただし当たるまで平均" + yen(result.trips) + "回通う計算です。";
+            } else {
+              vEl.className = "verdict buy";
+              mainEl.textContent = label + "では買った方が " + yen(-diffS) + " 円お得（期待値）";
+              subEl.textContent = "当たるまでの期待コストがメルカリ価格を超えています。数字だけ見れば、買うのが合理的です。";
+            }
+          }
+          function renderMaxWait(el, result) {
+            if (!el) return;
+            if (price <= 0) {
+              el.innerHTML = "並んでいい待ち時間の上限：メルカリ価格を入れると計算できます。";
+            } else if (hourly <= 0 || result.maxTotalMin === null) {
+              el.innerHTML = "並んでいい待ち時間の上限：時給換算を入れると、合計と1回あたりの両方で計算できます。";
+            } else if (result.maxTotalMin < 0) {
+              el.innerHTML = "並んでいい待ち時間の上限：<b>合計 0分（1回あたり 0分）</b> ― カード代＋交通費だけで、もうメルカリ価格を超えています。";
+            } else {
+              el.innerHTML = "並んでいい待ち時間の上限：<b>合計 約" + fmtWait(result.maxTotalMin) + "</b> ÷ 必要回数 <b>" + yen(result.trips) + "回</b> ＝ <b>1回あたり約" + fmtWait(result.maxPerTripMin) + "まで</b> ― 店頭では「1回あたり」の数字で判断してください。";
+            }
+          }
+
+          /* ケースA: パラレルなら何でもいい（全体の確率そのまま） */
+          var snipeAny = snipeCalc(rate);
+          $("rateAnyLabel").textContent = "約" + fmtRate(rate) + "%";
+          $("expPlays").textContent = yen(snipeAny.plays);
+          $("expTrips").textContent = yen(snipeAny.trips);
+          $("expWait").innerHTML = fmtWait(snipeAny.totalWait);
+          $("expCost").textContent = yen(snipeAny.cost);
+          renderSnipeVerdict($("verdict2"), $("verdict2Main"), $("verdict2Sub"), snipeAny, "何でもいい場合");
+          renderMaxWait($("maxWaitAny"), snipeAny);
+
+          /* ケースB: 推しの1枚（全体の確率 ÷ 12種、均等と仮定） */
+          var rateAim = rate / 12;
+          var snipeAim = snipeCalc(rateAim);
+          $("rateAimLabel").innerHTML = "約" + fmtRate(rateAim) + "<small>%</small>";
+          $("expPlaysAim").textContent = yen(snipeAim.plays);
+          $("expTripsAim").textContent = yen(snipeAim.trips);
+          $("expPlayCostAim").textContent = yen(snipeAim.playCost);
+          $("expWaitAim").innerHTML = fmtWait(snipeAim.totalWait);
+          $("expCostAim").textContent = yen(snipeAim.cost);
+          renderSnipeVerdict($("verdictAim"), $("verdictAimMain"), $("verdictAimSub"), snipeAim, "推しの1枚を狙う場合");
+          renderMaxWait($("maxWaitAim"), snipeAim);
+          var trips = snipeAim.trips;
+
+          /* --- 早見表 --- */
+          $("chartAssump").textContent =
+            "前提：1プレイ100円／1回の上限 " + limit + "枚／時給換算 " + yen(hourly) + "円／交通費0円／数値はすべて期待値";
+          var waits = [0, 30, 60, 120];
+          function rowCosts(plays) {
+            var t = Math.ceil(plays / limit);
+            return waits.map(function (w) { return plays * 100 + (w * t / 60) * hourly; });
+          }
+          var row1 = rowCosts(100), row2 = rowCosts(1200);
+          row1.forEach(function (c, i) { $("c1" + i).textContent = yen(c) + "円"; });
+          row2.forEach(function (c, i) { $("c2" + i).textContent = yen(c) + "円"; });
+
+          /* 判定は記事に合わせて全カード「推しの1枚」基準（下段・1,200プレイ）で統一する。
+             「何でもOK」基準（上段）は参考として表に残すだけで、判定には使わない。 */
+          var cards = CARDS.map(function (c) {
+            return {
+              name: c.name + " パラレル",
+              price: c.price,
+              row: row2,
+              basis: "「推しの1枚」基準"
+            };
+          });
+          var html = "";
+          cards.forEach(function (card) {
+            var min = Math.min.apply(null, card.row);
+            var badge, text;
+            if (card.price < min) {
+              badge = '<span class="badge buy">買う</span>';
+              text = card.basis + "でも、待ち時間ゼロで期待コスト " + yen(min) + "円。並ぶより買った方が早い。";
+            } else {
+              var okIdx = -1;
+              card.row.forEach(function (c, i) { if (c <= card.price) okIdx = i; });
+              if (okIdx === card.row.length - 1) {
+                badge = '<span class="badge line">並ぶ</span>';
+                text = card.basis + "では、どの待ち時間でも期待コストが相場以下。並ぶ価値あり。";
+              } else if (okIdx >= 0) {
+                badge = '<span class="badge even">条件次第</span>';
+                text = card.basis + "では、待ち" + fmtWait(waits[okIdx]) + "までなら互角〜並ぶ価値あり。それを超えたら買う方が安い。";
+              } else {
+                badge = '<span class="badge buy">買う</span>';
+                text = card.basis + "では、並ぶより買った方が早い。";
+              }
+            }
+            html += '<div class="vrow">' + badge + '<span class="name">' + card.name + '</span>' +
+                    '<span class="price">' + yen(card.price) + '円</span><span class="desc">' + text + '</span></div>';
+          });
+          html += '<p style="margin:2px 0 0;font-size:0.8rem;color:#6d5f72;">※判定は全12種とも「推しの1枚」基準で統一しています。推しの1枚は確率 約0.083%（全体 約1%÷12種・均等と仮定）で、期待コストは下段の行（待ち0分でもカード代だけで120,000円）になるため、この基準では全12種とも「買う」になります。上段の「何でもOK（約1%）」は参考行で、判定には使っていません。価格は計算機で書き換えた数字が反映されています。</p>';
+          $("chartVerdicts").innerHTML = html;
+        }
+
+        /* sync sliders */
+        function bindPair(numInput, rangeInput) {
+          numInput.addEventListener("input", function () {
+            var v = parseFloat(numInput.value);
+            if (!isNaN(v)) {
+              var clamped = Math.min(parseFloat(rangeInput.max), Math.max(parseFloat(rangeInput.min), v));
+              if (clamped !== v) numInput.value = clamped;
+            }
+            rangeInput.value = numInput.value;
+            compute();
+          });
+          rangeInput.addEventListener("input", function () { numInput.value = rangeInput.value; compute(); });
+        }
+        bindPair(waitEl, waitRange);
+        bindPair(limitEl, limitRange);
+        /* 時給はスライダー範囲（0〜10,000円）を超える直接入力（〜20,000円）も許可する */
+        if (hourlyRange) {
+          hourlyRange.addEventListener("input", function () {
+            hourlyEl.value = hourlyRange.value;
+            hourlyEl.dispatchEvent(new Event("input", { bubbles: true }));
+            compute();
+          });
+          hourlyEl.addEventListener("input", function () {
+            var v = parseFloat(hourlyEl.value);
+            if (!isNaN(v) && v >= 0 && v <= 10000) hourlyRange.value = v;
+          });
+        }
+        [priceEl, hourlyEl, transEl, rateEl].forEach(function (el) { el.addEventListener("input", compute); });
+
+        /* パラレル全12種リスト（価格は各自変更可） */
+        var CARDS = [
+          { no: "E1-01", name: "オーロラキスキャミソール", rarity: "PR", chara: "星宮いちご", price: 11000 },
+          { no: "E1-02", name: "オーロラキスドレープスカート", rarity: "PR", chara: "星宮いちご", price: 9000 },
+          { no: "E1-03", name: "オーロラキスバレエシューズ", rarity: "PR", chara: "星宮いちご", price: 7900 },
+          { no: "E1-04", name: "オーロラキスリボン", rarity: "PR", chara: "星宮いちご", price: 11500 },
+          { no: "E1-30", name: "オデットスワン", rarity: "ER", chara: "大空あかり", price: 60000 },
+          { no: "E1-31", name: "リルリボンストーリー", rarity: "ER", chara: "姫石らき", price: 8900 },
+          { no: "E1-32", name: "オーロラペガサス", rarity: "ER", chara: "ハナ", price: 6600 },
+          { no: "E1-33", name: "天の川コズミックワンショルダー", rarity: "PR", chara: "霧矢あおい", price: 4200 },
+          { no: "E1-34", name: "天の川コズミックスカート", rarity: "PR", chara: "霧矢あおい", price: 4500 },
+          { no: "E1-35", name: "天の川コズミックブーツ", rarity: "PR", chara: "霧矢あおい", price: 4500 },
+          { no: "E1-36", name: "天の川コズミックカチューシャ", rarity: "PR", chara: "霧矢あおい", price: 4000 },
+          { no: "E1-50", name: "ドリームエミネンス", rarity: "ER", chara: "音城ノエル", price: 7100 }
+        ];
+        var DEFAULT_PRICES = CARDS.map(function (c) { return c.price; });
+        var selectedIdx = 0;
+        var cardList = $("cardList");
+        var rowEls = [], rowInputs = [];
+
+        function renderSelection() {
+          rowEls.forEach(function (row, i) {
+            var on = i === selectedIdx;
+            row.className = on ? "prow selected" : "prow";
+            row.querySelector(".pname").setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        function selectCard(i, skipPrice) {
+          selectedIdx = i;
+          if (!skipPrice) priceEl.value = CARDS[i].price;
+          renderSelection();
+          compute();
+        }
+
+        CARDS.forEach(function (card, i) {
+          var row = document.createElement("div");
+          row.className = "prow";
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pname";
+          btn.setAttribute("aria-pressed", "false");
+          btn.innerHTML = '<span class="pname-main"></span><span class="pname-sub"></span>';
+          btn.querySelector(".pname-main").textContent = card.name + " パラレル";
+          btn.querySelector(".pname-sub").textContent = card.no + " ・ " + card.rarity + "パラレル ・ " + card.chara;
+          btn.addEventListener("click", function () { selectCard(i); });
+          var priceBox = document.createElement("div");
+          priceBox.className = "pprice";
+          var input = document.createElement("input");
+          input.type = "number";
+          input.inputMode = "numeric";
+          input.min = "0";
+          input.step = "10";
+          input.value = card.price;
+          input.setAttribute("aria-label", card.name + " パラレルの価格（円）");
+          input.addEventListener("input", function () {
+            var v = parseFloat(input.value);
+            CARDS[i].price = isNaN(v) || v < 0 ? 0 : v;
+            if (i === selectedIdx) priceEl.value = input.value;
+            compute();
+          });
+          input.addEventListener("focus", function () { if (i !== selectedIdx) selectCard(i); });
+          var suffix = document.createElement("span");
+          suffix.className = "suffix";
+          suffix.textContent = "円";
+          priceBox.appendChild(input);
+          priceBox.appendChild(suffix);
+          row.appendChild(btn);
+          row.appendChild(priceBox);
+          cardList.appendChild(row);
+          rowEls.push(row);
+          rowInputs.push(input);
+        });
+
+        /* メインの価格欄と選択中カードの価格を連動 */
+        priceEl.addEventListener("input", function () {
+          if (selectedIdx >= 0) {
+            var v = parseFloat(priceEl.value);
+            CARDS[selectedIdx].price = isNaN(v) || v < 0 ? 0 : v;
+            rowInputs[selectedIdx].value = priceEl.value;
+            compute();
+          }
+        });
+
+        $("resetPrices").addEventListener("click", function () {
+          CARDS.forEach(function (card, i) {
+            card.price = DEFAULT_PRICES[i];
+            rowInputs[i].value = DEFAULT_PRICES[i];
+          });
+          if (selectedIdx >= 0) priceEl.value = CARDS[selectedIdx].price;
+          compute();
+        });
+
+        renderSelection();
+        var hourlyBtns = document.querySelectorAll("[data-hourly]");
+        hourlyBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            hourlyEl.value = b.getAttribute("data-hourly");
+            if (hourlyRange) hourlyRange.value = b.getAttribute("data-hourly");
+            hourlyBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            compute();
+          });
+        });
+        hourlyEl.addEventListener("input", function () {
+          hourlyBtns.forEach(function (x) {
+            x.setAttribute("aria-pressed", x.getAttribute("data-hourly") === String(hourlyEl.value) ? "true" : "false");
+          });
+        });
+        var rateBtns = document.querySelectorAll("[data-rate]");
+        rateBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            rateEl.value = b.getAttribute("data-rate");
+            rateBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            compute();
+          });
+        });
+        rateEl.addEventListener("input", function () {
+          rateBtns.forEach(function (x) {
+            x.setAttribute("aria-pressed", x.getAttribute("data-rate") === String(rateEl.value) ? "true" : "false");
+          });
+        });
+
+        /* PNG download */
+        $("dlBtn").addEventListener("click", function () {
+          var status = $("dlStatus");
+          if (typeof html2canvas !== "function") {
+            status.textContent = "画像化ライブラリを読み込めませんでした。表のスクリーンショットでも同じように使えます。";
+            return;
+          }
+          status.textContent = "画像を作成中…";
+          html2canvas($("chartCard"), { scale: 2, backgroundColor: "#fffdf9" }).then(function (canvas) {
+            if (canvas.toBlob) {
+              canvas.toBlob(function (blob) {
+                var a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = "aikatsu-songeki-hayamihyo.png";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+                status.textContent = "保存しました。この画像をnote記事に貼ってください。";
+              }, "image/png");
+            } else {
+              status.textContent = "このブラウザでは保存に対応していません。表のスクリーンショットをご利用ください。";
+            }
+          }).catch(function () {
+            status.textContent = "画像化に失敗しました。表のスクリーンショットでも同じように使えます。";
+          });
+        });
+
+        compute();
+      })();
+    </script>
+  </body>
+</html>
