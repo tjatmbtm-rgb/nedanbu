@@ -282,6 +282,12 @@
       }
       .tool-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
       .tool-note { font-size: .82rem; color: var(--ink-soft); margin: 8px 0 0; }
+      .share-preview { display: none; margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 14px; }
+      .share-preview.show { display: block; }
+      .share-preview img { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; -webkit-touch-callout: default; }
+      .share-preview .save-hint { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 10px; padding: 9px 11px; font-size: .84rem; line-height: 1.6; margin: 0 0 10px; font-weight: 700; }
+      .share-preview .share-status { font-size: .82rem; color: var(--ink-soft); margin: 8px 0 0; min-height: 1.4em; }
+      a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
 
       /* モーダル・トースト */
       .modal-back {
@@ -430,14 +436,23 @@
       </section>
 
       <section class="block share-sec" aria-label="Xに載せる">
-        <h2>Xに載せる（シェア画像）</h2>
-        <p class="sec-sub">いまの収集状況を、Xにそのまま貼れる画像にします。全97種のカード画像が一覧で並び（E1-27のみイラスト表示）、持っているカードはカラー、未所持はグレーで表示されます。画像はこの端末の中で作られ、どこにも送信されません。</p>
+        <h2>XやLINEに載せる（シェア画像）</h2>
+        <p class="sec-sub">いまの収集状況を画像にします。全97種のカード画像が一覧で並び（E1-27のみイラスト表示）、持っているカードはカラー、未所持はグレーで表示されます。画像はこの端末の中で作られ、どこにも送信されません。</p>
         <div class="panel-box">
           <div class="tool-row" style="margin-top:0;">
-            <button type="button" class="btn" id="dlShare">シェア画像（PNG）を作る</button>
-            <button type="button" class="btn ghost" id="copyPost">投稿文をコピー</button>
+            <button type="button" class="btn" id="dlShare">シェア画像を作る</button>
+            <button type="button" class="btn ghost" id="copyPost">投稿文だけをコピー</button>
           </div>
-          <p class="tool-note">PNGは縦長（横1200px、高さ1600px〜。追加したカードが多い場合はその分だけ縦に長くなります）で書き出されます。Xの投稿に画像を添付して、「投稿文をコピー」で用意した文章を貼ればそのまま投稿できます。</p>
+          <p class="tool-note">「投稿文だけをコピー」は文章専用です。画像は下のプレビューから保存してください。PNGは縦長（横1200px、高さ1600px〜）です。</p>
+          <div class="share-preview" id="sharePreviewWrap">
+            <p class="save-hint">📱 iPhoneの方へ：下の画像を<strong>長押し</strong> →「写真に追加」で保存するのが一番確実です。保存した画像をXやLINEに添付してください。「画像をコピー」は端末によってはテキストになってしまうことがあります。</p>
+            <img id="sharePreviewImg" alt="アイカツ！アンコール第1弾 コレクション進捗のシェア画像" />
+            <div class="tool-row">
+              <button type="button" class="btn" id="copyShareImg">画像をコピーする</button>
+              <a class="btn ghost" id="dlShareImg" href="#" download="aikatsu-encore-share.png">画像をダウンロード</a>
+            </div>
+            <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </section>
 
@@ -1650,30 +1665,111 @@ document.getElementById("dlShare").addEventListener("click", function () {
     ctx.fillText(dateStr() + " 時点の記録 ／ 画像は公式カード画像（E1-27はイラスト）、グレーは未所持", 56, footY + 38);
 
     var filename = "aikatsu-encore-share-" + dateStr() + ".png";
+    function showSharePreview(blob, dataUrl) {
+      finishBtn();
+      window.__shareBlob = blob || null;
+      window.__shareFilename = filename;
+      var wrap = document.getElementById("sharePreviewWrap");
+      var img = document.getElementById("sharePreviewImg");
+      var dl = document.getElementById("dlShareImg");
+      var status = document.getElementById("shareStatus");
+      var src = dataUrl;
+      if (blob) {
+        if (window.__shareObjUrl) { try { URL.revokeObjectURL(window.__shareObjUrl); } catch (e) {} }
+        window.__shareObjUrl = URL.createObjectURL(blob);
+        src = window.__shareObjUrl;
+      }
+      img.src = src;
+      dl.href = src;
+      dl.setAttribute("download", filename);
+      wrap.classList.add("show");
+      if (status) status.textContent = "画像ができました。下の画像を長押しして保存するか、「画像をダウンロード」を押してください。";
+      toast("シェア画像ができました。プレビューから保存してください");
+      try { wrap.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { wrap.scrollIntoView(); }
+      /* 対応環境では画像コピーも試みる（失敗してもプレビュー保存で確実に渡せる） */
+      tryShareImageCopy(true);
+    }
     if (cv.toBlob) {
       cv.toBlob(function (blob) {
-        finishBtn();
-        if (!blob) { toast("画像を作れませんでした"); return; }
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url; a.download = filename;
-        document.body.appendChild(a); a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-        toast("シェア画像（PNG）をダウンロードしました");
+        if (!blob) { finishBtn(); toast("画像を作れませんでした"); return; }
+        try {
+          var r = new FileReader();
+          r.onload = function () { showSharePreview(blob, String(r.result)); };
+          r.onerror = function () { showSharePreview(blob, null); };
+          r.readAsDataURL(blob);
+        } catch (e) { showSharePreview(blob, null); }
       }, "image/png");
     } else {
-      var a2 = document.createElement("a");
-      a2.href = cv.toDataURL("image/png"); a2.download = filename;
-      document.body.appendChild(a2); a2.click();
-      document.body.removeChild(a2);
-      finishBtn();
-      toast("シェア画像（PNG）をダウンロードしました");
+      var durl = "";
+      try { durl = cv.toDataURL("image/png"); } catch (e) {}
+      if (!durl) { finishBtn(); toast("画像を作れませんでした"); return; }
+      showSharePreview(null, durl);
     }
   }).catch(function () {
     finishBtn();
     toast("画像を作れませんでした");
   });
+});
+function shareStatusMsg(msg) {
+  var el = document.getElementById("shareStatus");
+  if (el) el.textContent = msg;
+}
+function tryShareImageCopy(isAuto) {
+  var statusGuide = "この端末では画像コピーが使えませんでした。上の画像を長押し →「写真に追加」で保存して、保存した画像をXやLINEに添付してください。";
+  if (!navigator.clipboard || typeof navigator.clipboard.write !== "function" || typeof window.ClipboardItem !== "function") {
+    if (!isAuto) { shareStatusMsg(statusGuide); toast("画像コピーは使えません。長押し保存してください"); }
+    return Promise.resolve(false);
+  }
+  var blob = window.__shareBlob;
+  var imgEl = document.getElementById("sharePreviewImg");
+  function getBlob() {
+    if (blob) return Promise.resolve(blob);
+    /* blobが無い場合はプレビュー画像(data URL)から作り直す */
+    var src = imgEl && imgEl.src ? imgEl.src : "";
+    if (src.indexOf("data:image/png") === 0) {
+      var parts = src.split(","), bstr = atob(parts[1] || ""), arr = new Uint8Array(bstr.length);
+      for (var i = 0; i < bstr.length; i++) arr[i] = bstr.charCodeAt(i);
+      return Promise.resolve(new Blob([arr], { type: "image/png" }));
+    }
+    return fetch(src).then(function (r) { return r.blob(); });
+  }
+  /* Safariは ClipboardItem に Promise<Blob> を渡す形を要求するため両対応にする */
+  var item;
+  try {
+    var blobPromise = getBlob();
+    try {
+      item = new ClipboardItem({ "image/png": blobPromise });
+    } catch (e1) {
+      return blobPromise.then(function (b) {
+        return navigator.clipboard.write([new ClipboardItem({ "image/png": b })]).then(function () { return true; });
+      }).catch(function () { return false; }).then(function (ok) {
+        if (ok) { shareStatusMsg("画像をコピーしました。貼り付け先で画像として貼れるか確認してください。うまくいかない場合は長押し保存が確実です。"); if (!isAuto) toast("画像をコピーしました"); }
+        else { shareStatusMsg(statusGuide); if (!isAuto) toast("コピーできませんでした。長押し保存してください"); }
+        return ok;
+      });
+    }
+    return navigator.clipboard.write([item]).then(function () {
+      shareStatusMsg("画像をコピーしました。貼り付け先で画像として貼れるか確認してください。うまくいかない場合は長押し保存が確実です。");
+      if (!isAuto) toast("画像をコピーしました");
+      return true;
+    }).catch(function () {
+      shareStatusMsg(statusGuide);
+      if (!isAuto) toast("コピーできませんでした。長押し保存してください");
+      return false;
+    });
+  } catch (e) {
+    shareStatusMsg(statusGuide);
+    if (!isAuto) toast("コピーできませんでした。長押し保存してください");
+    return Promise.resolve(false);
+  }
+}
+document.getElementById("copyShareImg").addEventListener("click", function () {
+  if (!window.__shareBlob && !document.getElementById("sharePreviewImg").src) {
+    shareStatusMsg("先に「シェア画像を作る」を押してください。");
+    toast("先にシェア画像を作ってください");
+    return;
+  }
+  tryShareImageCopy(false);
 });
 document.getElementById("copyPost").addEventListener("click", function () {
   var cards = allCards();
@@ -1686,7 +1782,7 @@ document.getElementById("copyPost").addEventListener("click", function () {
     "所持 " + own + " / " + total + " 種（コンプ率 " + pctText + "）\n" +
     "パラレルは " + pOwn + " / " + pTot + " 種、あと " + (total - own) + " 種！\n" +
     "#アイカツ #アイカツアンコール #データカードダス";
-  function done() { toast("投稿文をコピーしました"); }
+  function done() { toast("投稿文（テキスト）をコピーしました。画像はプレビューから保存してください"); }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
   } else { fallbackCopy(text); done(); }
