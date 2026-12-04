@@ -126,9 +126,16 @@ footer a{color:#0f766e}
 </div>
 
 <div id="exchangeFields">
-<label for="diff">差額（任意）</label>
-<input type="text" id="diff" placeholder="なし／差額○○円 など" autocomplete="off">
+<label for="diff">差額（円・任意、ない場合は空欄）</label>
+<input type="text" id="diff" inputmode="numeric" placeholder="例：3000（ない場合は空欄）" autocomplete="off">
 <p class="hint">差額の現金やり取りがある場合も、差額を含めた合計5万円以下で、差額を受け取る側の着金確認が発送の条件です。</p>
+<div id="diffPayerWrap" style="display:none">
+<label>差額を払う側<span class="req">必須</span></label>
+<div class="radio-row">
+<label><input type="radio" name="diffPayer" value="申請者"><span>申請者</span></label>
+<label><input type="radio" name="diffPayer" value="相手方"><span>相手方</span></label>
+</div>
+</div>
 </div>
 
 <label for="myItem">あなたが送る品<span class="req">必須</span></label>
@@ -200,22 +207,33 @@ function validId(v){return /^@[A-Za-z0-9_]{1,15}$/.test(v);}
 function showErr(m){err.textContent=m;err.style.display='block';try{err.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){}}
 function hideErr(){err.style.display='none';}
 function selectedType(){return document.querySelector('input[name="ttype"]:checked').value;}
+function diffValue(){return document.getElementById('diff').value.trim().replace(/[,\s円]/g,'');}
+function toggleDiffPayer(){
+var d=diffValue();
+var show=selectedType()==='交換'&&d!==''&&d!=='0';
+document.getElementById('diffPayerWrap').style.display=show?'block':'none';
+if(d===''||d==='0'){var r=document.querySelectorAll('input[name="diffPayer"]');for(var i=0;i<r.length;i++){r[i].checked=false;}}
+}
 function toggleType(){
 var sale=selectedType()==='売買';
 document.getElementById('saleFields').style.display=sale?'block':'none';
 document.getElementById('exchangeFields').style.display=sale?'none':'block';
+toggleDiffPayer();
 }
+document.getElementById('diff').addEventListener('input',toggleDiffPayer);
 var radios=document.querySelectorAll('input[name="ttype"]');
 for(var i=0;i<radios.length;i++){radios[i].addEventListener('change',toggleType);}
 function fillForm(f){
 if(!f)return;
 document.getElementById('myId').value=f.myId||'';
 document.getElementById('partnerId').value=f.partnerId||'';
+document.getElementById('diff').value=f.diff||'';
+var dp=document.querySelectorAll('input[name="diffPayer"]');
+for(var k=0;k<dp.length;k++){dp[k].checked=(dp[k].value===(f.diffPayer||''));}
 var tr=document.querySelectorAll('input[name="ttype"]');
 for(var i=0;i<tr.length;i++){tr[i].checked=(tr[i].value===(f.ttype||'交換'));}
 toggleType();
 document.getElementById('amount').value=f.amount||'';
-document.getElementById('diff').value=f.diff||'';
 var pr=document.querySelectorAll('input[name="payer"]');
 for(var j=0;j<pr.length;j++){pr[j].checked=(pr[j].value===(f.payer||''));}
 document.getElementById('myItem').value=f.myItem||'';
@@ -224,6 +242,7 @@ document.getElementById('shipMethod').value=f.ship||'普通郵便';
 document.getElementById('note').value=f.note||'';
 document.getElementById('agree').checked=true;
 document.getElementById('agreeTarget').checked=true;
+toggleDiffPayer();
 }
 form.addEventListener('submit',function(e){
 e.preventDefault();hideErr();
@@ -232,7 +251,10 @@ var partnerId=normId(document.getElementById('partnerId').value);
 var ttype=selectedType();
 var myItem=document.getElementById('myItem').value.trim();
 var partnerItem=document.getElementById('partnerItem').value.trim();
-var diff=document.getElementById('diff').value.trim();
+var diffRaw=document.getElementById('diff').value.trim().replace(/[,\s円]/g,'');
+var diffPayerEl=document.querySelector('input[name="diffPayer"]:checked');
+var diffPayer=diffPayerEl?diffPayerEl.value:'';
+var hasDiff=false;
 var amountRaw=document.getElementById('amount').value.replace(/[,\s円]/g,'');
 var payerEl=document.querySelector('input[name="payer"]:checked');
 var payer=payerEl?payerEl.value:'';
@@ -248,6 +270,12 @@ if(!/^[0-9]+$/.test(amountRaw)||Number(amountRaw)<=0){showErr('売買の代金�
 if(Number(amountRaw)>50000){showErr('試験運用中は合計5万円以下の取引のみ受付できます。5万円を超える取引は受付できません。');return;}
 if(!payer){showErr('代金を支払う側（申請者／相手方）を選んでください。');return;}
 }
+if(ttype==='交換'&&diffRaw!==''&&diffRaw!=='0'){
+hasDiff=true;
+if(!/^[0-9]+$/.test(diffRaw)||Number(diffRaw)<=0){showErr('差額は数字（円）で入力してください（例：3000）。差額がない場合は空欄にしてください。');return;}
+if(Number(diffRaw)>50000){showErr('試験運用中は差額を含めた合計5万円以下の取引のみ受付できます。5万円を超える取引は受付できません。');return;}
+if(!diffPayer){showErr('差額を払う側（申請者／相手方）を選んでください。');return;}
+}
 if(!myItem){showErr('「あなたが送る品」を入力してください。');return;}
 if(!partnerItem){showErr('「相手が送る品」を入力してください。送る品がない場合は「なし（代金のみ）」と書いてください。');return;}
 if(!document.getElementById('agree').checked){showErr('同意チェックが必要です。保証とルールを確認してください。');return;}
@@ -256,7 +284,7 @@ var now=new Date();
 var ymd=''+now.getFullYear()+('0'+(now.getMonth()+1)).slice(-2)+('0'+now.getDate()).slice(-2);
 var rand=Math.random().toString(36).slice(2,6).toUpperCase();
 var draftNo='NK-'+ymd+'-'+rand;
-var moneyLine=ttype==='売買'?'代金 '+amountRaw+'円（支払う側：'+payer+'）':(diff?'差額：'+diff:'なし');
+var moneyLine=ttype==='売買'?'代金 '+amountRaw+'円（支払う側：'+payer+'）':(hasDiff?'差額 '+diffRaw+'円（支払う側：'+diffPayer+'）':'なし');
 var lines=[
 '【カード仲介 仮申請】',
 '下書き番号：'+draftNo,
@@ -273,7 +301,7 @@ lines.push('規約（真贋は運営が目視で確認／100%保証なし・異�
 lines.push('');
 lines.push('【相手方へのお願い】この仮申請に同意される場合は、@nedanbu へ「下書き番号 '+draftNo+' ＋ 規約に同意」とDMしてください。双方の承認が揃ってから正式受付です。');
 var text=lines.join('\n');
-try{localStorage.setItem(LS_KEY,JSON.stringify({no:draftNo,text:text,at:now.toISOString(),form:{myId:myId,partnerId:partnerId,ttype:ttype,amount:document.getElementById('amount').value.trim(),diff:diff,payer:payer,myItem:myItem,partnerItem:partnerItem,ship:ship,note:note}}));}catch(_){}
+try{localStorage.setItem(LS_KEY,JSON.stringify({no:draftNo,text:text,at:now.toISOString(),form:{myId:myId,partnerId:partnerId,ttype:ttype,amount:document.getElementById('amount').value.trim(),diff:hasDiff?diffRaw:'',diffPayer:hasDiff?diffPayer:'',payer:payer,myItem:myItem,partnerItem:partnerItem,ship:ship,note:note}}));}catch(_){}
 document.getElementById('appNo').textContent=draftNo;
 document.getElementById('appText').value=text;
 document.getElementById('applyCard').style.display='none';
@@ -297,6 +325,7 @@ document.getElementById('delBtn').addEventListener('click',function(){
 try{localStorage.removeItem(LS_KEY);}catch(_){}
 form.reset();
 toggleType();
+toggleDiffPayer();
 document.getElementById('success').style.display='none';
 document.getElementById('applyCard').style.display='block';
 document.getElementById('copyMsg').textContent='';
