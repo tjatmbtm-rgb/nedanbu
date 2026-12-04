@@ -43,7 +43,7 @@ textarea{min-height:64px;resize:vertical}
 .btn-main{background:#0f766e;color:#fff}
 .btn-sub{background:#e2e8f0;color:#1e293b}
 .btn:disabled{background:#94a3b8;cursor:not-allowed}
-.err{color:#dc2626;font-size:13px;margin-top:8px;display:none}
+.err{color:#b91c1c;font-size:14px;font-weight:700;margin-top:12px;display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px}
 #success{display:none}
 #success.no{font-size:20px;font-weight:700;color:#0f766e}
 #appText{width:100%;min-height:180px;font-size:13px;background:#f8fafc}
@@ -140,6 +140,7 @@ footer a{color:#0f766e}
 <textarea id="appText" readonly></textarea>
 <button class="btn btn-main" id="copyBtn" type="button">申請内容をコピーして @nedanbu を開く</button>
 <p class="msg" id="copyMsg"></p>
+<button class="btn btn-sub" id="backBtn" type="button">入力に戻る</button>
 <p class="hint">申請はこの端末に保存されます。再読み込みしても消えません（最新1件）。</p>
 </div>
 
@@ -156,7 +157,7 @@ var form=document.getElementById('applyForm');
 var err=document.getElementById('formErr');
 function normId(v){v=(v||'').trim();if(!v)return '';if(v.charAt(0)!=='@')v='@'+v;return v;}
 function validId(v){return /^@[A-Za-z0-9_]{1,15}$/.test(v);}
-function showErr(m){err.textContent=m;err.style.display='block';}
+function showErr(m){err.textContent=m;err.style.display='block';try{err.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){}}
 function hideErr(){err.style.display='none';}
 form.addEventListener('submit',function(e){
 e.preventDefault();hideErr();
@@ -195,6 +196,7 @@ var text=lines.join('\n');
 try{localStorage.setItem(LS_KEY,JSON.stringify({no:appNo,text:text,at:now.toISOString()}));}catch(_){}
 document.getElementById('appNo').textContent=appNo;
 document.getElementById('appText').value=text;
+document.getElementById('applyCard').style.display='none';
 var suc=document.getElementById('success');suc.style.display='block';
 document.getElementById('copyMsg').textContent='';
 try{suc.scrollIntoView({behavior:'smooth'});}catch(_){}
@@ -204,6 +206,11 @@ var ta=document.getElementById('appText');var msg=document.getElementById('copyM
 function ok(){msg.textContent='コピーしました。開いたページのDMに貼り付けて送ってください。';window.open('https://x.com/nedanbu','_blank');}
 function ng(){ta.focus();ta.select();msg.textContent='コピーできませんでした。上の欄を長押し／選択してコピーし、@nedanbu のDMへ送ってください。';}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,ng);}else{ng();}
+});
+document.getElementById('backBtn').addEventListener('click',function(){
+document.getElementById('success').style.display='none';
+var ac=document.getElementById('applyCard');ac.style.display='block';
+try{ac.scrollIntoView({behavior:'smooth'});}catch(_){}
 });
 try{
 var saved=localStorage.getItem(LS_KEY);
