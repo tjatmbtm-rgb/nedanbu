@@ -109,6 +109,7 @@ footer a{color:var(--pink)}
 <button type="button" data-genre="500">500</button>
 </div>
 <button type="button" class="chip" id="onlyGo">行く予定のみ</button>
+<button type="button" class="chip" id="uncheckAll">全チェック解除</button>
 </div>
 <div class="controls" style="margin-top:8px">
 <input type="search" id="q" placeholder="サークル名・ペンネームで検索" aria-label="検索">
@@ -364,7 +365,15 @@ function renderAlts(){
 
 function renderAdded(){
   var el = document.getElementById("addedList");
-  el.innerHTML = state.added.length? '<p class="note">追加済み：'+state.added.length+'件（上の巡回順リストにも入っています）</p>' : "";
+  if(!state.added.length){ el.innerHTML = ""; return; }
+  el.innerHTML = '<p class="note">追加済み：'+state.added.length+'件（上の巡回順リストにも入っています）</p>'
+    + '<button type="button" class="btn ghost small" id="delAllAdded">追加サークルを一括削除（'+state.added.length+'件）</button>';
+  document.getElementById("delAllAdded").addEventListener("click", function(){
+    if(!confirm("追加したサークルをすべて削除しますか？（チェック・価格・X・メモも一緒に消えます）")) return;
+    state.added.forEach(function(c){ delete state.checked[c.id]; delete state.prices[c.id]; delete state.x[c.id]; delete state.memo[c.id]; });
+    state.added = []; state.altAdded = {};
+    save(); renderAll();
+  });
 }
 
 function renderAll(){ renderMap(); renderList(); renderSummary(); renderAlts(); renderAdded(); renderGo(); }
@@ -385,6 +394,12 @@ document.getElementById("genreSeg").querySelectorAll("button").forEach(function(
 });
 document.getElementById("onlyGo").addEventListener("click", function(e){
   filters.onlyGo = !filters.onlyGo; e.currentTarget.classList.toggle("on", filters.onlyGo); renderList();
+});
+document.getElementById("uncheckAll").addEventListener("click", function(){
+  var n = Object.keys(state.checked).length;
+  if(!n){ alert("チェックは入っていません"); return; }
+  if(!confirm("すべてのチェックを外しますか？（"+n+"件）")) return;
+  state.checked = {}; save(); renderAll();
 });
 document.getElementById("q").addEventListener("input", function(e){ filters.q = e.target.value; renderList(); });
 document.getElementById("addBtn").addEventListener("click", function(){
