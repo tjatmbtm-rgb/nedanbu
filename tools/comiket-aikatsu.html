@@ -51,6 +51,16 @@ main{padding:0 12px 120px;max-width:720px;margin:0 auto}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.small{padding:6px 10px;font-size:13px}
 .alt{border-top:1px solid var(--line);padding:8px 2px;font-size:13.5px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.viewtabs{display:flex;gap:8px;padding:2px 0 0}
+.viewtabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-size:14px;cursor:pointer}
+.viewtabs button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.mapgrid{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px}
+.mcol{flex:0 0 88px;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff;cursor:pointer}
+.mcol b{font-size:16px}
+.mcol small{display:block;color:var(--mut);font-size:11px}
+.mwall{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff;cursor:pointer;margin-bottom:5px}
+.mwall small{color:var(--mut);font-size:11px;margin-left:4px}
+.pin{display:block;font-size:11px;background:var(--pink-soft);border-radius:6px;padding:2px 4px;margin-top:4px;line-height:1.35}
 #summary{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto}
 #summary b{font-size:17px}
 #summary .s{font-size:12px;color:var(--mut)}
@@ -64,12 +74,16 @@ footer a{color:var(--pink)}
 <p class="sub">2026年12月30日（水）・2日目　<span class="badge">東1・東2</span>ジャンル511＋500　全136サークル</p>
 </header>
 <main>
+<div id="viewTabs" class="viewtabs"><button type="button" data-view="list" class="on">🧭 巡回リスト</button><button type="button" data-view="map">🗺️ 地図</button></div>
+<div id="viewMap" hidden>
 <section class="card">
-<h2>🗺️ ブロック図（目安）</h2>
-<p class="note">タップでそのブロックだけ表示。もう一度タップで解除。</p>
-<div id="map"></div>
-<p class="warn">⚠️ この配置図は五十音順の目安で、実際の会場の縮尺・並びとは異なります。正確な配置はWebカタログの会場図で確認してください。行列の待ち時間は計算に入れていません。</p>
+<h2>🗺️ 会場マップ（東1・東2）</h2>
+<p class="note">上が北（壁側）、下が南（入口側）、左が西・右が東。ブロックの並びはWebカタログの会場マップで確認した実際の配置です。チェックしたサークルには巡回順の番号が付きます。ブロックをタップすると、リストでそのブロックだけ表示します（もう一度タップで解除）。</p>
+<div id="mapView"></div>
+<p class="warn">⚠️ 位置はブロック単位の目安です。スペース番号は島を一周する形で振られているため、ブロック内は番号順を目安にしています。正確な配置はWebカタログの会場図で確認してください。行列の待ち時間は計算に入れていません。</p>
 </section>
+</div>
+<div id="viewList">
 
 <section class="card">
 <h2>🧭 巡回順</h2>
@@ -126,6 +140,7 @@ footer a{color:var(--pink)}
 </div>
 <p class="note" id="saveMsg"></p>
 </section>
+</div>
 </main>
 
 <div id="summary">
@@ -135,7 +150,7 @@ footer a{color:var(--pink)}
 </div>
 
 <footer>
-<p>データ：コミックマーケット Webカタログ（2026-12-04照合済み）。ジャンル511＝42件、ジャンル500＝94件、計136件。うち東1＝93件、東2＝43件（旭塾はジャンル500・東2）。価格は各サークルのお品書き発表（12月中旬以降）後に自分で入力する想定で、最初は空欄です。</p>
+<p>データ：コミックマーケット Webカタログ（2026-12-04照合済み）。ジャンル511＝42件、ジャンル500＝94件、計136件。うち東1＝93件、東2＝43件（旭塾はジャンル500・東2）。ブロック配置と巡回順はWebカタログの会場マップ（2026-12-04確認）に基づく目安です。価格は各サークルのお品書き発表（12月中旬以降）後に自分で入力する想定で、最初は空欄です。</p>
 <p>Webカタログ：<a href="https://webcatalog.circle.ms/" target="_blank" rel="noopener">webcatalog.circle.ms</a> ／ C109：2026年12月29日〜31日・東京ビッグサイト</p>
 <p>ねだん部ツール</p>
 </footer>
@@ -144,6 +159,10 @@ footer a{color:var(--pink)}
 "use strict";
 var DATA = {"circles": [{"id": "511-0", "genre": "511", "name": "Atelier Col", "pen": "垰かのか", "hall": "東2", "block": "ツ", "space": "15b", "pr": "アイカツ！のマンガやイラストなど"}, {"id": "511-1", "genre": "511", "name": "星読みの家", "pen": "RUNA-LUNA", "hall": "東2", "block": "ツ", "space": "20b", "pr": ""}, {"id": "511-2", "genre": "511", "name": "キラッとborne", "pen": "りょ", "hall": "東2", "block": "ツ", "space": "20a", "pr": ""}, {"id": "511-3", "genre": "511", "name": "えりぺちーの", "pen": "千代", "hall": "東2", "block": "ツ", "space": "16ab", "pr": ""}, {"id": "511-4", "genre": "511", "name": "すぷりんぐ★ＰＬＡＮＥＴ", "pen": "すぷな", "hall": "東2", "block": "タ", "space": "54b", "pr": ""}, {"id": "511-5", "genre": "511", "name": "Mort de givre", "pen": "凍死", "hall": "東2", "block": "ツ", "space": "18a", "pr": ""}, {"id": "511-6", "genre": "511", "name": "農林水産", "pen": "りんごパン", "hall": "東2", "block": "ツ", "space": "12a", "pr": ""}, {"id": "511-7", "genre": "511", "name": "ダイオウグソクヌシ", "pen": "オムハト", "hall": "東2", "block": "ツ", "space": "15a", "pr": ""}, {"id": "511-8", "genre": "511", "name": "特定小電力", "pen": "桃内みき", "hall": "東2", "block": "ツ", "space": "19b", "pr": ""}, {"id": "511-9", "genre": "511", "name": "塵芥", "pen": "破箒芥", "hall": "東2", "block": "ツ", "space": "14ab", "pr": ""}, {"id": "511-10", "genre": "511", "name": "あんずシロップ", "pen": "ひ～もす", "hall": "東2", "block": "ツ", "space": "19a", "pr": ""}, {"id": "511-11", "genre": "511", "name": "スターライト聖マリー学園", "pen": "はなまこ", "hall": "東2", "block": "ツ", "space": "13a", "pr": ""}, {"id": "511-12", "genre": "511", "name": "だんで畑", "pen": "宮谷里沙", "hall": "東2", "block": "ア", "space": "44ab", "pr": ""}, {"id": "511-13", "genre": "511", "name": "木造別荘", "pen": "らむしと", "hall": "東2", "block": "ツ", "space": "17a", "pr": ""}, {"id": "511-14", "genre": "511", "name": "ひとみのおく", "pen": "ざくろねこ", "hall": "東2", "block": "ツ", "space": "18b", "pr": ""}, {"id": "511-15", "genre": "511", "name": "しまにじ＋", "pen": "品川恭斗", "hall": "東2", "block": "ツ", "space": "06a", "pr": ""}, {"id": "511-16", "genre": "511", "name": "一角鹿の島", "pen": "イッカ＆クシカ", "hall": "東2", "block": "テ", "space": "15a", "pr": ""}, {"id": "511-17", "genre": "511", "name": "黄昏処", "pen": "上井しい", "hall": "東2", "block": "テ", "space": "08a", "pr": ["何度でも忘れさせて", "再録・わたしたちのいない世界"]}, {"id": "511-18", "genre": "511", "name": "トラリモーネ", "pen": "とらゆ", "hall": "東2", "block": "チ", "space": "57b", "pr": ""}, {"id": "511-19", "genre": "511", "name": "まりんはうず", "pen": "まりのかでん", "hall": "東2", "block": "ツ", "space": "03a", "pr": ""}, {"id": "511-20", "genre": "511", "name": "秋雨ゼンセン", "pen": "萩野楓", "hall": "東2", "block": "ツ", "space": "09a", "pr": ["ピースフルなホーコクカイ", "ブリスター風アクリルキーホルダー"]}, {"id": "511-21", "genre": "511", "name": "nyanya!", "pen": "", "hall": "東2", "block": "ツ", "space": "08a", "pr": ""}, {"id": "511-22", "genre": "511", "name": "アイスを食べよう", "pen": "寝込", "hall": "東2", "block": "タ", "space": "44a", "pr": ""}, {"id": "511-23", "genre": "511", "name": "パラアン", "pen": "S", "hall": "東2", "block": "テ", "space": "10a", "pr": ""}, {"id": "511-24", "genre": "511", "name": "Aquange", "pen": "りた", "hall": "東2", "block": "チ", "space": "13b", "pr": ""}, {"id": "511-25", "genre": "511", "name": "A.st", "pen": "アキラナカヤマ", "hall": "東2", "block": "タ", "space": "57b", "pr": ""}, {"id": "511-26", "genre": "511", "name": "蒼水晶", "pen": "君塚香介", "hall": "東2", "block": "ツ", "space": "60b", "pr": ""}, {"id": "511-27", "genre": "511", "name": "ARNEZ", "pen": "PI", "hall": "東2", "block": "ツ", "space": "28b", "pr": ""}, {"id": "511-28", "genre": "511", "name": "甘党チョコレート", "pen": "えむ", "hall": "東2", "block": "チ", "space": "11a", "pr": ""}, {"id": "511-29", "genre": "511", "name": "Ｒｉｓｉｎｇ 杏", "pen": "シュン也", "hall": "東2", "block": "テ", "space": "07b", "pr": ""}, {"id": "511-30", "genre": "511", "name": "将雷武庵", "pen": "将来不安", "hall": "東2", "block": "タ", "space": "33b", "pr": ""}, {"id": "511-31", "genre": "511", "name": "hikari no ato.", "pen": "雪山せん", "hall": "東2", "block": "ツ", "space": "38a", "pr": ""}, {"id": "511-32", "genre": "511", "name": "ぞえ問屋", "pen": "ぞえ", "hall": "東2", "block": "タ", "space": "35b", "pr": ""}, {"id": "511-33", "genre": "511", "name": "あしたをなくす", "pen": "りとら", "hall": "東2", "block": "チ", "space": "01a", "pr": ["Polychrome syndrome", "キュアアルカナ・シャドウの強化調教♥"]}, {"id": "511-34", "genre": "511", "name": "月の真実", "pen": "月野真理（mari）,うさこ", "hall": "東2", "block": "チ", "space": "40b", "pr": ""}, {"id": "511-35", "genre": "511", "name": "お花畑研究所", "pen": "暖花音", "hall": "東2", "block": "テ", "space": "10b", "pr": ["タイトル未定（仮）", "Out of the Blue"]}, {"id": "511-36", "genre": "511", "name": "サニーサイドapp.", "pen": "アマモトタイヨウ", "hall": "東2", "block": "タ", "space": "32a", "pr": ""}, {"id": "511-37", "genre": "511", "name": "バイパス５車線", "pen": "アラネコ", "hall": "東2", "block": "タ", "space": "23a", "pr": ""}, {"id": "511-38", "genre": "511", "name": "魚雷サテライト", "pen": "アマイワシ", "hall": "東2", "block": "ツ", "space": "35b", "pr": ""}, {"id": "511-39", "genre": "511", "name": "サクナシモーション", "pen": "サクナシ", "hall": "東2", "block": "タ", "space": "58b", "pr": ""}, {"id": "511-40", "genre": "511", "name": "はるるうらら", "pen": "うらーら", "hall": "東2", "block": "タ", "space": "57a", "pr": ""}, {"id": "511-41", "genre": "511", "name": "めりっぴぃー", "pen": "長月蒼，長月ちほる", "hall": "東2", "block": "チ", "space": "07a", "pr": ["あの日の笑顔ととけない記憶"]}, {"id": "500-0", "genre": "500", "name": "Snow-Covered", "pen": "くぼたん", "hall": "東1", "block": "オ", "space": "36a", "pr": ""}, {"id": "500-1", "genre": "500", "name": "東ガル会", "pen": "快楽園梅香", "hall": "東1", "block": "ウ", "space": "53b", "pr": ""}, {"id": "500-2", "genre": "500", "name": "つりはと書房", "pen": "つりはと", "hall": "東1", "block": "コ", "space": "19a", "pr": ["アイのお話を聴かせてⅥ", "アイのお話を聴かせてⅤ"]}, {"id": "500-3", "genre": "500", "name": "Ｈｅｌｉｓｓｉｏ", "pen": "ガチ兄さん", "hall": "東1", "block": "オ", "space": "40a", "pr": ""}, {"id": "500-4", "genre": "500", "name": "L-wing", "pen": "スガ", "hall": "東1", "block": "ク", "space": "29b", "pr": ""}, {"id": "500-5", "genre": "500", "name": "“天”レーベル", "pen": "天野優樹", "hall": "東1", "block": "コ", "space": "01a", "pr": ""}, {"id": "500-6", "genre": "500", "name": "朱月明星", "pen": "天千代", "hall": "東1", "block": "ウ", "space": "58b", "pr": ""}, {"id": "500-7", "genre": "500", "name": "暁のメランコリーズ", "pen": "", "hall": "東1", "block": "キ", "space": "55a", "pr": ""}, {"id": "500-8", "genre": "500", "name": "愛が止まらない", "pen": "樹 絢", "hall": "東1", "block": "シ", "space": "47a", "pr": ""}, {"id": "500-9", "genre": "500", "name": "あいとろく", "pen": "Ai,ロクタン", "hall": "東1", "block": "エ", "space": "55b", "pr": ""}, {"id": "500-10", "genre": "500", "name": "AiUe", "pen": "あおはか", "hall": "東1", "block": "ウ", "space": "04a", "pr": ""}, {"id": "500-11", "genre": "500", "name": "星合", "pen": "瓜姫須臾", "hall": "東1", "block": "コ", "space": "59a", "pr": ""}, {"id": "500-12", "genre": "500", "name": "ラブアンド愛", "pen": "ラブアンド愛", "hall": "東1", "block": "ケ", "space": "35b", "pr": ""}, {"id": "500-13", "genre": "500", "name": "Scarborough Fair", "pen": "雪鳩。", "hall": "東1", "block": "イ", "space": "17a", "pr": ""}, {"id": "500-14", "genre": "500", "name": "とまとまと", "pen": "悠", "hall": "東1", "block": "サ", "space": "43a", "pr": ""}, {"id": "500-15", "genre": "500", "name": "moonMalus", "pen": "びーつき", "hall": "東1", "block": "オ", "space": "25b", "pr": ""}, {"id": "500-16", "genre": "500", "name": "アフウシ製作所", "pen": "りょう", "hall": "東1", "block": "カ", "space": "26b", "pr": ""}, {"id": "500-17", "genre": "500", "name": "アオノハネ", "pen": "幸 sachi", "hall": "東1", "block": "エ", "space": "28a", "pr": ""}, {"id": "500-18", "genre": "500", "name": "アニ統！", "pen": "アニメ統計", "hall": "東1", "block": "ケ", "space": "54b", "pr": ""}, {"id": "500-19", "genre": "500", "name": "アオ宍山荘", "pen": "アオ宍", "hall": "東1", "block": "ク", "space": "12a", "pr": ""}, {"id": "500-20", "genre": "500", "name": "夜食のトマトアイス", "pen": "アリス", "hall": "東1", "block": "ク", "space": "23b", "pr": ""}, {"id": "500-21", "genre": "500", "name": "爆冥アインの錬金工房", "pen": "爆冥アイン", "hall": "東1", "block": "ウ", "space": "26a", "pr": ""}, {"id": "500-22", "genre": "500", "name": "ポケットの中のアメ", "pen": "10そば", "hall": "東1", "block": "カ", "space": "51b", "pr": ""}, {"id": "500-23", "genre": "500", "name": "あま小屋", "pen": "あまみつき", "hall": "東1", "block": "ア", "space": "11a", "pr": ""}, {"id": "500-24", "genre": "500", "name": "相音光", "pen": "相音光", "hall": "東1", "block": "ア", "space": "28ab", "pr": ""}, {"id": "500-25", "genre": "500", "name": "青ニ彩", "pen": "ｙR.", "hall": "東1", "block": "ウ", "space": "28b", "pr": ""}, {"id": "500-26", "genre": "500", "name": "あつあつフライヤー", "pen": "フライング・フライドポテト", "hall": "東1", "block": "エ", "space": "58b", "pr": ""}, {"id": "500-27", "genre": "500", "name": "あまくち", "pen": "ゆる揚げ餅", "hall": "東1", "block": "オ", "space": "08a", "pr": ""}, {"id": "500-28", "genre": "500", "name": "amaidon", "pen": "ニカサレ", "hall": "東1", "block": "カ", "space": "52a", "pr": ""}, {"id": "500-29", "genre": "500", "name": "UnPre", "pen": "穂波てす", "hall": "東1", "block": "ウ", "space": "09a", "pr": ""}, {"id": "500-30", "genre": "500", "name": "後の祭り", "pen": "薄荷", "hall": "東1", "block": "エ", "space": "14a", "pr": ""}, {"id": "500-31", "genre": "500", "name": "AMZIE", "pen": "アムザ", "hall": "東1", "block": "ウ", "space": "27b", "pr": ""}, {"id": "500-32", "genre": "500", "name": "あおびすます", "pen": "MaKi", "hall": "東1", "block": "ウ", "space": "04b", "pr": ""}, {"id": "500-33", "genre": "500", "name": "あべ屋さん", "pen": "あべ", "hall": "東1", "block": "イ", "space": "44b", "pr": ""}, {"id": "500-34", "genre": "500", "name": "AAeL", "pen": "yrisg", "hall": "東1", "block": "ウ", "space": "27a", "pr": ""}, {"id": "500-35", "genre": "500", "name": "a-minor.", "pen": "あゆこ", "hall": "東1", "block": "サ", "space": "44b", "pr": ["お兄ちゃんの恋人", "My Dearest Friends♡"]}, {"id": "500-36", "genre": "500", "name": "あじゃま", "pen": "ににふ", "hall": "東1", "block": "サ", "space": "45b", "pr": ""}, {"id": "500-37", "genre": "500", "name": "ARE", "pen": "有馬泉", "hall": "東1", "block": "ケ", "space": "59a", "pr": ""}, {"id": "500-38", "genre": "500", "name": "青いくるま", "pen": "上若あお", "hall": "東1", "block": "コ", "space": "22a", "pr": ""}, {"id": "500-39", "genre": "500", "name": "あ層", "pen": "あそう", "hall": "東1", "block": "コ", "space": "57a", "pr": ""}, {"id": "500-40", "genre": "500", "name": "蒼蒼屋-aoiya-", "pen": "蒼依 桜", "hall": "東1", "block": "サ", "space": "48a", "pr": ""}, {"id": "500-41", "genre": "500", "name": "Anfield", "pen": "yas0", "hall": "東1", "block": "シ", "space": "19b", "pr": ""}, {"id": "500-42", "genre": "500", "name": "あらばすた", "pen": "おぬか", "hall": "東1", "block": "シ", "space": "60a", "pr": ["DUTY LOG"]}, {"id": "500-43", "genre": "500", "name": "ゆらゆら庵", "pen": "らあゆ", "hall": "東1", "block": "ウ", "space": "42b", "pr": ""}, {"id": "500-44", "genre": "500", "name": "Twilight Amaranth", "pen": "葡萄染紫暮", "hall": "東1", "block": "エ", "space": "49b", "pr": ""}, {"id": "500-45", "genre": "500", "name": "UA", "pen": "寺本薫", "hall": "東1", "block": "エ", "space": "01a", "pr": ""}, {"id": "500-46", "genre": "500", "name": "west_isle", "pen": "すかじん", "hall": "東1", "block": "ケ", "space": "37a", "pr": ""}, {"id": "500-47", "genre": "500", "name": "ふじみや", "pen": "ふじみや(HUJIMIYA)", "hall": "東1", "block": "コ", "space": "06ab", "pr": ""}, {"id": "500-48", "genre": "500", "name": "vif", "pen": "しぐさ", "hall": "東1", "block": "ク", "space": "36ab", "pr": ""}, {"id": "500-49", "genre": "500", "name": "CielSanctuaire", "pen": "Tipto", "hall": "東1", "block": "ウ", "space": "43b", "pr": ""}, {"id": "500-50", "genre": "500", "name": "シラストア", "pen": "おシラ", "hall": "東1", "block": "ク", "space": "37a", "pr": ["アオイちゃんはドラゴン先生で卒業シたい", "ハサオイマガジンvol3.5 RESORT"]}, {"id": "500-51", "genre": "500", "name": "しまひつじ", "pen": "うなづき", "hall": "東1", "block": "コ", "space": "58b", "pr": ""}, {"id": "500-52", "genre": "500", "name": "プチ・カプチーノ", "pen": "芳乃奈々樹", "hall": "東1", "block": "オ", "space": "09b", "pr": ""}, {"id": "500-53", "genre": "500", "name": "栃木アニソン委員会", "pen": "鴇羽タクミ", "hall": "東1", "block": "コ", "space": "02a", "pr": ""}, {"id": "500-54", "genre": "500", "name": "北謳寮通信社", "pen": "武振知彦", "hall": "東1", "block": "コ", "space": "28b", "pr": ""}, {"id": "500-55", "genre": "500", "name": "くるっぽー", "pen": "ぱと", "hall": "東1", "block": "キ", "space": "16a", "pr": ""}, {"id": "500-56", "genre": "500", "name": "イチニチメ", "pen": "エムオカ", "hall": "東1", "block": "コ", "space": "02b", "pr": ""}, {"id": "500-57", "genre": "500", "name": "ストロベリーフィールズ", "pen": "なめろ", "hall": "東1", "block": "ク", "space": "09b", "pr": ""}, {"id": "500-58", "genre": "500", "name": "なむあーる", "pen": "ちゃなつ！", "hall": "東1", "block": "ウ", "space": "31a", "pr": ""}, {"id": "500-59", "genre": "500", "name": "モケット団！", "pen": "あもん", "hall": "東1", "block": "ア", "space": "25ab", "pr": ""}, {"id": "500-60", "genre": "500", "name": "ふりねこ庭", "pen": "猫夢にゃむ", "hall": "東1", "block": "カ", "space": "01a", "pr": ""}, {"id": "500-61", "genre": "500", "name": "Lussekatter", "pen": "unbelievable", "hall": "東1", "block": "オ", "space": "42b", "pr": ""}, {"id": "500-62", "genre": "500", "name": "芋づるナイトメア", "pen": "でいめあ！", "hall": "東1", "block": "キ", "space": "20ab", "pr": ""}, {"id": "500-63", "genre": "500", "name": "旭塾", "pen": "旭亮", "hall": "東2", "block": "ス", "space": "03a", "pr": ""}, {"id": "500-64", "genre": "500", "name": "夢現工房", "pen": "MuGen", "hall": "東1", "block": "カ", "space": "40b", "pr": ""}, {"id": "500-65", "genre": "500", "name": "もちふわガーデン", "pen": "アイミ", "hall": "東1", "block": "キ", "space": "13b", "pr": ""}, {"id": "500-66", "genre": "500", "name": "烏魚子", "pen": "青雨アメ", "hall": "東1", "block": "ウ", "space": "21a", "pr": ""}, {"id": "500-67", "genre": "500", "name": "まったり陽楽想", "pen": "綺沙羅キリア", "hall": "東1", "block": "ク", "space": "10a", "pr": ""}, {"id": "500-68", "genre": "500", "name": "オコメチルドレン", "pen": "おしぼり,いけ,toco,アサゲン,とうや", "hall": "東1", "block": "ケ", "space": "07b", "pr": ""}, {"id": "500-69", "genre": "500", "name": "みずいろのＫｏｉ", "pen": "赤毛のアン", "hall": "東1", "block": "シ", "space": "32a", "pr": ["Morning Blue 33"]}, {"id": "500-70", "genre": "500", "name": "ツインゲート", "pen": "惑星, アナきら", "hall": "東1", "block": "カ", "space": "17a", "pr": ""}, {"id": "500-71", "genre": "500", "name": "このはも", "pen": "このはも", "hall": "東1", "block": "オ", "space": "43a", "pr": ""}, {"id": "500-72", "genre": "500", "name": "青星洞々", "pen": "無有＠ちんすけ", "hall": "東1", "block": "コ", "space": "10a", "pr": ""}, {"id": "500-73", "genre": "500", "name": "翠錬ノ華", "pen": "翠葉suiyou", "hall": "東1", "block": "エ", "space": "09b", "pr": ""}, {"id": "500-74", "genre": "500", "name": "氾濫電源開発", "pen": "空布", "hall": "東1", "block": "ウ", "space": "40b", "pr": ""}, {"id": "500-75", "genre": "500", "name": "Ｍｅｌｔｙ ｂｒａｉｎ", "pen": "紫貴くれる", "hall": "東1", "block": "シ", "space": "14b", "pr": ""}, {"id": "500-76", "genre": "500", "name": "まっさら", "pen": "佐倉まさち", "hall": "東1", "block": "ア", "space": "09b", "pr": ""}, {"id": "500-77", "genre": "500", "name": "CoconutTree", "pen": "森島範子", "hall": "東1", "block": "ケ", "space": "01a", "pr": ""}, {"id": "500-78", "genre": "500", "name": "ケーンはまだ", "pen": "黒囲大門", "hall": "東1", "block": "サ", "space": "51a", "pr": ""}, {"id": "500-79", "genre": "500", "name": "とりはむほりっく", "pen": "山村うみ", "hall": "東1", "block": "イ", "space": "08a", "pr": ["推しが誘惑してくるんだが！？"]}, {"id": "500-80", "genre": "500", "name": "FLAME", "pen": "身堂颯", "hall": "東1", "block": "サ", "space": "30b", "pr": ""}, {"id": "500-81", "genre": "500", "name": "Solar-day", "pen": "そる", "hall": "東1", "block": "コ", "space": "01b", "pr": ""}, {"id": "500-82", "genre": "500", "name": "LiliumCasablanca", "pen": "五月雨葉月，他", "hall": "東1", "block": "ア", "space": "13ab", "pr": ""}, {"id": "500-83", "genre": "500", "name": "血祭屋本舗", "pen": "小芥子,夕凪薫", "hall": "東1", "block": "カ", "space": "16b", "pr": ["君と過ごすこの日々を", "勝ち取れ！プリン・ア・ラ・モード"]}, {"id": "500-84", "genre": "500", "name": "しらはねさん", "pen": "雑草主食県民", "hall": "東1", "block": "シ", "space": "48b", "pr": ["「Ich liebe dich！」「は！？」", "絶対めぶすずラッキーなアレ発生回", "見てるよ。"]}, {"id": "500-85", "genre": "500", "name": "ねいきっどがん", "pen": "よこす", "hall": "東1", "block": "ウ", "space": "36b", "pr": ["彩葉っ…！本音を教えて！", "TOP SECRET！Archive！コハル＆ハナコ編", "TOP SECRET！Archive！アコ編"]}, {"id": "500-86", "genre": "500", "name": "弦惚党", "pen": "ヒロインピンチ好き(starseed_200)", "hall": "東1", "block": "カ", "space": "16a", "pr": ["キャンプ！Camp！Ca(ハート)p！"]}, {"id": "500-87", "genre": "500", "name": "腫々物産展", "pen": "はれものタン", "hall": "東1", "block": "ク", "space": "38b", "pr": ["Secret Night", "いいこいいこしてあげる！"]}, {"id": "500-88", "genre": "500", "name": "あたらよ", "pen": "みなもと", "hall": "東1", "block": "ケ", "space": "32a", "pr": ["ゴールデンカムイに出てくるモノを見に行こう-原作編-", "ゴールデンカムイに出てくるモノを見に行こう-実写編-"]}, {"id": "500-89", "genre": "500", "name": "よくやった！", "pen": "きよすみ", "hall": "東1", "block": "ク", "space": "54b", "pr": ["よくやった！DP＆HGSSギャグ漫画再録集", "トバリノマトメ"]}, {"id": "500-90", "genre": "500", "name": "ごーるでんぱらっちょ", "pen": "わっちょ", "hall": "東1", "block": "コ", "space": "20a", "pr": ["YESTERDAY LOGDATA"]}, {"id": "500-91", "genre": "500", "name": "ぐんはっく", "pen": "軍手", "hall": "東1", "block": "カ", "space": "07ab", "pr": ["GUNHACK Vol.6 『リコリス・リコイル』特集", "GUNHACK Vol.5 『宇宙よりも遠い場所』特集"]}, {"id": "500-92", "genre": "500", "name": "落陽小景", "pen": "高嶺ねる", "hall": "東1", "block": "シ", "space": "54a", "pr": ["きょうのわたしのえらびかた", "君が好きだから、", "Only us"]}, {"id": "500-93", "genre": "500", "name": "MH.", "pen": "ヤマグチコウジ", "hall": "東1", "block": "エ", "space": "19b", "pr": ""}], "alternates": [{"name": "アイカツと私", "hall": "東1", "block": "コ", "space": "24b"}, {"name": "ＯＦＦ", "hall": "東1", "block": "ウ", "space": "07b"}, {"name": "Ａｍａｚｏｎ．ｃｏｍ", "hall": "東1", "block": "ソ", "space": "10a"}, {"name": "大福茶", "hall": "東1", "block": "チ", "space": "11b"}, {"name": "どらみ", "hall": "東1", "block": "タ", "space": "26b"}, {"name": "ぴすたちお", "hall": "東1", "block": "タ", "space": "29a"}, {"name": "姫宮製作所", "hall": "東1", "block": "ク", "space": "25b"}, {"name": "星空モチーフの会", "hall": "東1", "block": "エ", "space": "13b"}, {"name": "なのはなうさぎ", "hall": "東1", "block": "シ", "space": "47b"}, {"name": "どーせあいかわらず", "hall": "東1", "block": "タ", "space": "12a"}]};
 var KANA = ["ア","イ","ウ","エ","オ","カ","キ","ク","ケ","コ","サ","シ","ス","セ","ソ","タ","チ","ツ","テ","ト","ナ","ニ","ヌ","ネ","ノ","ハ","ヒ","フ","ヘ","ホ","マ","ミ","ム","メ","モ","ヤ","ユ","ヨ","ラ","リ","ル","レ","ロ","ワ","ヲ","ン"];
+var POS = {"東1|ス":1,"東1|シ":2,"東1|サ":3,"東1|コ":4,"東1|ケ":5,"東1|ク":6,"東1|キ":7,"東1|カ":8,"東1|オ":9,"東1|エ":10,"東1|ウ":11,"東1|イ":12,"東1|ア":13,"東2|ハ":1,"東2|ノ":2,"東2|ヌ":3,"東2|ニ":4,"東2|ナ":5,"東2|ト":6,"東2|テ":7,"東2|ツ":8,"東2|チ":9,"東2|タ":10,"東2|ソ":11,"東2|セ":12,"東2|ア":11.5,"東2|ス":1};
+var POSHALL = {"東2|ス":"東1"};
+function posHall(c){ return POSHALL[c.hall+"|"+c.block] || c.hall; }
+function posX(c){ var k=c.hall+"|"+c.block; if(k in POS) return POS[k]; var ki=KANA.indexOf(c.block); return 50+(ki<0?0.99:ki/100); }
 var LS_KEY = "c109-aikatsu-v1";
 var state = {checked:{}, prices:{}, added:[], altAdded:{}, x:{}, memo:{}};
 try{ var raw = localStorage.getItem(LS_KEY); if(raw){ var s = JSON.parse(raw); if(s && typeof s==="object") state = Object.assign(state, s); } }catch(e){}
@@ -154,9 +173,10 @@ function hallOrder(start){ return start==="東2" ? ["東2","東1"] : ["東1","�
 function allCircles(){ return DATA.circles.concat(state.added); }
 function routeSort(list, start){
   var ho = hallOrder(start);
+  var dir = start==="東1" ? -1 : 1;
   return list.slice().sort(function(a,b){
-    var d = ho.indexOf(a.hall)-ho.indexOf(b.hall); if(d) return d;
-    d = KANA.indexOf(a.block)-KANA.indexOf(b.block); if(d) return d;
+    var d = ho.indexOf(posHall(a))-ho.indexOf(posHall(b)); if(d) return d;
+    d = dir*(posX(a)-posX(b)); if(d) return d;
     return cmpSpace(a.space,b.space);
   });
 }
@@ -164,25 +184,40 @@ var filters = {start:"東1", genre:"all", onlyGo:false, q:"", block:null};
 function yen(n){ return "¥" + Number(n||0).toLocaleString("ja-JP"); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 
+function hallCols(hall){ return hall==="東1" ? ["ス","シ","サ","コ","ケ","ク","キ","カ","オ","エ","ウ","イ","ア"] : ["ハ","ノ","ヌ","ニ","ナ","ト","テ","ツ","チ","タ","ソ","セ"]; }
+function setView(v){
+  document.getElementById("viewList").hidden = v!=="list";
+  document.getElementById("viewMap").hidden = v!=="map";
+  document.querySelectorAll("#viewTabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.view===v); });
+  if(v==="map") renderMap();
+}
 function renderMap(){
+  var go = routeSort(allCircles().filter(function(c){ return state.checked[c.id]; }), filters.start);
+  var num = {}; go.forEach(function(c,i){ num[c.id]=i+1; });
   var html = "";
   ["東1","東2"].forEach(function(hall){
     var counts = {};
-    DATA.circles.forEach(function(c){ if(c.hall===hall) counts[c.block]=(counts[c.block]||0)+1; });
-    var blocks = Object.keys(counts).sort(function(a,b){ return KANA.indexOf(a)-KANA.indexOf(b); });
-    html += '<div class="hall">'+hall+'（'+blocks.length+'ブロック）</div><div class="blocks">';
-    blocks.forEach(function(b){
-      var on = filters.block===b && filters.hallBlock===hall ? " on" : "";
-      html += '<button type="button" class="blk'+on+'" data-hall="'+hall+'" data-block="'+b+'"><b>'+b+'</b><small>'+counts[b]+'件</small></button>';
+    allCircles().forEach(function(c){ if(posHall(c)===hall) counts[c.block]=(counts[c.block]||0)+1; });
+    html += '<div class="hall">'+hall+'ホール（左＝西／右＝東、上＝北・壁側）</div>';
+    if(hall==="東2"){
+      var ac = go.filter(function(c){ return posHall(c)==="東2" && c.block==="ア"; });
+      html += '<div class="mwall" data-hall="東2" data-block="ア"><b>ア</b>（北壁沿い）<small>'+(counts["ア"]||0)+'件</small>'
+        + ac.map(function(c){ return '<span class="pin">'+num[c.id]+'. '+esc(c.space)+' '+esc(c.name)+'</span>'; }).join("") + '</div>';
+    }
+    html += '<div class="mapgrid">';
+    hallCols(hall).forEach(function(b){
+      var cs = go.filter(function(c){ return posHall(c)===hall && c.block===b; });
+      html += '<div class="mcol" data-hall="'+hall+'" data-block="'+b+'"><b>'+b+'</b><small>'+(counts[b]||0)+'件</small>'
+        + cs.map(function(c){ return '<span class="pin">'+num[c.id]+'. '+esc(c.space)+' '+esc(c.name)+'</span>'; }).join("") + '</div>';
     });
     html += '</div>';
   });
-  document.getElementById("map").innerHTML = html;
-  document.querySelectorAll("#map .blk").forEach(function(el){
+  document.getElementById("mapView").innerHTML = html;
+  document.querySelectorAll("#mapView .mcol, #mapView .mwall").forEach(function(el){
     el.addEventListener("click", function(){
       if(filters.block===el.dataset.block && filters.hallBlock===el.dataset.hall){ filters.block=null; filters.hallBlock=null; }
       else { filters.block=el.dataset.block; filters.hallBlock=el.dataset.hall; }
-      renderAll();
+      setView("list"); renderAll();
     });
   });
 }
@@ -192,7 +227,7 @@ function filtered(){
   return routeSort(allCircles(), filters.start).filter(function(c){
     if(filters.genre!=="all" && c.genre && c.genre!==filters.genre) return false;
     if(filters.onlyGo && !state.checked[c.id]) return false;
-    if(filters.block && !(c.hall===filters.hallBlock && c.block===filters.block)) return false;
+    if(filters.block && !(posHall(c)===filters.hallBlock && c.block===filters.block)) return false;
     if(q && (c.name+" "+(c.pen||"")+" "+(state.x[c.id]||"")+" "+(state.memo[c.id]||"")).toLowerCase().indexOf(q)===-1) return false;
     return true;
   });
@@ -201,7 +236,7 @@ function filtered(){
 function renderList(){
   var list = filtered();
   var el = document.getElementById("list");
-  document.getElementById("count").textContent = list.length + "件";
+  document.getElementById("count").textContent = list.length + "件" + (filters.block ? "（"+filters.hallBlock+"・"+filters.block+"のみ表示中）" : "");
   if(!list.length){ el.innerHTML = '<p class="note">条件に合うサークルがありません。</p>'; return; }
   el.innerHTML = list.map(function(c){
     var price = state.prices[c.id];
@@ -359,6 +394,9 @@ document.getElementById("copyRoute").addEventListener("click", function(){
   function done(){ alert(go.length? "巡回順をコピーしました（"+go.length+"件）" : text); }
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ prompt("コピーできませんでした。下の内容を手動でコピーしてください", text); }); }
   else { prompt("コピーできませんでした。下の内容を手動でコピーしてください", text); }
+});
+document.querySelectorAll("#viewTabs button").forEach(function(b){
+  b.addEventListener("click", function(){ setView(b.dataset.view); });
 });
 renderAll();
 </script>
