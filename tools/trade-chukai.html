@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>あんしんカード仲介（試験運用）｜ねだん部</title>
-<meta name="description" content="Xでのカード交換・売買の郵送トラブルを減らす仲介サービス。モノだけ預かり、お金は預かりません。真贋は運営が請け負います。">
+<meta name="description" content="Xでのカード交換・売買の郵送トラブルを減らす仲介サービス。モノだけ預かり、代金は預かりません（送料のみ先払い）。真贋は運営が目視で確認します。">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.7;font-size:15px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","IPAGothic",sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.7;font-size:15px}
 .wrap{max-width:640px;margin:0 auto;padding:16px}
 header{background:#0f766e;color:#fff;border-radius:16px;padding:24px 20px;margin-bottom:16px}
 header h1{font-size:22px;line-height:1.4}
-header.sub{font-size:13px;opacity:.9;margin-top:6px}
-header.badge{display:inline-block;background:#f59e0b;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+header .sub{font-size:13px;opacity:.9;margin-top:6px}
+header .badge{display:inline-block;background:#f59e0b;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:10px}
 .card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .card h2{font-size:17px;color:#0f766e;margin-bottom:12px;border-bottom:2px solid #ccfbf1;padding-bottom:6px}
 .lead{font-size:16px;font-weight:700}
@@ -24,13 +24,14 @@ header.badge{display:inline-block;background:#f59e0b;color:#fff;font-size:12px;f
 .rules{list-style:none}
 .rules li{padding:8px 0;border-bottom:1px dashed #e2e8f0}
 .rules li:last-child{border-bottom:none}
-.rules.k{font-weight:700;color:#0f766e}
+.rules .k{font-weight:700;color:#0f766e}
 .warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;font-size:14px}
 label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
 label.req{color:#dc2626;font-size:12px;margin-left:4px}
 input[type=text],textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff}
 textarea{min-height:64px;resize:vertical}
 .hint{font-size:12px;color:#64748b;margin-top:4px}
+.note-warn{font-size:12px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin-top:6px}
 .radio-row{display:flex;gap:10px}
 .radio-row label{flex:1;margin:0;font-weight:400}
 .radio-row input{display:none}
@@ -39,13 +40,14 @@ textarea{min-height:64px;resize:vertical}
 .consent{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:18px}
 .consent input{width:20px;height:20px;margin-top:3px;flex:none}
 .consent p{font-size:13px;font-weight:400}
-.btn{display:block;width:100%;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px}
+.btn{display:block;width:100%;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;text-align:center;text-decoration:none}
 .btn-main{background:#0f766e;color:#fff}
 .btn-sub{background:#e2e8f0;color:#1e293b}
+.btn-del{background:#fee2e2;color:#b91c1c}
 .btn:disabled{background:#94a3b8;cursor:not-allowed}
 .err{color:#b91c1c;font-size:14px;font-weight:700;margin-top:12px;display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px}
 #success{display:none}
-#success.no{font-size:20px;font-weight:700;color:#0f766e}
+#success .no{font-size:20px;font-weight:700;color:#0f766e}
 #appText{width:100%;min-height:180px;font-size:13px;background:#f8fafc}
 .msg{font-size:13px;margin-top:8px;min-height:1.4em}
 footer{text-align:center;color:#64748b;font-size:12px;padding:8px 0 32px}
@@ -59,46 +61,53 @@ footer a{color:#0f766e}
 <span class="badge">試験運用中</span>
 <h1>あんしんカード仲介</h1>
 <p class="sub">Xでのカード交換・売買の「送ったのに届かない」「お金だけ取られた」を減らすための仲介サービスです。運営は ねだん部（@nedanbu）。</p>
-<p class="sub"><b>モノだけ預かります。お金は預かりません。</b></p>
-<p class="sub">※試験運用中の対象は<b>アイカツカードのみ</b>です。その他のカードは保証対象外です。また、都合により予告なく受付を停止する場合があります。</p>
+<p class="sub"><b>モノだけ預かります。代金は預かりません（送料のみ先払い）。</b></p>
+<p class="sub">※試験運用中の対象は<b>アイカツカードのみ</b>、<b>合計5万円以下</b>です。その他のカードと5万円を超える取引は受付できません。都合により予告なく受付を停止する場合があります。</p>
 </header>
 
 <div class="card">
 <h2>しくみ</h2>
 <ol class="flow">
-<li><b>申請</b>：このページのフォームから申請します。申請は当事者のどちらか一方だけでOKです。双方のX IDを記入してください。</li>
-<li><b>発送</b>：受付後、運営からDMで送り先をお知らせします。双方とも、品を運営へ送ってください。送り方は申請のときに選べます。</li>
-<li><b>到着の連絡</b>：双方の品（売買の場合は売り手の品）が運営に届いたら、運営が双方にDMでお知らせします。受け取り時に運営が真贋と状態を確認し、カードの写真を双方へDMで送ります。その後の連絡も、必要に応じて運営からDMでします。</li>
-<li><b>金銭のやり取り</b>：必要な場合は、当事者同士で直接やり取りしてください（運営はお金を預かりません）。</li>
-<li><b>発送</b>：金銭のやり取りが終わったら、申請者は運営からの発送料をPayPayで先に送金してください。確認できたら、運営が申請時に選ばれた送り方で双方へ発送します。</li>
+<li><b>仮申請</b>：このページのフォームから申請します（どちらか一方だけでOK・双方のX IDを記入）。この時点では<b>仮受付</b>で、画面に出るのは「下書き番号」だけです。まだ取引は始まりません。</li>
+<li><b>運営の確認と条件提示</b>：運営が内容を確認し、<b>両者へ同じ取引条件</b>（品・送料の負担・期限）をDMで送ります。</li>
+<li><b>双方の承認</b>：申請者と相手方の両方がDMで承認したら、正式な<b>「受付番号」</b>を発行して受付完了です。片方だけでは始まりません。</li>
+<li><b>送料の前払い</b>：申請者が、運営から双方へ送る送料（2通分）とキャンセル時の返送料（交換は2通分・売買は1通分）をPayPayで前払いします。<b>品を預かる前・送り先を案内する前に確定して回収</b>します。</li>
+<li><b>発送</b>：入金を確認したら、運営が送り先をDMで案内します。案内から<b>5日以内</b>に、双方（売買は売り手のみ）が品を発送してください。</li>
+<li><b>到着・写真確認と承認</b>：品が届いたら運営が双方へDMし、<b>表裏の写真</b>を送ります。写真の送付から<b>3日以内</b>に双方が承認（異議があればこの期間に）。承認後に次のステップへ進みます。</li>
+<li><b>代金（売買のみ）</b>：承認から<b>5日以内</b>に買い手が売り手へ代金を送金し、<b>売り手本人が着金を確認</b>してDMで運営へ連絡します。着金確認が発送の条件です。</li>
+<li><b>発送・受け取り</b>：運営が<b>再梱包</b>して双方へ発送します。双方が受け取ったら完了です。</li>
 </ol>
 </div>
 
 <div class="card">
 <h2>保証とルール</h2>
 <ul class="rules">
-<li><span class="k">真贋：</span>運営が受け取り時に確認し、真正を請け負います。偽物と判断した場合は取引を中止し、品は送り主へ返送します。</li>
-<li><span class="k">状態：</span>申請時に細かく書かれていない限り、筐体から排出されるカードの性質上、状態は甘めに判定します。その場合、状態に関するクレームは受け付けません。気になる傷・白欠けなどがある場合は、申請時に必ず細かく書いてください。</li>
-<li><span class="k">紛失・盗難：</span>運営は郵送中の紛失・盗難を補償しません。追跡や補償が必要な場合は、申請時に簡易書留やレターパックなどの送り方を選んでください。この点に同意のうえ申請してください。</li>
-<li><span class="k">送料：</span>発送・返送など、すべての送料は申請した人の負担です。運営からの発送料は、発送前にPayPayで運営へ送金してください。</li>
-<li><span class="k">お金：</span>運営は取引代金を預かりません。代金の送金は当事者同士で行ってください（運営が受け取るのは発送料のみです）。</li>
-<li><span class="k">個人情報：</span>発送はすべて運営を経由し、双方の住所・氏名を相手に伝えることはありません。あなたの住所・氏名は、受付後のDMで運営にだけ教えてください。</li>
-<li><span class="k">梱包：</span>カードはスリーブに入れ、硬質ケースまたは厚紙で固定し、防水（ビニール袋など）して送ってください。</li>
-<li><span class="k">期限とキャンセル：</span>到着連絡から7日以内に、相手方の発送または金銭のやり取りが完了しない場合、取引は中止します。品は送り主へ返送します（返送料は遅れた側が、発送前にPayPayで負担してください）。</li>
-<li><span class="k">対象：</span>試験運用中の対象はアイカツカードのみです。その他のカードは保証対象外です。合計5万円を超える品は、申請前にDMで相談してください。金券・チケット類は対象外です。</li>
+<li><span class="k">真贋：</span>運営が受け取り時に目視と運営の基準で確認し、表裏の写真を双方へ送ります。100%の真贋保証や損害賠償を行うものではありません。疑わしい場合は取引を中止し、品を送り主へ返送します。</li>
+<li><span class="k">状態：</span>申請時に細かく書かれていない限り、筐体から排出されるカードの性質上、状態は甘めに判定します。傷・白欠けなど気になる点は申請時に必ず細かく書いてください。</li>
+<li><span class="k">異議申立て：</span>真贋・状態・枚数の異議は、到着写真の送付から<b>3日以内</b>にDMでお願いします。3日を過ぎた後の異議・クレームは受け付けません。</li>
+<li><span class="k">保管中の補償：</span>運営が品を預かっている間に紛失・破損した場合は、<b>1取引あたり上限5万円</b>までを補償します（送料・手数料・得べかりし利益は含みません）。</li>
+<li><span class="k">郵送中の事故：</span>運営は郵送中の紛失・盗難を補償しません。補償が必要な場合は、申請時に簡易書留やレターパックなどの送り方を選んでください。運営へ送る間の事故は送った側、運営から送る間の事故は運営の手配分として上の上限までで対応します。</li>
+<li><span class="k">送料：</span>①運営へ送る往路は<b>各自負担</b>。②運営から双方への発送（2通分）とキャンセル時の返送（交換2通分・売買1通分）は<b>申請者が受付時にPayPayで前払い</b>（品を預かる前・送り先案内の前に確定して回収）。実際に返送しなかった分は取引完了後に返金します。③再発送（受取人不在など）は<b>受取人負担</b>（運営の手配ミスなら運営負担）。④中止の原因を作った側へは、上記の実費を<b>当事者間で</b>請求できます（運営から追加請求はしません）。</li>
+<li><span class="k">代金（売買）：</span>買い手の入金を<b>売り手本人が着金確認</b>することが発送の条件です。売り手は着金確認をDMで運営へ連絡してください。着金の食い違い・未入金がある場合は発送を保留し、送金・返金の完了画面のスクリーンショットで双方の確認が取れるまで<b>最大14日間</b>保管します。14日で決着しない場合は双方へ返送して取引中止とします。</li>
+<li><span class="k">双方の承認：</span>仮受付のあと、運営が両者へ同じ条件をDMし、両方が承認してから正式受付（受付番号の発行）です。承認がないまま7日たつと、仮受付は取り消しになります。</li>
+<li><span class="k">期限：</span>①送り先案内から<b>5日以内</b>に発送。②到着写真の送付から<b>3日以内</b>に承認または異議。③承認から<b>5日以内</b>に代金の送金・着金確認。④期限を過ぎた場合は取引を中止し、中止の決定から<b>7日以内</b>に返送します。⑤連絡不能が続いた方は、以後の申請をお断りすることがあります。</li>
+<li><span class="k">個人情報：</span>DMで預かる住所・氏名は<b>発送・返送の目的にだけ</b>使い、他の用途には使いません。取引完了（双方の受け取り確認）から<b>30日以内</b>に削除します。双方の住所・氏名を相手に伝えることはありません。</li>
+<li><span class="k">再梱包：</span>届いた元の封筒・梱包材・同封物は転送せず、運営が新しい梱包で発送します。相手に住所や同封物が渡ることはありません。</li>
+<li><span class="k">梱包：</span>送るときは、カードをスリーブに入れ、硬質ケースまたは厚紙で固定し、防水（ビニール袋など）してください。</li>
+<li><span class="k">対象：</span>試験運用中は<b>アイカツカードのみ・合計5万円以下</b>です。5万円を超える取引と他のカードは受付できません。金券・チケット類は対象外です。</li>
 <li><span class="k">未成年：</span>未成年の方は、保護者の同意を得たうえで申請してください。</li>
 <li><span class="k">手数料：</span>試験運用中は無料です（送料のみ申請者負担）。今後、手数料をいただく形に変更する場合があります（変更の際は事前にお知らせします）。</li>
 <li><span class="k">受付の停止：</span>試験運用のため、都合により予告なく受付を停止する場合があります。</li>
 </ul>
-<div class="warn">⚠️ 運営が取引代金の送金をうながすことはありません（運営が受け取るのは発送料のみです）。「先に代金を振り込んで」と運営を名乗る連絡が来たら、それは偽物です。</div>
+<div class="warn">⚠️ 運営が取引代金の送金をうながすことはありません（運営が受け取るのは送料のみです）。「先に代金を振り込んで」と運営を名乗る連絡が来たら、それは偽物です。</div>
 </div>
 
 <div class="card" id="applyCard">
-<h2>申請フォーム</h2>
+<h2>申請フォーム（仮申請）</h2>
 <form id="applyForm" novalidate>
-<label>あなたのX ID<span class="req">必須</span></label>
+<label for="myId">あなたのX ID<span class="req">必須</span></label>
 <input type="text" id="myId" placeholder="@your_id" autocomplete="off">
-<label>相手のX ID<span class="req">必須</span></label>
+<label for="partnerId">相手のX ID<span class="req">必須</span></label>
 <input type="text" id="partnerId" placeholder="@partner_id" autocomplete="off">
 
 <label>取引の種類<span class="req">必須</span></label>
@@ -107,13 +116,29 @@ footer a{color:#0f766e}
 <label><input type="radio" name="ttype" value="売買"><span>売買</span></label>
 </div>
 
-<label>あなたが送る品<span class="req">必須</span></label>
+<div id="saleFields" style="display:none">
+<label for="amount">代金の金額（円）<span class="req">必須</span></label>
+<input type="text" id="amount" inputmode="numeric" placeholder="例：12000" autocomplete="off">
+<p class="hint">試験運用中は合計5万円以下です。5万円を超える取引は受付できません。</p>
+<label>代金を支払う側<span class="req">必須</span></label>
+<div class="radio-row">
+<label><input type="radio" name="payer" value="申請者"><span>申請者</span></label>
+<label><input type="radio" name="payer" value="相手方"><span>相手方</span></label>
+</div>
+</div>
+
+<div id="exchangeFields">
+<label for="diff">差額（任意）</label>
+<input type="text" id="diff" placeholder="なし／差額○○円 など" autocomplete="off">
+</div>
+
+<label for="myItem">あなたが送る品<span class="req">必須</span></label>
 <textarea id="myItem" placeholder="カード名・レアリティ・状態・枚数など"></textarea>
-<label>相手が送る品<span class="req">必須</span></label>
+<label for="partnerItem">相手が送る品<span class="req">必須</span></label>
 <textarea id="partnerItem" placeholder="カード名・レアリティ・状態・枚数など"></textarea>
 <p class="hint">売買で品を送らない側は「なし（代金のみ）」と書いてください。</p>
 
-<label>送り方の希望<span class="req">必須</span></label>
+<label for="shipMethod">送り方の希望<span class="req">必須</span></label>
 <select id="shipMethod">
 <option value="普通郵便">普通郵便（追跡・補償なし）</option>
 <option value="特定記録郵便">特定記録郵便（追跡あり）</option>
@@ -122,37 +147,46 @@ footer a{color:#0f766e}
 <option value="ゆうパック・宅配便">ゆうパック・宅配便</option>
 <option value="その他">その他（連絡事項に記入）</option>
 </select>
-<p class="hint">運営への発送と、運営からの発送の送り方です。送料はすべて申請者負担です。</p>
+<p class="hint">運営への発送と、運営からの発送（2通分）の送り方です。運営への往路は各自負担、運営からの送料とキャンセル返送料は申請者が前払いです。</p>
 
-<label>金銭のやり取り</label>
-<input type="text" id="money" placeholder="なし／差額○○円／代金○○円 など">
-<label>連絡事項（任意）</label>
+<label for="note">連絡事項（任意）</label>
 <textarea id="note" placeholder="伝えたいことがあれば"></textarea>
+<p class="note-warn">※ここには住所・本名・電話番号などの個人情報を書かないでください。送り先は、正式受付後のDMで運営にだけ伝えてください。</p>
 
 <div class="consent">
 <input type="checkbox" id="agree">
-<p>真贋は運営が受け取り時に確認すること、郵送中の紛失・盗難に補償がないこと、すべての送料が申請者の負担であることに同意します。</p>
+<p>真贋・状態は運営の目視と基準による確認で100%の保証はないこと、異議は到着写真の送付から3日以内であること、郵送中の紛失・盗難は補償されないこと、送料（往路は各自負担・運営からの発送とキャンセル返送は申請者が前払い）に同意します。</p>
+</div>
+<div class="consent">
+<input type="checkbox" id="agreeTarget">
+<p>申請する品は<b>アイカツカードのみ</b>で、<b>合計5万円以下</b>です（超える取引は受付できません）。</p>
 </div>
 
 <p class="err" id="formErr"></p>
-<button type="submit" class="btn btn-main">申請内容を作成する</button>
-<p class="hint">この時点ではまだ申請は完了していません。次の画面で内容を送ってください。</p>
+<button type="submit" class="btn btn-main">仮申請の内容を作成する</button>
+<p class="hint">この時点ではまだ受付は完了していません。次の画面の内容を @nedanbu へ送ってください。</p>
 </form>
 </div>
 
 <div class="card" id="success">
-<h2>申請内容ができました</h2>
-<p>申請番号：<span class="no" id="appNo"></span></p>
-<p style="margin:10px 0">下のボタンを押すと、申請内容がコピーされて @nedanbu のページが開きます。DMを開いて貼り付け、送信すれば申請完了です。</p>
+<h2>仮申請の内容ができました</h2>
+<p>下書き番号：<span class="no" id="appNo"></span></p>
+<p style="margin:10px 0">この番号は<b>下書き番号</b>です。正式な「受付番号」は、運営が内容を確認して両者にDMしたあとに発行されます。まだ取引は始まっていません。</p>
+<p style="margin:10px 0">下のボタンを押すと、内容がコピーされて @nedanbu のページが開きます。DMを開いて貼り付け、送信してください。</p>
 <textarea id="appText" readonly></textarea>
 <button class="btn btn-main" id="copyBtn" type="button">申請内容をコピーして @nedanbu を開く</button>
 <p class="msg" id="copyMsg"></p>
-<button class="btn btn-sub" id="backBtn" type="button">入力に戻る</button>
-<p class="hint">申請はこの端末に保存されます。再読み込みしても消えません（最新1件）。</p>
+<a class="btn btn-sub" id="openX" href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu を開く（DMへ）</a>
+<p class="hint">コピーだけしたいとき、ボタンで@nedanbuが開かないときは、このリンクから開いてDMに貼り付けてください。</p>
+<button class="btn btn-sub" id="backBtn" type="button">入力に戻る（内容を編集）</button>
+<button class="btn btn-del" id="delBtn" type="button">下書きを削除して新しく入力する</button>
+<p class="hint">下書きはこの端末に保存されます。再読み込みしても消えません（最新1件）。</p>
 </div>
 
 <footer>
-運営：ねだん部（<a href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu</a>）／古物商許可保有<br>
+運営：ねだん部（<a href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu</a>）／古物商許可保有
+<!-- 古物商表記 TODO: 「古物商許可 第〇〇号（〇〇県公安委員会）氏名〇〇」をここへ追記する。番号・公安委員会名・氏名が確定するまでは推測で書かない。 -->
+<br>
 このサービスは個人が運営する非公式の仲介です。各作品・カードの権利は各権利者に帰属します。
 </footer>
 
@@ -166,42 +200,81 @@ function normId(v){v=(v||'').trim();if(!v)return '';if(v.charAt(0)!=='@')v='@'+v
 function validId(v){return /^@[A-Za-z0-9_]{1,15}$/.test(v);}
 function showErr(m){err.textContent=m;err.style.display='block';try{err.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){}}
 function hideErr(){err.style.display='none';}
+function selectedType(){return document.querySelector('input[name="ttype"]:checked').value;}
+function toggleType(){
+var sale=selectedType()==='売買';
+document.getElementById('saleFields').style.display=sale?'block':'none';
+document.getElementById('exchangeFields').style.display=sale?'none':'block';
+}
+var radios=document.querySelectorAll('input[name="ttype"]');
+for(var i=0;i<radios.length;i++){radios[i].addEventListener('change',toggleType);}
+function fillForm(f){
+if(!f)return;
+document.getElementById('myId').value=f.myId||'';
+document.getElementById('partnerId').value=f.partnerId||'';
+var tr=document.querySelectorAll('input[name="ttype"]');
+for(var i=0;i<tr.length;i++){tr[i].checked=(tr[i].value===(f.ttype||'交換'));}
+toggleType();
+document.getElementById('amount').value=f.amount||'';
+document.getElementById('diff').value=f.diff||'';
+var pr=document.querySelectorAll('input[name="payer"]');
+for(var j=0;j<pr.length;j++){pr[j].checked=(pr[j].value===(f.payer||''));}
+document.getElementById('myItem').value=f.myItem||'';
+document.getElementById('partnerItem').value=f.partnerItem||'';
+document.getElementById('shipMethod').value=f.ship||'普通郵便';
+document.getElementById('note').value=f.note||'';
+document.getElementById('agree').checked=true;
+document.getElementById('agreeTarget').checked=true;
+}
 form.addEventListener('submit',function(e){
 e.preventDefault();hideErr();
 var myId=normId(document.getElementById('myId').value);
 var partnerId=normId(document.getElementById('partnerId').value);
-var ttype=document.querySelector('input[name="ttype"]:checked').value;
+var ttype=selectedType();
 var myItem=document.getElementById('myItem').value.trim();
 var partnerItem=document.getElementById('partnerItem').value.trim();
-var money=document.getElementById('money').value.trim()||'なし';
+var diff=document.getElementById('diff').value.trim();
+var amountRaw=document.getElementById('amount').value.replace(/[,\s円]/g,'');
+var payerEl=document.querySelector('input[name="payer"]:checked');
+var payer=payerEl?payerEl.value:'';
 var ship=document.getElementById('shipMethod').value;
 var note=document.getElementById('note').value.trim();
 if(!validId(myId)){showErr('あなたのX IDを正しく入力してください（英数字と_、15文字まで）。');return;}
 if(!validId(partnerId)){showErr('相手のX IDを正しく入力してください（英数字と_、15文字まで）。');return;}
 if(myId.toLowerCase()===partnerId.toLowerCase()){showErr('あなたと相手のX IDが同じになっています。');return;}
+if(partnerId.toLowerCase()==='@nedanbu'){showErr('相手のX IDに運営の @nedanbu は指定できません。');return;}
+if(ttype==='売買'){
+if(!/^[0-9]+$/.test(amountRaw)||Number(amountRaw)<=0){showErr('売買の代金（金額）を数字で入力してください。');return;}
+if(Number(amountRaw)>50000){showErr('試験運用中は合計5万円以下の取引のみ受付できます。5万円を超える取引は受付できません。');return;}
+if(!payer){showErr('代金を支払う側（申請者／相手方）を選んでください。');return;}
+}
 if(!myItem){showErr('「あなたが送る品」を入力してください。');return;}
 if(!partnerItem){showErr('「相手が送る品」を入力してください。送る品がない場合は「なし（代金のみ）」と書いてください。');return;}
 if(!document.getElementById('agree').checked){showErr('同意チェックが必要です。保証とルールを確認してください。');return;}
+if(!document.getElementById('agreeTarget').checked){showErr('対象（アイカツカードのみ・合計5万円以下）の確認チェックが必要です。');return;}
 var now=new Date();
 var ymd=''+now.getFullYear()+('0'+(now.getMonth()+1)).slice(-2)+('0'+now.getDate()).slice(-2);
 var rand=Math.random().toString(36).slice(2,6).toUpperCase();
-var appNo='NK-'+ymd+'-'+rand;
+var draftNo='NK-'+ymd+'-'+rand;
+var moneyLine=ttype==='売買'?'代金 '+amountRaw+'円（支払う側：'+payer+'）':(diff?'差額：'+diff:'なし');
 var lines=[
-'【カード仲介 申請】',
-'申請番号：'+appNo,
+'【カード仲介 仮申請】',
+'下書き番号：'+draftNo,
 '申請者：'+myId,
 '相手方：'+partnerId,
 '取引の種類：'+ttype,
+'金銭のやり取り：'+moneyLine,
 '申請者が送る品：'+myItem,
 '相手方が送る品：'+partnerItem,
-'送り方の希望：'+ship,
-'金銭のやり取り：'+money
+'送り方の希望：'+ship
 ];
 if(note)lines.push('連絡事項：'+note);
-lines.push('規約（真贋は運営が確認／紛失・盗難の補償なし／送料は申請者負担）に同意しました。');
+lines.push('規約（真贋は運営が目視で確認／100%保証なし・異議は写真送付から3日以内／送料は往路各自負担・運営からの発送とキャンセル返送は申請者が前払い）に同意しました。');
+lines.push('');
+lines.push('【相手方へのお願い】この仮申請に同意される場合は、@nedanbu へ「下書き番号 '+draftNo+' ＋ 規約に同意」とDMしてください。双方の承認が揃ってから正式受付です。');
 var text=lines.join('\n');
-try{localStorage.setItem(LS_KEY,JSON.stringify({no:appNo,text:text,at:now.toISOString()}));}catch(_){}
-document.getElementById('appNo').textContent=appNo;
+try{localStorage.setItem(LS_KEY,JSON.stringify({no:draftNo,text:text,at:now.toISOString(),form:{myId:myId,partnerId:partnerId,ttype:ttype,amount:document.getElementById('amount').value.trim(),diff:diff,payer:payer,myItem:myItem,partnerItem:partnerItem,ship:ship,note:note}}));}catch(_){}
+document.getElementById('appNo').textContent=draftNo;
 document.getElementById('appText').value=text;
 document.getElementById('applyCard').style.display='none';
 var suc=document.getElementById('success');suc.style.display='block';
@@ -210,20 +283,33 @@ try{suc.scrollIntoView({behavior:'smooth'});}catch(_){}
 });
 document.getElementById('copyBtn').addEventListener('click',function(){
 var ta=document.getElementById('appText');var msg=document.getElementById('copyMsg');
-function ok(){msg.textContent='コピーしました。開いたページのDMに貼り付けて送ってください。';window.open('https://x.com/nedanbu','_blank');}
-function ng(){ta.focus();ta.select();msg.textContent='コピーできませんでした。上の欄を長押し／選択してコピーし、@nedanbu のDMへ送ってください。';}
+function ok(){msg.textContent='コピーしました。@nedanbu のDMに貼り付けて送ってください。開かない場合は下のリンクからどうぞ。';try{window.open('https://x.com/nedanbu','_blank');}catch(_){}}
+function ng(){ta.focus();ta.select();msg.textContent='コピーできませんでした。上の欄を長押し／選択してコピーし、下のリンクから @nedanbu のDMへ送ってください。';}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,ng);}else{ng();}
 });
 document.getElementById('backBtn').addEventListener('click',function(){
 document.getElementById('success').style.display='none';
 var ac=document.getElementById('applyCard');ac.style.display='block';
 try{ac.scrollIntoView({behavior:'smooth'});}catch(_){}
+try{document.getElementById('myId').focus({preventScroll:true});}catch(_){}
+});
+document.getElementById('delBtn').addEventListener('click',function(){
+try{localStorage.removeItem(LS_KEY);}catch(_){}
+form.reset();
+toggleType();
+document.getElementById('success').style.display='none';
+document.getElementById('applyCard').style.display='block';
+document.getElementById('copyMsg').textContent='';
+hideErr();
+try{window.scrollTo({top:0,behavior:'smooth'});}catch(_){}
 });
 try{
 var saved=localStorage.getItem(LS_KEY);
 if(saved){var s=JSON.parse(saved);if(s&&s.no&&s.text){
 document.getElementById('appNo').textContent=s.no;
 document.getElementById('appText').value=s.text;
+fillForm(s.form);
+document.getElementById('applyCard').style.display='none';
 document.getElementById('success').style.display='block';
 }}}catch(_){}
 })();
