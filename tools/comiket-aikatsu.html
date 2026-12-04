@@ -114,6 +114,7 @@ footer a{color:var(--pink)}
 </div>
 <button type="button" class="chip" id="onlyGo">行く予定のみ</button>
 <button type="button" class="chip" id="uncheckAll">全チェック解除</button>
+<button type="button" class="chip" id="clearPrices">価格を一括削除</button>
 </div>
 <div class="controls" style="margin-top:8px">
 <input type="search" id="q" placeholder="サークル名・ペンネームで検索" aria-label="検索">
@@ -405,6 +406,12 @@ document.getElementById("uncheckAll").addEventListener("click", function(){
   if(!n){ alert("チェックは入っていません"); return; }
   if(!confirm("すべてのチェックを外しますか？（"+n+"件）")) return;
   state.checked = {}; save(); renderAll();
+});
+document.getElementById("clearPrices").addEventListener("click", function(){
+  var n = Object.keys(state.prices).length;
+  if(!n){ alert("価格は入っていません"); return; }
+  if(!confirm("入力した価格をすべて削除しますか？（"+n+"件）")) return;
+  state.prices = {}; save(); renderAll();
 });
 document.getElementById("q").addEventListener("input", function(e){ filters.q = e.target.value; renderList(); });
 document.getElementById("addBtn").addEventListener("click", function(){
