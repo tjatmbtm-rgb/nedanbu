@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あんしんカード仲介（試験運用）｜ねだん部</title>
+<meta name="description" content="Xでのカード交換・売買の郵送トラブルを減らす仲介サービス。モノだけ預かり、お金は預かりません。真贋は運営が請け負います。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.7;font-size:15px}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{background:#0f766e;color:#fff;border-radius:16px;padding:24px 20px;margin-bottom:16px}
+header h1{font-size:22px;line-height:1.4}
+header.sub{font-size:13px;opacity:.9;margin-top:6px}
+header.badge{display:inline-block;background:#f59e0b;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:17px;color:#0f766e;margin-bottom:12px;border-bottom:2px solid #ccfbf1;padding-bottom:6px}
+.lead{font-size:16px;font-weight:700}
+.flow{list-style:none;counter-reset:step}
+.flow li{position:relative;padding:10px 0 10px 44px;border-bottom:1px dashed #e2e8f0}
+.flow li:last-child{border-bottom:none}
+.flow li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;font-weight:700;text-align:center;line-height:32px}
+.flow b{color:#0f766e}
+.rules{list-style:none}
+.rules li{padding:8px 0;border-bottom:1px dashed #e2e8f0}
+.rules li:last-child{border-bottom:none}
+.rules.k{font-weight:700;color:#0f766e}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;font-size:14px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
+label.req{color:#dc2626;font-size:12px;margin-left:4px}
+input[type=text],textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.hint{font-size:12px;color:#64748b;margin-top:4px}
+.radio-row{display:flex;gap:10px}
+.radio-row label{flex:1;margin:0;font-weight:400}
+.radio-row input{display:none}
+.radio-row span{display:block;text-align:center;border:2px solid #cbd5e1;border-radius:10px;padding:10px;cursor:pointer;font-weight:700}
+.radio-row input:checked+span{border-color:#0f766e;background:#f0fdfa;color:#0f766e}
+.consent{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-top:18px}
+.consent input{width:20px;height:20px;margin-top:3px;flex:none}
+.consent p{font-size:13px;font-weight:400}
+.btn{display:block;width:100%;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px}
+.btn-main{background:#0f766e;color:#fff}
+.btn-sub{background:#e2e8f0;color:#1e293b}
+.btn:disabled{background:#94a3b8;cursor:not-allowed}
+.err{color:#dc2626;font-size:13px;margin-top:8px;display:none}
+#success{display:none}
+#success.no{font-size:20px;font-weight:700;color:#0f766e}
+#appText{width:100%;min-height:180px;font-size:13px;background:#f8fafc}
+.msg{font-size:13px;margin-top:8px;min-height:1.4em}
+footer{text-align:center;color:#64748b;font-size:12px;padding:8px 0 32px}
+footer a{color:#0f766e}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<span class="badge">試験運用中</span>
+<h1>あんしんカード仲介</h1>
+<p class="sub">Xでのカード交換・売買の「送ったのに届かない」「お金だけ取られた」を減らすための仲介サービスです。運営は ねだん部（@nedanbu）。</p>
+<p class="sub"><b>モノだけ預かります。お金は預かりません。</b></p>
+</header>
+
+<div class="card">
+<h2>しくみ</h2>
+<ol class="flow">
+<li><b>申請</b>：このページのフォームから申請します。申請は当事者のどちらか一方だけでOKです。双方のX IDを記入してください。</li>
+<li><b>発送</b>：受付後、運営からDMで送り先をお知らせします。双方とも、品を普通郵便で運営へ送ってください。</li>
+<li><b>到着の連絡</b>：双方の品（売買の場合は売り手の品）が運営に届いたら、運営が申請した人にDMでお知らせします。受け取り時に運営が真贋と状態を確認します。</li>
+<li><b>金銭のやり取り</b>：必要な場合は、当事者同士で直接やり取りしてください（運営はお金を預かりません）。</li>
+<li><b>発送</b>：金銭のやり取りが終わったことを確認できたら、運営が双方へ普通郵便で発送します。</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>保証とルール</h2>
+<ul class="rules">
+<li><span class="k">真贋：</span>運営が受け取り時に確認し、真正を請け負います。偽物と判断した場合は取引を中止し、品は送り主へ返送します。</li>
+<li><span class="k">状態：</span>受け取り時に状態を記録します。確認は目視の範囲です。</li>
+<li><span class="k">紛失・盗難：</span>普通郵便を使うため、郵送中の紛失・盗難に対する補償はありません。この点に同意のうえ申請してください。</li>
+<li><span class="k">送料：</span>発送・返送など、すべての送料は申請した人の負担です。</li>
+<li><span class="k">お金：</span>運営はお金を一切預かりません。送金は当事者同士で行ってください。</li>
+<li><span class="k">手数料：</span>試験運用中は無料です（送料のみ申請者負担）。</li>
+</ul>
+<div class="warn">⚠️ 運営がお金の送金をうながすことはありません。「先にお金を振り込んで」と運営を名乗る連絡が来たら、それは偽物です。</div>
+</div>
+
+<div class="card" id="applyCard">
+<h2>申請フォーム</h2>
+<form id="applyForm" novalidate>
+<label>あなたのX ID<span class="req">必須</span></label>
+<input type="text" id="myId" placeholder="@your_id" autocomplete="off">
+<label>相手のX ID<span class="req">必須</span></label>
+<input type="text" id="partnerId" placeholder="@partner_id" autocomplete="off">
+
+<label>取引の種類<span class="req">必須</span></label>
+<div class="radio-row">
+<label><input type="radio" name="ttype" value="交換" checked><span>交換</span></label>
+<label><input type="radio" name="ttype" value="売買"><span>売買</span></label>
+</div>
+
+<label>あなたが送る品<span class="req">必須</span></label>
+<textarea id="myItem" placeholder="カード名・レアリティ・状態・枚数など"></textarea>
+<label>相手が送る品<span class="req">必須</span></label>
+<textarea id="partnerItem" placeholder="カード名・レアリティ・状態・枚数など"></textarea>
+<p class="hint">売買で品を送らない側は「なし（代金のみ）」と書いてください。</p>
+
+<label>金銭のやり取り</label>
+<input type="text" id="money" placeholder="なし／差額○○円／代金○○円 など">
+<label>連絡事項（任意）</label>
+<textarea id="note" placeholder="伝えたいことがあれば"></textarea>
+
+<div class="consent">
+<input type="checkbox" id="agree">
+<p>真贋は運営が受け取り時に確認すること、郵送中の紛失・盗難に補償がないこと、すべての送料が申請者の負担であることに同意します。</p>
+</div>
+
+<p class="err" id="formErr"></p>
+<button type="submit" class="btn btn-main">申請内容を作成する</button>
+<p class="hint">この時点ではまだ申請は完了していません。次の画面で内容を送ってください。</p>
+</form>
+</div>
+
+<div class="card" id="success">
+<h2>申請内容ができました</h2>
+<p>申請番号：<span class="no" id="appNo"></span></p>
+<p style="margin:10px 0">下の内容を運営へ送ると申請完了です。メールが使えない場合は、内容をコピーして @nedanbu のDMへ送ってください。</p>
+<textarea id="appText" readonly></textarea>
+<a class="btn btn-main" id="mailBtn" href="#">メールで申請を送る</a>
+<button class="btn btn-sub" id="copyBtn" type="button">申請内容をコピーする</button>
+<p class="msg" id="copyMsg"></p>
+<p class="hint">申請はこの端末に保存されます。再読み込みしても消えません（最新1件）。</p>
+</div>
+
+<footer>
+運営：ねだん部（<a href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu</a>）／古物商許可保有<br>
+このサービスは個人が運営する非公式の仲介です。各作品・カードの権利は各権利者に帰属します。
+</footer>
+
+</div>
+<script>
+(function(){
+var LS_KEY='nedanbu-trade-chukai-v1';
+var form=document.getElementById('applyForm');
+var err=document.getElementById('formErr');
+function normId(v){v=(v||'').trim();if(!v)return '';if(v.charAt(0)!=='@')v='@'+v;return v;}
+function validId(v){return /^@[A-Za-z0-9_]{1,15}$/.test(v);}
+function showErr(m){err.textContent=m;err.style.display='block';}
+function hideErr(){err.style.display='none';}
+form.addEventListener('submit',function(e){
+e.preventDefault();hideErr();
+var myId=normId(document.getElementById('myId').value);
+var partnerId=normId(document.getElementById('partnerId').value);
+var ttype=document.querySelector('input[name="ttype"]:checked').value;
+var myItem=document.getElementById('myItem').value.trim();
+var partnerItem=document.getElementById('partnerItem').value.trim();
+var money=document.getElementById('money').value.trim()||'なし';
+var note=document.getElementById('note').value.trim();
+if(!validId(myId)){showErr('あなたのX IDを正しく入力してください（英数字と_、15文字まで）。');return;}
+if(!validId(partnerId)){showErr('相手のX IDを正しく入力してください（英数字と_、15文字まで）。');return;}
+if(myId.toLowerCase()===partnerId.toLowerCase()){showErr('あなたと相手のX IDが同じになっています。');return;}
+if(!myItem){showErr('「あなたが送る品」を入力してください。');return;}
+if(!partnerItem){showErr('「相手が送る品」を入力してください。送る品がない場合は「なし（代金のみ）」と書いてください。');return;}
+if(!document.getElementById('agree').checked){showErr('同意チェックが必要です。保証とルールを確認してください。');return;}
+var now=new Date();
+var ymd=''+now.getFullYear()+('0'+(now.getMonth()+1)).slice(-2)+('0'+now.getDate()).slice(-2);
+var rand=Math.random().toString(36).slice(2,6).toUpperCase();
+var appNo='NK-'+ymd+'-'+rand;
+var lines=[
+'',
+'申請番号：'+appNo,
+'申請者：'+myId,
+'相手方：'+partnerId,
+'取引の種類：'+ttype,
+'申請者が送る品：'+myItem,
+'相手方が送る品：'+partnerItem,
+'金銭のやり取り：'+money
+];
+if(note)lines.push('連絡事項：'+note);
+lines.push('規約（真贋は運営が確認／紛失・盗難の補償なし／送料は申請者負担）に同意しました。');
+var text=lines.join('\n');
+try{localStorage.setItem(LS_KEY,JSON.stringify({no:appNo,text:text,at:now.toISOString()}));}catch(_){}
+document.getElementById('appNo').textContent=appNo;
+document.getElementById('appText').value=text;
+var mail='mailto:muse-oyzs@muse.ai?subject='+encodeURIComponent('カード仲介 申請 '+appNo)+'&body='+encodeURIComponent(text);
+document.getElementById('mailBtn').setAttribute('href',mail);
+var suc=document.getElementById('success');suc.style.display='block';
+document.getElementById('copyMsg').textContent='';
+try{suc.scrollIntoView({behavior:'smooth'});}catch(_){}
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+var ta=document.getElementById('appText');var msg=document.getElementById('copyMsg');
+function ok(){msg.textContent='コピーしました。@nedanbu のDMへ貼り付けて送ってください。';}
+function ng(){ta.focus();ta.select();msg.textContent='コピーできませんでした。上の欄を長押し／選択してコピーしてください。';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,ng);}else{ng();}
+});
+try{
+var saved=localStorage.getItem(LS_KEY);
+if(saved){var s=JSON.parse(saved);if(s&&s.no&&s.text){
+document.getElementById('appNo').textContent=s.no;
+document.getElementById('appText').value=s.text;
+document.getElementById('mailBtn').setAttribute('href','mailto:muse-oyzs@muse.ai?subject='+encodeURIComponent('カード仲介 申請 '+s.no)+'&body='+encodeURIComponent(s.text));
+document.getElementById('success').style.display='block';
+}}}catch(_){}
+})();
+</script>
+</body>
+</html>
