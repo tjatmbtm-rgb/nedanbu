@@ -61,6 +61,17 @@ main{padding:0 12px 120px;max-width:720px;margin:0 auto}
 .mwall{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:#fff;cursor:pointer;margin-bottom:5px}
 .mwall small{color:var(--mut);font-size:11px;margin-left:4px}
 .pin{display:block;font-size:11px;background:var(--pink-soft);border-radius:6px;padding:2px 4px;margin-top:4px;line-height:1.35}
+.mapbox{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.dir{font-size:11px;color:var(--mut);text-align:center;margin:2px 0}
+.strips{display:flex;gap:3px}
+.strip{flex:1;min-width:0;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px 0 6px;background:#fdfdfd;cursor:pointer;position:relative}
+.strip b{font-size:15px;display:block}
+.strip small{color:var(--mut);font-size:10px}
+.strip.has{background:var(--pink-soft);border-color:var(--pink)}
+.mwall2{border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-bottom:5px;background:#fdfdfd;cursor:pointer;position:relative}
+.mwall2.has{background:var(--pink-soft);border-color:var(--pink)}
+.mwall2 small{color:var(--mut);font-size:11px}
+.badge2{position:absolute;top:-6px;right:-4px;background:var(--pink);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:18px}
 #summary{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto}
 #summary b{font-size:17px}
 #summary .s{font-size:12px;color:var(--mut)}
@@ -74,11 +85,11 @@ footer a{color:var(--pink)}
 <p class="sub">2026年12月30日（水）・2日目　<span class="badge">東1・東2</span>ジャンル511＋500　全136サークル</p>
 </header>
 <main>
-<div id="viewTabs" class="viewtabs"><button type="button" data-view="list" class="on">🧭 巡回リスト</button><button type="button" data-view="map">🗺️ 地図</button></div>
+<div id="viewTabs" class="viewtabs"><button type="button" data-view="list" class="on">🧭 巡回リスト</button><button type="button" data-view="go">⭐ 行く予定</button><button type="button" data-view="map">🗺️ 地図</button></div>
 <div id="viewMap" hidden>
 <section class="card">
 <h2>🗺️ 会場マップ（東1・東2）</h2>
-<p class="note">上が北（壁側）、下が南（入口側）、左が西・右が東。ブロックの並びはWebカタログの会場マップで確認した実際の配置です。チェックしたサークルには巡回順の番号が付きます。ブロックをタップすると、リストでそのブロックだけ表示します（もう一度タップで解除）。</p>
+<p class="note">上が北（壁側）、下が南（入口側）、左が西・右が東。ブロックの並びはWebカタログの会場マップで確認した実際の配置です。ピンクのブロックが「行く予定」のあるブロックで、右上の数字はその件数。ブロックをタップすると、そのブロックの行く予定が下に出ます。</p>
 <div id="mapView"></div>
 <p class="warn">⚠️ 位置はブロック単位の目安です。スペース番号は島を一周する形で振られているため、ブロック内は番号順を目安にしています。正確な配置はWebカタログの会場図で確認してください。行列の待ち時間は計算に入れていません。</p>
 </section>
@@ -141,6 +152,13 @@ footer a{color:var(--pink)}
 <p class="note" id="saveMsg"></p>
 </section>
 </div>
+<div id="viewGo" hidden>
+<section class="card">
+<h2>⭐ 行く予定の一覧</h2>
+<p class="note" id="goSummary"></p>
+<div id="goList"></div>
+</section>
+</div>
 </main>
 
 <div id="summary">
@@ -188,38 +206,64 @@ function hallCols(hall){ return hall==="東1" ? ["ス","シ","サ","コ","ケ","
 function setView(v){
   document.getElementById("viewList").hidden = v!=="list";
   document.getElementById("viewMap").hidden = v!=="map";
+  document.getElementById("viewGo").hidden = v!=="go";
   document.querySelectorAll("#viewTabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.view===v); });
   if(v==="map") renderMap();
+  if(v==="go") renderGo();
 }
 function renderMap(){
   var go = routeSort(allCircles().filter(function(c){ return state.checked[c.id]; }), filters.start);
   var num = {}; go.forEach(function(c,i){ num[c.id]=i+1; });
+  var picks = {}; go.forEach(function(c){ var k=posHall(c)+"|"+c.block; (picks[k]=picks[k]||[]).push(c); });
   var html = "";
   ["東1","東2"].forEach(function(hall){
     var counts = {};
     allCircles().forEach(function(c){ if(posHall(c)===hall) counts[c.block]=(counts[c.block]||0)+1; });
-    html += '<div class="hall">'+hall+'ホール（左＝西／右＝東、上＝北・壁側）</div>';
+    html += '<div class="hall">'+hall+'ホール</div><div class="mapbox"><div class="dir">↑ 北（壁側）</div>';
     if(hall==="東2"){
-      var ac = go.filter(function(c){ return posHall(c)==="東2" && c.block==="ア"; });
-      html += '<div class="mwall" data-hall="東2" data-block="ア"><b>ア</b>（北壁沿い）<small>'+(counts["ア"]||0)+'件</small>'
-        + ac.map(function(c){ return '<span class="pin">'+num[c.id]+'. '+esc(c.space)+' '+esc(c.name)+'</span>'; }).join("") + '</div>';
+      var ac = picks["東2|ア"]||[];
+      html += '<div class="mwall2'+(ac.length?" has":"")+'" data-hall="東2" data-block="ア"><b>ア</b> 北壁沿い <small>'+(counts["ア"]||0)+'件</small>'+(ac.length?'<span class="badge2">'+ac.length+'</span>':"")+'</div>';
     }
-    html += '<div class="mapgrid">';
+    html += '<div class="strips">';
     hallCols(hall).forEach(function(b){
-      var cs = go.filter(function(c){ return posHall(c)===hall && c.block===b; });
-      html += '<div class="mcol" data-hall="'+hall+'" data-block="'+b+'"><b>'+b+'</b><small>'+(counts[b]||0)+'件</small>'
-        + cs.map(function(c){ return '<span class="pin">'+num[c.id]+'. '+esc(c.space)+' '+esc(c.name)+'</span>'; }).join("") + '</div>';
+      var pk = picks[hall+"|"+b]||[];
+      html += '<div class="strip'+(pk.length?" has":"")+'" data-hall="'+hall+'" data-block="'+b+'"><b>'+b+'</b><small>'+(counts[b]||0)+'</small>'+(pk.length?'<span class="badge2">'+pk.length+'</span>':"")+'</div>';
     });
-    html += '</div>';
+    html += '</div><div class="dir">↓ 南（入口側）</div></div>';
   });
+  html += '<div id="mapDetail"><p class="note">ブロックをタップすると、そのブロックの行く予定がここに出ます。</p></div>';
   document.getElementById("mapView").innerHTML = html;
-  document.querySelectorAll("#mapView .mcol, #mapView .mwall").forEach(function(el){
-    el.addEventListener("click", function(){
-      if(filters.block===el.dataset.block && filters.hallBlock===el.dataset.hall){ filters.block=null; filters.hallBlock=null; }
-      else { filters.block=el.dataset.block; filters.hallBlock=el.dataset.hall; }
-      setView("list"); renderAll();
-    });
+  document.querySelectorAll("#mapView .strip, #mapView .mwall2").forEach(function(el){
+    el.addEventListener("click", function(){ showMapDetail(el.dataset.hall, el.dataset.block, picks, num); });
   });
+}
+function showMapDetail(hall, block, picks, num){
+  var cs = picks[hall+"|"+block]||[];
+  var el = document.getElementById("mapDetail");
+  var head = '<div class="hall" style="margin-top:12px">'+hall+'・'+block+'ブロック</div>';
+  if(!cs.length){ el.innerHTML = head + '<p class="note">このブロックにチェックしたサークルはありません。</p>'; return; }
+  el.innerHTML = head + cs.map(function(c){
+    return '<div class="alt"><span><b>'+num[c.id]+'.</b> '+esc(c.name)+'　<span class="note">'+esc(c.space)+(state.prices[c.id]!=null?' ・ '+yen(state.prices[c.id]):'')+'</span>'
+      + (state.memo[c.id]?'<br><span class="note">※'+esc(state.memo[c.id])+'</span>':"")
+      + '</span>'
+      + (state.x[c.id]?'<a class="xlink" target="_blank" rel="noopener" href="https://x.com/'+esc(state.x[c.id])+'">X↗</a>':"")
+      + '</div>';
+  }).join("");
+}
+function renderGo(){
+  var go = routeSort(allCircles().filter(function(c){ return state.checked[c.id]; }), filters.start);
+  var total = 0, unpriced = 0;
+  go.forEach(function(c){ var p = state.prices[c.id]; if(p==null) unpriced++; else total += p; });
+  document.getElementById("goSummary").textContent = go.length ? "巡回順に "+go.length+"件／合計 "+yen(total)+(unpriced?"／価格未入力 "+unpriced+"件":"")+"（出発："+filters.start+"から）" : "";
+  var el = document.getElementById("goList");
+  if(!go.length){ el.innerHTML = '<p class="note">まだチェックがありません。巡回リストで「行く予定」にチェックすると、ここに巡回順で並びます。</p>'; return; }
+  el.innerHTML = go.map(function(c,i){
+    return '<div class="alt"><span><b>'+(i+1)+'.</b> '+esc(c.name)+'　<span class="note">'+esc(c.hall)+'・'+esc(c.block)+'・'+esc(c.space)+(state.prices[c.id]!=null?' ・ '+yen(state.prices[c.id]):'')+'</span>'
+      + (state.memo[c.id]?'<br><span class="note">※'+esc(state.memo[c.id])+'</span>':"")
+      + '</span>'
+      + (state.x[c.id]?'<a class="xlink" target="_blank" rel="noopener" href="https://x.com/'+esc(state.x[c.id])+'">X↗</a>':"")
+      + '</div>';
+  }).join("");
 }
 
 function filtered(){
@@ -323,7 +367,7 @@ function renderAdded(){
   el.innerHTML = state.added.length? '<p class="note">追加済み：'+state.added.length+'件（上の巡回順リストにも入っています）</p>' : "";
 }
 
-function renderAll(){ renderMap(); renderList(); renderSummary(); renderAlts(); renderAdded(); }
+function renderAll(){ renderMap(); renderList(); renderSummary(); renderAlts(); renderAdded(); renderGo(); }
 
 document.getElementById("startSeg").querySelectorAll("button").forEach(function(b){
   b.addEventListener("click", function(){
