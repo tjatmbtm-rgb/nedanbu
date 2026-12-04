@@ -66,10 +66,10 @@ footer a{color:#0f766e}
 <h2>しくみ</h2>
 <ol class="flow">
 <li><b>申請</b>：このページのフォームから申請します。申請は当事者のどちらか一方だけでOKです。双方のX IDを記入してください。</li>
-<li><b>発送</b>：受付後、運営からDMで送り先をお知らせします。双方とも、品を普通郵便で運営へ送ってください。</li>
+<li><b>発送</b>：受付後、運営からDMで送り先をお知らせします。双方とも、品を運営へ送ってください。送り方は申請のときに選べます。</li>
 <li><b>到着の連絡</b>：双方の品（売買の場合は売り手の品）が運営に届いたら、運営が申請した人にDMでお知らせします。受け取り時に運営が真贋と状態を確認します。</li>
 <li><b>金銭のやり取り</b>：必要な場合は、当事者同士で直接やり取りしてください（運営はお金を預かりません）。</li>
-<li><b>発送</b>：金銭のやり取りが終わったことを確認できたら、運営が双方へ普通郵便で発送します。</li>
+<li><b>発送</b>：金銭のやり取りが終わったことを確認できたら、運営が、申請時に選ばれた送り方で双方へ発送します。</li>
 </ol>
 </div>
 
@@ -78,7 +78,7 @@ footer a{color:#0f766e}
 <ul class="rules">
 <li><span class="k">真贋：</span>運営が受け取り時に確認し、真正を請け負います。偽物と判断した場合は取引を中止し、品は送り主へ返送します。</li>
 <li><span class="k">状態：</span>受け取り時に状態を記録します。確認は目視の範囲です。</li>
-<li><span class="k">紛失・盗難：</span>普通郵便を使うため、郵送中の紛失・盗難に対する補償はありません。この点に同意のうえ申請してください。</li>
+<li><span class="k">紛失・盗難：</span>運営は郵送中の紛失・盗難を補償しません。追跡や補償が必要な場合は、申請時に簡易書留やレターパックなどの送り方を選んでください。この点に同意のうえ申請してください。</li>
 <li><span class="k">送料：</span>発送・返送など、すべての送料は申請した人の負担です。</li>
 <li><span class="k">お金：</span>運営はお金を一切預かりません。送金は当事者同士で行ってください。</li>
 <li><span class="k">手数料：</span>試験運用中は無料です（送料のみ申請者負担）。</li>
@@ -105,6 +105,17 @@ footer a{color:#0f766e}
 <label>相手が送る品<span class="req">必須</span></label>
 <textarea id="partnerItem" placeholder="カード名・レアリティ・状態・枚数など"></textarea>
 <p class="hint">売買で品を送らない側は「なし（代金のみ）」と書いてください。</p>
+
+<label>送り方の希望<span class="req">必須</span></label>
+<select id="shipMethod">
+<option value="普通郵便">普通郵便（追跡・補償なし）</option>
+<option value="特定記録郵便">特定記録郵便（追跡あり）</option>
+<option value="簡易書留">簡易書留（追跡・補償あり）</option>
+<option value="レターパック">レターパック（追跡あり）</option>
+<option value="ゆうパック・宅配便">ゆうパック・宅配便</option>
+<option value="その他">その他（連絡事項に記入）</option>
+</select>
+<p class="hint">運営への発送と、運営からの発送の送り方です。送料はすべて申請者負担です。</p>
 
 <label>金銭のやり取り</label>
 <input type="text" id="money" placeholder="なし／差額○○円／代金○○円 など">
@@ -155,6 +166,7 @@ var ttype=document.querySelector('input[name="ttype"]:checked').value;
 var myItem=document.getElementById('myItem').value.trim();
 var partnerItem=document.getElementById('partnerItem').value.trim();
 var money=document.getElementById('money').value.trim()||'なし';
+var ship=document.getElementById('shipMethod').value;
 var note=document.getElementById('note').value.trim();
 if(!validId(myId)){showErr('あなたのX IDを正しく入力してください（英数字と_、15文字まで）。');return;}
 if(!validId(partnerId)){showErr('相手のX IDを正しく入力してください（英数字と_、15文字まで）。');return;}
@@ -174,6 +186,7 @@ var lines=[
 '取引の種類：'+ttype,
 '申請者が送る品：'+myItem,
 '相手方が送る品：'+partnerItem,
+'送り方の希望：'+ship,
 '金銭のやり取り：'+money
 ];
 if(note)lines.push('連絡事項：'+note);
