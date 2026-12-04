@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="C109（12/29・1日目）FGOサークル270件の巡回ツール。チェック・予算・巡回順・会場マップつき。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="C109 FGO巡回ツール（12/29・1日目）｜ねだん部">
+<meta property="og:description" content="C109（12/29・1日目）FGOサークル270件の巡回ツール。チェック・予算・巡回順・会場マップつき。">
+<meta property="og:url" content="https://tjatmbtm-rgb.github.io/nedanbu/tools/comiket-fgo.html">
+<meta name="twitter:card" content="summary">
+<title>C109 FGO巡回ツール（12/29・1日目）｜ねだん部</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+<style>
+:root{--acc:#1d4ed8;--acc-soft:#e7edfd;--ink:#2b2b2b;--mut:#7a7a7a;--line:#ccd9f6;--bg:#f3f6fe}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55}
+header{padding:20px 16px 14px;background:linear-gradient(135deg,#172554,#2563eb);color:#fff;border-radius:0 0 18px 18px;margin-bottom:4px}
+header .sub{color:#dbeafe}
+header .badge{background:#fff;color:#1d4ed8}
+h1{font-size:19px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:13px;margin:0}
+.badge{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;margin-right:4px}
+main{padding:0 12px 120px;max-width:720px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.card h2{font-size:15px;margin:0 0 6px}
+.note{font-size:12.5px;color:var(--mut)}
+.warn{font-size:12.5px;color:#8a5a00;background:#fff8e1;border:1px solid #ffe1a1;border-radius:10px;padding:8px 10px;margin:8px 0}
+.hall{font-weight:700;margin:10px 0 6px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls input[type=search]{flex:1;min-width:150px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:8px 10px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 2px}
+.row:first-of-type{border-top:0}
+.row input[type=checkbox]{width:22px;height:22px;margin-top:3px;accent-color:var(--acc);flex:none}
+.row .body{flex:1;min-width:0}
+.row .nm{font-weight:700}
+.row .meta{font-size:12.5px;color:var(--mut)}
+.row .pr{font-size:12.5px;color:#555}
+.price{width:92px;flex:none;text-align:right;padding:8px 6px;border:1px solid var(--line);border-radius:9px;font-size:15px}
+.price::placeholder{color:#bbb}
+.xline{display:flex;gap:6px;align-items:center;margin-top:7px}
+.xin{flex:0 1 170px;min-width:0;padding:7px 8px;border:1px solid var(--line);border-radius:9px;font-size:13.5px}
+.xlink{font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fff;white-space:nowrap}
+.memoin{width:100%;margin-top:6px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;font-size:13.5px}
+.memoin::placeholder,.xin::placeholder{color:#bbb}
+.addline{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.addline input,.addline select{padding:8px;border:1px solid var(--line);border-radius:9px;font-size:14px}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:6px 10px;font-size:13px}
+.alt{border-top:1px solid var(--line);padding:8px 2px;font-size:13.5px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.viewtabs{display:flex;gap:8px;padding:2px 0 0}
+.viewtabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-size:14px;cursor:pointer}
+.viewtabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.mapbox{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.dir{font-size:11px;color:var(--mut);text-align:center;margin:2px 0}
+.strips{display:flex;gap:3px}
+.strip{flex:1;min-width:0;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px 0 6px;background:#fdfdfd;cursor:pointer;position:relative}
+.strip b{font-size:15px;display:block}
+.strip small{color:var(--mut);font-size:10px}
+.strip.has{background:var(--acc-soft);border-color:var(--acc)}
+.mwall2{border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-bottom:5px;background:#fdfdfd;cursor:pointer;position:relative}
+.mwall2.has{background:var(--acc-soft);border-color:var(--acc)}
+.mwall2 small{color:var(--mut);font-size:11px}
+.badge2{position:absolute;top:-6px;right:-4px;background:var(--acc);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;line-height:18px}
+#summary{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto}
+#summary b{font-size:17px}
+#summary .s{font-size:12px;color:var(--mut)}
+footer{padding:0 16px 130px;max-width:720px;margin:0 auto;font-size:12.5px;color:var(--mut)}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+<h1>★ C109 FGO巡回ツール ★</h1>
+<p class="sub">2026年12月29日（火）・1日目　<span class="badge">西1</span>キーワード検索ヒット　全270サークル</p>
+<p class="sub" style="margin-top:3px">マスター、巡回の段取りは完璧に</p>
+</header>
+<main>
+<div id="viewTabs" class="viewtabs"><button type="button" data-view="list" class="on">🧭 巡回リスト</button><button type="button" data-view="go">⭐ 行く予定</button><button type="button" data-view="map">🗺️ 地図</button></div>
+<div id="viewMap" hidden>
+<section class="card">
+<h2>🗺️ 会場マップ（西1）</h2>
+<p class="note">上が北（壁側）、下が南（入口側）、左が西・右が東。ブロックの並びはWebカタログの会場マップで確認した実際の配置です。色のついたブロックが「行く予定」のあるブロックで、右上の数字はその件数。ブロックをタップすると、そのブロックの行く予定が下に出ます。</p>
+<div id="mapView"></div>
+<p class="warn">⚠️ 位置はブロック単位の目安です。スペース番号は島を一周する形で振られているため、ブロック内は番号順を目安にしています。正確な配置はWebカタログの会場図で確認してください。行列の待ち時間は計算に入れていません。</p>
+</section>
+</div>
+<div id="viewList">
+
+<section class="card">
+<h2>🧭 巡回順</h2>
+<div class="controls">
+<div class="seg" id="startSeg"></div>
+<div class="seg" id="kindSeg">
+<button type="button" data-kind="all" class="on">すべて</button>
+<button type="button" data-kind="cf">確認済のみ</button>
+</div>
+
+<button type="button" class="chip" id="onlyGo">行く予定のみ</button>
+<button type="button" class="chip" id="uncheckAll">全チェック解除</button>
+<button type="button" class="chip" id="clearPrices">価格を一括削除</button>
+</div>
+<div class="controls" style="margin-top:8px">
+<input type="search" id="q" placeholder="サークル名・ペンネームで検索" aria-label="検索">
+<span class="note" id="count"></span>
+</div>
+<p class="note" style="margin:8px 0 0">各サークルの下にXアカウントとメモを入れられます。Xを入れると「Xを開く」からその人のXに飛べます（どちらも自動保存）。</p>
+<div id="list"></div>
+</section>
+
+<section class="card">
+<h2>➕ 手動で追加</h2>
+<p class="note">プリセットにない推しサークルはこちらから。価格とXアカウントも一緒に入れられます（メモは追加後にリスト側で）。</p>
+<div class="addline">
+<input id="addName" placeholder="サークル名" style="flex:2;min-width:120px">
+
+<select id="addHall"></select>
+<input id="addBlock" placeholder="ブロック" style="width:90px">
+<input id="addSpace" placeholder="スペース（例：15a）" style="width:90px">
+<input id="addX" placeholder="@Xアカウント" style="width:130px">
+<input id="addPrice" type="number" min="0" placeholder="価格（円）" style="width:100px">
+<button type="button" class="btn" id="addBtn">追加する</button>
+</div>
+<div id="addedList"></div>
+</section>
+
+<section class="card">
+<h2>💾 保存とバックアップ</h2>
+<p class="note">チェック・価格・X・メモはこの端末のブラウザに自動保存されます。端末を変える前にバックアップを取ってください。</p>
+<div class="addline">
+<button type="button" class="btn" id="dlBackup">バックアップをダウンロード（JSON）</button>
+<button type="button" class="btn ghost" id="dlCsv">一覧をCSVで保存</button>
+<label class="btn ghost" for="importFile" style="cursor:pointer">バックアップを読み込む</label>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<button type="button" class="btn ghost" id="resetBtn">全部リセット</button>
+</div>
+<p class="note" id="saveMsg"></p>
+</section>
+</div>
+<div id="viewGo" hidden>
+<section class="card">
+<h2>⭐ 行く予定の一覧</h2>
+<p class="note" id="goSummary"></p>
+<div id="goList"></div>
+</section>
+</div>
+</main>
+
+<div id="summary">
+<div><b id="totalYen">¥0</b><div class="s" id="totalSub">行く予定 0件</div></div>
+<div class="s" id="unpriced"></div>
+<button type="button" class="btn small" id="copyRoute">巡回順をコピー</button>
+</div>
+
+<footer>
+<p>データ：コミックマーケット Webカタログのキーワード検索（ジャンル221 TYPE-MOON・1日目）のヒットを、「FGO」211件と「Fate/Grand Order」88件の両方から集めて重複29件を除いた全270件（2026-12-05取得）。全件が西1ホールです。うちテキストでFGO関連が明確な2件に「確認済」の印を付けています。残りはPRが画像主体でテキストでは判定できなかったため未確認です（検索にはヒットしています）。ブロック配置と巡回順はWebカタログの会場マップ（2026-12-05確認）に基づく目安です。価格は各サークルのお品書き発表（12月中旬以降）後に自分で入力する想定で、最初は空欄です。</p>
+<p>Webカタログ：<a href="https://webcatalog.circle.ms/" target="_blank" rel="noopener">webcatalog.circle.ms</a> ／ C109：2026年12月29日〜31日・東京ビッグサイト</p>
+<p>「Fate/Grand Order」はTYPE-MOON／FGO PROJECTの作品です。本ツールは非公式のファンツールです。</p>
+<p>ねだん部ツール</p>
+</footer>
+
+<script>
+"use strict";
+var CFG = {"lsKey": "c109-fgo-v1", "fileBase": "c109-fgo", "days": null, "markUnconfirmed": false, "halls": ["西1"], "defaultStart": "西1", "starts": {"西1": {"order": ["西1"], "dir": 1}}, "pos": {"西1|む": 0, "西1|ふ": 0.4, "西1|み": 2, "西1|ひ": 1.4, "西1|ま": 4, "西1|は": 2.4, "西1|ほ": 6, "西1|の": 3.4, "西1|へ": 8, "西1|ね": 4.4, "西1|ぬ": 5.4, "西1|に": 6.4, "西1|な": 7.4, "西1|と": 8.4, "西1|て": 9.4, "西1|つ": 10.4, "西1|あ": 11.4, "西1|め": 12.4}, "strips": [{"hall": "西1", "day": null, "title": "西1ホール", "walls": [{"block": "あ", "label": "北・南の壁沿い"}, {"block": "め", "label": "西・東の壁沿い"}], "rows": [["ふ", "ひ", "は", "の", "ね", "ぬ", "に", "な", "と", "て", "つ"], ["む", "み", "ま", "ほ", "へ"]]}]};
+var DATA = {"circles": [{"id": "fg-0", "name": "あみめろ組", "pen": "あみー", "hall": "西1", "block": "の", "space": "35a", "pr": "", "cf": false}, {"id": "fg-1", "name": "星の城", "pen": "リヒコ", "hall": "西1", "block": "の", "space": "38b", "pr": "", "cf": false}, {"id": "fg-2", "name": "False Crown", "pen": "もPe子", "hall": "西1", "block": "の", "space": "40b", "pr": "", "cf": false}, {"id": "fg-3", "name": "狐茶屋", "pen": "ヤマギツネ・ランスキー", "hall": "西1", "block": "の", "space": "42a", "pr": "", "cf": false}, {"id": "fg-4", "name": "限界プラネタリウム", "pen": "星雲ねもふぃら", "hall": "西1", "block": "の", "space": "43a", "pr": "", "cf": false}, {"id": "fg-5", "name": "Beppink", "pen": "さくら", "hall": "西1", "block": "の", "space": "45b", "pr": "Vasuki's Elixir", "cf": false}, {"id": "fg-6", "name": "どぺランド", "pen": "どぺろ", "hall": "西1", "block": "の", "space": "47a", "pr": "", "cf": false}, {"id": "fg-7", "name": "もちょの小屋", "pen": "もちょもちょコーギー", "hall": "西1", "block": "の", "space": "48b", "pr": "", "cf": false}, {"id": "fg-8", "name": "晴れの日、朝焼けの空", "pen": "くちなし", "hall": "西1", "block": "の", "space": "49a", "pr": "", "cf": false}, {"id": "fg-9", "name": "あんこきなこ餅", "pen": "あんこときなこ", "hall": "西1", "block": "の", "space": "49b", "pr": "", "cf": false}, {"id": "fg-10", "name": "ライブラリ写真部", "pen": "たろ", "hall": "西1", "block": "の", "space": "50b", "pr": "", "cf": false}, {"id": "fg-11", "name": "nanoa", "pen": "なのあん", "hall": "西1", "block": "は", "space": "01a", "pr": "", "cf": false}, {"id": "fg-12", "name": "あんみつ工房", "pen": "りぜる", "hall": "西1", "block": "は", "space": "01b", "pr": "", "cf": false}, {"id": "fg-13", "name": "micca", "pen": "まさきみか", "hall": "西1", "block": "は", "space": "05a", "pr": "", "cf": false}, {"id": "fg-14", "name": "床妖怪アザラシ", "pen": "ねむり", "hall": "西1", "block": "は", "space": "06a", "pr": "", "cf": false}, {"id": "fg-15", "name": "とろ×のえ=xxx", "pen": "とろのえ", "hall": "西1", "block": "は", "space": "07a", "pr": "", "cf": false}, {"id": "fg-16", "name": "うめしぐ工房", "pen": "しのせせし", "hall": "西1", "block": "は", "space": "14a", "pr": "Witches 2", "cf": false}, {"id": "fg-17", "name": "あるみさき", "pen": "スゴ六", "hall": "西1", "block": "は", "space": "25a", "pr": "", "cf": false}, {"id": "fg-18", "name": "ダイナミックアロー", "pen": "マシュマロおかか", "hall": "西1", "block": "は", "space": "29a", "pr": "", "cf": false}, {"id": "fg-19", "name": "ごろごろ太陽", "pen": "えんは", "hall": "西1", "block": "は", "space": "30b", "pr": "", "cf": false}, {"id": "fg-20", "name": "助ッチ", "pen": "助平越衛門(すけべえちえもん)", "hall": "西1", "block": "は", "space": "31a", "pr": "", "cf": false}, {"id": "fg-21", "name": "ダブルマウンテン", "pen": "伊藤わに,Urm", "hall": "西1", "block": "は", "space": "35a", "pr": "", "cf": false}, {"id": "fg-22", "name": "ほっへ！！団", "pen": "犬", "hall": "西1", "block": "は", "space": "35b", "pr": "", "cf": false}, {"id": "fg-23", "name": "しがみつきみずひき", "pen": "のしがみ", "hall": "西1", "block": "は", "space": "36b", "pr": "", "cf": false}, {"id": "fg-24", "name": "アトリエ桃李", "pen": "Lee-taro", "hall": "西1", "block": "は", "space": "37a", "pr": "", "cf": false}, {"id": "fg-25", "name": "あのひのつづき", "pen": "くぇる", "hall": "西1", "block": "は", "space": "37b", "pr": "", "cf": false}, {"id": "fg-26", "name": "オムライスマテリアル", "pen": "ちゆ", "hall": "西1", "block": "は", "space": "39a", "pr": "", "cf": false}, {"id": "fg-27", "name": "にのくる屋", "pen": "二狂猥之介", "hall": "西1", "block": "は", "space": "40a", "pr": "ふたなり女子たちがソ科にハメまくる本", "cf": false}, {"id": "fg-28", "name": "烏丸東入ル", "pen": "からすま", "hall": "西1", "block": "は", "space": "40b", "pr": "キンタマッチングショウ", "cf": false}, {"id": "fg-29", "name": "蒼き霹靂", "pen": "蒼唯", "hall": "西1", "block": "は", "space": "47b", "pr": "", "cf": false}, {"id": "fg-30", "name": "ここのは亭", "pen": "葉奏木けもた", "hall": "西1", "block": "ひ", "space": "04b", "pr": "", "cf": false}, {"id": "fg-31", "name": "えんがわ専門店", "pen": "えんがわ", "hall": "西1", "block": "ひ", "space": "05a", "pr": "魔法少女バーヴァン☆シー ～スーパートリスタン誕生！？～", "cf": false}, {"id": "fg-32", "name": "青いわた雲", "pen": "ゆべし", "hall": "西1", "block": "ひ", "space": "10b", "pr": "", "cf": false}, {"id": "fg-33", "name": "そっくす！", "pen": "くつした", "hall": "西1", "block": "ひ", "space": "11a", "pr": "", "cf": false}, {"id": "fg-34", "name": "エソラゴト", "pen": "しばっち", "hall": "西1", "block": "ひ", "space": "11b", "pr": "おやすみソロモン", "cf": false}, {"id": "fg-35", "name": "わいるどらびっつ", "pen": "春日優希", "hall": "西1", "block": "ひ", "space": "15b", "pr": "", "cf": false}, {"id": "fg-36", "name": "筆BOX", "pen": "ペン", "hall": "西1", "block": "ひ", "space": "16a", "pr": "", "cf": false}, {"id": "fg-37", "name": "東竜中華街", "pen": "おかめ中華", "hall": "西1", "block": "ひ", "space": "20a", "pr": "", "cf": false}, {"id": "fg-38", "name": "小鳥殿下", "pen": "文月かずひと", "hall": "西1", "block": "ひ", "space": "22b", "pr": "", "cf": false}, {"id": "fg-39", "name": "スシパ！", "pen": "暴飲暴食", "hall": "西1", "block": "ひ", "space": "26a", "pr": "", "cf": false}, {"id": "fg-40", "name": "八砲", "pen": "やまだけかい", "hall": "西1", "block": "ひ", "space": "27b", "pr": "", "cf": false}, {"id": "fg-41", "name": "Cat Owl Company", "pen": "あさぎりまお", "hall": "西1", "block": "ひ", "space": "29ab", "pr": "", "cf": false}, {"id": "fg-42", "name": "こゆるり", "pen": "ko_yu", "hall": "西1", "block": "ひ", "space": "31ab", "pr": "", "cf": false}, {"id": "fg-43", "name": "氣まぐれ図書館", "pen": "紫煙", "hall": "西1", "block": "ひ", "space": "32a", "pr": "", "cf": false}, {"id": "fg-44", "name": "ぱぺ屋", "pen": "ぱぺ", "hall": "西1", "block": "ひ", "space": "34a", "pr": "", "cf": false}, {"id": "fg-45", "name": "いすずくらげ", "pen": "100", "hall": "西1", "block": "ひ", "space": "34b", "pr": "", "cf": false}, {"id": "fg-46", "name": "ImagoLucis", "pen": "さキたマ", "hall": "西1", "block": "ひ", "space": "36b", "pr": "", "cf": false}, {"id": "fg-47", "name": "Verghis", "pen": "ルド&ベルタ", "hall": "西1", "block": "ひ", "space": "38a", "pr": "", "cf": false}, {"id": "fg-48", "name": "六猫堂", "pen": "禄頁ミロク", "hall": "西1", "block": "ひ", "space": "38b", "pr": "", "cf": false}, {"id": "fg-49", "name": "乱喜流", "pen": "もっち", "hall": "西1", "block": "ひ", "space": "43ab", "pr": "", "cf": false}, {"id": "fg-50", "name": "スタジオガンダルフ", "pen": "彩川賢治", "hall": "西1", "block": "ひ", "space": "45b", "pr": "", "cf": false}, {"id": "fg-51", "name": "すぺありぶ・どらごん", "pen": "ぐラハムΩＸ", "hall": "西1", "block": "ひ", "space": "46b", "pr": "", "cf": false}, {"id": "fg-52", "name": "かどすみどこ屋さん", "pen": "かどっこどこ", "hall": "西1", "block": "ひ", "space": "47a", "pr": "", "cf": false}, {"id": "fg-53", "name": "おつまみやさん", "pen": "なっつん", "hall": "西1", "block": "ひ", "space": "48a", "pr": "", "cf": false}, {"id": "fg-54", "name": "にくろむ線おいた", "pen": "ニクロム,笹木おいた", "hall": "西1", "block": "ひ", "space": "49a", "pr": "", "cf": false}, {"id": "fg-55", "name": "缶々がくがく", "pen": "缶詰", "hall": "西1", "block": "ひ", "space": "49b", "pr": "", "cf": false}, {"id": "fg-56", "name": "チーズチリ臭", "pen": "サルビアイリス", "hall": "西1", "block": "ひ", "space": "50b", "pr": "", "cf": false}, {"id": "fg-57", "name": "こンぽた", "pen": "ぽ汰, よまいご", "hall": "西1", "block": "ひ", "space": "51b", "pr": "", "cf": false}, {"id": "fg-58", "name": "清廉紀州流域", "pen": "澄姫", "hall": "西1", "block": "ふ", "space": "05a", "pr": "", "cf": false}, {"id": "fg-59", "name": "もやし畑", "pen": "味噌もやし", "hall": "西1", "block": "ふ", "space": "05b", "pr": "", "cf": false}, {"id": "fg-60", "name": "YUERU", "pen": "DMiTH", "hall": "西1", "block": "ふ", "space": "06a", "pr": "水着清姫 抱き枕カバー", "cf": false}, {"id": "fg-61", "name": "ケイサンキコウ", "pen": "影松", "hall": "西1", "block": "ふ", "space": "07a", "pr": "", "cf": false}, {"id": "fg-62", "name": "satellite", "pen": "もなか", "hall": "西1", "block": "ふ", "space": "08a", "pr": "", "cf": false}, {"id": "fg-63", "name": "終夜スロープ", "pen": "時雨みゃつき", "hall": "西1", "block": "ふ", "space": "09a", "pr": "", "cf": false}, {"id": "fg-64", "name": "かなりあ牧場", "pen": "ななきそはきそ", "hall": "西1", "block": "ふ", "space": "14a", "pr": "", "cf": false}, {"id": "fg-65", "name": "TORISUKI！", "pen": "あきお", "hall": "西1", "block": "ふ", "space": "14b", "pr": "", "cf": false}, {"id": "fg-66", "name": "ジャンク・オ・ランタン", "pen": "黒銀ガラクタ", "hall": "西1", "block": "ふ", "space": "15a", "pr": "", "cf": false}, {"id": "fg-67", "name": "袋から伊勢海老", "pen": "丸々。", "hall": "西1", "block": "ふ", "space": "15b", "pr": "", "cf": false}, {"id": "fg-68", "name": "たきこみ", "pen": "おこめ", "hall": "西1", "block": "ふ", "space": "17a", "pr": "", "cf": false}, {"id": "fg-69", "name": "へきぐみ。", "pen": "碧月りん", "hall": "西1", "block": "ふ", "space": "21b", "pr": "", "cf": false}, {"id": "fg-70", "name": "ああとぴいぷる", "pen": "Arts", "hall": "西1", "block": "ふ", "space": "22a", "pr": "", "cf": false}, {"id": "fg-71", "name": "omame", "pen": "MΛME", "hall": "西1", "block": "ふ", "space": "24b", "pr": "Chaldea's Record 03", "cf": true}, {"id": "fg-72", "name": "ごろ寝工房", "pen": "レルビィ", "hall": "西1", "block": "ふ", "space": "27ab", "pr": "", "cf": false}, {"id": "fg-73", "name": "ビール定食", "pen": "にごり", "hall": "西1", "block": "ふ", "space": "28b", "pr": "", "cf": false}, {"id": "fg-74", "name": "秋の夕暮れ", "pen": "KoKuRen", "hall": "西1", "block": "ふ", "space": "29a", "pr": "", "cf": false}, {"id": "fg-75", "name": "しゃなとりえ", "pen": "shanaoh", "hall": "西1", "block": "ふ", "space": "30a", "pr": "", "cf": false}, {"id": "fg-76", "name": "haccoLABO", "pen": "hacco", "hall": "西1", "block": "ふ", "space": "30b", "pr": "", "cf": false}, {"id": "fg-77", "name": "トリッキィ☆トリッキィ", "pen": "Rin", "hall": "西1", "block": "ふ", "space": "31a", "pr": "", "cf": false}, {"id": "fg-78", "name": "只者", "pen": "熊只きよね", "hall": "西1", "block": "ふ", "space": "31b", "pr": "", "cf": false}, {"id": "fg-79", "name": "ヤギの方", "pen": "柊祈わび", "hall": "西1", "block": "ふ", "space": "33a", "pr": "", "cf": false}, {"id": "fg-80", "name": "どろっぷの缶々", "pen": "hiro", "hall": "西1", "block": "ふ", "space": "33b", "pr": "", "cf": false}, {"id": "fg-81", "name": "星詠の観測所", "pen": "メイジンハマグチ", "hall": "西1", "block": "ふ", "space": "34b", "pr": "", "cf": false}, {"id": "fg-82", "name": "風華", "pen": "翔風", "hall": "西1", "block": "ふ", "space": "35a", "pr": "", "cf": false}, {"id": "fg-83", "name": "丸鳥の茶漬け", "pen": "鳥茶丸", "hall": "西1", "block": "ふ", "space": "36b", "pr": "", "cf": false}, {"id": "fg-84", "name": "れすとで資料館", "pen": "れすとで,モトイシン,UzU", "hall": "西1", "block": "ふ", "space": "38b", "pr": "", "cf": false}, {"id": "fg-85", "name": "さつまいも餅", "pen": "遠崎", "hall": "西1", "block": "ふ", "space": "43b", "pr": "", "cf": false}, {"id": "fg-86", "name": "うさりす堂", "pen": "ちり　てんどん", "hall": "西1", "block": "ふ", "space": "44a", "pr": "", "cf": false}, {"id": "fg-87", "name": "バーニンソウル", "pen": "月代", "hall": "西1", "block": "ふ", "space": "46b", "pr": "カルデアの車窓から", "cf": true}, {"id": "fg-88", "name": "キリ.", "pen": "キリ.", "hall": "西1", "block": "ふ", "space": "47b", "pr": "", "cf": false}, {"id": "fg-89", "name": "SHINYAノ24", "pen": "よる６０", "hall": "西1", "block": "ふ", "space": "51a", "pr": "", "cf": false}, {"id": "fg-90", "name": "ツキナミデイズ", "pen": "きやはじめ", "hall": "西1", "block": "ふ", "space": "52b", "pr": "", "cf": false}, {"id": "fg-91", "name": "RedBlaze", "pen": "辻上双月", "hall": "西1", "block": "へ", "space": "01a", "pr": "", "cf": false}, {"id": "fg-92", "name": "窓樋", "pen": "戸惑", "hall": "西1", "block": "へ", "space": "01b", "pr": "愛を雪ぐ", "cf": false}, {"id": "fg-93", "name": "magnolia", "pen": "りんご", "hall": "西1", "block": "へ", "space": "02a", "pr": "", "cf": false}, {"id": "fg-94", "name": "プラタナス流星群", "pen": "ぢょにーぱっちょ！", "hall": "西1", "block": "へ", "space": "05a", "pr": "", "cf": false}, {"id": "fg-95", "name": "団地のクラゲ", "pen": "しらす", "hall": "西1", "block": "へ", "space": "07a", "pr": "", "cf": false}, {"id": "fg-96", "name": "海鮮活劇", "pen": "はまち★ごはん", "hall": "西1", "block": "へ", "space": "07b", "pr": "", "cf": false}, {"id": "fg-97", "name": "脳髄餡詰", "pen": "快刀ゆーひ", "hall": "西1", "block": "へ", "space": "09b", "pr": "", "cf": false}, {"id": "fg-98", "name": "なのはなばたけ", "pen": "七宮", "hall": "西1", "block": "へ", "space": "13a", "pr": "", "cf": false}, {"id": "fg-99", "name": "028", "pen": "皆瀬", "hall": "西1", "block": "へ", "space": "17a", "pr": "", "cf": false}, {"id": "fg-100", "name": "土天堂", "pen": "幹藤枝", "hall": "西1", "block": "へ", "space": "17b", "pr": "", "cf": false}, {"id": "fg-101", "name": "11月の箒星", "pen": "すずろ", "hall": "西1", "block": "へ", "space": "18a", "pr": "", "cf": false}, {"id": "fg-102", "name": "ふとんがフットンダ", "pen": "なんてこったパンナコッタ", "hall": "西1", "block": "へ", "space": "18b", "pr": "", "cf": false}, {"id": "fg-103", "name": "あにまる未満", "pen": "とど", "hall": "西1", "block": "へ", "space": "21b", "pr": "", "cf": false}, {"id": "fg-104", "name": "うかれたわがしや", "pen": "大福丸", "hall": "西1", "block": "へ", "space": "22b", "pr": "", "cf": false}, {"id": "fg-105", "name": "RAINBOW FISH", "pen": "朔花。", "hall": "西1", "block": "へ", "space": "24a", "pr": "", "cf": false}, {"id": "fg-106", "name": "キュゴーン", "pen": "高橋ポール", "hall": "西1", "block": "へ", "space": "26b", "pr": "", "cf": false}, {"id": "fg-107", "name": "minipolka", "pen": "白波あわこ", "hall": "西1", "block": "へ", "space": "27b", "pr": "My first summer date -prologue", "cf": false}, {"id": "fg-108", "name": "INMCS", "pen": "伊奈見", "hall": "西1", "block": "へ", "space": "29a", "pr": "", "cf": false}, {"id": "fg-109", "name": "乙女狼ファンクラブ", "pen": "WX(うぇざー）", "hall": "西1", "block": "へ", "space": "31b", "pr": "", "cf": false}, {"id": "fg-110", "name": "たまねぎ工房", "pen": "あばやん", "hall": "西1", "block": "へ", "space": "33a", "pr": "", "cf": false}, {"id": "fg-111", "name": "おぼえがき", "pen": "さつま揚げ", "hall": "西1", "block": "へ", "space": "33b", "pr": "", "cf": false}, {"id": "fg-112", "name": "chimere/marie", "pen": "ウゲツ", "hall": "西1", "block": "へ", "space": "34a", "pr": "", "cf": false}, {"id": "fg-113", "name": "sakusakuTMT", "pen": "シード", "hall": "西1", "block": "へ", "space": "34b", "pr": "", "cf": false}, {"id": "fg-114", "name": "draumr framhald", "pen": "ほしみゆき", "hall": "西1", "block": "へ", "space": "35a", "pr": "", "cf": false}, {"id": "fg-115", "name": "白玉ぜんざい", "pen": "カナエ", "hall": "西1", "block": "へ", "space": "36b", "pr": "", "cf": false}, {"id": "fg-116", "name": "マーブルキッド", "pen": "椿めたす", "hall": "西1", "block": "へ", "space": "37a", "pr": "", "cf": false}, {"id": "fg-117", "name": "ゲンサイテイ", "pen": "ほんちゅ", "hall": "西1", "block": "へ", "space": "39a", "pr": "", "cf": false}, {"id": "fg-118", "name": "うわばみ本舗", "pen": "りょふ彦", "hall": "西1", "block": "へ", "space": "39b", "pr": "あらしのむこう", "cf": false}, {"id": "fg-119", "name": "ほうれんそう農園", "pen": "おひたし熱郎", "hall": "西1", "block": "へ", "space": "40a", "pr": "", "cf": false}, {"id": "fg-120", "name": "もろこし畑", "pen": "とう", "hall": "西1", "block": "へ", "space": "41a", "pr": "", "cf": false}, {"id": "fg-121", "name": "テオブロマ", "pen": "山之内マキ", "hall": "西1", "block": "へ", "space": "44a", "pr": "", "cf": false}, {"id": "fg-122", "name": "Star Mist", "pen": "星霧　桃", "hall": "西1", "block": "へ", "space": "45a", "pr": "", "cf": false}, {"id": "fg-123", "name": "ときめきタイム", "pen": "Kittui", "hall": "西1", "block": "へ", "space": "46a", "pr": "", "cf": false}, {"id": "fg-124", "name": "碧即是空", "pen": "碧", "hall": "西1", "block": "へ", "space": "49b", "pr": "", "cf": false}, {"id": "fg-125", "name": "地球のおと。", "pen": "かげ", "hall": "西1", "block": "へ", "space": "50a", "pr": "", "cf": false}, {"id": "fg-126", "name": "macrown", "pen": "秋月まく", "hall": "西1", "block": "へ", "space": "50b", "pr": "", "cf": false}, {"id": "fg-127", "name": "ねねね", "pen": "すずね", "hall": "西1", "block": "ほ", "space": "02b", "pr": "", "cf": false}, {"id": "fg-128", "name": "甘酒甘露", "pen": "シュミナス", "hall": "西1", "block": "ほ", "space": "03a", "pr": "", "cf": false}, {"id": "fg-129", "name": "蛇足林檎", "pen": "九重きっか", "hall": "西1", "block": "ほ", "space": "03b", "pr": "", "cf": false}, {"id": "fg-130", "name": "Winter Garden", "pen": "藤井ちふみ", "hall": "西1", "block": "ほ", "space": "04a", "pr": "", "cf": false}, {"id": "fg-131", "name": "Seaside Coffee Shop", "pen": "さいき", "hall": "西1", "block": "ほ", "space": "04b", "pr": "", "cf": false}, {"id": "fg-132", "name": "蝶呼書房", "pen": "蝶呼", "hall": "西1", "block": "ほ", "space": "05a", "pr": "Little Lies /True Days", "cf": false}, {"id": "fg-133", "name": "アルミルア", "pen": "シホmu", "hall": "西1", "block": "ほ", "space": "06a", "pr": "", "cf": false}, {"id": "fg-134", "name": "屋根裏ノ秘密結社", "pen": "吉水ワタリ", "hall": "西1", "block": "ほ", "space": "06b", "pr": "", "cf": false}, {"id": "fg-135", "name": "辺境堂", "pen": "はいしま", "hall": "西1", "block": "ほ", "space": "07b", "pr": "海辺の寺", "cf": false}, {"id": "fg-136", "name": "A-Anima", "pen": "神楽", "hall": "西1", "block": "ほ", "space": "08a", "pr": "", "cf": false}, {"id": "fg-137", "name": "侍Turbo", "pen": "瀬浦忍", "hall": "西1", "block": "ほ", "space": "09a", "pr": "", "cf": false}, {"id": "fg-138", "name": "will", "pen": "光田明有", "hall": "西1", "block": "ほ", "space": "11a", "pr": "", "cf": false}, {"id": "fg-139", "name": "coccorope", "pen": "コッコロペ", "hall": "西1", "block": "ほ", "space": "12b", "pr": "", "cf": false}, {"id": "fg-140", "name": "えそらごと", "pen": "てぃー", "hall": "西1", "block": "ほ", "space": "13b", "pr": "", "cf": false}, {"id": "fg-141", "name": "風紅丘", "pen": "あらたゆん", "hall": "西1", "block": "ほ", "space": "15a", "pr": "", "cf": false}, {"id": "fg-142", "name": "Rain", "pen": "taki", "hall": "西1", "block": "ほ", "space": "16a", "pr": "", "cf": false}, {"id": "fg-143", "name": "白銀冠", "pen": "なすか", "hall": "西1", "block": "ほ", "space": "20b", "pr": "", "cf": false}, {"id": "fg-144", "name": "ふわふらり", "pen": "夜月灯", "hall": "西1", "block": "ほ", "space": "23b", "pr": "", "cf": false}, {"id": "fg-145", "name": "ざらめの切れ端", "pen": "ろくさだか", "hall": "西1", "block": "ほ", "space": "24b", "pr": "", "cf": false}, {"id": "fg-146", "name": "丑刻堂", "pen": "夜八", "hall": "西1", "block": "ほ", "space": "25a", "pr": "", "cf": false}, {"id": "fg-147", "name": "溺愛HONEY", "pen": "むー", "hall": "西1", "block": "ほ", "space": "25b", "pr": "", "cf": false}, {"id": "fg-148", "name": "もちしろこ", "pen": "さなま", "hall": "西1", "block": "ほ", "space": "27a", "pr": "サマー・テンプテーションEX", "cf": false}, {"id": "fg-149", "name": "STAND PLAY", "pen": "ハゲたか", "hall": "西1", "block": "ほ", "space": "30b", "pr": "", "cf": false}, {"id": "fg-150", "name": "RM", "pen": "ユキヨシ", "hall": "西1", "block": "ほ", "space": "31a", "pr": "", "cf": false}, {"id": "fg-151", "name": "9ineblues", "pen": "砂漠蛇", "hall": "西1", "block": "ほ", "space": "32a", "pr": "", "cf": false}, {"id": "fg-152", "name": "海月", "pen": "恵弥", "hall": "西1", "block": "ほ", "space": "32b", "pr": "", "cf": false}, {"id": "fg-153", "name": "いろはこ", "pen": "りゅうや", "hall": "西1", "block": "ほ", "space": "33b", "pr": "", "cf": false}, {"id": "fg-154", "name": "アレグロランチャー", "pen": "めんめん", "hall": "西1", "block": "ほ", "space": "38b", "pr": "", "cf": false}, {"id": "fg-155", "name": "邯鄲の夢", "pen": "ミトウキツヤ", "hall": "西1", "block": "ほ", "space": "39b", "pr": "", "cf": false}, {"id": "fg-156", "name": "方舟臨時便", "pen": "沢田", "hall": "西1", "block": "ほ", "space": "41b", "pr": "", "cf": false}, {"id": "fg-157", "name": "ストレイドッグ９１１", "pen": "久住", "hall": "西1", "block": "ほ", "space": "43a", "pr": "あな憂き世の中", "cf": false}, {"id": "fg-158", "name": "あいんつばい！", "pen": "ｐｕｙａｍａ", "hall": "西1", "block": "ほ", "space": "43b", "pr": "", "cf": false}, {"id": "fg-159", "name": "蝸牛", "pen": "Msk", "hall": "西1", "block": "ほ", "space": "48a", "pr": "Devakosa", "cf": false}, {"id": "fg-160", "name": "CountryHouse", "pen": "コクソン敏治", "hall": "西1", "block": "ほ", "space": "48b", "pr": "", "cf": false}, {"id": "fg-161", "name": "コーヒー茶。", "pen": "ヒロ数", "hall": "西1", "block": "ほ", "space": "49b", "pr": "凱旋歌", "cf": false}, {"id": "fg-162", "name": "ナギトラ本舗", "pen": "凪村虎", "hall": "西1", "block": "ほ", "space": "51b", "pr": "", "cf": false}, {"id": "fg-163", "name": "三時半", "pen": "アスキン", "hall": "西1", "block": "ま", "space": "03b", "pr": "", "cf": false}, {"id": "fg-164", "name": "ぱてっくす", "pen": "ナユタ", "hall": "西1", "block": "ま", "space": "05a", "pr": "", "cf": false}, {"id": "fg-165", "name": "9C15R", "pen": "カンナミユ", "hall": "西1", "block": "ま", "space": "08b", "pr": "", "cf": false}, {"id": "fg-166", "name": "cm", "pen": "有江", "hall": "西1", "block": "ま", "space": "09a", "pr": "", "cf": false}, {"id": "fg-167", "name": "NNBV", "pen": "acqua", "hall": "西1", "block": "ま", "space": "10b", "pr": "", "cf": false}, {"id": "fg-168", "name": "#", "pen": "水凪泪", "hall": "西1", "block": "ま", "space": "12a", "pr": "", "cf": false}, {"id": "fg-169", "name": "ZUi.F", "pen": "流みずき", "hall": "西1", "block": "ま", "space": "12b", "pr": "", "cf": false}, {"id": "fg-170", "name": "白骨化", "pen": "乱骨", "hall": "西1", "block": "ま", "space": "15b", "pr": "", "cf": false}, {"id": "fg-171", "name": "すのーりっち", "pen": "いいだ豊雪", "hall": "西1", "block": "ま", "space": "23a", "pr": "", "cf": false}, {"id": "fg-172", "name": "ゆったり庵", "pen": "甲子二郎", "hall": "西1", "block": "ま", "space": "26b", "pr": "", "cf": false}, {"id": "fg-173", "name": "宿命廻路", "pen": "来夢", "hall": "西1", "block": "ま", "space": "29b", "pr": "", "cf": false}, {"id": "fg-174", "name": "権中納言", "pen": "ユキナリスン", "hall": "西1", "block": "ま", "space": "37a", "pr": "", "cf": false}, {"id": "fg-175", "name": "flageolet", "pen": "神月功", "hall": "西1", "block": "ま", "space": "37b", "pr": "", "cf": false}, {"id": "fg-176", "name": "こくとうむしぱん", "pen": "こくとう", "hall": "西1", "block": "ま", "space": "51b", "pr": "", "cf": false}, {"id": "fg-177", "name": "まんまん屋", "pen": "チチヅキ", "hall": "西1", "block": "み", "space": "15ab", "pr": "", "cf": false}, {"id": "fg-178", "name": "せでるうだ", "pen": "ひものん", "hall": "西1", "block": "み", "space": "16a", "pr": "", "cf": false}, {"id": "fg-179", "name": "チャワンムス", "pen": "藤咲立", "hall": "西1", "block": "み", "space": "19b", "pr": "", "cf": false}, {"id": "fg-180", "name": "ぱちでんき", "pen": "白石クロ", "hall": "西1", "block": "み", "space": "25b", "pr": "", "cf": false}, {"id": "fg-181", "name": "ａｃｔ ｏｎ", "pen": "あおてん", "hall": "西1", "block": "み", "space": "27a", "pr": "", "cf": false}, {"id": "fg-182", "name": "ひいらぎ荘", "pen": "柊もよ", "hall": "西1", "block": "み", "space": "27b", "pr": "", "cf": false}, {"id": "fg-183", "name": "天使が通る", "pen": "リュウセイ", "hall": "西1", "block": "み", "space": "28a", "pr": "NOUTH with Charlotte", "cf": false}, {"id": "fg-184", "name": "梅干おにぎり施策室", "pen": "ふぉい（七施）", "hall": "西1", "block": "み", "space": "28b", "pr": "高杉晋作と長州を旅する本", "cf": false}, {"id": "fg-185", "name": "サークル「世界の聖地から」", "pen": "Jun", "hall": "西1", "block": "み", "space": "29b", "pr": "神秘探訪目録ピルグリメイジⅧ", "cf": false}, {"id": "fg-186", "name": "tried that dish", "pen": "すずき", "hall": "西1", "block": "み", "space": "30a", "pr": "", "cf": false}, {"id": "fg-187", "name": "ういろうパラダイス", "pen": "シンカイ", "hall": "西1", "block": "み", "space": "31a", "pr": "", "cf": false}, {"id": "fg-188", "name": "小陸軍省", "pen": "久我真樹", "hall": "西1", "block": "み", "space": "32a", "pr": "", "cf": false}, {"id": "fg-189", "name": "翻訳工房DOCTEUR", "pen": "西川秀和", "hall": "西1", "block": "み", "space": "33ab", "pr": "", "cf": false}, {"id": "fg-190", "name": "型月伝奇研究センター", "pen": "獲得", "hall": "西1", "block": "み", "space": "35b", "pr": "Binder. 第四号", "cf": false}, {"id": "fg-191", "name": "おんぶときす", "pen": "くずモチ", "hall": "西1", "block": "み", "space": "40b", "pr": "", "cf": false}, {"id": "fg-192", "name": "ボイラー", "pen": "蒼井友成", "hall": "西1", "block": "み", "space": "41b", "pr": "", "cf": false}, {"id": "fg-193", "name": "ヴァルハラキッズタイム", "pen": "新堂ガイ", "hall": "西1", "block": "み", "space": "43b", "pr": "", "cf": false}, {"id": "fg-194", "name": "そーはんあいか", "pen": "ディアリーン", "hall": "西1", "block": "み", "space": "48a", "pr": "", "cf": false}, {"id": "fg-195", "name": "むらなか家", "pen": "むらなか銀", "hall": "西1", "block": "み", "space": "51b", "pr": "", "cf": false}, {"id": "fg-196", "name": "こいむし", "pen": "もぐち", "hall": "西1", "block": "む", "space": "01a", "pr": "", "cf": false}, {"id": "fg-197", "name": "Mukyu's Paradise", "pen": "むきゅう☆", "hall": "西1", "block": "む", "space": "03a", "pr": "", "cf": false}, {"id": "fg-198", "name": "クマエンスストア", "pen": "うにゃにゃ", "hall": "西1", "block": "む", "space": "03b", "pr": "", "cf": false}, {"id": "fg-199", "name": "Strangetale", "pen": "浅葉　りとこ", "hall": "西1", "block": "む", "space": "04b", "pr": "", "cf": false}, {"id": "fg-200", "name": "MunagenoM", "pen": "むなぁげ", "hall": "西1", "block": "む", "space": "05b", "pr": "", "cf": false}, {"id": "fg-201", "name": "酔月工房", "pen": "Prof.おおつき", "hall": "西1", "block": "む", "space": "07a", "pr": "", "cf": false}, {"id": "fg-202", "name": "さくらいけ", "pen": "桜池", "hall": "西1", "block": "む", "space": "12a", "pr": "", "cf": false}, {"id": "fg-203", "name": "Sherwood", "pen": "HaRu", "hall": "西1", "block": "む", "space": "12b", "pr": "", "cf": false}, {"id": "fg-204", "name": "バケーションらぼ", "pen": "りんごりら", "hall": "西1", "block": "む", "space": "14a", "pr": "", "cf": false}, {"id": "fg-205", "name": "カドベヤ・アキヤ", "pen": "KADOICHI", "hall": "西1", "block": "む", "space": "15b", "pr": "", "cf": false}, {"id": "fg-206", "name": "繋がりの物語", "pen": "ほしつばめ", "hall": "西1", "block": "む", "space": "18ab", "pr": "", "cf": false}, {"id": "fg-207", "name": "ゆげゆげる", "pen": "", "hall": "西1", "block": "む", "space": "19b", "pr": "", "cf": false}, {"id": "fg-208", "name": "シロマル", "pen": "シロマル", "hall": "西1", "block": "む", "space": "21b", "pr": "", "cf": false}, {"id": "fg-209", "name": "学会駄目なら同人会", "pen": "DULD", "hall": "西1", "block": "む", "space": "22a", "pr": "", "cf": false}, {"id": "fg-210", "name": "白昼夢", "pen": "伊佐早", "hall": "西1", "block": "む", "space": "22b", "pr": "", "cf": false}, {"id": "fg-211", "name": "Sleeping Cat", "pen": "夢猫", "hall": "西1", "block": "む", "space": "24b", "pr": "", "cf": false}, {"id": "fg-212", "name": "ひとみごく。", "pen": "モーレツ★いちごみるく", "hall": "西1", "block": "む", "space": "25a", "pr": "", "cf": false}, {"id": "fg-213", "name": "濃口堂", "pen": "koikuti", "hall": "西1", "block": "む", "space": "26b", "pr": "", "cf": false}, {"id": "fg-214", "name": "ハナゴロモ", "pen": "さいとうみちる", "hall": "西1", "block": "む", "space": "28ab", "pr": "", "cf": false}, {"id": "fg-215", "name": "ぱやぱや水族館", "pen": "にゃむてん", "hall": "西1", "block": "む", "space": "30b", "pr": "", "cf": false}, {"id": "fg-216", "name": "実質カカオ80%", "pen": "andrew3", "hall": "西1", "block": "む", "space": "36b", "pr": "", "cf": false}, {"id": "fg-217", "name": "七尾工房", "pen": "七尾ダスク", "hall": "西1", "block": "む", "space": "39b", "pr": "", "cf": false}, {"id": "fg-218", "name": "あいぽてち", "pen": "異ヲ太", "hall": "西1", "block": "む", "space": "42a", "pr": "", "cf": false}, {"id": "fg-219", "name": "Horizont", "pen": "もるげんれえて", "hall": "西1", "block": "む", "space": "43a", "pr": "", "cf": false}, {"id": "fg-220", "name": "海の喫茶店", "pen": "はまお", "hall": "西1", "block": "む", "space": "45a", "pr": "", "cf": false}, {"id": "fg-221", "name": "ぐーやんどっとこむ２", "pen": "ぐーやん", "hall": "西1", "block": "む", "space": "47b", "pr": "", "cf": false}, {"id": "fg-222", "name": "ぽぬいっすさいんっ！", "pen": "はるかっぱ", "hall": "西1", "block": "む", "space": "48a", "pr": "", "cf": false}, {"id": "fg-223", "name": "お茶請けはたくあん", "pen": "玉露", "hall": "西1", "block": "む", "space": "48b", "pr": "", "cf": false}, {"id": "fg-224", "name": "ULOG'Be", "pen": "NEGI", "hall": "西1", "block": "む", "space": "52b", "pr": "", "cf": false}, {"id": "fg-225", "name": "そねのポエム", "pen": "宇良ユラノ", "hall": "西1", "block": "め", "space": "01a", "pr": "", "cf": false}, {"id": "fg-226", "name": "限定simm", "pen": "はにヲ", "hall": "西1", "block": "め", "space": "04a", "pr": "", "cf": false}, {"id": "fg-227", "name": "竜熔解", "pen": "極楽天使", "hall": "西1", "block": "め", "space": "04b", "pr": "", "cf": false}, {"id": "fg-228", "name": "たけのこドリンク", "pen": "長月つつじ", "hall": "西1", "block": "め", "space": "05b", "pr": "", "cf": false}, {"id": "fg-229", "name": "かのこ屋", "pen": "穂村カコ", "hall": "西1", "block": "め", "space": "06a", "pr": "", "cf": false}, {"id": "fg-230", "name": "おおかみ＊かふぇおれ", "pen": "てん", "hall": "西1", "block": "め", "space": "08a", "pr": "", "cf": false}, {"id": "fg-231", "name": "アネゴヤ。", "pen": "りさ", "hall": "西1", "block": "め", "space": "09b", "pr": "", "cf": false}, {"id": "fg-232", "name": "ひでんふぁぼ", "pen": "", "hall": "西1", "block": "め", "space": "10a", "pr": "", "cf": false}, {"id": "fg-233", "name": "chiru×2", "pen": "chiru×2", "hall": "西1", "block": "め", "space": "11a", "pr": "", "cf": false}, {"id": "fg-234", "name": "水紐乃", "pen": "あきら", "hall": "西1", "block": "め", "space": "12a", "pr": "", "cf": false}, {"id": "fg-235", "name": "芳賀工房", "pen": "芳賀明義", "hall": "西1", "block": "め", "space": "13b", "pr": "", "cf": false}, {"id": "fg-236", "name": "ぬるもさ丼", "pen": "天下酢", "hall": "西1", "block": "め", "space": "14b", "pr": "Finale", "cf": false}, {"id": "fg-237", "name": "シュガーポット", "pen": "KOHTA", "hall": "西1", "block": "め", "space": "15a", "pr": "", "cf": false}, {"id": "fg-238", "name": "Scentress Garden", "pen": "わかつき", "hall": "西1", "block": "め", "space": "15b", "pr": "", "cf": false}, {"id": "fg-239", "name": "フレシア", "pen": "スノウ", "hall": "西1", "block": "め", "space": "16a", "pr": "", "cf": false}, {"id": "fg-240", "name": "AbsoluteZero", "pen": "Mizuki", "hall": "西1", "block": "め", "space": "18a", "pr": "", "cf": false}, {"id": "fg-241", "name": "水星", "pen": "星乃", "hall": "西1", "block": "め", "space": "25ab", "pr": "", "cf": false}, {"id": "fg-242", "name": "アフロくま本店", "pen": "いみぎむる", "hall": "西1", "block": "め", "space": "28a", "pr": "", "cf": false}, {"id": "fg-243", "name": "でぶねこ", "pen": "我美蘭", "hall": "西1", "block": "め", "space": "28b", "pr": "", "cf": false}, {"id": "fg-244", "name": "minsgraph", "pen": "mins", "hall": "西1", "block": "め", "space": "29a", "pr": "", "cf": false}, {"id": "fg-245", "name": "サザンブルースカイ", "pen": "rioka", "hall": "西1", "block": "め", "space": "29b", "pr": "", "cf": false}, {"id": "fg-246", "name": "Hoodier Collection", "pen": "HoODieR", "hall": "西1", "block": "め", "space": "30ab", "pr": "", "cf": false}, {"id": "fg-247", "name": "瀧音MELO", "pen": "めろん２２", "hall": "西1", "block": "め", "space": "32b", "pr": "", "cf": false}, {"id": "fg-248", "name": "野鉄", "pen": "元村人", "hall": "西1", "block": "め", "space": "33a", "pr": "", "cf": false}, {"id": "fg-249", "name": "んじゃめな本舗", "pen": "磨伸映一郎", "hall": "西1", "block": "め", "space": "33b", "pr": "ROCKERS", "cf": false}, {"id": "fg-250", "name": "m.m.m.", "pen": "三輪士郎", "hall": "西1", "block": "め", "space": "35ab", "pr": "", "cf": false}, {"id": "fg-251", "name": "ケミカルアイスクリーム", "pen": "ゆちゅみう", "hall": "西1", "block": "め", "space": "37a", "pr": "", "cf": false}, {"id": "fg-252", "name": "TOKORO．", "pen": "つくもきょー子", "hall": "西1", "block": "め", "space": "37b", "pr": "", "cf": false}, {"id": "fg-253", "name": "PONZOOM", "pen": "PONZOOM", "hall": "西1", "block": "め", "space": "39ab", "pr": "", "cf": false}, {"id": "fg-254", "name": "MIST MOON", "pen": "霧月", "hall": "西1", "block": "め", "space": "40ab", "pr": "", "cf": false}, {"id": "fg-255", "name": "A・M・R", "pen": "池上　茜", "hall": "西1", "block": "め", "space": "41ab", "pr": "", "cf": false}, {"id": "fg-256", "name": "絶対少女", "pen": "RAITA", "hall": "西1", "block": "め", "space": "43ab", "pr": "", "cf": false}, {"id": "fg-257", "name": "ReDrop", "pen": "ReDrop", "hall": "西1", "block": "め", "space": "44ab", "pr": "", "cf": false}, {"id": "fg-258", "name": "CLOSET CHILD", "pen": "近衛乙嗣,浅木柚乃", "hall": "西1", "block": "め", "space": "45ab", "pr": "", "cf": false}, {"id": "fg-259", "name": "ERIMO", "pen": "ERIMO", "hall": "西1", "block": "め", "space": "46b", "pr": "", "cf": false}, {"id": "fg-260", "name": "Vlue Flare", "pen": "Aguno", "hall": "西1", "block": "め", "space": "47ab", "pr": "英霊煌装7・8", "cf": false}, {"id": "fg-261", "name": "イレブンナイン", "pen": "イレブンナイン", "hall": "西1", "block": "め", "space": "48ab", "pr": "", "cf": false}, {"id": "fg-262", "name": "Ｔｅｓｌａ　Ｃａｇｅ", "pen": "山中虎鉄", "hall": "西1", "block": "め", "space": "49ab", "pr": "", "cf": false}, {"id": "fg-263", "name": "はぽい処", "pen": "岡崎武士", "hall": "西1", "block": "め", "space": "51a", "pr": "", "cf": false}, {"id": "fg-264", "name": "White Island", "pen": "マシマサキ", "hall": "西1", "block": "め", "space": "52ab", "pr": "", "cf": false}, {"id": "fg-265", "name": "ろび～な go round", "pen": "ろび～な", "hall": "西1", "block": "め", "space": "55ab", "pr": "", "cf": false}, {"id": "fg-266", "name": "Owen", "pen": "ロイスト", "hall": "西1", "block": "め", "space": "66ab", "pr": "", "cf": false}, {"id": "fg-267", "name": "かぼすサイダー", "pen": "大和", "hall": "西1", "block": "め", "space": "68ab", "pr": "", "cf": false}, {"id": "fg-268", "name": "The intermission.", "pen": "ももち", "hall": "西1", "block": "め", "space": "69a", "pr": "", "cf": false}, {"id": "fg-269", "name": "Re:ハンバーガー", "pen": "江川あきら", "hall": "西1", "block": "め", "space": "71ab", "pr": "", "cf": false}]};
+var POS = CFG.pos;
+function posX(c){ var k=c.hall+"|"+c.block; if(k in POS) return POS[k]; return 90; }
+function dayIdx(c){ if(!CFG.days) return 0; var i=CFG.days.indexOf(c.day); return i<0?99:i; }
+var LS_KEY = CFG.lsKey;
+var state = {checked:{}, prices:{}, added:[], x:{}, memo:{}};
+try{ var raw0 = localStorage.getItem(LS_KEY); if(raw0){ var s0 = JSON.parse(raw0); if(s0 && typeof s0==="object") state = Object.assign(state, s0); } }catch(e){}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); document.getElementById("saveMsg").textContent = "自動保存しました"; }catch(e){ document.getElementById("saveMsg").textContent = "この環境では自動保存が使えません。バックアップを使ってください"; } }
+function spaceKey(sp){ var m = /^(\d+)(.*)$/.exec(sp||""); return m ? [parseInt(m[1],10), m[2]] : [999, sp||""]; }
+function cmpSpace(a,b){ var ka=spaceKey(a), kb=spaceKey(b); return ka[0]-kb[0] || (ka[1]<kb[1]?-1:ka[1]>kb[1]?1:0); }
+function allCircles(){ return DATA.circles.concat(state.added); }
+function routeSort(list){
+  var sc = CFG.starts[filters.start];
+  return list.slice().sort(function(a,b){
+    var d = dayIdx(a)-dayIdx(b); if(d) return d;
+    d = sc.order.indexOf(a.hall)-sc.order.indexOf(b.hall); if(d) return d;
+    d = sc.dir*(posX(a)-posX(b)); if(d) return d;
+    return cmpSpace(a.space,b.space);
+  });
+}
+var filters = {start:CFG.defaultStart, kind:"all", day:"all", onlyGo:false, q:""};
+function yen(n){ return "¥" + Number(n||0).toLocaleString("ja-JP"); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function setView(v){
+  document.getElementById("viewList").hidden = v!=="list";
+  document.getElementById("viewMap").hidden = v!=="map";
+  document.getElementById("viewGo").hidden = v!=="go";
+  document.querySelectorAll("#viewTabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.view===v); });
+  if(v==="map") renderMap();
+  if(v==="go") renderGo();
+}
+function ckey(c){ return (CFG.days? (c.day||"")+"|" : "") + c.hall + "|" + c.block; }
+function skey(st, block){ return (CFG.days? (st.day||"")+"|" : "") + st.hall + "|" + block; }
+function renderMap(){
+  var go = routeSort(allCircles().filter(function(c){ return state.checked[c.id]; }));
+  var num = {}; go.forEach(function(c,i){ num[c.id]=i+1; });
+  var picks = {}; go.forEach(function(c){ var k=ckey(c); (picks[k]=picks[k]||[]).push(c); });
+  var counts = {}; allCircles().forEach(function(c){ var k=ckey(c); counts[k]=(counts[k]||0)+1; });
+  var html = "";
+  CFG.strips.forEach(function(st, si){
+    html += '<div class="hall">'+esc(st.title)+'</div><div class="mapbox"><div class="dir">↑ 北（壁側）</div>';
+    (st.walls||[]).forEach(function(w){
+      var k = skey(st, w.block); var ac = picks[k]||[];
+      html += '<div class="mwall2'+(ac.length?" has":"")+'" data-strip="'+si+'" data-block="'+esc(w.block)+'"><b>'+esc(w.block)+'</b> '+esc(w.label)+' <small>'+(counts[k]||0)+'件</small>'+(ac.length?'<span class="badge2">'+ac.length+'</span>':"")+'</div>';
+    });
+    (st.rows||[]).forEach(function(row){
+      html += '<div class="strips">';
+      row.forEach(function(b){
+        var k = skey(st, b); var pk = picks[k]||[];
+        html += '<div class="strip'+(pk.length?" has":"")+'" data-strip="'+si+'" data-block="'+esc(b)+'"><b>'+esc(b)+'</b><small>'+(counts[k]||0)+'</small>'+(pk.length?'<span class="badge2">'+pk.length+'</span>':"")+'</div>';
+      });
+      html += '</div>';
+    });
+    html += '<div class="dir">↓ 南（入口側）</div></div>';
+  });
+  html += '<div id="mapDetail"><p class="note">ブロックをタップすると、そのブロックの行く予定がここに出ます。</p></div>';
+  document.getElementById("mapView").innerHTML = html;
+  document.querySelectorAll("#mapView .strip, #mapView .mwall2").forEach(function(el){
+    el.addEventListener("click", function(){ showMapDetail(CFG.strips[parseInt(el.dataset.strip,10)], el.dataset.block, picks, num); });
+  });
+}
+function showMapDetail(st, block, picks, num){
+  var cs = picks[skey(st, block)]||[];
+  var el = document.getElementById("mapDetail");
+  var head = '<div class="hall" style="margin-top:12px">'+esc(st.title)+'・'+esc(block)+'ブロック</div>';
+  if(!cs.length){ el.innerHTML = head + '<p class="note">このブロックにチェックしたサークルはありません。</p>'; return; }
+  el.innerHTML = head + cs.map(function(c){
+    return '<div class="alt"><span><b>'+num[c.id]+'.</b> '+esc(c.name)+'　<span class="note">'+esc(c.space)+(state.prices[c.id]!=null?' ・ '+yen(state.prices[c.id]):'')+'</span>'
+      + (state.memo[c.id]?'<br><span class="note">※'+esc(state.memo[c.id])+'</span>':"")
+      + '</span>'
+      + (state.x[c.id]?'<a class="xlink" target="_blank" rel="noopener" href="https://x.com/'+esc(state.x[c.id])+'">X↗</a>':"")
+      + '</div>';
+  }).join("");
+}
+function renderGo(){
+  var go = routeSort(allCircles().filter(function(c){ return state.checked[c.id]; }));
+  var total = 0, unpriced = 0;
+  go.forEach(function(c){ var p = state.prices[c.id]; if(p==null) unpriced++; else total += p; });
+  document.getElementById("goSummary").textContent = go.length ? "巡回順に "+go.length+"件／合計 "+yen(total)+(unpriced?"／価格未入力 "+unpriced+"件":"")+"（出発："+filters.start+"から）" : "";
+  var el = document.getElementById("goList");
+  if(!go.length){ el.innerHTML = '<p class="note">まだチェックがありません。巡回リストで「行く予定」にチェックすると、ここに巡回順で並びます。</p>'; return; }
+  el.innerHTML = go.map(function(c,i){
+    return '<div class="alt"><span><b>'+(i+1)+'.</b> '+esc(c.name)+'　<span class="note">'+(c.day?esc(c.day)+'・':"")+esc(c.hall)+'・'+esc(c.block)+'・'+esc(c.space)+(state.prices[c.id]!=null?' ・ '+yen(state.prices[c.id]):'')+'</span>'
+      + (state.memo[c.id]?'<br><span class="note">※'+esc(state.memo[c.id])+'</span>':"")
+      + '</span>'
+      + (state.x[c.id]?'<a class="xlink" target="_blank" rel="noopener" href="https://x.com/'+esc(state.x[c.id])+'">X↗</a>':"")
+      + '</div>';
+  }).join("");
+}
+function filtered(){
+  var q = filters.q.trim().toLowerCase();
+  return routeSort(allCircles()).filter(function(c){
+    if(filters.kind==="cf" && !c.cf) return false;
+    if(CFG.days && filters.day!=="all" && c.day!==filters.day) return false;
+    if(filters.onlyGo && !state.checked[c.id]) return false;
+    if(q && (c.name+" "+(c.pen||"")+" "+(state.x[c.id]||"")+" "+(state.memo[c.id]||"")).toLowerCase().indexOf(q)===-1) return false;
+    return true;
+  });
+}
+function badges(c){
+  if(c.cf) return '　<span class="badge" style="background:#2e9e5b">確認済</span>';
+  if(CFG.markUnconfirmed) return '　<span class="badge" style="background:#b08900">要確認</span>';
+  return "";
+}
+function renderList(){
+  var list = filtered();
+  var el = document.getElementById("list");
+  document.getElementById("count").textContent = list.length + "件";
+  if(!list.length){ el.innerHTML = '<p class="note">条件に合うサークルがありません。</p>'; return; }
+  el.innerHTML = list.map(function(c){
+    var price = state.prices[c.id];
+    var xh = state.x[c.id]||"";
+    var memo = state.memo[c.id]||"";
+    return '<div class="row"><input type="checkbox" data-id="'+esc(c.id)+'"'+(state.checked[c.id]?" checked":"")+' aria-label="行く予定">'
+      + '<div class="body"><div class="nm">'+esc(c.name)+'</div>'
+      + '<div class="meta">'+(c.day?esc(c.day)+'　':"")+esc(c.hall)+'　'+esc(c.block)+'ブロック　'+esc(c.space)+badges(c)+'</div>'
+      + (c.pen?'<div class="meta">ペンネーム：'+esc(c.pen)+'</div>':"")
+      + (c.pr?'<div class="pr">'+esc(c.pr)+'</div>':"")
+      + (c.added?' <button type="button" class="btn ghost small" data-del="'+esc(c.id)+'">削除</button>':"")
+      + '<div class="xline"><input type="text" class="xin" data-id="'+esc(c.id)+'" placeholder="@Xアカウント" value="'+esc(xh)+'" aria-label="Xアカウント" autocapitalize="none" autocomplete="off">'
+      + '<a class="xlink" data-xlink="'+esc(c.id)+'" target="_blank" rel="noopener" href="'+(xh?esc("https://x.com/"+xh):"#")+'"'+(xh?"":" hidden")+'>Xを開く↗</a></div>'
+      + '<input type="text" class="memoin" data-id="'+esc(c.id)+'" placeholder="メモ（注意点など）" value="'+esc(memo)+'" aria-label="メモ">'
+      + '</div>'
+      + '<input type="number" min="0" inputmode="numeric" class="price" data-id="'+esc(c.id)+'" placeholder="価格" value="'+(price==null?"":esc(price))+'" aria-label="価格（円）"></div>';
+  }).join("");
+  el.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+    cb.addEventListener("change", function(){ state.checked[cb.dataset.id]=cb.checked; if(!cb.checked) delete state.checked[cb.dataset.id]; save(); renderSummary(); renderList(); });
+  });
+  el.querySelectorAll('.price').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      var v = inp.value===""?null:Math.max(0, parseInt(inp.value,10)||0);
+      if(v==null) delete state.prices[inp.dataset.id]; else state.prices[inp.dataset.id]=v;
+      save(); renderSummary();
+    });
+  });
+  el.querySelectorAll('.xin').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      var h = inp.value.trim().replace(/^https?:\/\/(www\.)?(x\.com|twitter\.com)\//,"").replace(/\/.*$/,"").replace(/^@/,"");
+      var id = inp.dataset.id;
+      if(h) state.x[id]=h; else delete state.x[id];
+      inp.value = h;
+      var link = el.querySelector('[data-xlink="'+id+'"]');
+      if(link){ if(h){ link.href = "https://x.com/"+h; link.hidden = false; } else { link.hidden = true; } }
+      save();
+    });
+  });
+  el.querySelectorAll('.memoin').forEach(function(inp){
+    inp.addEventListener("change", function(){
+      var v = inp.value.trim();
+      if(v) state.memo[inp.dataset.id]=v; else delete state.memo[inp.dataset.id];
+      save();
+    });
+  });
+  el.querySelectorAll('[data-del]').forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(!confirm("この追加サークルを削除しますか？")) return;
+      state.added = state.added.filter(function(c){ return c.id!==btn.dataset.del; });
+      delete state.checked[btn.dataset.del]; delete state.prices[btn.dataset.del];
+      delete state.x[btn.dataset.del]; delete state.memo[btn.dataset.del];
+      save(); renderAll();
+    });
+  });
+}
+function renderSummary(){
+  var go = allCircles().filter(function(c){ return state.checked[c.id]; });
+  var total = 0, unpriced = 0;
+  go.forEach(function(c){ var p = state.prices[c.id]; if(p==null) unpriced++; else total += p; });
+  document.getElementById("totalYen").textContent = yen(total);
+  document.getElementById("totalSub").textContent = "行く予定 " + go.length + "件" + (total? "（合計）" : "");
+  document.getElementById("unpriced").textContent = unpriced? "価格未入力 " + unpriced + "件" : "価格はすべて入力済み";
+}
+function renderAdded(){
+  var el = document.getElementById("addedList");
+  if(!state.added.length){ el.innerHTML = ""; return; }
+  el.innerHTML = '<p class="note">追加済み：'+state.added.length+'件（上の巡回順リストにも入っています）</p>'
+    + '<button type="button" class="btn ghost small" id="delAllAdded">追加サークルを一括削除（'+state.added.length+'件）</button>';
+  document.getElementById("delAllAdded").addEventListener("click", function(){
+    if(!confirm("追加したサークルをすべて削除しますか？（チェック・価格・X・メモも一緒に消えます）")) return;
+    state.added.forEach(function(c){ delete state.checked[c.id]; delete state.prices[c.id]; delete state.x[c.id]; delete state.memo[c.id]; });
+    state.added = [];
+    save(); renderAll();
+  });
+}
+function renderAll(){ renderMap(); renderList(); renderSummary(); renderAdded(); renderGo(); }
+(function(){
+  var seg = document.getElementById("startSeg");
+  seg.innerHTML = Object.keys(CFG.starts).map(function(h){
+    return '<button type="button" data-start="'+esc(h)+'"'+(h===CFG.defaultStart?' class="on"':"")+'>'+esc(h)+'から</button>';
+  }).join("");
+  seg.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      filters.start = b.dataset.start;
+      seg.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
+      renderAll();
+    });
+  });
+  var hallSel = document.getElementById("addHall");
+  hallSel.innerHTML = CFG.halls.map(function(h){ return '<option>'+esc(h)+'</option>'; }).join("");
+  if(CFG.days){
+    var daySel = document.getElementById("addDay");
+    if(daySel) daySel.innerHTML = CFG.days.map(function(d){ return '<option>'+esc(d)+'</option>'; }).join("");
+    var dseg = document.getElementById("daySeg");
+    if(dseg){
+      dseg.innerHTML = '<button type="button" data-day="all" class="on">両日</button>' + CFG.days.map(function(d){ return '<button type="button" data-day="'+esc(d)+'">'+esc(d)+'</button>'; }).join("");
+      dseg.querySelectorAll("button").forEach(function(b){
+        b.addEventListener("click", function(){
+          filters.day = b.dataset.day;
+          dseg.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); });
+          renderAll();
+        });
+      });
+    }
+  }
+})();
+document.getElementById("kindSeg").querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click", function(){
+    filters.kind = b.dataset.kind;
+    document.querySelectorAll("#kindSeg button").forEach(function(x){ x.classList.toggle("on", x===b); });
+    renderAll();
+  });
+});
+document.getElementById("onlyGo").addEventListener("click", function(e){
+  filters.onlyGo = !filters.onlyGo; e.currentTarget.classList.toggle("on", filters.onlyGo); renderList();
+});
+document.getElementById("uncheckAll").addEventListener("click", function(){
+  var n = Object.keys(state.checked).length;
+  if(!n){ alert("チェックは入っていません"); return; }
+  if(!confirm("すべてのチェックを外しますか？（"+n+"件）")) return;
+  state.checked = {}; save(); renderAll();
+});
+document.getElementById("clearPrices").addEventListener("click", function(){
+  var n = Object.keys(state.prices).length;
+  if(!n){ alert("価格は入っていません"); return; }
+  if(!confirm("入力した価格をすべて削除しますか？（"+n+"件）")) return;
+  state.prices = {}; save(); renderAll();
+});
+document.getElementById("q").addEventListener("input", function(e){ filters.q = e.target.value; renderList(); });
+document.getElementById("addBtn").addEventListener("click", function(){
+  var name = document.getElementById("addName").value.trim();
+  if(!name){ alert("サークル名を入れてください"); return; }
+  var price = document.getElementById("addPrice").value;
+  var c = {id:"add-"+Date.now(), name:name, pen:"", cf:false,
+    hall:document.getElementById("addHall").value,
+    block:document.getElementById("addBlock").value.trim()||"—",
+    space:document.getElementById("addSpace").value.trim()||"—", pr:"", added:true};
+  if(CFG.days){ var ds = document.getElementById("addDay"); c.day = ds? ds.value : CFG.days[0]; }
+  state.added.push(c); state.checked[c.id]=true;
+  if(price!=="") state.prices[c.id]=Math.max(0, parseInt(price,10)||0);
+  var xh = document.getElementById("addX").value.trim().replace(/^https?:\/\/(www\.)?(x\.com|twitter\.com)\//,"").replace(/\/.*$/,"").replace(/^@/,"");
+  if(xh) state.x[c.id]=xh;
+  ["addName","addBlock","addSpace","addPrice","addX"].forEach(function(id){ document.getElementById(id).value=""; });
+  save(); renderAll();
+});
+function download(filename, text, mime){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type:mime}));
+  a.download = filename; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+}
+document.getElementById("dlBackup").addEventListener("click", function(){
+  download(CFG.fileBase+"-backup.json", JSON.stringify(state,null,2), "application/json");
+});
+document.getElementById("dlCsv").addEventListener("click", function(){
+  var lines = ["\ufeffサークル名,ペンネーム,日,ホール,ブロック,スペース,確認,行く予定,価格（円）,X,メモ"];
+  routeSort(allCircles()).forEach(function(c){
+    lines.push([c.name, c.pen||"", c.day||"", c.hall, c.block, c.space, c.cf?"確認済":"", state.checked[c.id]?"○":"", state.prices[c.id]==null?"":state.prices[c.id], state.x[c.id]?"@"+state.x[c.id]:"", state.memo[c.id]||""].map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(","));
+  });
+  download(CFG.fileBase+"-list.csv", lines.join("\r\n"), "text/csv");
+});
+document.getElementById("importFile").addEventListener("change", function(e){
+  var f = e.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try{ var s = JSON.parse(r.result); if(!s || typeof s!=="object") throw 0;
+      state = Object.assign({checked:{}, prices:{}, added:[], x:{}, memo:{}}, s); save(); renderAll(); alert("バックアップを読み込みました"); }
+    catch(err){ alert("読み込めませんでした。JSONのバックアップを選んでください"); }
+  };
+  r.readAsText(f); e.target.value="";
+});
+document.getElementById("resetBtn").addEventListener("click", function(){
+  if(!confirm("チェック・価格・追加サークルをすべて消しますか？先にバックアップを取るのがおすすめです。")) return;
+  state = {checked:{}, prices:{}, added:[], x:{}, memo:{}}; save(); renderAll();
+});
+document.getElementById("copyRoute").addEventListener("click", function(){
+  var go = routeSort(allCircles().filter(function(c){ return state.checked[c.id]; }));
+  var text = go.length? go.map(function(c,i){ return (i+1)+". "+(c.day?c.day+" ":"")+c.hall+" "+c.block+" "+c.space+" "+c.name+(state.x[c.id]?" @"+state.x[c.id]:"")+(state.prices[c.id]!=null?"（"+yen(state.prices[c.id])+"）":"")+(state.memo[c.id]?" ※"+state.memo[c.id]:""); }).join("\n")
+    : "行く予定にチェックしたサークルがありません。";
+  function done(){ alert(go.length? "巡回順をコピーしました（"+go.length+"件）" : text); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ prompt("コピーできませんでした。下の内容を手動でコピーしてください", text); }); }
+  else { prompt("コピーできませんでした。下の内容を手動でコピーしてください", text); }
+});
+document.querySelectorAll("#viewTabs button").forEach(function(b){
+  b.addEventListener("click", function(){ setView(b.dataset.view); });
+});
+renderAll();
+</script>
+</body>
+</html>
