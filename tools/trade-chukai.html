@@ -125,10 +125,9 @@ footer a{color:#0f766e}
 <div class="card" id="success">
 <h2>申請内容ができました</h2>
 <p>申請番号：<span class="no" id="appNo"></span></p>
-<p style="margin:10px 0">下の内容を運営へ送ると申請完了です。メールが使えない場合は、内容をコピーして @nedanbu のDMへ送ってください。</p>
+<p style="margin:10px 0">下のボタンを押すと、申請内容がコピーされて @nedanbu のページが開きます。DMを開いて貼り付け、送信すれば申請完了です。</p>
 <textarea id="appText" readonly></textarea>
-<a class="btn btn-main" id="mailBtn" href="#">メールで申請を送る</a>
-<button class="btn btn-sub" id="copyBtn" type="button">申請内容をコピーする</button>
+<button class="btn btn-main" id="copyBtn" type="button">申請内容をコピーして @nedanbu を開く</button>
 <p class="msg" id="copyMsg"></p>
 <p class="hint">申請はこの端末に保存されます。再読み込みしても消えません（最新1件）。</p>
 </div>
@@ -183,16 +182,14 @@ var text=lines.join('\n');
 try{localStorage.setItem(LS_KEY,JSON.stringify({no:appNo,text:text,at:now.toISOString()}));}catch(_){}
 document.getElementById('appNo').textContent=appNo;
 document.getElementById('appText').value=text;
-var mail='mailto:muse-oyzs@muse.ai?subject='+encodeURIComponent('カード仲介 申請 '+appNo)+'&body='+encodeURIComponent(text);
-document.getElementById('mailBtn').setAttribute('href',mail);
 var suc=document.getElementById('success');suc.style.display='block';
 document.getElementById('copyMsg').textContent='';
 try{suc.scrollIntoView({behavior:'smooth'});}catch(_){}
 });
 document.getElementById('copyBtn').addEventListener('click',function(){
 var ta=document.getElementById('appText');var msg=document.getElementById('copyMsg');
-function ok(){msg.textContent='コピーしました。@nedanbu のDMへ貼り付けて送ってください。';}
-function ng(){ta.focus();ta.select();msg.textContent='コピーできませんでした。上の欄を長押し／選択してコピーしてください。';}
+function ok(){msg.textContent='コピーしました。開いたページのDMに貼り付けて送ってください。';window.open('https://x.com/nedanbu','_blank');}
+function ng(){ta.focus();ta.select();msg.textContent='コピーできませんでした。上の欄を長押し／選択してコピーし、@nedanbu のDMへ送ってください。';}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,ng);}else{ng();}
 });
 try{
@@ -200,7 +197,6 @@ var saved=localStorage.getItem(LS_KEY);
 if(saved){var s=JSON.parse(saved);if(s&&s.no&&s.text){
 document.getElementById('appNo').textContent=s.no;
 document.getElementById('appText').value=s.text;
-document.getElementById('mailBtn').setAttribute('href','mailto:muse-oyzs@muse.ai?subject='+encodeURIComponent('カード仲介 申請 '+s.no)+'&body='+encodeURIComponent(s.text));
 document.getElementById('success').style.display='block';
 }}}catch(_){}
 })();
