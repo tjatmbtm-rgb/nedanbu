@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>くじ・ガチャ期待値計算機｜ねだん部</title>
+<style>
+  :root{
+    --accent:#7c3aed;
+    --accent-soft:#ede9fe;
+    --bg:#f7f5fc;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --warn-bg:#fffbeb;
+    --warn-border:#f59e0b;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;padding:16px;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    background:var(--bg);color:var(--text);
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:560px;margin:0 auto;}
+  header h1{font-size:20px;margin:4px 0 2px;}
+  header p{margin:0 0 14px;color:var(--muted);font-size:13px;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:14px 16px;margin-bottom:14px;
+  }
+  .card h2{font-size:15px;margin:0 0 10px;color:var(--accent);}
+  .mode-tabs{display:flex;gap:8px;margin-bottom:14px;}
+  .mode-tabs button{
+    flex:1;padding:10px 6px;font-size:14px;border-radius:10px;cursor:pointer;
+    border:1px solid var(--accent);background:#fff;color:var(--accent);
+  }
+  .mode-tabs button.active{background:var(--accent);color:#fff;font-weight:700;}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px;}
+  label:first-of-type{margin-top:0;}
+  input[type="number"]{
+    width:100%;padding:10px;font-size:16px;border:1px solid var(--border);
+    border-radius:8px;background:#fff;color:var(--text);
+  }
+  .row{display:flex;gap:10px;}
+  .row>div{flex:1;}
+  .result-main{
+    background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin-bottom:10px;
+  }
+  .result-main .label{font-size:13px;color:var(--muted);}
+  .result-main .value{font-size:26px;font-weight:800;line-height:1.3;}
+  .result-main .value small{font-size:14px;font-weight:600;}
+  table.results{width:100%;border-collapse:collapse;font-size:14px;}
+  table.results th,table.results td{
+    padding:8px 4px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;
+  }
+  table.results th{color:var(--muted);font-weight:600;width:58%;}
+  table.results td{font-weight:700;text-align:right;white-space:nowrap;}
+  table.results tr:last-child th,table.results tr:last-child td{border-bottom:none;}
+  .prob-note{font-size:12px;color:var(--muted);margin-top:2px;text-align:right;}
+  .error{
+    display:none;background:#fef2f2;border:1px solid #ef4444;color:#b91c1c;
+    border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:14px;
+  }
+  .warn{
+    background:var(--warn-bg);border:1px solid var(--warn-border);
+    border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.6;
+  }
+  footer{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎰 くじ・ガチャ期待値計算機</h1>
+    <p>一番くじやガチャで「推しが出るまで、結局いくらかかる？」を計算します。</p>
+  </header>
+
+  <div class="mode-tabs" role="tablist">
+    <button type="button" id="tabA" class="active">種類数で計算</button>
+    <button type="button" id="tabB">確率％で計算</button>
+  </div>
+
+  <div class="card">
+    <h2>条件を入力</h2>
+    <label for="price">1回の価格（円）</label>
+    <input type="number" id="price" inputmode="numeric" min="1" value="780">
+
+    <div id="modeA">
+      <div class="row">
+        <div>
+          <label for="totalN">全種類数 N</label>
+          <input type="number" id="totalN" inputmode="numeric" min="1" value="10">
+        </div>
+        <div>
+          <label for="targetK">狙いの種類数 k</label>
+          <input type="number" id="targetK" inputmode="numeric" min="1" value="1">
+        </div>
+      </div>
+    </div>
+
+    <div id="modeB" class="hidden">
+      <label for="probPct">当選確率（％）</label>
+      <input type="number" id="probPct" inputmode="decimal" min="0" step="0.1" value="10">
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="triesN">何回引く？（回）</label>
+        <input type="number" id="triesN" inputmode="numeric" min="1" value="10">
+      </div>
+      <div>
+        <label for="budget">予算（円・任意）</label>
+        <input type="number" id="budget" inputmode="numeric" min="0" placeholder="例：10000">
+      </div>
+    </div>
+  </div>
+
+  <div class="error" id="errorBox"></div>
+
+  <div class="card" id="resultCard">
+    <h2>計算結果</h2>
+    <div class="result-main">
+      <div class="label">推しが当たるまでの期待金額</div>
+      <div class="value"><span id="expCost">-</span><small> 円</small></div>
+      <div class="label">期待回数 <span id="expTries">-</span> 回（1回あたりの当選確率 <span id="probShow">-</span>）</div>
+    </div>
+    <table class="results">
+      <tr>
+        <th><span id="triesLabel">10</span>回引いて1つ以上当たる確率</th>
+        <td id="probAtN">-</td>
+      </tr>
+      <tr id="budgetRow" class="hidden">
+        <th>予算 <span id="budgetShow">-</span> 円で引ける回数と当選確率</th>
+        <td><span id="budgetTries">-</span> 回 ／ <span id="budgetProb">-</span></td>
+      </tr>
+      <tr id="completeRow" class="hidden">
+        <th>全種類コンプリートまでの期待回数</th>
+        <td id="compTries">-</td>
+      </tr>
+      <tr id="completeCostRow" class="hidden">
+        <th>コンプリートまでの期待金額</th>
+        <td id="compCost">-</td>
+      </tr>
+    </table>
+    <div class="prob-note">確率は「1回以上当たる確率」です。当たりが複数回出る場合も含みます。</div>
+  </div>
+
+  <div class="warn">
+    ⚠️ 均等排出・毎回独立という仮定の計算です。実際の排出率は公式発表と異なる場合があります。期待値は「平均するとこのくらい」という目安で、実際にかかる金額は大きく前後します。予算を決めて、その範囲で楽しみましょう。
+  </div>
+
+  <footer>
+    くじ・ガチャ期待値計算機｜ねだん部（@nedanbu）<br>
+    入力内容はこの端末にだけ保存されます。
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var LS_KEY = "nedanbu-kuji-v1";
+  var els = {
+    tabA: document.getElementById("tabA"),
+    tabB: document.getElementById("tabB"),
+    modeA: document.getElementById("modeA"),
+    modeB: document.getElementById("modeB"),
+    price: document.getElementById("price"),
+    totalN: document.getElementById("totalN"),
+    targetK: document.getElementById("targetK"),
+    probPct: document.getElementById("probPct"),
+    triesN: document.getElementById("triesN"),
+    budget: document.getElementById("budget"),
+    errorBox: document.getElementById("errorBox"),
+    resultCard: document.getElementById("resultCard"),
+    expCost: document.getElementById("expCost"),
+    expTries: document.getElementById("expTries"),
+    probShow: document.getElementById("probShow"),
+    triesLabel: document.getElementById("triesLabel"),
+    probAtN: document.getElementById("probAtN"),
+    budgetRow: document.getElementById("budgetRow"),
+    budgetShow: document.getElementById("budgetShow"),
+    budgetTries: document.getElementById("budgetTries"),
+    budgetProb: document.getElementById("budgetProb"),
+    completeRow: document.getElementById("completeRow"),
+    completeCostRow: document.getElementById("completeCostRow"),
+    compTries: document.getElementById("compTries"),
+    compCost: document.getElementById("compCost")
+  };
+  var mode = "A";
+
+  function fmtYen(n){
+    return Math.round(n).toLocaleString("ja-JP");
+  }
+  function fmtTries(n){
+    // 期待回数は小数1桁まで（整数なら整数表示）
+    var v = Math.round(n * 10) / 10;
+    return (v % 1 === 0) ? String(Math.round(v)) : v.toLocaleString("ja-JP", {minimumFractionDigits:1, maximumFractionDigits:1});
+  }
+  function fmtProb(p){
+    var pct = p * 100;
+    if (pct >= 99.995) return "約100%";
+    if (pct >= 10) return pct.toFixed(1) + "%";
+    if (pct >= 1) return pct.toFixed(2) + "%";
+    return pct.toFixed(3) + "%";
+  }
+  function harmonic(n){
+    var s = 0;
+    for (var i = 1; i <= n; i++) s += 1 / i;
+    return s;
+  }
+  function probAtLeastOne(p, n){
+    return 1 - Math.pow(1 - p, n);
+  }
+
+  function save(){
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        mode: mode,
+        price: els.price.value,
+        totalN: els.totalN.value,
+        targetK: els.targetK.value,
+        probPct: els.probPct.value,
+        triesN: els.triesN.value,
+        budget: els.budget.value
+      }));
+    } catch (e) { /* 保存できない環境では無視 */ }
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d.price !== undefined) els.price.value = d.price;
+      if (d.totalN !== undefined) els.totalN.value = d.totalN;
+      if (d.targetK !== undefined) els.targetK.value = d.targetK;
+      if (d.probPct !== undefined) els.probPct.value = d.probPct;
+      if (d.triesN !== undefined) els.triesN.value = d.triesN;
+      if (d.budget !== undefined) els.budget.value = d.budget;
+      if (d.mode === "B") mode = "B";
+    } catch (e) { /* 読めない場合は初期値 */ }
+  }
+
+  function setMode(m){
+    mode = m;
+    els.tabA.classList.toggle("active", m === "A");
+    els.tabB.classList.toggle("active", m === "B");
+    els.modeA.classList.toggle("hidden", m !== "A");
+    els.modeB.classList.toggle("hidden", m !== "B");
+    calc();
+  }
+
+  function showError(msg){
+    if (msg) {
+      els.errorBox.textContent = msg;
+      els.errorBox.style.display = "block";
+      els.resultCard.style.display = "none";
+    } else {
+      els.errorBox.style.display = "none";
+      els.resultCard.style.display = "";
+    }
+  }
+
+  function calc(){
+    save();
+    var price = parseFloat(els.price.value);
+    var n = parseInt(els.triesN.value, 10);
+    var budgetRaw = els.budget.value.trim();
+    var budget = budgetRaw === "" ? null : parseFloat(budgetRaw);
+
+    if (!(price > 0)) { showError("1回の価格を正しく入力してください。"); return; }
+    if (!(n >= 1)) { showError("引く回数を正しく入力してください。"); return; }
+
+    var p;
+    var complete = null;
+    if (mode === "A") {
+      var N = parseInt(els.totalN.value, 10);
+      var k = parseInt(els.targetK.value, 10);
+      if (!(N >= 1)) { showError("全種類数 N を正しく入力してください。"); return; }
+      if (!(k >= 1)) { showError("狙いの種類数 k を正しく入力してください。"); return; }
+      if (k > N) { showError("狙いの種類数 k は全種類数 N 以下にしてください。"); return; }
+      p = k / N;
+      var compTries = N * harmonic(N);
+      complete = { tries: compTries, cost: compTries * price };
+    } else {
+      var pct = parseFloat(els.probPct.value);
+      if (!(pct > 0) || pct > 100) { showError("当選確率は 0％より大きく100％以下で入力してください。"); return; }
+      p = pct / 100;
+    }
+    showError(null);
+
+    var expTries = 1 / p;
+    els.expCost.textContent = fmtYen(expTries * price);
+    els.expTries.textContent = fmtTries(expTries);
+    els.probShow.textContent = fmtProb(p);
+    els.triesLabel.textContent = n.toLocaleString("ja-JP");
+    els.probAtN.textContent = fmtProb(probAtLeastOne(p, n));
+
+    if (budget !== null && budget > 0) {
+      var bt = Math.floor(budget / price);
+      els.budgetRow.classList.remove("hidden");
+      els.budgetShow.textContent = fmtYen(budget);
+      els.budgetTries.textContent = bt.toLocaleString("ja-JP");
+      els.budgetProb.textContent = bt > 0 ? fmtProb(probAtLeastOne(p, bt)) : "0%";
+    } else {
+      els.budgetRow.classList.add("hidden");
+    }
+
+    if (complete) {
+      els.completeRow.classList.remove("hidden");
+      els.completeCostRow.classList.remove("hidden");
+      els.compTries.textContent = fmtTries(complete.tries) + " 回";
+      els.compCost.textContent = fmtYen(complete.cost) + " 円";
+    } else {
+      els.completeRow.classList.add("hidden");
+      els.completeCostRow.classList.add("hidden");
+    }
+  }
+
+  [els.price, els.totalN, els.targetK, els.probPct, els.triesN, els.budget].forEach(function(el){
+    el.addEventListener("input", calc);
+    el.addEventListener("change", calc);
+  });
+  els.tabA.addEventListener("click", function(){ setMode("A"); });
+  els.tabB.addEventListener("click", function(){ setMode("B"); });
+
+  load();
+  setMode(mode);
+})();
+</script>
+</body>
+</html>
