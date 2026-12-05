@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>フリマ手取りシミュレーター｜ねだん部</title>
+<style>
+:root{--accent:#0369a1;--accent-dark:#075985;--bg:#f0f9ff;--card:#ffffff;--text:#1e293b;--muted:#64748b;--border:#bae6fd;--good:#047857;--warn:#b45309}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:16px 12px 40px}
+.wrap{max-width:560px;margin:0 auto}
+header{text-align:center;margin-bottom:16px}
+header h1{font-size:22px;color:var(--accent-dark);letter-spacing:.02em}
+header p{font-size:13px;color:var(--muted);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(3,105,161,.08)}
+.card h2{font-size:15px;color:var(--accent-dark);margin-bottom:12px;border-left:4px solid var(--accent);padding-left:8px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+label:first-of-type{margin-top:0}
+input[type=number]{width:100%;font-size:18px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--text)}
+input[type=number]:focus{outline:none;border-color:var(--accent)}
+.unit{font-size:12px;color:var(--muted);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--text)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.result{background:linear-gradient(135deg,#0369a1,#0284c7);color:#fff;border:none;text-align:center;padding:22px 16px}
+.result .lbl{font-size:13px;opacity:.9}
+.result .amount{font-size:42px;font-weight:800;line-height:1.2;margin:2px 0}
+.result .rate{font-size:16px;font-weight:700;background:rgba(255,255,255,.2);display:inline-block;padding:2px 14px;border-radius:999px;margin-top:4px}
+.breakdown{margin-top:16px;text-align:left;font-size:14px;background:rgba(255,255,255,.14);border-radius:10px;padding:12px 14px}
+.breakdown .row{display:flex;justify-content:space-between;padding:3px 0}
+.breakdown .row.total{border-top:1px solid rgba(255,255,255,.5);margin-top:6px;padding-top:8px;font-weight:700}
+.compare{font-size:14px}
+.compare .diff{font-size:20px;font-weight:800;margin:6px 0}
+.compare .note{font-size:12.5px;color:var(--muted)}
+.pos{color:var(--good)} .neg{color:var(--warn)}
+a.btn{display:block;text-align:center;background:#b45309;color:#fff;font-weight:700;text-decoration:none;padding:13px;border-radius:12px;font-size:15px;margin-top:6px}
+.linknote{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+footer{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>💰 フリマ手取りシミュレーター</h1>
+<p>売れた値段じゃなく「結局いくら手元に残るか」で判断しよう｜ねだん部</p>
+</header>
+
+<div class="card">
+<h2>売る条件を入れる</h2>
+<label for="price">販売価格</label>
+<input type="number" id="price" inputmode="numeric" min="0" placeholder="10000">
+<div class="unit">円</div>
+
+<label>販売手数料率</label>
+<div class="chips" id="feeChips">
+<button type="button" class="chip" data-fee="10">メルカリ 10%</button>
+<button type="button" class="chip" data-fee="5">ヤフーフリマ 5%</button>
+<button type="button" class="chip" data-fee="10">ラクマ 10%</button>
+<button type="button" class="chip" data-fee="custom">カスタム</button>
+</div>
+<div id="feeCustomWrap" class="hidden">
+<input type="number" id="feeCustom" inputmode="decimal" min="0" step="0.1" placeholder="手数料率を入力" style="margin-top:8px">
+<div class="unit">％（小数OK）</div>
+</div>
+
+<label>送料（出品者負担の場合）</label>
+<div class="chips" id="shipChips">
+<button type="button" class="chip" data-ship="110">110円</button>
+<button type="button" class="chip" data-ship="180">180円</button>
+<button type="button" class="chip" data-ship="210">210円</button>
+<button type="button" class="chip" data-ship="230">230円</button>
+<button type="button" class="chip" data-ship="520">520円</button>
+<button type="button" class="chip" data-ship="750">750円</button>
+<button type="button" class="chip" data-ship="0">0円（購入者負担）</button>
+<button type="button" class="chip" data-ship="custom">カスタム</button>
+</div>
+<div id="shipCustomWrap" class="hidden">
+<input type="number" id="shipCustom" inputmode="numeric" min="0" placeholder="送料を入力" style="margin-top:8px">
+<div class="unit">円</div>
+</div>
+
+<label for="packing">梱包材費</label>
+<input type="number" id="packing" inputmode="numeric" min="0" placeholder="50">
+<div class="unit">円（封筒・緩衝材・テープなど）</div>
+</div>
+
+<div class="card result">
+<div class="lbl">手取り額（手元に残るお金）</div>
+<div class="amount" id="tedori">― 円</div>
+<div class="rate" id="rate">手取り率 ―％</div>
+<div class="breakdown">
+<div class="row"><span>販売価格</span><span id="bPrice">―</span></div>
+<div class="row"><span>販売手数料</span><span id="bFee">―</span></div>
+<div class="row"><span>送料</span><span id="bShip">―</span></div>
+<div class="row"><span>梱包材費</span><span id="bPack">―</span></div>
+<div class="row total"><span>手取り</span><span id="bTotal">―</span></div>
+</div>
+</div>
+
+<div class="card compare">
+<h2>買取に出した場合と比べる（任意）</h2>
+<label for="kaitori">買取の査定額</label>
+<input type="number" id="kaitori" inputmode="numeric" min="0" placeholder="例：8000">
+<div class="unit">円（分からなければ空欄でOK）</div>
+<div id="compareOut" class="hidden">
+<div class="diff" id="diffText"></div>
+<div class="note" id="diffNote"></div>
+</div>
+<a class="btn" href="https://tjatmbtm-rgb.github.io/nedanbu/tools/trade-kaitori.html">ねだん部のカード買取を見てみる（試験運用）</a>
+<div class="linknote">アイカツカードの買取を試験運用中です。査定は無料です。</div>
+</div>
+
+<footer>
+手数料は販売価格×手数料率（1円未満切り捨て）で計算しています。<br>
+実際の手数料・送料は各サービスの最新の案内でご確認ください。<br>
+入力内容はこの端末の中だけに保存されます（外部に送信されません）。<br>
+ねだん部（@nedanbu）
+</footer>
+</div>
+
+<script>
+(function(){
+var KEY='nedanbu-tedori-v1';
+var $=function(id){return document.getElementById(id);};
+var state={price:'',feePreset:'10',feeCustom:'',shipPreset:'210',shipCustom:'',packing:'50',kaitori:''};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved){for(var k in state){if(saved[k]!==undefined)state[k]=saved[k];}}}catch(e){}
+function num(v){var n=parseFloat(v);return isNaN(n)||n<0?0:n;}
+function feeRate(){return state.feePreset==='custom'?num(state.feeCustom):num(state.feePreset);}
+function shipCost(){return state.shipPreset==='custom'?num(state.shipCustom):num(state.shipPreset);}
+function fmt(n){return n.toLocaleString('ja-JP')+'円';}
+function markChips(wrapId,attr,val){var chips=$(wrapId).querySelectorAll('.chip');for(var i=0;i<chips.length;i++){chips[i].classList.toggle('on',chips[i].getAttribute(attr)===String(val));}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function calc(){
+var price=Math.floor(num(state.price));
+var fee=Math.floor(price*feeRate()/100);
+var ship=Math.floor(shipCost());
+var pack=Math.floor(num(state.packing));
+var tedori=price-fee-ship-pack;
+$('tedori').textContent=state.price===''? '― 円':fmt(tedori);
+$('rate').textContent='手取り率 '+(price>0?(tedori/price*100).toFixed(1)+'％':'―％');
+$('bPrice').textContent=fmt(price);
+$('bFee').textContent='−'+fmt(fee);
+$('bShip').textContent='−'+fmt(ship);
+$('bPack').textContent='−'+fmt(pack);
+$('bTotal').textContent=fmt(tedori);
+var k=num(state.kaitori);
+if(state.kaitori!==''&&price>0){
+var diff=tedori-Math.floor(k);
+$('compareOut').classList.remove('hidden');
+var dt=$('diffText'),dn=$('diffNote');
+if(diff>0){dt.innerHTML='フリマの方が <span class="pos">'+fmt(diff)+'</span> 多い';dn.textContent='ただし、フリマは発送の手間と、売れるまでの時間がかかります。急がないならフリマが有利です。';}
+else if(diff<0){dt.innerHTML='買取の方が <span class="neg">'+fmt(-diff)+'</span> 多い';dn.textContent='買取なら発送の手間なく、査定が済めばすぐ現金化できます。';}
+else{dt.textContent='手取りは同じ';dn.textContent='金額が同じなら、手間なく現金化できる買取も選択肢です。';}
+}else{$('compareOut').classList.add('hidden');}
+save();
+}
+function bindChips(wrapId,attr,key,customWrapId){
+$(wrapId).addEventListener('click',function(e){
+var t=e.target;if(!t.classList.contains('chip'))return;
+state[key]=t.getAttribute(attr);
+$(customWrapId).classList.toggle('hidden',state[key]!=='custom');
+markChips(wrapId,attr,state[key]);calc();
+});
+}
+function init(){
+$('price').value=state.price;
+$('packing').value=state.packing;
+$('kaitori').value=state.kaitori;
+$('feeCustom').value=state.feeCustom;
+$('shipCustom').value=state.shipCustom;
+$('feeCustomWrap').classList.toggle('hidden',state.feePreset!=='custom');
+$('shipCustomWrap').classList.toggle('hidden',state.shipPreset!=='custom');
+markChips('feeChips','data-fee',state.feePreset);
+markChips('shipChips','data-ship',state.shipPreset);
+bindChips('feeChips','data-fee','feePreset','feeCustomWrap');
+bindChips('shipChips','data-ship','shipPreset','shipCustomWrap');
+$('price').addEventListener('input',function(){state.price=this.value;calc();});
+$('packing').addEventListener('input',function(){state.packing=this.value;calc();});
+$('kaitori').addEventListener('input',function(){state.kaitori=this.value;calc();});
+$('feeCustom').addEventListener('input',function(){state.feeCustom=this.value;calc();});
+$('shipCustom').addEventListener('input',function(){state.shipCustom=this.value;calc();});
+calc();
+}
+init();
+})();
+</script>
+</body>
+</html>
