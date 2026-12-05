@@ -608,8 +608,13 @@ function drawShare(){
     ctx.fillStyle='#475569';
     ctx.fillText('（記録なし）',M,y);
   }
-  ctx.font='26px sans-serif';ctx.fillStyle='#475569';
-  ctx.fillText('ねだん部 @nedanbu',M,1300);
+  ctx.fillStyle='#fff1f2';ctx.fillRect(0,1244,W,106);
+  ctx.fillStyle='#fecdd3';ctx.fillRect(0,1244,W,3);
+  ctx.font='bold 30px sans-serif';ctx.fillStyle='#9f1239';
+  ctx.fillText('C109 戦利品メモ',M,1310);
+  ctx.textAlign='right';ctx.fillStyle='#be123c';
+  ctx.fillText('ねだん部 @nedanbu',W-M,1310);
+  ctx.textAlign='left';
   var dataUrl;
   try{dataUrl=cv.toDataURL('image/png');}catch(e){msg.textContent='画像の保存に失敗しました。';return;}
   var img=$('shareImg');
