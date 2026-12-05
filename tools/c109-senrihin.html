@@ -140,6 +140,7 @@ footer .navlink{display:inline-block;margin-top:6px}
 <button type="button" class="btn btn-sub" id="budgetClear">クリア</button>
 </div>
 <div class="err" id="budgetErr"></div>
+<div class="msg" id="budgetMsg" role="status"></div>
 <div id="budgetInfo"></div>
 <div id="overWarn">⚠️ 予算をオーバーしています</div>
 </div>
@@ -453,7 +454,7 @@ function saveEdit(id){
 function setBudget(){
   var raw=$('budget').value.trim();
   var eEl=$('budgetErr');
-  if(raw===''){state.budget=null;eEl.style.display='none';save();render();return true;}
+  if(raw===''){state.budget=null;eEl.style.display='none';save();render();$('budgetMsg').textContent='予算をクリアしました。';return true;}
   var n=normNum(raw);
   if(n===null||n<=0){
     eEl.textContent='予算は1円以上の数字で入力してください（全角数字もOK）。';
@@ -461,14 +462,16 @@ function setBudget(){
     return false;
   }
   eEl.style.display='none';
-  state.budget=n;save();render();return true;
+  state.budget=n;save();render();
+  $('budgetMsg').textContent='予算を'+yen(n)+'に設定しました。';
+  return true;
 }
 function clearBudget(){
   state.budget=null;
   $('budget').value='';
   $('budgetErr').style.display='none';
   save();render();
-  $('listMsg').textContent='予算をクリアしました。';
+  $('budgetMsg').textContent='予算をクリアしました。';
 }
 function download(filename,blob){
   try{
