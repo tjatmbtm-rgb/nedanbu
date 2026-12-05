@@ -4,39 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>フリマ手取りシミュレーター｜ねだん部</title>
+<meta name="description" content="フリマで売ったときの手取り額を計算。送料・手数料・梱包費を引いて、買取と比べられる。目標の手取りから販売価格を逆算できる無料ツール。ねだん部。">
 <style>
-:root{--accent:#0369a1;--accent-dark:#075985;--bg:#f0f9ff;--card:#ffffff;--text:#1e293b;--muted:#64748b;--border:#bae6fd;--good:#047857;--warn:#b45309}
+:root{
+  color-scheme:light dark;
+  --bg:#eef7fd;--card:#ffffff;--text:#0f172a;--muted:#41566d;--border:#bae6fd;
+  --accent:#075985;--chip-bg:#ffffff;--chip-border:#7c96ad;--chip-text:#0f172a;
+  --chip-on-bg:#075985;--chip-on-text:#ffffff;
+  --good:#065f46;--bad:#b91c1c;
+  --field-bg:#ffffff;--field-border:#8aa2b8;
+  --result-a:#0c4a6e;--result-b:#075985;--result-label:#dbeafe;
+  --warn-bg:#fef2f2;--warn-border:#dc2626;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1220;--card:#141d2e;--text:#e8eff8;--muted:#b0c0d4;--border:#2a425c;
+    --accent:#8ecdf5;--chip-bg:#182336;--chip-border:#54708f;--chip-text:#e8eff8;
+    --chip-on-bg:#0369a1;--chip-on-text:#ffffff;
+    --good:#7ee2b8;--bad:#ffb4b4;
+    --field-bg:#0e1727;--field-border:#54708f;
+    --result-a:#0b3a5c;--result-b:#0d4a70;--result-label:#dbeafe;
+    --warn-bg:#2a1315;--warn-border:#f87171;
+  }
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:16px 12px 40px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:16px 12px 40px;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto}
 header{text-align:center;margin-bottom:16px}
-header h1{font-size:22px;color:var(--accent-dark);letter-spacing:.02em}
-header p{font-size:13px;color:var(--muted);margin-top:4px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(3,105,161,.08)}
-.card h2{font-size:15px;color:var(--accent-dark);margin-bottom:12px;border-left:4px solid var(--accent);padding-left:8px}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+header h1{font-size:clamp(19px,5.4vw,22px);color:var(--accent);letter-spacing:.02em;line-height:1.4}
+header p{font-size:13px;color:var(--muted);margin-top:5px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(3,105,161,.10)}
+.card h2{font-size:15px;color:var(--accent);margin-bottom:12px;border-left:4px solid var(--accent);padding-left:8px;line-height:1.4}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 4px}
 label:first-of-type{margin-top:0}
-input[type=number]{width:100%;font-size:18px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--text)}
-input[type=number]:focus{outline:none;border-color:var(--accent)}
-.unit{font-size:12px;color:var(--muted);margin-top:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chip{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--text)}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-.result{background:linear-gradient(135deg,#0369a1,#0284c7);color:#fff;border:none;text-align:center;padding:22px 16px}
-.result .lbl{font-size:13px;opacity:.9}
-.result .amount{font-size:42px;font-weight:800;line-height:1.2;margin:2px 0}
-.result .rate{font-size:16px;font-weight:700;background:rgba(255,255,255,.2);display:inline-block;padding:2px 14px;border-radius:999px;margin-top:4px}
-.breakdown{margin-top:16px;text-align:left;font-size:14px;background:rgba(255,255,255,.14);border-radius:10px;padding:12px 14px}
-.breakdown .row{display:flex;justify-content:space-between;padding:3px 0}
-.breakdown .row.total{border-top:1px solid rgba(255,255,255,.5);margin-top:6px;padding-top:8px;font-weight:700}
+input[type=text]{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--field-border);border-radius:10px;background:var(--field-bg);color:var(--text);font-family:inherit}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+input::placeholder{color:var(--muted);opacity:1}
+.unit{font-size:12px;color:var(--muted);margin-top:3px}
+.ferr{font-size:12.5px;font-weight:700;color:var(--bad);margin-top:4px;min-height:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1.5px solid var(--chip-border);background:var(--chip-bg);border-radius:999px;padding:7px 11px;font-size:12.5px;line-height:1.3;cursor:pointer;color:var(--chip-text);font-family:inherit;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--chip-on-bg);border-color:var(--chip-on-bg);color:var(--chip-on-text);font-weight:700}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.result{background:linear-gradient(135deg,var(--result-a),var(--result-b));color:#fff;border:none;text-align:center;padding:22px 16px}
+.result .lbl{font-size:13px;color:var(--result-label)}
+.result .amount{font-size:clamp(30px,9.4vw,42px);font-weight:800;line-height:1.2;margin:2px 0;word-break:break-all}
+.result .rate{font-size:15px;font-weight:700;background:rgba(0,0,0,.28);display:inline-block;padding:3px 14px;border-radius:999px;margin-top:4px;color:#fff}
+.breakdown{margin-top:14px;text-align:left;font-size:14px;background:rgba(0,0,0,.22);border-radius:10px;padding:12px 14px}
+.breakdown .row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.breakdown .row.total{border-top:1px solid rgba(255,255,255,.7);margin-top:6px;padding-top:8px;font-weight:800}
+.warn{margin-top:14px;background:var(--warn-bg);border:1.5px solid var(--warn-border);border-radius:10px;padding:11px 13px;font-size:13.5px;font-weight:800;color:var(--bad);text-align:left;line-height:1.5}
+.warn .sub{display:block;font-weight:600;font-size:12.5px;margin-top:4px}
 .compare{font-size:14px}
-.compare .diff{font-size:20px;font-weight:800;margin:6px 0}
+.compare .diff{font-size:19px;font-weight:800;margin:8px 0 2px;line-height:1.4}
 .compare .note{font-size:12.5px;color:var(--muted)}
-.pos{color:var(--good)} .neg{color:var(--warn)}
-a.btn{display:block;text-align:center;background:#b45309;color:#fff;font-weight:700;text-decoration:none;padding:13px;border-radius:12px;font-size:15px;margin-top:6px}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.rev{margin-top:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px}
+.rev .headline{font-size:14px;font-weight:700;color:var(--muted)}
+.rev .price{font-size:clamp(26px,8vw,34px);font-weight:800;color:var(--accent);line-height:1.25;word-break:break-all}
+.rev ul{list-style:none;margin-top:8px;font-size:13.5px}
+.rev li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--border)}
+.rev li:last-child{border-bottom:none;font-weight:800}
+.rev .mini{font-size:12px;color:var(--muted);margin-top:8px}
+button.btn{display:block;width:100%;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px;font-family:inherit;background:var(--chip-on-bg);color:#fff}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--chip-border);font-weight:700}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a.btn{display:block;text-align:center;background:#b45309;color:#fff;font-weight:800;text-decoration:none;padding:13px;border-radius:12px;font-size:15px;margin-top:12px}
 .linknote{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
 footer{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7}
-.hidden{display:none}
+.hidden{display:none!important}
+@media (max-width:360px){
+  .card{padding:14px}
+  .chip{padding:6px 9px;font-size:12px}
+  .breakdown{font-size:13.5px}
+}
 </style>
 </head>
 <body>
@@ -49,43 +90,49 @@ footer{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;lin
 <div class="card">
 <h2>売る条件を入れる</h2>
 <label for="price">販売価格</label>
-<input type="number" id="price" inputmode="numeric" min="0" placeholder="10000">
-<div class="unit">円</div>
+<input type="text" id="price" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="10000" aria-describedby="priceUnit">
+<div class="unit" id="priceUnit">円（全角数字・カンマOK）</div>
+<div class="ferr" id="priceErr"></div>
 
-<label>販売手数料率</label>
-<div class="chips" id="feeChips">
-<button type="button" class="chip" data-fee="10">メルカリ 10%</button>
-<button type="button" class="chip" data-fee="5">ヤフーフリマ 5%</button>
-<button type="button" class="chip" data-fee="10">ラクマ 10%</button>
-<button type="button" class="chip" data-fee="custom">カスタム</button>
+<label id="feeLbl">販売手数料率</label>
+<div class="chips" id="feeChips" role="group" aria-labelledby="feeLbl">
+<button type="button" class="chip" data-fee="m" data-rate="10" aria-pressed="false">メルカリ 10%</button>
+<button type="button" class="chip" data-fee="y" data-rate="5" aria-pressed="false">ヤフーフリマ 5%</button>
+<button type="button" class="chip" data-fee="r" data-rate="10" aria-pressed="false">ラクマ 10%</button>
+<button type="button" class="chip" data-fee="custom" aria-pressed="false">カスタム</button>
 </div>
 <div id="feeCustomWrap" class="hidden">
-<input type="number" id="feeCustom" inputmode="decimal" min="0" step="0.1" placeholder="手数料率を入力" style="margin-top:8px">
+<input type="text" id="feeCustom" inputmode="decimal" autocomplete="off" placeholder="手数料率を入力" style="margin-top:8px" aria-label="手数料率（％）">
 <div class="unit">％（小数OK）</div>
+<div class="ferr" id="feeErr"></div>
 </div>
 
-<label>送料（出品者負担の場合）</label>
-<div class="chips" id="shipChips">
-<button type="button" class="chip" data-ship="110">110円</button>
-<button type="button" class="chip" data-ship="180">180円</button>
-<button type="button" class="chip" data-ship="210">210円</button>
-<button type="button" class="chip" data-ship="230">230円</button>
-<button type="button" class="chip" data-ship="520">520円</button>
-<button type="button" class="chip" data-ship="750">750円</button>
-<button type="button" class="chip" data-ship="0">0円（購入者負担）</button>
-<button type="button" class="chip" data-ship="custom">カスタム</button>
+<label id="shipLbl">送料（出品者負担の場合）</label>
+<div class="chips" id="shipChips" role="group" aria-labelledby="shipLbl">
+<button type="button" class="chip" data-ship="110" aria-pressed="false">定形 110円</button>
+<button type="button" class="chip" data-ship="180" aria-pressed="false">ぽすとmini 180円</button>
+<button type="button" class="chip" data-ship="210" aria-pressed="false">ネコポス 210円</button>
+<button type="button" class="chip" data-ship="220" aria-pressed="false">ゆうパケポ 220円</button>
+<button type="button" class="chip" data-ship="520" aria-pressed="false">コンパクト 520円</button>
+<button type="button" class="chip" data-ship="750" aria-pressed="false">60サイズ 750円</button>
+<button type="button" class="chip" data-ship="0" aria-pressed="false">着払 0円</button>
+<button type="button" class="chip" data-ship="custom" aria-pressed="false">カスタム</button>
 </div>
 <div id="shipCustomWrap" class="hidden">
-<input type="number" id="shipCustom" inputmode="numeric" min="0" placeholder="送料を入力" style="margin-top:8px">
+<input type="text" id="shipCustom" inputmode="numeric" autocomplete="off" placeholder="送料を入力" style="margin-top:8px" aria-label="送料（円）">
 <div class="unit">円</div>
+<div class="ferr" id="shipErr"></div>
 </div>
 
 <label for="packing">梱包材費</label>
-<input type="number" id="packing" inputmode="numeric" min="0" placeholder="50">
-<div class="unit">円（封筒・緩衝材・テープなど）</div>
+<input type="text" id="packing" inputmode="numeric" autocomplete="off" placeholder="50" aria-describedby="packUnit">
+<div class="unit" id="packUnit">円（封筒・緩衝材・テープなど）</div>
+<div class="ferr" id="packErr"></div>
+
+<button type="button" class="btn ghost" id="resetBtn">入力をリセット</button>
 </div>
 
-<div class="card result">
+<div class="card result" aria-live="polite">
 <div class="lbl">手取り額（手元に残るお金）</div>
 <div class="amount" id="tedori">― 円</div>
 <div class="rate" id="rate">手取り率 ―％</div>
@@ -96,19 +143,42 @@ footer{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;lin
 <div class="row"><span>梱包材費</span><span id="bPack">―</span></div>
 <div class="row total"><span>手取り</span><span id="bTotal">―</span></div>
 </div>
+<div class="warn hidden" id="lossWarn" role="status"></div>
 </div>
 
 <div class="card compare">
 <h2>買取に出した場合と比べる（任意）</h2>
 <label for="kaitori">買取の査定額</label>
-<input type="number" id="kaitori" inputmode="numeric" min="0" placeholder="例：8000">
+<input type="text" id="kaitori" inputmode="numeric" autocomplete="off" placeholder="例：8000">
 <div class="unit">円（分からなければ空欄でOK）</div>
+<div class="ferr" id="kaitoriErr"></div>
 <div id="compareOut" class="hidden">
 <div class="diff" id="diffText"></div>
 <div class="note" id="diffNote"></div>
 </div>
+<div class="note" id="compareHint" style="margin-top:8px">販売価格を入れると、買取額とくらべた差が出ます。</div>
 <a class="btn" href="https://tjatmbtm-rgb.github.io/nedanbu/tools/trade-kaitori.html">ねだん部のカード買取を見てみる（試験運用）</a>
 <div class="linknote">アイカツカードの買取を試験運用中です。査定は無料です。</div>
+</div>
+
+<div class="card">
+<h2>逆算：目標の手取りから販売価格を出す</h2>
+<label for="target">目標の手取り額</label>
+<input type="text" id="target" inputmode="numeric" autocomplete="off" placeholder="例：10000">
+<div class="unit">円（上の手数料・送料・梱包費で計算します）</div>
+<div class="ferr" id="targetErr"></div>
+<div id="reverseOut" class="rev hidden" aria-live="polite">
+<div class="headline">この価格で売ればOK</div>
+<div class="price" id="revPrice">―</div>
+<ul>
+<li><span>販売手数料</span><span id="revFee">―</span></li>
+<li><span>送料</span><span id="revShip">―</span></li>
+<li><span>梱包材費</span><span id="revPack">―</span></li>
+<li><span>実際の手取り</span><span id="revTedori">―</span></li>
+</ul>
+<div class="mini" id="revMini"></div>
+<button type="button" class="btn ghost" id="useRev">この価格を販売価格に入れる</button>
+</div>
 </div>
 
 <footer>
@@ -121,68 +191,275 @@ footer{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;lin
 
 <script>
 (function(){
+'use strict';
 var KEY='nedanbu-tedori-v1';
+var MAX=999999999;
+var FEE_RATES={m:10,y:5,r:10};
+var DEFAULTS={price:'',feePreset:'m',feeCustom:'',shipPreset:'210',shipCustom:'',packing:'50',kaitori:'',target:''};
 var $=function(id){return document.getElementById(id);};
-var state={price:'',feePreset:'10',feeCustom:'',shipPreset:'210',shipCustom:'',packing:'50',kaitori:''};
-try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved){for(var k in state){if(saved[k]!==undefined)state[k]=saved[k];}}}catch(e){}
-function num(v){var n=parseFloat(v);return isNaN(n)||n<0?0:n;}
-function feeRate(){return state.feePreset==='custom'?num(state.feeCustom):num(state.feePreset);}
-function shipCost(){return state.shipPreset==='custom'?num(state.shipCustom):num(state.shipPreset);}
-function fmt(n){return n.toLocaleString('ja-JP')+'円';}
-function markChips(wrapId,attr,val){var chips=$(wrapId).querySelectorAll('.chip');for(var i=0;i<chips.length;i++){chips[i].classList.toggle('on',chips[i].getAttribute(attr)===String(val));}}
+var state={};
+for(var dk in DEFAULTS) state[dk]=DEFAULTS[dk];
+
+function isStr(v){return typeof v==='string';}
+try{
+  var saved=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(saved&&typeof saved==='object'){
+    for(var k in state){
+      if(Object.prototype.hasOwnProperty.call(saved,k)&&isStr(saved[k])) state[k]=saved[k];
+    }
+  }
+}catch(e){}
+if(state.feePreset!=='custom'&&!Object.prototype.hasOwnProperty.call(FEE_RATES,state.feePreset)){
+  state.feePreset=(state.feePreset==='5')?'y':'m';
+}
+
+function toHalf(v){
+  return String(v==null?'':v).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+    .replace(/[．]/g,'.').replace(/[，]/g,',');
+}
+function parseYen(v){
+  if(v===null||v===undefined) return null;
+  var s=toHalf(v).replace(/[,\s¥￥円]/g,'');
+  if(s==='') return null;
+  if(!/^\d+$/.test(s)) return null;
+  var n=parseInt(s,10);
+  if(!isFinite(n)||n<0||n>MAX) return null;
+  return n;
+}
+function parseRate(v){
+  if(v===null||v===undefined) return null;
+  var s=toHalf(v).replace(/[%％\s]/g,'');
+  if(s==='') return null;
+  if(!/^\d+(\.\d{1,2})?$/.test(s)) return null;
+  var n=parseFloat(s);
+  if(!isFinite(n)||n<0||n>100) return null;
+  return n;
+}
+function feeField(){
+  if(state.feePreset==='custom'){
+    if(state.feeCustom==='') return {s:'ok',v:0};
+    var r=parseRate(state.feeCustom);
+    return r===null?{s:'bad',v:0}:{s:'ok',v:r};
+  }
+  var preset=FEE_RATES[state.feePreset];
+  return {s:'ok',v:(preset===undefined?10:preset)};
+}
+function shipField(){
+  if(state.shipPreset==='custom'){
+    if(state.shipCustom==='') return {s:'ok',v:0};
+    var v=parseYen(state.shipCustom);
+    return v===null?{s:'bad',v:0}:{s:'ok',v:v};
+  }
+  var p=parseFloat(state.shipPreset);
+  return {s:'ok',v:isFinite(p)&&p>=0?p:0};
+}
+function yenField(v){
+  if(v===undefined||v===null||v==='') return {s:'empty',v:0};
+  var n=parseYen(v);
+  return n===null?{s:'bad',v:0}:{s:'ok',v:n};
+}
+function fmt(n){return Number(n).toLocaleString('ja-JP')+'円';}
+function fmtSigned(n){return (n<0?'−':'')+Number(Math.abs(n)).toLocaleString('ja-JP')+'円';}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function markChips(wrapId,attr,val){
+  var chips=$(wrapId).querySelectorAll('.chip');
+  for(var i=0;i<chips.length;i++){
+    var on=chips[i].getAttribute(attr)===String(val);
+    chips[i].setAttribute('aria-pressed',on?'true':'false');
+  }
+}
+function tedoriOf(p,rate,ship,pack){return p-Math.floor(p*rate/100)-ship-pack;}
+
+function solvePrice(target){
+  var r=feeField().v,ship=shipField().v,pack=yenField(state.packing).v;
+  if(r>=100) return null;
+  var base=target+ship+pack;
+  var p=Math.ceil(base/(1-r/100));
+  if(!isFinite(p)) return null;
+  if(p<1) p=1;
+  var guard=0;
+  while(tedoriOf(p,r,ship,pack)<target&&guard++<100000) p++;
+  while(p>1&&tedoriOf(p-1,r,ship,pack)>=target) p--;
+  return p;
+}
+
+function setErr(id,msg){var el=$(id);if(el)el.textContent=msg||'';}
+function blankResult(){
+  $('tedori').textContent='― 円';
+  $('rate').textContent='手取り率 ―％';
+  $('bPrice').textContent='―';$('bFee').textContent='―';$('bShip').textContent='―';$('bPack').textContent='―';$('bTotal').textContent='―';
+  $('lossWarn').classList.add('hidden');$('lossWarn').textContent='';
+}
+
 function calc(){
-var price=Math.floor(num(state.price));
-var fee=Math.floor(price*feeRate()/100);
-var ship=Math.floor(shipCost());
-var pack=Math.floor(num(state.packing));
-var tedori=price-fee-ship-pack;
-$('tedori').textContent=state.price===''? '― 円':fmt(tedori);
-$('rate').textContent='手取り率 '+(price>0?(tedori/price*100).toFixed(1)+'％':'―％');
-$('bPrice').textContent=fmt(price);
-$('bFee').textContent='−'+fmt(fee);
-$('bShip').textContent='−'+fmt(ship);
-$('bPack').textContent='−'+fmt(pack);
-$('bTotal').textContent=fmt(tedori);
-var k=num(state.kaitori);
-if(state.kaitori!==''&&price>0){
-var diff=tedori-Math.floor(k);
-$('compareOut').classList.remove('hidden');
-var dt=$('diffText'),dn=$('diffNote');
-if(diff>0){dt.innerHTML='フリマの方が <span class="pos">'+fmt(diff)+'</span> 多い';dn.textContent='ただし、フリマは発送の手間と、売れるまでの時間がかかります。急がないならフリマが有利です。';}
-else if(diff<0){dt.innerHTML='買取の方が <span class="neg">'+fmt(-diff)+'</span> 多い';dn.textContent='買取なら発送の手間なく、査定が済めばすぐ現金化できます。';}
-else{dt.textContent='手取りは同じ';dn.textContent='金額が同じなら、手間なく現金化できる買取も選択肢です。';}
-}else{$('compareOut').classList.add('hidden');}
-save();
+  var priceF=yenField(state.price);
+  var packF=yenField(state.packing);
+  var rateF=feeField();
+  var shipF=shipField();
+  var kaiF=yenField(state.kaitori);
+  var tgtF=yenField(state.target);
+
+  setErr('priceErr',priceF.s==='bad'?'販売価格は0〜999,999,999円の数字で入力してください。':'');
+  setErr('feeErr',rateF.s==='bad'?'手数料率は0〜100％の数字で入力してください（小数OK）。':'');
+  setErr('shipErr',shipF.s==='bad'?'送料は0〜999,999,999円の数字で入力してください。':'');
+  setErr('packErr',packF.s==='bad'?'梱包材費は0〜999,999,999円の数字で入力してください。':'');
+  setErr('kaitoriErr',kaiF.s==='bad'?'買取額は0〜999,999,999円の数字で入力してください。':'');
+  setErr('targetErr',tgtF.s==='bad'?'目標額は0〜999,999,999円の数字で入力してください。':'');
+
+  var coreBad=(priceF.s==='bad'||packF.s==='bad'||rateF.s==='bad'||shipF.s==='bad');
+  var hasPrice=(priceF.s==='ok');
+  var tedori=null;
+  if(!hasPrice||coreBad){
+    blankResult();
+  }else{
+    var price=priceF.v,r=rateF.v,ship=shipF.v,pack=packF.v;
+    var fee=Math.floor(price*r/100);
+    tedori=price-fee-ship-pack;
+    $('tedori').textContent=fmtSigned(tedori);
+    $('rate').textContent='手取り率 '+(price>0?(tedori/price*100).toFixed(1)+'％':'―％');
+    $('bPrice').textContent=fmt(price);
+    $('bFee').textContent='−'+fmt(fee);
+    $('bShip').textContent='−'+fmt(ship);
+    $('bPack').textContent='−'+fmt(pack);
+    $('bTotal').textContent=fmtSigned(tedori);
+    var w=$('lossWarn');
+    if(tedori<0){
+      w.classList.remove('hidden');
+      w.innerHTML='⚠️ 赤字です：手取り '+fmtSigned(tedori)+'<span class="sub">売るほど損をします。販売価格を上げるか、送料・梱包費を見直してください。</span>';
+    }else{
+      w.classList.add('hidden');w.textContent='';
+    }
+  }
+
+  var cmp=$('compareOut'),hint=$('compareHint');
+  if(tedori!==null&&!coreBad&&kaiF.s==='ok'){
+    var k=kaiF.v;
+    var diff=tedori-k;
+    var dt=$('diffText'),dn=$('diffNote');
+    cmp.classList.remove('hidden');hint.classList.add('hidden');
+    if(diff>0){
+      dt.innerHTML='フリマの方が <span class="pos">'+fmt(diff)+'</span> 多い';
+      dn.textContent=tedori<0?'ただし赤字です。買取の方が確実に現金が残ります。':'ただし、フリマは発送の手間と、売れるまでの時間がかかります。急がないならフリマが有利です。';
+    }else if(diff<0){
+      dt.innerHTML='買取の方が <span class="neg">'+fmt(-diff)+'</span> 多い';
+      dn.textContent='買取なら発送の手間なく、査定が済めばすぐ現金化できます。';
+    }else{
+      dt.textContent='手取りは同じ';
+      dn.textContent='金額が同じなら、手間なく現金化できる買取も選択肢です。';
+    }
+  }else{
+    cmp.classList.add('hidden');
+    hint.classList.remove('hidden');
+  }
+
+  var rev=$('reverseOut');
+  if(!coreBad&&tgtF.s==='ok'&&tgtF.v>0){
+    var p=solvePrice(tgtF.v);
+    if(p!==null&&p>MAX)p=null;
+    if(p===null){
+      rev.classList.add('hidden');
+      rev.setAttribute('data-price','');
+      setErr('targetErr','この条件では逆算できません。手数料率を下げるか、目標額を小さくしてください。');
+    }else{
+      var r2=rateF.v,ship2=shipF.v,pack2=packF.v;
+      rev.classList.remove('hidden');
+      var f=Math.floor(p*r2/100);
+      var actual=tedoriOf(p,r2,ship2,pack2);
+      $('revPrice').textContent=fmt(p);
+      $('revFee').textContent='−'+fmt(f);
+      $('revShip').textContent='−'+fmt(ship2);
+      $('revPack').textContent='−'+fmt(pack2);
+      $('revTedori').textContent=fmt(actual);
+      $('revMini').textContent='手数料率 '+r2+'％・送料 '+fmt(ship2)+'・梱包費 '+fmt(pack2)+' で計算'+(actual>tgtF.v?'（1円単位の端数で '+fmt(actual-tgtF.v)+' 多く残ります）':'');
+      rev.setAttribute('data-price',String(p));
+    }
+  }else{
+    rev.classList.add('hidden');
+    rev.setAttribute('data-price','');
+  }
+  save();
+}
+
+function bindNumInput(id,key,decimal){
+  var el=$(id);
+  el.addEventListener('input',function(){
+    var raw=this.value;
+    var clean=toHalf(raw);
+    if(decimal){
+      clean=clean.replace(/[^0-9.]/g,'');
+      var i=clean.indexOf('.');
+      if(i>=0) clean=clean.slice(0,i+1)+clean.slice(i+1).replace(/\./g,'');
+      if(clean.length>6) clean=clean.slice(0,6);
+    }else{
+      clean=clean.replace(/[^0-9]/g,'');
+      if(clean.length>10) clean=clean.slice(0,10);
+    }
+    if(clean!==raw){
+      var at=this.selectionStart;
+      this.value=clean;
+      try{var pos=Math.min(at,clean.length);this.setSelectionRange(pos,pos);}catch(e){}
+    }
+    state[key]=this.value;
+    calc();
+  });
+  el.addEventListener('blur',function(){
+    if(this.value!==''&&!decimal){
+      var n=parseYen(this.value);
+      if(n!==null&&String(n)!==this.value){this.value=String(n);state[key]=this.value;}
+    }
+    calc();
+  });
 }
 function bindChips(wrapId,attr,key,customWrapId){
-$(wrapId).addEventListener('click',function(e){
-var t=e.target;if(!t.classList.contains('chip'))return;
-state[key]=t.getAttribute(attr);
-$(customWrapId).classList.toggle('hidden',state[key]!=='custom');
-markChips(wrapId,attr,state[key]);calc();
-});
+  $(wrapId).addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.classList||!t.classList.contains('chip'))return;
+    state[key]=t.getAttribute(attr);
+    $(customWrapId).classList.toggle('hidden',state[key]!=='custom');
+    markChips(wrapId,attr,state[key]);
+    calc();
+  });
 }
+
+function syncInputs(){
+  $('price').value=state.price;
+  $('packing').value=state.packing;
+  $('kaitori').value=state.kaitori;
+  $('target').value=state.target;
+  $('feeCustom').value=state.feeCustom;
+  $('shipCustom').value=state.shipCustom;
+  $('feeCustomWrap').classList.toggle('hidden',state.feePreset!=='custom');
+  $('shipCustomWrap').classList.toggle('hidden',state.shipPreset!=='custom');
+  markChips('feeChips','data-fee',state.feePreset);
+  markChips('shipChips','data-ship',state.shipPreset);
+}
+
+function resetAll(){
+  for(var kk in DEFAULTS) state[kk]=DEFAULTS[kk];
+  syncInputs();calc();
+}
+
 function init(){
-$('price').value=state.price;
-$('packing').value=state.packing;
-$('kaitori').value=state.kaitori;
-$('feeCustom').value=state.feeCustom;
-$('shipCustom').value=state.shipCustom;
-$('feeCustomWrap').classList.toggle('hidden',state.feePreset!=='custom');
-$('shipCustomWrap').classList.toggle('hidden',state.shipPreset!=='custom');
-markChips('feeChips','data-fee',state.feePreset);
-markChips('shipChips','data-ship',state.shipPreset);
-bindChips('feeChips','data-fee','feePreset','feeCustomWrap');
-bindChips('shipChips','data-ship','shipPreset','shipCustomWrap');
-$('price').addEventListener('input',function(){state.price=this.value;calc();});
-$('packing').addEventListener('input',function(){state.packing=this.value;calc();});
-$('kaitori').addEventListener('input',function(){state.kaitori=this.value;calc();});
-$('feeCustom').addEventListener('input',function(){state.feeCustom=this.value;calc();});
-$('shipCustom').addEventListener('input',function(){state.shipCustom=this.value;calc();});
-calc();
+  syncInputs();
+  bindChips('feeChips','data-fee','feePreset','feeCustomWrap');
+  bindChips('shipChips','data-ship','shipPreset','shipCustomWrap');
+  bindNumInput('price','price',false);
+  bindNumInput('packing','packing',false);
+  bindNumInput('kaitori','kaitori',false);
+  bindNumInput('target','target',false);
+  bindNumInput('feeCustom','feeCustom',true);
+  bindNumInput('shipCustom','shipCustom',false);
+  $('resetBtn').addEventListener('click',resetAll);
+  $('useRev').addEventListener('click',function(){
+    var p=$('reverseOut').getAttribute('data-price');
+    if(p){state.price=p;syncInputs();calc();$('price').focus();}
+  });
+  calc();
 }
 init();
+
+window.TEDORI={getState:function(){return state;},calc:calc,feeField:feeField,shipField:shipField,
+  tedoriOf:tedoriOf,solvePrice:solvePrice,parseYen:parseYen,parseRate:parseRate,reset:resetAll};
 })();
 </script>
 </body>

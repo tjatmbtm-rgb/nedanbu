@@ -4,71 +4,131 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>くじ・ガチャ期待値計算機｜ねだん部</title>
+<meta name="description" content="一番くじ・ガチャで推しが出るまでいくらかかるかを計算。期待金額・当選確率・50/80/90%で当たる回数と金額の目安がわかる無料ツール。ねだん部。">
 <style>
+:root{
+  color-scheme:light dark;
+  --accent:#6d28d9;
+  --tab-bg:#6d28d9;
+  --accent-soft:#f3eefe;
+  --bg:#f7f5fc;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#475569;
+  --border:#d8d2e6;
+  --field:#ffffff;
+  --field-border:#8b84a3;
+  --chip-bg:#ffffff;
+  --chip-border:#8b84a3;
+  --chip-text:#1f2937;
+  --chip-on-bg:#6d28d9;
+  --chip-on-text:#ffffff;
+  --warn-bg:#fffbeb;
+  --warn-border:#b45309;
+  --warn-text:#422006;
+  --err-bg:#fef2f2;
+  --err-text:#b91c1c;
+  --err-border:#dc2626;
+}
+@media (prefers-color-scheme: dark){
   :root{
-    --accent:#7c3aed;
-    --accent-soft:#ede9fe;
-    --bg:#f7f5fc;
-    --card:#ffffff;
-    --text:#1f2937;
-    --muted:#6b7280;
-    --border:#e5e7eb;
-    --warn-bg:#fffbeb;
-    --warn-border:#f59e0b;
+    --accent:#c4b5fd;
+    --tab-bg:#6d28d9;
+    --accent-soft:#241b3a;
+    --bg:#0e0b18;
+    --card:#1a1527;
+    --text:#ece9f7;
+    --muted:#b7aecb;
+    --border:#3a3153;
+    --field:#140f22;
+    --field-border:#6b5f8c;
+    --chip-bg:#221a36;
+    --chip-border:#6b5f8c;
+    --chip-text:#ece9f7;
+    --chip-on-bg:#6d28d9;
+    --chip-on-text:#ffffff;
+    --warn-bg:#2a2008;
+    --warn-border:#fbbf24;
+    --warn-text:#fde68a;
+    --err-bg:#2b1113;
+    --err-text:#ffb4b4;
+    --err-border:#f87171;
   }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;padding:16px;
-    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
-    background:var(--bg);color:var(--text);
-    -webkit-text-size-adjust:100%;
-  }
-  .wrap{max-width:560px;margin:0 auto;}
-  header h1{font-size:20px;margin:4px 0 2px;}
-  header p{margin:0 0 14px;color:var(--muted);font-size:13px;}
-  .card{
-    background:var(--card);border:1px solid var(--border);border-radius:12px;
-    padding:14px 16px;margin-bottom:14px;
-  }
-  .card h2{font-size:15px;margin:0 0 10px;color:var(--accent);}
-  .mode-tabs{display:flex;gap:8px;margin-bottom:14px;}
-  .mode-tabs button{
-    flex:1;padding:10px 6px;font-size:14px;border-radius:10px;cursor:pointer;
-    border:1px solid var(--accent);background:#fff;color:var(--accent);
-  }
-  .mode-tabs button.active{background:var(--accent);color:#fff;font-weight:700;}
-  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px;}
-  label:first-of-type{margin-top:0;}
-  input[type="number"]{
-    width:100%;padding:10px;font-size:16px;border:1px solid var(--border);
-    border-radius:8px;background:#fff;color:var(--text);
-  }
-  .row{display:flex;gap:10px;}
-  .row>div{flex:1;}
-  .result-main{
-    background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin-bottom:10px;
-  }
-  .result-main .label{font-size:13px;color:var(--muted);}
-  .result-main .value{font-size:26px;font-weight:800;line-height:1.3;}
-  .result-main .value small{font-size:14px;font-weight:600;}
-  table.results{width:100%;border-collapse:collapse;font-size:14px;}
-  table.results th,table.results td{
-    padding:8px 4px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;
-  }
-  table.results th{color:var(--muted);font-weight:600;width:58%;}
-  table.results td{font-weight:700;text-align:right;white-space:nowrap;}
-  table.results tr:last-child th,table.results tr:last-child td{border-bottom:none;}
-  .prob-note{font-size:12px;color:var(--muted);margin-top:2px;text-align:right;}
-  .error{
-    display:none;background:#fef2f2;border:1px solid #ef4444;color:#b91c1c;
-    border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:14px;
-  }
-  .warn{
-    background:var(--warn-bg);border:1px solid var(--warn-border);
-    border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.6;
-  }
-  footer{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7;}
-  .hidden{display:none;}
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;padding:16px 12px 40px;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:560px;margin:0 auto;}
+header h1{font-size:clamp(19px,5.4vw,20px);margin:4px 0 4px;color:var(--accent);line-height:1.4;}
+header p{margin:0 0 14px;color:var(--muted);font-size:13px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--accent);line-height:1.4;}
+.mode-tabs{display:flex;gap:8px;margin-bottom:14px;}
+.mode-tabs button{
+  flex:1;padding:11px 6px;font-size:14px;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:700;
+  border:1.5px solid var(--accent);background:#ffffff;color:var(--accent);
+}
+.mode-tabs button.active{background:var(--tab-bg);border-color:var(--tab-bg);color:#ffffff;}
+@media (prefers-color-scheme: dark){.mode-tabs button{background:var(--card);}}
+.mode-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px;font-weight:700;}
+label:first-of-type{margin-top:0;}
+input[type="text"]{
+  width:100%;padding:11px;font-size:16px;border:1.5px solid var(--field-border);
+  border-radius:8px;background:var(--field);color:var(--text);font-family:inherit;
+}
+input[type="text"]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+input::placeholder{color:var(--muted);opacity:1;}
+.row{display:flex;gap:10px;}
+.row>div{flex:1;min-width:0;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.chip{
+  border:1.5px solid var(--chip-border);background:var(--chip-bg);border-radius:999px;
+  padding:6px 12px;font-size:13px;cursor:pointer;color:var(--chip-text);font-family:inherit;font-weight:600;
+}
+.chip[aria-pressed="true"]{background:var(--chip-on-bg);border-color:var(--chip-on-bg);color:var(--chip-on-text);font-weight:700;}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.result-main{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin-bottom:10px;}
+.result-main .label{font-size:13px;color:var(--muted);}
+.result-main .value{font-size:clamp(21px,7vw,26px);font-weight:800;line-height:1.3;word-break:break-all;}
+.result-main .value small{font-size:14px;font-weight:700;}
+table.results{width:100%;border-collapse:collapse;font-size:14px;}
+table.results th,table.results td{padding:9px 4px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;}
+table.results th{color:var(--text);font-weight:600;width:56%;}
+table.results td{font-weight:700;text-align:right;white-space:nowrap;}
+table.results tr:last-child th,table.results tr:last-child td{border-bottom:none;}
+.prob-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6;}
+.error{
+  display:none;background:var(--err-bg);border:1.5px solid var(--err-border);color:var(--err-text);
+  border-radius:8px;padding:11px 12px;font-size:13.5px;font-weight:700;margin-bottom:14px;
+}
+.warn{
+  background:var(--warn-bg);border:1.5px solid var(--warn-border);color:var(--warn-text);
+  border-radius:8px;padding:11px 12px;font-size:12.5px;line-height:1.7;
+}
+.guide{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px;}
+.guide th,.guide td{padding:8px 3px;border-bottom:1px solid var(--border);}
+.guide thead th{font-size:12px;color:var(--muted);text-align:left;font-weight:700;border-bottom:2px solid var(--border);}
+.guide td{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.guide td:first-child,.guide th:first-child{text-align:left;}
+.guide tbody tr:last-child td{border-bottom:none;}
+.guide-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.7;}
+.btn{display:block;width:100%;border:1.5px solid var(--chip-border);background:transparent;color:var(--accent);
+  border-radius:10px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;margin-top:14px;font-family:inherit;}
+.btn.chip-solid{background:var(--chip-on-bg);border-color:var(--chip-on-bg);color:#fff;}
+.hidden{display:none!important;}
+@media (max-width:360px){
+  body{padding:14px 10px 36px;}
+  .card{padding:12px 13px;}
+  .chip{padding:6px 10px;font-size:12.5px;}
+  .guide{font-size:12.5px;}
+  table.results{font-size:13.5px;}
+}
 </style>
 </head>
 <body>
@@ -78,47 +138,65 @@
     <p>一番くじやガチャで「推しが出るまで、結局いくらかかる？」を計算します。</p>
   </header>
 
-  <div class="mode-tabs" role="tablist">
-    <button type="button" id="tabA" class="active">種類数で計算</button>
-    <button type="button" id="tabB">確率％で計算</button>
+  <div class="mode-tabs" role="tablist" aria-label="計算方法">
+    <button type="button" id="tabA" class="active" role="tab" aria-selected="true" aria-controls="modeA">種類数で計算</button>
+    <button type="button" id="tabB" role="tab" aria-selected="false" aria-controls="modeB">確率％で計算</button>
   </div>
 
   <div class="card">
     <h2>条件を入力</h2>
     <label for="price">1回の価格（円）</label>
-    <input type="number" id="price" inputmode="numeric" min="1" value="780">
+    <input type="text" id="price" inputmode="numeric" autocomplete="off" value="780">
+    <div class="chips" id="priceChips" role="group" aria-label="よく使う価格">
+      <button type="button" class="chip" data-price="300" aria-pressed="false">300円</button>
+      <button type="button" class="chip" data-price="500" aria-pressed="false">500円</button>
+      <button type="button" class="chip" data-price="780" aria-pressed="false">780円</button>
+      <button type="button" class="chip" data-price="850" aria-pressed="false">850円</button>
+      <button type="button" class="chip" data-price="1000" aria-pressed="false">1,000円</button>
+      <button type="button" class="chip" data-price="3000" aria-pressed="false">3,000円</button>
+    </div>
 
     <div id="modeA">
       <div class="row">
         <div>
           <label for="totalN">全種類数 N</label>
-          <input type="number" id="totalN" inputmode="numeric" min="1" value="10">
+          <input type="text" id="totalN" inputmode="numeric" autocomplete="off" value="10">
         </div>
         <div>
           <label for="targetK">狙いの種類数 k</label>
-          <input type="number" id="targetK" inputmode="numeric" min="1" value="1">
+          <input type="text" id="targetK" inputmode="numeric" autocomplete="off" value="1">
         </div>
       </div>
     </div>
 
     <div id="modeB" class="hidden">
       <label for="probPct">当選確率（％）</label>
-      <input type="number" id="probPct" inputmode="decimal" min="0" step="0.1" value="10">
+      <input type="text" id="probPct" inputmode="decimal" autocomplete="off" value="10">
+      <div class="chips" id="probChips" role="group" aria-label="よく使う確率">
+        <button type="button" class="chip" data-prob="0.1" aria-pressed="false">0.1%</button>
+        <button type="button" class="chip" data-prob="1" aria-pressed="false">1%</button>
+        <button type="button" class="chip" data-prob="5" aria-pressed="false">5%</button>
+        <button type="button" class="chip" data-prob="10" aria-pressed="false">10%</button>
+        <button type="button" class="chip" data-prob="25" aria-pressed="false">25%</button>
+        <button type="button" class="chip" data-prob="50" aria-pressed="false">50%</button>
+      </div>
     </div>
 
     <div class="row">
       <div>
         <label for="triesN">何回引く？（回）</label>
-        <input type="number" id="triesN" inputmode="numeric" min="1" value="10">
+        <input type="text" id="triesN" inputmode="numeric" autocomplete="off" value="10">
       </div>
       <div>
         <label for="budget">予算（円・任意）</label>
-        <input type="number" id="budget" inputmode="numeric" min="0" placeholder="例：10000">
+        <input type="text" id="budget" inputmode="numeric" autocomplete="off" placeholder="例：10000">
       </div>
     </div>
+
+    <button type="button" class="btn" id="resetBtn">入力をリセット</button>
   </div>
 
-  <div class="error" id="errorBox"></div>
+  <div class="error" id="errorBox" role="alert"></div>
 
   <div class="card" id="resultCard">
     <h2>計算結果</h2>
@@ -148,6 +226,21 @@
     <div class="prob-note">確率は「1回以上当たる確率」です。当たりが複数回出る場合も含みます。</div>
   </div>
 
+  <div class="card" id="guideCard">
+    <h2>当選確率の目安（1つ以上当たる）</h2>
+    <table class="guide">
+      <thead>
+        <tr><th>目標</th><th>必要な回数</th><th>金額</th></tr>
+      </thead>
+      <tbody id="guideBody">
+        <tr><td>50%</td><td>-</td><td>-</td></tr>
+        <tr><td>80%</td><td>-</td><td>-</td></tr>
+        <tr><td>90%</td><td>-</td><td>-</td></tr>
+      </tbody>
+    </table>
+    <div class="guide-note" id="guideNote">毎回同じ確率で独立に引く場合の目安です。</div>
+  </div>
+
   <div class="warn">
     ⚠️ 均等排出・毎回独立という仮定の計算です。実際の排出率は公式発表と異なる場合があります。期待値は「平均するとこのくらい」という目安で、実際にかかる金額は大きく前後します。予算を決めて、その範囲で楽しみましょう。
   </div>
@@ -162,6 +255,7 @@
 (function(){
   "use strict";
   var LS_KEY = "nedanbu-kuji-v1";
+  var LIM = {price:10000000, N:100000, k:100000, tries:1000000, budget:1000000000, pctMin:0.0001};
   var els = {
     tabA: document.getElementById("tabA"),
     tabB: document.getElementById("tabB"),
@@ -173,8 +267,13 @@
     probPct: document.getElementById("probPct"),
     triesN: document.getElementById("triesN"),
     budget: document.getElementById("budget"),
+    priceChips: document.getElementById("priceChips"),
+    probChips: document.getElementById("probChips"),
     errorBox: document.getElementById("errorBox"),
     resultCard: document.getElementById("resultCard"),
+    guideCard: document.getElementById("guideCard"),
+    guideBody: document.getElementById("guideBody"),
+    guideNote: document.getElementById("guideNote"),
     expCost: document.getElementById("expCost"),
     expTries: document.getElementById("expTries"),
     probShow: document.getElementById("probShow"),
@@ -190,29 +289,84 @@
     compCost: document.getElementById("compCost")
   };
   var mode = "A";
+  var harmonicCache = {};
+
+  function toHalf(v){
+    return String(v === null || v === undefined ? "" : v)
+      .replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/[．]/g, ".").replace(/[，]/g, ",");
+  }
+  function cleanInt(v){
+    return toHalf(v).replace(/[,\s]/g, "");
+  }
+  function cleanDec(v){
+    var s = toHalf(v).replace(/[%％\s]/g, "");
+    var i = s.indexOf(".");
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, "");
+    return s;
+  }
+  function toInt(v){
+    var s = cleanInt(v);
+    if (!/^\d+$/.test(s)) return null;
+    var n = parseInt(s, 10);
+    return isFinite(n) ? n : null;
+  }
+  function toDec(v){
+    var s = cleanDec(v);
+    if (!/^\d+(\.\d+)?$/.test(s)) return null;
+    var n = parseFloat(s);
+    return isFinite(n) ? n : null;
+  }
 
   function fmtYen(n){
-    return Math.round(n).toLocaleString("ja-JP");
+    n = Math.round(n);
+    if (n >= 1e12) return "約" + (n / 1e12).toFixed(1) + "兆";
+    if (n >= 1e8) return "約" + (n / 1e8).toFixed(1) + "億";
+    return n.toLocaleString("ja-JP");
+  }
+  function fmtYenUnit(n){
+    n = Math.round(n);
+    if (n >= 1e12) return "約" + (n / 1e12).toFixed(1) + "兆円";
+    if (n >= 1e8) return "約" + (n / 1e8).toFixed(1) + "億円";
+    return n.toLocaleString("ja-JP") + "円";
   }
   function fmtTries(n){
-    // 期待回数は小数1桁まで（整数なら整数表示）
     var v = Math.round(n * 10) / 10;
     return (v % 1 === 0) ? String(Math.round(v)) : v.toLocaleString("ja-JP", {minimumFractionDigits:1, maximumFractionDigits:1});
   }
+  function fmtCount(n){
+    return Math.round(n).toLocaleString("ja-JP");
+  }
   function fmtProb(p){
     var pct = p * 100;
+    if (!isFinite(pct)) return "—";
     if (pct >= 99.995) return "約100%";
     if (pct >= 10) return pct.toFixed(1) + "%";
     if (pct >= 1) return pct.toFixed(2) + "%";
-    return pct.toFixed(3) + "%";
+    if (pct >= 0.01) return pct.toFixed(3) + "%";
+    return pct.toPrecision(2) + "%";
   }
   function harmonic(n){
+    if (harmonicCache[n] !== undefined) return harmonicCache[n];
     var s = 0;
     for (var i = 1; i <= n; i++) s += 1 / i;
+    harmonicCache[n] = s;
     return s;
   }
   function probAtLeastOne(p, n){
+    if (p >= 1) return 1;
+    if (p <= 0) return 0;
     return 1 - Math.pow(1 - p, n);
+  }
+  function triesFor(p, target){
+    if (p >= 1) return 1;
+    if (p <= 0) return Infinity;
+    var n = Math.ceil(Math.log(1 - target) / Math.log(1 - p));
+    if (!isFinite(n) || n < 1) n = 1;
+    var guard = 0;
+    while (probAtLeastOne(p, n) < target && guard++ < 100) n++;
+    while (n > 1 && probAtLeastOne(p, n - 1) >= target) n--;
+    return n;
   }
 
   function save(){
@@ -233,22 +387,25 @@
       var raw = localStorage.getItem(LS_KEY);
       if (!raw) return;
       var d = JSON.parse(raw);
-      if (d.price !== undefined) els.price.value = d.price;
-      if (d.totalN !== undefined) els.totalN.value = d.totalN;
-      if (d.targetK !== undefined) els.targetK.value = d.targetK;
-      if (d.probPct !== undefined) els.probPct.value = d.probPct;
-      if (d.triesN !== undefined) els.triesN.value = d.triesN;
-      if (d.budget !== undefined) els.budget.value = d.budget;
+      if (!d || typeof d !== "object") return;
+      if (typeof d.price === "string") els.price.value = d.price;
+      if (typeof d.totalN === "string") els.totalN.value = d.totalN;
+      if (typeof d.targetK === "string") els.targetK.value = d.targetK;
+      if (typeof d.probPct === "string") els.probPct.value = d.probPct;
+      if (typeof d.triesN === "string") els.triesN.value = d.triesN;
+      if (typeof d.budget === "string") els.budget.value = d.budget;
       if (d.mode === "B") mode = "B";
     } catch (e) { /* 読めない場合は初期値 */ }
   }
 
   function setMode(m){
-    mode = m;
-    els.tabA.classList.toggle("active", m === "A");
-    els.tabB.classList.toggle("active", m === "B");
-    els.modeA.classList.toggle("hidden", m !== "A");
-    els.modeB.classList.toggle("hidden", m !== "B");
+    mode = (m === "B") ? "B" : "A";
+    els.tabA.classList.toggle("active", mode === "A");
+    els.tabB.classList.toggle("active", mode === "B");
+    els.tabA.setAttribute("aria-selected", mode === "A" ? "true" : "false");
+    els.tabB.setAttribute("aria-selected", mode === "B" ? "true" : "false");
+    els.modeA.classList.toggle("hidden", mode !== "A");
+    els.modeB.classList.toggle("hidden", mode !== "B");
     calc();
   }
 
@@ -256,37 +413,61 @@
     if (msg) {
       els.errorBox.textContent = msg;
       els.errorBox.style.display = "block";
-      els.resultCard.style.display = "none";
+      els.resultCard.classList.add("hidden");
+      els.guideCard.classList.add("hidden");
     } else {
       els.errorBox.style.display = "none";
-      els.resultCard.style.display = "";
+      els.errorBox.textContent = "";
+      els.resultCard.classList.remove("hidden");
+      els.guideCard.classList.remove("hidden");
+    }
+  }
+
+  function syncChips(){
+    var pv = toInt(els.price.value);
+    var pc = els.priceChips.querySelectorAll(".chip");
+    for (var i = 0; i < pc.length; i++) {
+      pc[i].setAttribute("aria-pressed", pv !== null && parseFloat(pc[i].getAttribute("data-price")) === pv ? "true" : "false");
+    }
+    var pctv = toDec(els.probPct.value);
+    var qc = els.probChips.querySelectorAll(".chip");
+    for (var j = 0; j < qc.length; j++) {
+      qc[j].setAttribute("aria-pressed", pctv !== null && parseFloat(qc[j].getAttribute("data-prob")) === pctv ? "true" : "false");
     }
   }
 
   function calc(){
     save();
-    var price = parseFloat(els.price.value);
-    var n = parseInt(els.triesN.value, 10);
-    var budgetRaw = els.budget.value.trim();
-    var budget = budgetRaw === "" ? null : parseFloat(budgetRaw);
+    syncChips();
+    var price = toInt(els.price.value);
+    var n = toInt(els.triesN.value);
+    var budgetRaw = cleanInt(els.budget.value);
+    var budget = budgetRaw === "" ? null : toInt(els.budget.value);
 
-    if (!(price > 0)) { showError("1回の価格を正しく入力してください。"); return; }
-    if (!(n >= 1)) { showError("引く回数を正しく入力してください。"); return; }
+    if (price === null || price <= 0) { showError("1回の価格を1円以上の数字で入力してください。"); return; }
+    if (price > LIM.price) { showError("1回の価格は1,000万円以下で入力してください。"); return; }
+    if (n === null || n < 1) { showError("引く回数を1回以上の数字で入力してください。"); return; }
+    if (n > LIM.tries) { showError("引く回数は100万回以下で入力してください。"); return; }
+    if (budgetRaw !== "" && (budget === null || budget < 0)) { showError("予算は0円以上の数字で入力してください。"); return; }
+    if (budget !== null && budget > LIM.budget) { showError("予算は10億円以下で入力してください。"); return; }
 
     var p;
     var complete = null;
     if (mode === "A") {
-      var N = parseInt(els.totalN.value, 10);
-      var k = parseInt(els.targetK.value, 10);
-      if (!(N >= 1)) { showError("全種類数 N を正しく入力してください。"); return; }
-      if (!(k >= 1)) { showError("狙いの種類数 k を正しく入力してください。"); return; }
+      var N = toInt(els.totalN.value);
+      var k = toInt(els.targetK.value);
+      if (N === null || N < 1) { showError("全種類数 N を1以上の数字で入力してください。"); return; }
+      if (N > LIM.N) { showError("全種類数 N は100,000以下で入力してください。"); return; }
+      if (k === null || k < 1) { showError("狙いの種類数 k を1以上の数字で入力してください。"); return; }
       if (k > N) { showError("狙いの種類数 k は全種類数 N 以下にしてください。"); return; }
       p = k / N;
       var compTries = N * harmonic(N);
       complete = { tries: compTries, cost: compTries * price };
     } else {
-      var pct = parseFloat(els.probPct.value);
-      if (!(pct > 0) || pct > 100) { showError("当選確率は 0％より大きく100％以下で入力してください。"); return; }
+      var pct = toDec(els.probPct.value);
+      if (pct === null || pct <= 0) { showError("当選確率は0％より大きい数字で入力してください。"); return; }
+      if (pct > 100) { showError("当選確率は100％以下で入力してください。"); return; }
+      if (pct < LIM.pctMin) { showError("当選確率は0.0001％以上で入力してください。"); return; }
       p = pct / 100;
     }
     showError(null);
@@ -295,14 +476,14 @@
     els.expCost.textContent = fmtYen(expTries * price);
     els.expTries.textContent = fmtTries(expTries);
     els.probShow.textContent = fmtProb(p);
-    els.triesLabel.textContent = n.toLocaleString("ja-JP");
+    els.triesLabel.textContent = fmtCount(n);
     els.probAtN.textContent = fmtProb(probAtLeastOne(p, n));
 
     if (budget !== null && budget > 0) {
       var bt = Math.floor(budget / price);
       els.budgetRow.classList.remove("hidden");
       els.budgetShow.textContent = fmtYen(budget);
-      els.budgetTries.textContent = bt.toLocaleString("ja-JP");
+      els.budgetTries.textContent = fmtCount(bt);
       els.budgetProb.textContent = bt > 0 ? fmtProb(probAtLeastOne(p, bt)) : "0%";
     } else {
       els.budgetRow.classList.add("hidden");
@@ -312,22 +493,96 @@
       els.completeRow.classList.remove("hidden");
       els.completeCostRow.classList.remove("hidden");
       els.compTries.textContent = fmtTries(complete.tries) + " 回";
-      els.compCost.textContent = fmtYen(complete.cost) + " 円";
+      els.compCost.textContent = fmtYenUnit(complete.cost);
     } else {
       els.completeRow.classList.add("hidden");
       els.completeCostRow.classList.add("hidden");
     }
+
+    // 当選確率の目安表
+    var targets = [0.5, 0.8, 0.9];
+    var rows = els.guideBody.querySelectorAll("tr");
+    var maxTries = 0;
+    for (var ti = 0; ti < targets.length; ti++) {
+      var tr = triesFor(p, targets[ti]);
+      maxTries = Math.max(maxTries, tr);
+      if (rows[ti]) {
+        var tds = rows[ti].querySelectorAll("td");
+        tds[1].textContent = fmtCount(tr) + "回";
+        tds[2].textContent = fmtYenUnit(tr * price);
+      }
+    }
+    if (maxTries > 1000000) {
+      els.guideNote.textContent = "確率が低いため、現実的でない回数になっています。回数・金額は目安として見てください。";
+    } else if (maxTries > 100000) {
+      els.guideNote.textContent = "回数が大きくなっています。予算と相談して決めましょう。";
+    } else {
+      els.guideNote.textContent = "毎回同じ確率で独立に引く場合の目安です（" + fmtProb(p) + "／1回）。";
+    }
+  }
+
+  function bindNum(el, decimal){
+    el.addEventListener("input", function(){
+      var raw = this.value;
+      var clean = decimal ? cleanDec(raw) : cleanInt(raw);
+      if (!decimal) clean = clean.replace(/[^0-9]/g, "");
+      else clean = clean.replace(/[^0-9.]/g, "");
+      if (clean.length > 12) clean = clean.slice(0, 12);
+      if (clean !== raw) {
+        var at = this.selectionStart;
+        this.value = clean;
+        try { var pos = Math.min(at, clean.length); this.setSelectionRange(pos, pos); } catch (e) {}
+      }
+      calc();
+    });
+    el.addEventListener("change", calc);
   }
 
   [els.price, els.totalN, els.targetK, els.probPct, els.triesN, els.budget].forEach(function(el){
-    el.addEventListener("input", calc);
-    el.addEventListener("change", calc);
+    bindNum(el, el === els.probPct);
+  });
+  els.priceChips.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains("chip")) return;
+    els.price.value = t.getAttribute("data-price");
+    calc();
+  });
+  els.probChips.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains("chip")) return;
+    els.probPct.value = t.getAttribute("data-prob");
+    calc();
   });
   els.tabA.addEventListener("click", function(){ setMode("A"); });
   els.tabB.addEventListener("click", function(){ setMode("B"); });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    els.price.value = "780";
+    els.totalN.value = "10";
+    els.targetK.value = "1";
+    els.probPct.value = "10";
+    els.triesN.value = "10";
+    els.budget.value = "";
+    setMode("A");
+  });
 
   load();
   setMode(mode);
+
+  window.KUJI = {
+    getMode: function(){ return mode; },
+    setMode: setMode,
+    calc: calc,
+    probAtLeastOne: probAtLeastOne,
+    triesFor: triesFor,
+    toInt: toInt,
+    toDec: toDec,
+    parse: function(v){ return toInt(v); },
+    reset: function(){
+      els.price.value = "780"; els.totalN.value = "10"; els.targetK.value = "1";
+      els.probPct.value = "10"; els.triesN.value = "10"; els.budget.value = "";
+      setMode("A");
+    }
+  };
 })();
 </script>
 </body>
