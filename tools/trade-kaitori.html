@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ねだん部カード買取（試験運用）｜ねだん部</title>
+<meta name="description" content="アイカツカードをねだん部が買い取る買取サービス（試験運用）。査定は無料、申請はXのDMで完結。古物商許可保有。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","IPAGothic",sans-serif;background:#f8f5f0;color:#1e293b;line-height:1.7;font-size:15px}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{background:#b45309;color:#fff;border-radius:16px;padding:24px 20px;margin-bottom:16px}
+header h1{font-size:22px;line-height:1.4}
+header.sub{font-size:13px;opacity:.92;margin-top:6px}
+header.badge{display:inline-block;background:#0f766e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:17px;color:#b45309;margin-bottom:12px;border-bottom:2px solid #fde68a;padding-bottom:6px}
+.lead{font-size:16px;font-weight:700}
+.flow{list-style:none;counter-reset:step}
+.flow li{position:relative;padding:10px 0 10px 44px;border-bottom:1px dashed #e7e5e4}
+.flow li:last-child{border-bottom:none}
+.flow li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;background:#b45309;color:#fff;font-weight:700;text-align:center;line-height:32px}
+.flow b{color:#b45309}
+.rules{list-style:none}
+.rules li{padding:8px 0;border-bottom:1px dashed #e7e5e4}
+.rules li:last-child{border-bottom:none}
+.rules.k{font-weight:700;color:#b45309}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;font-size:14px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
+label.req{color:#dc2626;font-size:12px;margin-left:4px}
+input[type=text],textarea,select{width:100%;border:1px solid #d6d3d1;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff}
+textarea{min-height:64px;resize:vertical}
+.hint{font-size:12px;color:#64748b;margin-top:4px}
+.note-warn{font-size:12px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 10px;margin-top:6px}
+.radio-row{display:flex;gap:10px}
+.radio-row label{flex:1;margin:0;font-weight:400}
+.radio-row input{display:none}
+.radio-row span{display:block;text-align:center;border:2px solid #d6d3d1;border-radius:10px;padding:10px;cursor:pointer;font-weight:700}
+.radio-row input:checked+span{border-color:#b45309;background:#fffbeb;color:#b45309}
+.consent{display:flex;gap:10px;align-items:flex-start;background:#fafaf9;border:1px solid #e7e5e4;border-radius:12px;padding:12px;margin-top:18px}
+.consent input{width:20px;height:20px;margin-top:3px;flex:none}
+.consent p{font-size:13px;font-weight:400}
+.btn{display:block;width:100%;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;text-align:center;text-decoration:none}
+.btn-main{background:#b45309;color:#fff}
+.btn-sub{background:#e7e5e4;color:#1e293b}
+.btn-del{background:#fee2e2;color:#b91c1c}
+.btn:disabled{background:#94a3b8;cursor:not-allowed}
+.err{color:#b91c1c;font-size:14px;font-weight:700;margin-top:12px;display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px}
+#success{display:none}
+#success.no{font-size:20px;font-weight:700;color:#b45309}
+#appText{width:100%;min-height:180px;font-size:13px;background:#fafaf9}
+.msg{font-size:13px;margin-top:8px;min-height:1.4em}
+footer{text-align:center;color:#64748b;font-size:12px;padding:8px 0 32px}
+footer a{color:#b45309}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<span class="badge">試験運用中</span>
+<h1>ねだん部カード買取</h1>
+<p class="sub">アイカツカードを、ねだん部（@nedanbu）が買い取ります。査定は無料、申請はXのDMで完結します。</p>
+<p class="sub"><b>買取価格は1件ずつ査定してDMで提示します</b>（価格表は公開していません）。</p>
+<p class="sub">※試験運用中の対象は<b>アイカツカードのみ</b>です。その他のカードは受付できません。都合により予告なく受付を停止する場合があります。</p>
+</header>
+
+<div class="card">
+<h2>しくみ</h2>
+<ol class="flow">
+<li><b>仮申請</b>：このページのフォームから、売りたいカードを申請します。この時点では<b>仮受付</b>で、画面に出るのは「下書き番号」だけです。</li>
+<li><b>運営の確認</b>：運営が内容を確認し、DMで進め方を案内します。カードの写真（表裏）をDMで送っていただく場合があります。</li>
+<li><b>仮査定</b>：内容と写真をもとに、仮の買取金額をDMで提示します。了承したら正式受付（<b>受付番号</b>の発行）となり、発送先をDMで案内します。</li>
+<li><b>発送</b>：案内から<b>5日以内</b>にカードを発送してください（送料は申込者負担）。</li>
+<li><b>本査定</b>：到着後、状態と真贋を目視で確認して買取金額を確定し、DMでお知らせします。仮査定と金額が変わる場合は、理由と一緒に提示します。<b>了承できない場合は返送</b>します（返送料は申込者負担）。</li>
+<li><b>本人確認</b>：買取総額が<b>1万円以上</b>の場合、古物営業法に基づき本人確認をさせていただきます（方法は正式受付後にDMで案内します）。</li>
+<li><b>支払い</b>：本査定への了承と本人確認（必要な場合）が済んだら、原則<b>3日以内</b>に、希望の方法（PayPay送金／銀行振込）でお支払いします。支払いが済んだら完了です。</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>買取のルール</h2>
+<ul class="rules">
+<li><span class="k">査定：</span>無料です。状態（傷・白欠け・折れ・反りなど）と真贋を運営が目視で確認し、相場をもとに金額を提示します。買取価格表は公開していません。</li>
+<li><span class="k">真贋：</span>偽造品・コピー品など、真正でないカードは買取できません（返送します）。</li>
+<li><span class="k">減額：</span>仮査定は写真と申請内容をもとにした目安です。到着後の実物確認で状態が異なる場合、本査定で金額が変わることがあります。納得できない場合は返送します（返送料は申込者負担）。</li>
+<li><span class="k">送料：</span>発送（往路）の送料は申込者負担です。買取不成立時の返送料も申込者負担です。</li>
+<li><span class="k">郵送中の事故：</span>郵送中の紛失・盗難・破損などの配送事故について、運営は責任を負いません。心配な方は、追跡・補償付きの送り方（簡易書留・レターパックなど）をおすすめします。</li>
+<li><span class="k">本人確認：</span>買取総額が1万円以上の場合、古物営業法に基づき本人確認（運転免許証などの提示）が必要です。方法は正式受付後にDMで案内します。1万円未満でも、必要に応じてお願いする場合があります。本人確認のために預かった情報は、買取の手続きと法令で定められた記録のためにのみ使います。</li>
+<li><span class="k">未成年：</span>未成年の方は、保護者の同意がない場合は買取できません。</li>
+<li><span class="k">支払い：</span>PayPay送金または銀行振込です。銀行振込の振込手数料は運営が負担します。支払い完了後のキャンセル・返品はできません。</li>
+<li><span class="k">梱包：</span>送るときは、カードをスリーブに入れ、硬質ケースまたは厚紙で固定し、防水（ビニール袋など）してください。</li>
+<li><span class="k">対象：</span>試験運用中は<b>アイカツカードのみ</b>です。その他のカード、金券・チケット類は対象外です。</li>
+<li><span class="k">受付の停止：</span>試験運用のため、都合により予告なく受付を停止する場合があります。</li>
+</ul>
+<div class="warn">⚠️ 送り先は、正式受付後に @nedanbu のDMでだけ案内します。それ以外の住所へ送るよう指示する連絡は偽物です。また、運営が「先に送金してほしい」と頼むことはありません（お支払いするのは運営の側です）。</div>
+</div>
+
+<div class="card" id="applyCard">
+<h2>申請フォーム（仮申請）</h2>
+<form id="applyForm" novalidate>
+<label for="myId">あなたのX ID<span class="req">必須</span></label>
+<input type="text" id="myId" placeholder="@your_id" autocomplete="off">
+
+<label for="items">売りたいカード<span class="req">必須</span></label>
+<textarea id="items" placeholder="カード名・レアリティ・状態・枚数を1枚ずつ書いてください"></textarea>
+<p class="hint">状態（傷・白欠けなど）は分かる範囲で正直に書いてください。本査定との差が小さくなります。</p>
+
+<label for="wish">希望金額（円・任意）</label>
+<input type="text" id="wish" inputmode="numeric" placeholder="例：8000（なければ空欄）" autocomplete="off">
+<p class="hint">希望があれば入力してください。空欄の場合は、運営の査定額を提示します。</p>
+
+<label>受け取り方法<span class="req">必須</span></label>
+<div class="radio-row">
+<label><input type="radio" name="payway" value="PayPay送金" checked><span>PayPay送金</span></label>
+<label><input type="radio" name="payway" value="銀行振込"><span>銀行振込</span></label>
+</div>
+<p class="hint">口座情報などは、正式受付後のDMで運営にだけ伝えてください。</p>
+
+<label for="shipMethod">送り方の希望<span class="req">必須</span></label>
+<select id="shipMethod">
+<option value="普通郵便">普通郵便（追跡・補償なし）</option>
+<option value="特定記録郵便">特定記録郵便（追跡あり）</option>
+<option value="簡易書留">簡易書留（追跡・補償あり）</option>
+<option value="レターパック">レターパック（追跡あり）</option>
+<option value="ゆうパック・宅配便">ゆうパック・宅配便</option>
+<option value="その他">その他（連絡事項に記入）</option>
+</select>
+<p class="hint">運営への発送の送り方です。送料は申込者負担です。</p>
+
+<label for="note">連絡事項（任意）</label>
+<textarea id="note" placeholder="伝えたいことがあれば"></textarea>
+<p class="note-warn">※ここには住所・本名・電話番号・口座番号などの個人情報を書かないでください。必要な情報は、正式受付後のDMで運営にだけ伝えてください。</p>
+
+<div class="consent">
+<input type="checkbox" id="agree">
+<p>査定は無料で、状態により本査定で金額が変わる場合があること、買取不成立時の返送料は申込者負担であること、郵送中の事故に補償がないこと、買取総額1万円以上の場合は本人確認が必要なことに同意します。</p>
+</div>
+<div class="consent">
+<input type="checkbox" id="agreeTarget">
+<p>申請する品は<b>アイカツカードのみ</b>です。未成年の場合は、保護者の同意を得ています。</p>
+</div>
+
+<p class="err" id="formErr"></p>
+<button type="submit" class="btn btn-main">仮申請の内容を作成する</button>
+<p class="hint">この時点ではまだ受付は完了していません。次の画面の内容を @nedanbu へ送ってください。</p>
+</form>
+</div>
+
+<div class="card" id="success">
+<h2>仮申請の内容ができました</h2>
+<p>下書き番号：<span class="no" id="appNo"></span></p>
+<p style="margin:10px 0">この番号は<b>下書き番号</b>です。正式な「受付番号」は、運営が内容を確認して仮査定を提示し、了承いただいたあとに発行されます。</p>
+<p style="margin:10px 0">下のボタンを押すと、内容がコピーされて @nedanbu のページが開きます。DMを開いて貼り付け、送信してください。</p>
+<textarea id="appText" readonly></textarea>
+<button class="btn btn-main" id="copyBtn" type="button">申請内容をコピーして @nedanbu を開く</button>
+<p class="msg" id="copyMsg"></p>
+<a class="btn btn-sub" id="openX" href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu を開く（DMへ）</a>
+<p class="hint">コピーだけしたいとき、ボタンで@nedanbuが開かないときは、このリンクから開いてDMに貼り付けてください。</p>
+<button class="btn btn-sub" id="backBtn" type="button">入力に戻る（内容を編集）</button>
+<button class="btn btn-del" id="delBtn" type="button">下書きを削除して新しく入力する</button>
+<p class="hint">下書きはこの端末に保存されます。再読み込みしても消えません（最新1件）。</p>
+</div>
+
+<footer>
+運営：ねだん部（<a href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu</a>）／古物商許可 愛知県公安委員会 第542651905300号
+<br>
+このサービスは個人が運営する非公式の買取です。各作品・カードの権利は各権利者に帰属します。
+</footer>
+
+</div>
+<script>
+(function(){
+var LS_KEY='nedanbu-trade-kaitori-v1';
+var form=document.getElementById('applyForm');
+var err=document.getElementById('formErr');
+function normId(v){v=(v||'').trim();if(!v)return '';if(v.charAt(0)!=='@')v='@'+v;return v;}
+function validId(v){return /^@[A-Za-z0-9_]{1,15}$/.test(v);}
+function showErr(m){err.textContent=m;err.style.display='block';try{err.scrollIntoView({behavior:'smooth',block:'center'});}catch(_){}}
+function hideErr(){err.style.display='none';}
+function fillForm(f){
+if(!f)return;
+document.getElementById('myId').value=f.myId||'';
+document.getElementById('items').value=f.items||'';
+document.getElementById('wish').value=f.wish||'';
+var pr=document.querySelectorAll('input[name="payway"]');
+for(var j=0;j<pr.length;j++){pr[j].checked=(pr[j].value===(f.payway||'PayPay送金'));}
+document.getElementById('shipMethod').value=f.ship||'普通郵便';
+document.getElementById('note').value=f.note||'';
+document.getElementById('agree').checked=true;
+document.getElementById('agreeTarget').checked=true;
+}
+form.addEventListener('submit',function(e){
+e.preventDefault();hideErr();
+var myId=normId(document.getElementById('myId').value);
+var items=document.getElementById('items').value.trim();
+var wishRaw=document.getElementById('wish').value.replace(/[,\s円]/g,'');
+var payEl=document.querySelector('input[name="payway"]:checked');
+var payway=payEl?payEl.value:'';
+var ship=document.getElementById('shipMethod').value;
+var note=document.getElementById('note').value.trim();
+if(!validId(myId)){showErr('あなたのX IDを正しく入力してください（英数字と_、15文字まで）。');return;}
+if(myId.toLowerCase()==='@nedanbu'){showErr('あなたのX IDに運営の @nedanbu は指定できません。');return;}
+if(!items){showErr('「売りたいカード」を入力してください。');return;}
+if(wishRaw&&(!/^[0-9]+$/.test(wishRaw)||Number(wishRaw)<=0)){showErr('希望金額は数字（円）で入力してください。希望がない場合は空欄にしてください。');return;}
+if(!payway){showErr('受け取り方法（PayPay送金／銀行振込）を選んでください。');return;}
+if(!document.getElementById('agree').checked){showErr('同意チェックが必要です。買取のルールを確認してください。');return;}
+if(!document.getElementById('agreeTarget').checked){showErr('対象（アイカツカードのみ）の確認チェックが必要です。');return;}
+var now=new Date();
+var ymd=''+now.getFullYear()+('0'+(now.getMonth()+1)).slice(-2)+('0'+now.getDate()).slice(-2);
+var rand=Math.random().toString(36).slice(2,6).toUpperCase();
+var draftNo='KT-'+ymd+'-'+rand;
+var lines=[
+'',
+'下書き番号：'+draftNo,
+'申請者：'+myId,
+'売りたいカード：'+items,
+'希望金額：'+(wishRaw?Number(wishRaw).toLocaleString('ja-JP')+'円':'なし（査定おまかせ）'),
+'受け取り方法：'+payway,
+'送り方の希望：'+ship
+];
+if(note)lines.push('連絡事項：'+note);
+lines.push('規約（査定は無料／状態により本査定で金額が変わる場合あり・買取不成立時の返送料は申込者負担／郵送中の事故は補償なし／買取総額1万円以上の場合は本人確認が必要）に同意しました。');
+var text=lines.join('\n');
+try{localStorage.setItem(LS_KEY,JSON.stringify({no:draftNo,text:text,at:now.toISOString(),form:{myId:myId,items:items,wish:document.getElementById('wish').value.trim(),payway:payway,ship:ship,note:note}}));}catch(_){}
+document.getElementById('appNo').textContent=draftNo;
+document.getElementById('appText').value=text;
+document.getElementById('applyCard').style.display='none';
+var suc=document.getElementById('success');suc.style.display='block';
+document.getElementById('copyMsg').textContent='';
+try{suc.scrollIntoView({behavior:'smooth'});}catch(_){}
+});
+document.getElementById('copyBtn').addEventListener('click',function(){
+var ta=document.getElementById('appText');var msg=document.getElementById('copyMsg');
+function ok(){msg.textContent='コピーしました。@nedanbu のDMに貼り付けて送ってください。開かない場合は下のリンクからどうぞ。';try{window.open('https://x.com/nedanbu','_blank');}catch(_){}}
+function ng(){ta.focus();ta.select();msg.textContent='コピーできませんでした。上の欄を長押し／選択してコピーし、下のリンクから @nedanbu のDMへ送ってください。';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(ok,ng);}else{ng();}
+});
+document.getElementById('backBtn').addEventListener('click',function(){
+document.getElementById('success').style.display='none';
+var ac=document.getElementById('applyCard');ac.style.display='block';
+try{ac.scrollIntoView({behavior:'smooth'});}catch(_){}
+try{document.getElementById('myId').focus({preventScroll:true});}catch(_){}
+});
+document.getElementById('delBtn').addEventListener('click',function(){
+try{localStorage.removeItem(LS_KEY);}catch(_){}
+form.reset();
+document.getElementById('success').style.display='none';
+document.getElementById('applyCard').style.display='block';
+document.getElementById('copyMsg').textContent='';
+hideErr();
+try{window.scrollTo({top:0,behavior:'smooth'});}catch(_){}
+});
+try{
+var saved=localStorage.getItem(LS_KEY);
+if(saved){var s=JSON.parse(saved);if(s&&s.no&&s.text){
+document.getElementById('appNo').textContent=s.no;
+document.getElementById('appText').value=s.text;
+fillForm(s.form);
+document.getElementById('applyCard').style.display='none';
+document.getElementById('success').style.display='block';
+}}}catch(_){}
+})();
+</script>
+</body>
+</html>
