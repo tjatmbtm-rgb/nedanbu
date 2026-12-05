@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C109戦利品メモ｜ねだん部</title>
+<meta name="description" content="コミックマーケット109（C109）で買った戦利品を記録して、結局いくら使ったかを集計する無料メモツール。日別合計・予算管理・X共有画像つき。ねだん部。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic","IPAGothic",sans-serif;background:#fdf2f4;color:#1e293b;line-height:1.7;font-size:15px}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header{background:#be123c;color:#fff;border-radius:16px;padding:24px 20px;margin-bottom:16px}
+header h1{font-size:22px;line-height:1.4}
+header .sub{font-size:13px;opacity:.92;margin-top:6px}
+.card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:17px;color:#be123c;margin-bottom:12px;border-bottom:2px solid #fecdd3;padding-bottom:6px}
+label{display:block;font-weight:700;margin:14px 0 6px;font-size:14px}
+label .req{color:#dc2626;font-size:12px;margin-left:4px}
+input[type=text],input[type=number],textarea,select{width:100%;border:1px solid #e7d3d8;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff}
+textarea{min-height:48px;resize:vertical}
+.hint{font-size:12px;color:#64748b;margin-top:4px}
+.btn{display:block;width:100%;border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;text-align:center;text-decoration:none}
+.btn-main{background:#be123c;color:#fff}
+.btn-sub{background:#f1f5f9;color:#1e293b}
+.btn:disabled{background:#94a3b8;cursor:not-allowed}
+.err{color:#b91c1c;font-size:14px;font-weight:700;margin-top:12px;display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 12px}
+.msg{font-size:13px;margin-top:8px;min-height:1.4em;color:#0f766e;font-weight:700}
+.total-box{text-align:center;padding:8px 0 4px}
+.total-box .yen{font-size:34px;font-weight:800;color:#be123c;line-height:1.2}
+.total-box .cnt{font-size:14px;color:#475569}
+.day-grid{display:flex;gap:8px;margin-top:14px}
+.day-cell{flex:1;background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:10px 6px;text-align:center}
+.day-cell .d{font-size:12px;font-weight:700;color:#9f1239}
+.day-cell .v{font-size:16px;font-weight:800}
+.day-cell .c{font-size:11px;color:#64748b}
+.budget-row{display:flex;gap:8px;align-items:flex-end}
+.budget-row .grow{flex:1}
+.budget-row .btn{width:auto;margin-top:0;padding:11px 18px}
+#budgetInfo{margin-top:12px;font-size:15px;font-weight:700;text-align:center}
+#budgetInfo.over{color:#b91c1c}
+#overWarn{display:none;margin-top:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px;text-align:center}
+.row{display:flex;gap:10px;padding:12px 0;border-bottom:1px dashed #f3d9de;align-items:flex-start}
+.row:last-child{border-bottom:none}
+.row .main{flex:1;min-width:0}
+.row .nm{font-weight:700;word-break:break-all}
+.row .meta{font-size:12px;color:#64748b}
+.row .pr{font-weight:800;white-space:nowrap}
+.row .del{flex:none;border:none;background:#fee2e2;color:#b91c1c;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.empty{color:#94a3b8;text-align:center;padding:16px 0;font-size:14px}
+.btn-row{display:flex;gap:8px}
+.btn-row .btn{flex:1}
+#shareImg{max-width:100%;border:1px solid #e7d3d8;border-radius:12px;display:none;margin-top:12px}
+input[type=file]{display:none}
+footer{text-align:center;color:#64748b;font-size:12px;padding:8px 0 32px}
+footer a{color:#be123c}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>🎁 C109 戦利品メモ</h1>
+<p class="sub">コミックマーケット109（2026年12月29日〜31日）で買ったものを記録して、「結局いくら使ったか」を集計します。記録はこの端末の中だけに保存されます。</p>
+</header>
+
+<div class="card">
+<h2>集計</h2>
+<div class="total-box">
+<div class="yen" id="totalYen">¥0</div>
+<div class="cnt" id="totalCnt">0点</div>
+</div>
+<div class="day-grid">
+<div class="day-cell"><div class="d">1日目 12/29</div><div class="v" id="d1v">¥0</div><div class="c" id="d1c">0点</div></div>
+<div class="day-cell"><div class="d">2日目 12/30</div><div class="v" id="d2v">¥0</div><div class="c" id="d2c">0点</div></div>
+<div class="day-cell"><div class="d">3日目 12/31</div><div class="v" id="d3v">¥0</div><div class="c" id="d3c">0点</div></div>
+</div>
+<label for="budget">予算（円・任意）</label>
+<div class="budget-row">
+<div class="grow"><input type="text" id="budget" inputmode="numeric" placeholder="例：30000"></div>
+<button type="button" class="btn btn-sub" id="budgetBtn">設定</button>
+</div>
+<div id="budgetInfo"></div>
+<div id="overWarn">⚠️ 予算をオーバーしています</div>
+</div>
+
+<div class="card">
+<h2>戦利品を追加</h2>
+<label for="name">品名またはサークル名<span class="req">必須</span></label>
+<input type="text" id="name" placeholder="例：〇〇サークル 新刊セット" maxlength="200">
+<label for="price">金額（円）<span class="req">必須</span></label>
+<input type="text" id="price" inputmode="numeric" placeholder="例：1500">
+<label for="day">日</label>
+<select id="day">
+<option value="1">1日目（12/29）</option>
+<option value="2">2日目（12/30）</option>
+<option value="3">3日目（12/31）</option>
+</select>
+<label for="memo">メモ（任意）</label>
+<textarea id="memo" placeholder="例：東1・新刊＋グッズセット" maxlength="500"></textarea>
+<div class="err" id="formErr"></div>
+<button type="button" class="btn btn-main" id="addBtn">追加する</button>
+</div>
+
+<div class="card">
+<h2>記録一覧</h2>
+<div id="list"></div>
+<p class="empty" id="emptyMsg">まだ記録がありません</p>
+</div>
+
+<div class="card">
+<h2>Xで共有</h2>
+<p style="font-size:14px">集計画像を作ります。画像が表示されたら長押しで保存するか、ダウンロードボタンを使ってください。</p>
+<button type="button" class="btn btn-main" id="shareBtn">集計画像を作る</button>
+<img id="shareImg" alt="C109戦利品の集計画像">
+<a class="btn btn-sub" id="shareDl" style="display:none" download="c109-senrihin.png">画像をダウンロード</a>
+<div class="msg" id="shareMsg"></div>
+</div>
+
+<div class="card">
+<h2>データの保存・書き出し</h2>
+<div class="btn-row">
+<button type="button" class="btn btn-sub" id="backupBtn">バックアップを保存</button>
+<button type="button" class="btn btn-sub" id="restoreBtn">バックアップから復元</button>
+</div>
+<input type="file" id="restoreFile" accept=".json,application/json">
+<button type="button" class="btn btn-sub" id="csvBtn">CSVで書き出す</button>
+<div class="msg" id="dataMsg"></div>
+<p class="hint">記録はこのブラウザの中（localStorage）に保存されます。機種変更やブラウザを変える前に、バックアップを保存してください。</p>
+</div>
+
+<footer>
+運営：ねだん部（<a href="https://x.com/nedanbu">@nedanbu</a>）<br>
+このツールは非公式の個人ツールです。コミックマーケット準備会とは関係ありません。
+</footer>
+
+</div>
+<script>
+(function(){
+'use strict';
+var KEY='c109-senrihin-v1';
+var DAY_LABEL={1:'1日目（12/29）',2:'2日目（12/30）',3:'3日目（12/31）'};
+var state={items:[],budget:null};
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function yen(n){return '¥'+Number(n).toLocaleString('ja-JP');}
+function normNum(s){
+  if(s===null||s===undefined) return null;
+  s=String(s).replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});
+  s=s.replace(/[,\s¥円]/g,'');
+  if(!/^\d+$/.test(s)) return null;
+  var n=parseInt(s,10);
+  if(isNaN(n)||n<0||n>99999999) return null;
+  return n;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(!raw) return;
+    var d=JSON.parse(raw);
+    if(d&&Array.isArray(d.items)){
+      state.items=d.items.filter(function(it){return it&&typeof it.name==='string'&&isFinite(it.price);});
+      state.budget=(typeof d.budget==='number'&&d.budget>0)?d.budget:null;
+    }
+  }catch(e){}
+}
+function totals(){
+  var t={sum:0,cnt:0,d:{1:{s:0,c:0},2:{s:0,c:0},3:{s:0,c:0}}};
+  state.items.forEach(function(it){
+    t.sum+=it.price; t.cnt++;
+    var day=(it.day===2||it.day===3)?it.day:1;
+    t.d[day].s+=it.price; t.d[day].c++;
+  });
+  return t;
+}
+function render(){
+  var t=totals();
+  $('totalYen').textContent=yen(t.sum);
+  $('totalCnt').textContent=t.cnt+'点';
+  [1,2,3].forEach(function(d){
+    $('d'+d+'v').textContent=yen(t.d[d].s);
+    $('d'+d+'c').textContent=t.d[d].c+'点';
+  });
+  var bi=$('budgetInfo'), ow=$('overWarn');
+  if(state.budget){
+    var rest=state.budget-t.sum;
+    bi.textContent='予算 '+yen(state.budget)+' ／ 残り '+yen(rest);
+    bi.className=rest<0?'over':'';
+    bi.id='budgetInfo';
+    ow.style.display=rest<0?'block':'none';
+  }else{
+    bi.textContent='予算は未設定です';
+    bi.className='';
+    ow.style.display='none';
+  }
+  var list=$('list');
+  if(!state.items.length){
+    list.innerHTML='';
+    $('emptyMsg').style.display='block';
+    return;
+  }
+  $('emptyMsg').style.display='none';
+  var sorted=state.items.slice().sort(function(a,b){
+    if(a.day!==b.day) return a.day-b.day;
+    return a.seq-b.seq;
+  });
+  list.innerHTML=sorted.map(function(it){
+    var meta=DAY_LABEL[it.day]||DAY_LABEL[1];
+    if(it.memo) meta+=' ・ '+esc(it.memo);
+    return '<div class="row"><div class="main"><div class="nm">'+esc(it.name)+'</div><div class="meta">'+meta+'</div></div><div class="pr">'+yen(it.price)+'</div><button type="button" class="del" data-del="'+it.id+'">削除</button></div>';
+  }).join('');
+  var dels=list.querySelectorAll('[data-del]');
+  for(var i=0;i<dels.length;i++){
+    dels[i].addEventListener('click',function(){
+      removeItem(this.getAttribute('data-del'));
+    });
+  }
+}
+function showErr(msg){
+  var e=$('formErr');
+  if(msg){e.textContent=msg;e.style.display='block';}
+  else{e.textContent='';e.style.display='none';}
+}
+function addItem(){
+  var name=$('name').value.trim();
+  var price=normNum($('price').value);
+  var day=parseInt($('day').value,10);
+  var memo=$('memo').value.trim();
+  if(!name){showErr('品名またはサークル名を入力してください。');return false;}
+  if(price===null||price<=0){showErr('金額は1円以上の数字で入力してください。');return false;}
+  if(day!==1&&day!==2&&day!==3) day=1;
+  var maxSeq=0;
+  state.items.forEach(function(it){if(it.seq>maxSeq)maxSeq=it.seq;});
+  state.items.push({id:'i'+Date.now().toString(36)+Math.floor(Math.random()*100000),name:name,price:price,day:day,memo:memo,seq:maxSeq+1});
+  save(); render();
+  $('name').value=''; $('price').value=''; $('memo').value='';
+  showErr('');
+  return true;
+}
+function removeItem(id){
+  state.items=state.items.filter(function(it){return it.id!==id;});
+  save(); render();
+}
+function setBudget(){
+  var raw=$('budget').value.trim();
+  if(raw===''){state.budget=null;save();render();return true;}
+  var n=normNum(raw);
+  if(n===null||n<=0){$('dataMsg').textContent='';showErr('');alert('予算は1円以上の数字で入力してください。');return false;}
+  state.budget=n; save(); render(); return true;
+}
+function download(filename, blob){
+  var a=document.createElement('a');
+  if(window.URL&&URL.createObjectURL){
+    var url=URL.createObjectURL(blob);
+    a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},2000);
+  }
+}
+function backupText(){
+  return JSON.stringify({app:'c109-senrihin',version:1,budget:state.budget,items:state.items},null,2);
+}
+function importBackupText(text){
+  var d;
+  try{d=JSON.parse(text);}catch(e){return false;}
+  if(!d||!Array.isArray(d.items)) return false;
+  var items=[];
+  for(var i=0;i<d.items.length;i++){
+    var it=d.items[i];
+    if(!it||typeof it.name!=='string'||!it.name.trim()) return false;
+    var p=normNum(it.price);
+    if(p===null||p<=0) return false;
+    var day=(it.day===2||it.day===3)?it.day:1;
+    items.push({id:(typeof it.id==='string'&&it.id)?it.id:('i'+i),name:it.name,price:p,day:day,memo:(typeof it.memo==='string')?it.memo:'',seq:(typeof it.seq==='number')?it.seq:i+1});
+  }
+  state.items=items;
+  state.budget=(typeof d.budget==='number'&&d.budget>0)?d.budget:null;
+  if(state.budget) $('budget').value=state.budget;
+  else $('budget').value='';
+  save(); render();
+  return true;
+}
+function csvText(){
+  var lines=['品名,金額,日,メモ'];
+  state.items.slice().sort(function(a,b){return (a.day-b.day)||(a.seq-b.seq);}).forEach(function(it){
+    function q(s){return '"'+String(s).replace(/"/g,'""')+'"';}
+    lines.push([q(it.name),it.price,q(DAY_LABEL[it.day]||DAY_LABEL[1]),q(it.memo||'')].join(','));
+  });
+  return '﻿'+lines.join('\r\n');
+}
+function drawShare(){
+  var msg=$('shareMsg');
+  var cv=document.createElement('canvas');
+  cv.width=1200; cv.height=900;
+  var ctx=null;
+  try{ctx=cv.getContext('2d');}catch(e){}
+  if(!ctx){msg.textContent='このブラウザでは画像を作れませんでした。';return;}
+  var t=totals();
+  ctx.fillStyle='#fdf2f4'; ctx.fillRect(0,0,1200,900);
+  ctx.fillStyle='#be123c'; ctx.fillRect(0,0,1200,150);
+  ctx.fillStyle='#ffffff'; ctx.font='bold 54px sans-serif';
+  ctx.fillText('🎁 C109 戦利品メモ',48,95);
+  ctx.fillStyle='#1e293b'; ctx.font='bold 40px sans-serif';
+  ctx.fillText('結局いくら使った？',48,235);
+  ctx.font='bold 92px sans-serif'; ctx.fillStyle='#be123c';
+  ctx.fillText(yen(t.sum),48,340);
+  ctx.font='bold 38px sans-serif'; ctx.fillStyle='#1e293b';
+  ctx.fillText('全'+t.cnt+'点',48,405);
+  var y=470;
+  ctx.font='30px sans-serif'; ctx.fillStyle='#334155';
+  [1,2,3].forEach(function(d){
+    ctx.fillText((DAY_LABEL[d])+'： '+yen(t.d[d].s)+'（'+t.d[d].c+'点）',48,y);
+    y+=48;
+  });
+  if(state.budget){
+    var rest=state.budget-t.sum;
+    ctx.fillText('予算 '+yen(state.budget)+' ／ 残り '+yen(rest),48,y); y+=56;
+  }
+  y+=8;
+  ctx.font='bold 30px sans-serif'; ctx.fillStyle='#9f1239';
+  ctx.fillText('買ったもの',48,y); y+=44;
+  ctx.font='27px sans-serif'; ctx.fillStyle='#1e293b';
+  var sorted=state.items.slice().sort(function(a,b){return (a.day-b.day)||(a.seq-b.seq);});
+  var max=8;
+  for(var i=0;i<Math.min(sorted.length,max);i++){
+    var it=sorted[i];
+    var nm=it.name.length>26?it.name.slice(0,26)+'…':it.name;
+    ctx.fillText('・'+nm,48,y);
+    var pr=yen(it.price);
+    ctx.fillText(pr,1152-ctx.measureText(pr).width,y);
+    y+=40;
+  }
+  if(sorted.length>max){ctx.fillText('…他'+(sorted.length-max)+'点',48,y); y+=40;}
+  if(!sorted.length){ctx.fillText('（記録なし）',48,y); y+=40;}
+  ctx.font='26px sans-serif'; ctx.fillStyle='#64748b';
+  ctx.fillText('ねだん部 @nedanbu',48,862);
+  var dataUrl=cv.toDataURL('image/png');
+  var img=$('shareImg');
+  img.src=dataUrl; img.style.display='block';
+  var dl=$('shareDl');
+  dl.href=dataUrl; dl.style.display='block';
+  msg.textContent='画像を作りました。長押しで保存するか、ダウンロードボタンを使ってください。';
+}
+
+$('addBtn').addEventListener('click',addItem);
+$('budgetBtn').addEventListener('click',setBudget);
+$('shareBtn').addEventListener('click',drawShare);
+$('backupBtn').addEventListener('click',function(){
+  download('c109-senrihin-backup.json',new Blob([backupText()],{type:'application/json'}));
+  $('dataMsg').textContent='バックアップを保存しました。';
+});
+$('restoreBtn').addEventListener('click',function(){$('restoreFile').click();});
+$('restoreFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0];
+  if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    if(importBackupText(String(r.result))){$('dataMsg').textContent='バックアップから復元しました。';}
+    else{$('dataMsg').textContent='復元できませんでした。バックアップファイルを確認してください。';}
+  };
+  r.readAsText(f);
+  this.value='';
+});
+$('csvBtn').addEventListener('click',function(){
+  download('c109-senrihin.csv',new Blob([csvText()],{type:'text/csv'}));
+  $('dataMsg').textContent='CSVを書き出しました。';
+});
+
+load();
+if(state.budget) $('budget').value=state.budget;
+render();
+
+window.SENRI={getState:function(){return state;},addItem:addItem,removeItem:removeItem,backupText:backupText,importBackupText:importBackupText,csvText:csvText,totals:totals,setBudget:setBudget};
+})();
+</script>
+</body>
+</html>
