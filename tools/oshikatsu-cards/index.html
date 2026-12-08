@@ -706,6 +706,7 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
     <button class="data-btn" id="dataBtn" type="button"><svg aria-hidden="true"><use href="#ic-download"/></svg>バックアップ</button>
   </div>
   <p class="data-note" id="saveNote">記録はこの端末の中だけに保存されます（登録不要・送信なし）。</p>
+  <p class="data-note" style="margin-top:6px">参考価格の記録と値段の推移グラフは <a href="./premium.html">Premium 試作版</a> で使えます（無料版には価格の入力欄はありません）。</p>
 </main>
 
 <footer>
@@ -716,14 +717,14 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
     <ul class="pm-list">
       <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-palette"/></svg></span><span><b>着せ替えテーマ</b>：ピンク・ラベンダー・ミントなど、カード帳の雰囲気を4種類から。</span></li>
       <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-heart"/></svg></span><span><b>推し管理・お気に入り</b>：推しコーデをまとめて、いつでも眺められるコレクション画面。</span></li>
-      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-yen"/></svg></span><span><b>参考相場・参考総額</b>：集めたカードの目安金額を、控えめなレンジで。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-yen"/></svg></span><span><b>参考価格の記録・値段の推移</b>：カードごとに参考額を保存して、折れ線グラフと「推移からの推察コメント」で値動きを振り返れます。</span></li>
     </ul>
-    <p class="pm-note">公開はこのページでお知らせします。無料版の機能が使えなくなることはありません。</p>
+    <p class="pm-note">無料版に価格の入力欄はありません。参考価格の保存・推移グラフ・推察コメントは、下の「Premium版の試作画面」で試せます。</p>
     <div class="pm-actions">
-      <button class="pm-btn primary" id="pmBtn" type="button">くわしく見る</button>
+      <button class="pm-btn" id="pmBtn" type="button">くわしく見る</button>
       <button class="pm-btn" id="howBtn" type="button">つかい方</button>
     </div>
-    <a class="pm-btn" href="./premium.html" style="display:flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none;background:#fff8fc;border:1px dashed #e9c9d9;color:var(--pink-deep)">Premium版の試作画面をひらく</a>
+    <a class="pm-btn primary" href="./premium.html" style="display:flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none">価格を記録する（Premium版の試作画面をひらく）</a>
   </section>
 
   <p class="foot-note">
@@ -848,7 +849,8 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
       <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-palette"/></svg></span><span><b>着せ替えテーマ（4種）</b><br>ピンク／ラベンダー／ミント／ナイト。カード帳の雰囲気を気分で変えられます。</span></li>
       <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-heart"/></svg></span><span><b>推し管理・お気に入り</b><br>推しコーデやパラレルをまとめて、専用のコレクション画面で眺められます。</span></li>
       <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-dress"/></svg></span><span><b>コーデ単位のコンプ</b><br>「オーロラキス」「天の川コズミック」など、コーデごとに揃ったかを確認。</span></li>
-      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-yen"/></svg></span><span><b>参考相場・参考総額</b><br>集めたカードの目安金額。高く見積もらず、控えめなレンジで出します。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-yen"/></svg></span><span><b>参考価格の記録・参考総額</b><br>カードごとに参考額を手入力で保存。集めた枚数から参考総額を出します。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-search"/></svg></span><span><b>値段の推移グラフ・推察コメント</b><br>保存した記録を折れ線グラフに。最高値・最安値・前回比と、推移から読める傾向のメモを表示します（売買を保証するものではありません）。</span></li>
     </ul>
     <p class="data-note">価格・提供時期は確定していません。決まりしだい、このページと「ねだん部」の発信でお知らせします。</p>
   </div>

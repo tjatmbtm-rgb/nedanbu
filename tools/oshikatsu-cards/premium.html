@@ -100,10 +100,45 @@ main{max-width:820px;margin:0 auto;padding:12px 12px calc(26px + env(safe-area-i
 .price-row select{flex:1 1 44%}
 .price-row input{flex:1 1 30%;min-width:96px}
 #value{font-size:12px;font-weight:800;color:var(--accent);margin:6px 0}
+.price-now{margin:6px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.65}
+.price-now b{color:var(--accent);font-size:13px}
+.save-ok{margin:8px 0 0;padding:8px 11px;border-radius:12px;background:var(--pale);border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--accent);line-height:1.6}
+.warn-note{margin:8px 0 0;padding:8px 11px;border-radius:12px;background:#fff9ec;border:1px solid #f3e2bd;font-size:11px;color:#7a5a1e;line-height:1.6}
+.edit-chip{margin:8px 0 0;padding:7px 11px;border-radius:999px;background:var(--tint);border:1px dashed var(--accent-2);font-size:11px;font-weight:800;color:var(--accent);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.edit-chip button{font-size:10.5px;font-weight:800;color:var(--ink-2);text-decoration:underline;min-height:26px;padding:0 4px}
 .hist{font-size:11px;color:var(--ink-3)}
 .hist .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+.hist-scroll{max-height:246px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line)}
+.hrow{display:grid;grid-template-columns:52px 1fr auto auto auto;align-items:center;gap:6px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.hrow:last-child{border-bottom:0}
+.hrow .hd{font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.hrow .hp{font-size:12px;font-weight:800;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.hrow .hx{font-size:10px;font-weight:800;text-align:right;min-width:52px;font-variant-numeric:tabular-nums}
+.hrow .hx.up{color:#b23a68}
+.hrow .hx.down{color:#2f6a8c}
+.hrow .hx.flat{color:var(--ink-3)}
+.hrow .hb{min-height:30px;min-width:30px;padding:0 6px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:10.5px;font-weight:800;color:var(--ink-2)}
+.hrow .hb.del{color:#a8425f}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0 2px}
+.stats .stat{background:var(--tint);border-radius:11px;padding:6px 8px;min-width:0}
+.stats .stat b{display:block;font-size:12.5px;font-weight:900;color:var(--accent);line-height:1.3;word-break:break-word;font-variant-numeric:tabular-nums}
+.stats .stat b.up{color:#b23a68}
+.stats .stat b.down{color:#2f6a8c}
+.stats .stat b.flat{color:var(--ink-2)}
+.stats .stat span{display:block;font-size:9px;color:var(--ink-3);line-height:1.4}
+@media (max-width:359px){.stats{grid-template-columns:repeat(2,1fr)}.hrow{grid-template-columns:42px 1fr auto auto auto;gap:3px}.hrow .hb{padding:0 4px;min-width:27px}.hrow .hd{font-size:10px}.hrow .hp{font-size:11.5px}}
+.chart-wrap{margin:6px 0 0;padding:2px 0 0;min-height:60px}
+.chart-svg{display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+.chart-note{margin:4px 0 0;font-size:9.5px;color:var(--ink-3);text-align:right}
+.comment{margin:10px 0 0;padding:11px 12px;border-radius:14px;background:linear-gradient(160deg,var(--tint),#fff);border:1px solid var(--line)}
+.comment .c-head{margin:0 0 5px;font-size:12.5px;font-weight:900;color:var(--accent);line-height:1.5}
+.comment p{margin:0 0 5px;font-size:11.5px;color:var(--ink-2);line-height:1.7}
+.comment p:last-child{margin-bottom:0}
+.comment .c-idea{font-weight:700;color:var(--ink)}
+.comment .c-note{font-size:10px;color:var(--ink-3);line-height:1.6;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)}
+.comment .c-empty{color:var(--ink-3)}
 .foot{margin:16px 4px 0;font-size:10.5px;color:var(--ink-3);line-height:1.75}
-.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:90;max-width:calc(100% - 28px);padding:10px 16px;border-radius:999px;background:rgba(63,37,51,.94);color:#fff;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-14px);z-index:90;max-width:calc(100% - 28px);padding:10px 16px;border-radius:999px;background:rgba(63,37,51,.94);color:#fff;font-size:12px;font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 dialog{margin:auto auto 0;width:100%;max-width:520px;max-height:90vh;padding:0;border:0;background:transparent}
 dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
@@ -128,7 +163,7 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
     <h1>わたしの推し活アルバム</h1>
     <p>集めた思い出を、着せ替えて、お気に入りで、いつでもそばに。</p>
     <div class="price">500円 買い切り予定 ・ 試作版</div>
-    <p style="margin-top:8px;font-size:10.5px;color:var(--ink-3)">無料版と同じ端末の記録を読み込みます。決済・購入認証はまだ実装していません。</p>
+    <p style="margin-top:8px;font-size:10.5px;color:var(--ink-3)">無料版と同じ端末の記録を読み込みます。決済・購入認証はまだ実装していません。<br><b>参考価格の記録・推移グラフ・推察コメントは、この Premium 試作版だけの機能</b>です（無料版には価格の入力欄はありません）。</p>
   </section>
 
   <section class="panel" aria-labelledby="themeTitle">
@@ -172,21 +207,38 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
     <div class="share-preview"><img id="preview" alt="シェア画像のプレビュー"></div>
   </section>
 
-  <section class="panel" aria-labelledby="priceTitle">
-    <h2 id="priceTitle"><span class="dot"></span>参考価格・参考総額</h2>
-    <p class="lead">相場の自動更新は準備中です。いまは自分で参考額を入れて、所持枚数から合計を出せます。高く見積もらず、控えめな金額で。</p>
+  <section class="panel" aria-labelledby="priceTitle" id="pricePanel">
+    <h2 id="priceTitle"><span class="dot"></span>参考価格を記録</h2>
+    <p class="lead">お店やフリマで見た「このくらいかな」の金額を、カードごとに残せます。相場の自動更新は準備中です。高く見積もらず、控えめな金額で。</p>
     <div class="price-row">
       <select id="priceCard" aria-label="カード"></select>
       <select id="variant" aria-label="通常かパラレル">
         <option value="0">通常</option>
         <option value="1">パラレル</option>
       </select>
-      <input id="price" type="number" min="0" max="10000000" inputmode="numeric" placeholder="参考額（円）" aria-label="参考額">
-      <button class="btn" id="savePrice" type="button">保存</button>
+      <input id="price" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="11" autocomplete="off" enterkeyhint="done" placeholder="参考額（円）" aria-label="参考額（円）" aria-describedby="priceNow">
+      <button class="btn primary" id="savePrice" type="button">保存</button>
     </div>
+    <p class="edit-chip" id="editChip" hidden><span id="editChipText"></span><button type="button" id="editCancel">編集をやめる</button></p>
+    <p class="price-now" id="priceNow"></p>
+    <p class="save-ok" id="saveFeedback" role="status" hidden></p>
+    <p class="warn-note" id="ownedNote" hidden></p>
     <p id="value"></p>
-    <h3 style="font-size:12px;margin:10px 0 4px;color:var(--ink-2)">参考価格の記録</h3>
-    <div class="hist" id="history"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="chartTitle" id="chartPanel">
+    <h2 id="chartTitle"><span class="dot"></span>参考価格の推移</h2>
+    <p class="lead" id="chartLead">選んでいるカードの記録を、日付順の折れ線で表示します。</p>
+    <div class="stats" id="pstats"></div>
+    <div class="chart-wrap" id="chartWrap">
+      <svg class="chart-svg" id="chart" role="img" aria-label="参考価格の推移グラフ" viewBox="0 0 300 170" preserveAspectRatio="xMidYMid meet"></svg>
+      <p class="chart-note" id="chartNote" hidden>※ 横軸は記録した日付、縦軸は手入力の参考額です。</p>
+    </div>
+    <p class="empty-note" id="chartEmpty" hidden>まだ記録がありません。上の欄に参考額を入れて「保存」すると、ここに推移が出ます。</p>
+    <div class="comment" id="comment"></div>
+    <h3 style="font-size:12px;margin:14px 0 2px;color:var(--ink-2)">記録の一覧（新しい順）</h3>
+    <p class="lead" style="margin:0 0 2px">同じ日に保存し直すと、その日の記録は上書きされます。間違えた記録は「編集」「削除」で直せます。</p>
+    <div class="hist hist-scroll" id="history"></div>
     <p class="lead" style="margin-top:8px">手入力の参考額だけで計算します。未入力のカードは除外。実売価格・買取価格を保証するものではありません。</p>
   </section>
 
