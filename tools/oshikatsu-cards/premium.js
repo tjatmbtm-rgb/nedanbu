@@ -14,7 +14,9 @@
   var THEME_KEY = 'nedanbu-theme-v1';
   var PRICE_KEY = 'nedanbu-price-v1';
   var HIST_KEY = 'nedanbu-history-v1';
+  var MODE_KEY = 'nedanbu-price-mode-v1';
   var MAX_PRICE = 10000000;
+  var AUTO_URL = './prices.json';
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -23,6 +25,9 @@
   var prices = loadObject(PRICE_KEY);
   var history = loadObject(HIST_KEY);
   var theme = readString(THEME_KEY, 'pink');
+  var priceMode = readString(MODE_KEY, 'auto') === 'manual' ? 'manual' : 'auto';
+  var AUTO = null;          /* 自動相場 prices.json（検証済み） */
+  var autoStatus = 'loading'; /* loading | ready | error */
 
   /* 保存済みの参考額・履歴を、整数 0〜10,000,000 と実在する日付だけに絞る */
   Object.keys(prices).forEach(function (k) {
@@ -83,6 +88,139 @@
   function saveJson(key, value) {
     try { window.localStorage.setItem(key, JSON.stringify(value)); return true; }
     catch (e) { toast('この端末に保存できませんでした'); return false; }
+  }
+
+  /* ---------------- 自動相場（prices.json） ----------------
+     外部ファイルなので、形・数値・文字数をここで検証してから使う。
+     innerHTML は使わず、すべて textContent で描画する。 */
+  function safeNum(v, lo, hi) {
+    if (typeof v !== 'number' || !isFinite(v)) return null;
+    if (Math.floor(v) !== v) return null;
+    if (v < lo || v > hi) return null;
+    return v;
+  }
+  function safeText(v, n) {
+    if (typeof v !== 'string') return '';
+    return v.slice(0, n || 120);
+  }
+  function safeIso(v) {
+    return parseIso(v) || null;
+  }
+  function sanitizeAutoNode(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var out = {};
+    var med = safeNum(raw.median, 1, MAX_PRICE);
+    out.median = med;
+    out.n = safeNum(raw.n, 0, 100000) || 0;
+    if (med == null) {
+      out.reason = safeText(raw.reason, 40);
+      return out;
+    }
+    out.min = safeNum(raw.min, 1, MAX_PRICE);
+    out.max = safeNum(raw.max, 1, MAX_PRICE);
+    out.low = safeNum(raw.low, 1, MAX_PRICE);
+    out.high = safeNum(raw.high, 1, MAX_PRICE);
+    if (out.min == null || out.max == null || out.min > out.max) { out.min = med; out.max = med; }
+    var hist = [];
+    if (Array.isArray(raw.history)) {
+      raw.history.slice(-180).forEach(function (h) {
+        if (!h || typeof h !== 'object') return;
+        var d = safeIso(h.d), p = safeNum(h.price, 1, MAX_PRICE);
+        if (d && p != null) hist.push({ d: d, price: p, n: safeNum(h.n, 0, 100000) || 0 });
+      });
+    }
+    out.history = hist;
+    var mo = [];
+    if (Array.isArray(raw.monthly)) {
+      raw.monthly.slice(-24).forEach(function (m) {
+        if (!m || typeof m !== 'object') return;
+        var mm = typeof m.d === 'string' && /^\d{4}-\d{2}$/.test(m.d) ? m.d : null;
+        var p = safeNum(m.price, 1, MAX_PRICE);
+        if (mm && p != null) mo.push({ d: mm, price: p, n: safeNum(m.n, 0, 100000) || 0 });
+      });
+    }
+    out.monthly = mo;
+    var t = raw.trend && typeof raw.trend === 'object' ? raw.trend : {};
+    out.trend = {
+      recent30: safeNum(t.recent30, 1, MAX_PRICE),
+      prev30: safeNum(t.prev30, 1, MAX_PRICE),
+      n30: safeNum(t.n30, 0, 100000) || 0,
+      nPrev30: safeNum(t.nPrev30, 0, 100000) || 0,
+      pct: typeof t.pct === 'number' && isFinite(t.pct) && Math.abs(t.pct) < 1000 ? t.pct : null
+    };
+    var samples = [];
+    if (Array.isArray(raw.samples)) {
+      raw.samples.slice(0, 3).forEach(function (s) {
+        if (!s || typeof s !== 'object') return;
+        var p = safeNum(s.p, 1, MAX_PRICE);
+        if (p == null) return;
+        samples.push({ p: p, t: safeText(s.t, 110), d: safeIso(s.d) || '' });
+      });
+    }
+    out.samples = samples;
+    return out;
+  }
+  function sanitizeAuto(raw) {
+    var out = { meta: {}, cards: {} };
+    if (!raw || typeof raw !== 'object') return out;
+    var m = raw.meta && typeof raw.meta === 'object' ? raw.meta : {};
+    out.meta = {
+      generated_at: safeText(m.generated_at, 40),
+      source_label: safeText(m.source_label, 60),
+      window_days: safeNum(m.window_days, 1, 3650) || 180
+    };
+    var src = raw.cards && typeof raw.cards === 'object' ? raw.cards : {};
+    Object.keys(src).forEach(function (k) {
+      if (!O.byKey.has(k)) return;
+      var c = src[k];
+      if (!c || typeof c !== 'object') return;
+      var node = { name: safeText(c.name, 60) };
+      ['n', 'p'].forEach(function (v) {
+        if (c[v]) node[v] = sanitizeAutoNode(c[v]);
+      });
+      if (node.n || node.p) out.cards[k] = node;
+    });
+    return out;
+  }
+  function autoNode(k, v) {
+    if (!AUTO) return null;
+    var c = AUTO.cards[k];
+    if (!c) return null;
+    return c[v === '1' ? 'p' : 'n'] || null;
+  }
+  function autoAny(k) {
+    if (!AUTO) return null;
+    var c = AUTO.cards[k];
+    if (!c) return null;
+    if (c.n && c.n.median != null) return c.n;
+    if (c.p && c.p.median != null) return c.p;
+    return null;
+  }
+  function autoHas(k, v) {
+    var n = autoNode(k, v);
+    return !!(n && n.median != null);
+  }
+  function loadAuto() {
+    if (!window.fetch) { autoStatus = 'error'; return; }
+    window.fetch(AUTO_URL, { cache: 'no-store', credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (json) {
+      AUTO = sanitizeAuto(json);
+      autoStatus = 'ready';
+      renderAlbum();
+      showPrice();
+    }).catch(function () {
+      autoStatus = 'error';
+      if (priceMode === 'auto') showPrice();
+    });
+  }
+  function autoUpdatedLabel() {
+    var g = AUTO && AUTO.meta && AUTO.meta.generated_at;
+    if (!g) return '';
+    var m = String(g).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    return m[1] + '/' + Number(m[2]) + '/' + Number(m[3]);
   }
 
   var toastTimer = null;
@@ -259,7 +397,19 @@
 
       var el = document.createElement('article');
       el.className = 'acard';
-      el.append(art, nm, mt, fav, ph);
+      el.append(art, nm, mt);
+      var auto = autoAny(card.k);
+      if (auto) {
+        var apx = document.createElement('p');
+        apx.className = 'apx';
+        var parts = [];
+        var qn = autoNode(card.k, '0'), qp = autoNode(card.k, '1');
+        if (qn && qn.median != null) parts.push('通常' + yenShort(qn.median));
+        if (qp && qp.median != null) parts.push('P' + yenShort(qp.median));
+        apx.textContent = '参考 ' + parts.join(' / ');
+        el.appendChild(apx);
+      }
+      el.append(fav, ph);
       box.appendChild(el);
     });
   }
@@ -752,11 +902,18 @@
   }
 
   function renderTotal() {
+    var useAuto = priceMode === 'auto';
     var amount = 0, covered = 0, missing = 0, copies = 0;
     O.cards.forEach(function (c) {
       var q = qtyOf(c.k);
       [0, 1].forEach(function (i) {
-        var pv = prices[priceKey(c.k, i)];
+        var pv;
+        if (useAuto) {
+          var node = autoNode(c.k, String(i));
+          pv = node && node.median != null ? node.median : undefined;
+        } else {
+          pv = prices[priceKey(c.k, i)];
+        }
         copies += q[i];
         if (typeof pv === 'number' && isFinite(pv) && pv >= 0) {
           amount += q[i] * pv;
@@ -766,10 +923,263 @@
         }
       });
     });
-    var text = '参考総額 ' + yen(amount);
+    var text = (useAuto ? '自動相場での参考総額 ' : '参考総額 ') + yen(amount);
     if (!copies) text += '（所持 0 枚。無料版でカードを登録すると合計が出ます）';
-    else text += '（' + copies + '枚中 ' + covered + '枚に参考額あり' + (missing ? '・未入力 ' + missing + '枚' : '') + '）';
+    else text += '（' + copies + '枚中 ' + covered + '枚に参考額あり' + (missing ? '・未取得 ' + missing + '枚' : '') + '）';
     $('value').textContent = text;
+  }
+
+  /* ---------------- 自動相場の表示 ---------------- */
+  function autoEntriesFor(node) {
+    if (!node) return { mode: 'none', entries: [] };
+    var hist = (node.history || []).slice().sort(function (a, b) { return isoToTime(a.d) - isoToTime(b.d); });
+    if (hist.length >= 3) {
+      return {
+        mode: 'daily',
+        entries: hist.map(function (h) { return { date: h.d, price: h.price }; })
+      };
+    }
+    var mo = (node.monthly || []).map(function (m) {
+      return { date: m.d + '-01', price: m.price, label: Number(m.d.split('-')[1]) + '月' };
+    });
+    if (mo.length >= 1) return { mode: 'monthly', entries: mo };
+    return { mode: 'daily', entries: hist.map(function (h) { return { date: h.d, price: h.price }; }) };
+  }
+
+  function renderAutoPanel(card, v, node) {
+    var line = $('autoLine'), src = $('autoSrc'), ul = $('autoSamples');
+    line.replaceChildren();
+    src.textContent = '';
+    ul.replaceChildren();
+    ul.hidden = true;
+    if (!card) return;
+    if (!hasVariant(card, v)) {
+      line.textContent = 'このカードに' + (v === '1' ? 'パラレル' : '通常') + 'はありません。';
+      return;
+    }
+    if (autoStatus === 'loading') {
+      line.textContent = '自動相場を読み込んでいます…';
+      return;
+    }
+    if (autoStatus === 'error') {
+      line.textContent = '自動相場を読み込めませんでした';
+      src.textContent = '通信できないときは「手入力」に切り替えると、自分の記録を残せます。';
+      return;
+    }
+    if (!node || node.median == null) {
+      line.textContent = 'データ不足（参考値なし）';
+      var n = node ? node.n || 0 : 0;
+      if (card.series === '2') {
+        src.textContent = '第2弾は2026-12-17稼働のため、まだ落札データがありません。稼働後、自動で価格が入ります。';
+      } else {
+        src.textContent = '過去180日の単品落札が' + n + '件でした。セット売り・別カード・旧弾を混ぜないため、3件未満では金額を出しません。' +
+          'セット中心のカードは、単品の相場が成立していないことがあります。';
+      }
+      return;
+    }
+    line.append('参考相場 ' + yen(node.median));
+    var sub = document.createElement('small');
+    sub.textContent = '中央値・落札' + node.n + '件（' + yen(node.min) + '〜' + yen(node.max) + '）';
+    line.appendChild(sub);
+    var label = (AUTO && AUTO.meta && AUTO.meta.source_label) || 'フリマの落札相場';
+    var upd = autoUpdatedLabel();
+    src.textContent = label + (upd ? '・' + upd + ' 更新' : '') +
+      '。セット売り・別カード・旧弾・傷ありは除外しています。';
+    (node.samples || []).forEach(function (s) {
+      var li = document.createElement('li');
+      var t = document.createElement('span');
+      t.textContent = s.t + (s.d ? '（' + fmtShort(s.d) + '）' : '');
+      var b = document.createElement('b');
+      b.textContent = yen(s.p);
+      li.append(t, b);
+      ul.appendChild(li);
+    });
+    if (!(node.samples || []).length) ul.hidden = true; else ul.hidden = false;
+  }
+
+  function renderAutoStats(node) {
+    var box = $('pstats');
+    box.replaceChildren();
+    if (!node || node.median == null) { box.hidden = true; return; }
+    box.hidden = false;
+    function stat(label, value, sub) {
+      var d = document.createElement('div');
+      d.className = 'stat';
+      var b = document.createElement('b');
+      b.textContent = value;
+      var s = document.createElement('span');
+      s.textContent = label + (sub ? ' ' + sub : '');
+      d.append(b, s);
+      box.appendChild(d);
+    }
+    stat('中央値', yen(node.median), '');
+    stat('最安', yen(node.min || node.median), '');
+    stat('最高', yen(node.max || node.median), '');
+    stat('落札件数', node.n + '件', '180日');
+  }
+
+  function renderAutoRange(node) {
+    var wrap = $('rangeWrap');
+    if (!node || node.median == null || node.min == null || node.max == null) {
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    var span = Math.max(1, node.max - node.min);
+    var pos = Math.round(((node.median - node.min) / span) * 100);
+    $('rangeMark').style.left = Math.min(100, Math.max(0, pos)) + '%';
+    $('rangeMin').textContent = yen(node.min);
+    $('rangeMid').textContent = '中央値 ' + yen(node.median);
+    $('rangeMax').textContent = yen(node.max);
+  }
+
+  function buildAutoComment(node, card, v) {
+    var out = { head: '', lines: [], idea: '', dupe: '', note: '' };
+    out.note = '※ ヤフオクの落札相場から算出した参考値です。出品中の価格や買取価格とは異なり、売買の利益を保証するものではありません。';
+    if (autoStatus === 'error') {
+      out.head = '自動相場を読み込めませんでした';
+      out.lines.push('通信が戻ると、ここに相場の推移と推察が出ます。');
+      return out;
+    }
+    if (!node || node.median == null) {
+      out.head = '参考相場はまだ出せません';
+      out.lines.push('過去180日で、このカードの単品落札が' + (node ? node.n || 0 : 0) + '件でした。' +
+        'セット売り・別カード・旧アイカツ！のカードを混ぜないよう厳しく絞っているため、少なすぎるときは金額を出しません。');
+      out.idea = 'セットや複数枚での取引が多いカードです。単品で買う・売るより、コーデ単位で見たほうが実際の値段に近いかもしれません。';
+      out.dupe = dupeHint(card, v, 0);
+      return out;
+    }
+    var t = node.trend || {};
+    var pct = (typeof t.pct === 'number') ? t.pct : null;
+    if (pct != null && pct >= 5) out.head = '直近30日は上がり気味です';
+    else if (pct != null && pct <= -5) out.head = '直近30日は下がり気味です';
+    else out.head = '直近30日は落ち着いています';
+
+    out.lines.push('過去180日の単品落札 ' + node.n + '件から、中央値 ' + yen(node.median) +
+      '（最安 ' + yen(node.min) + '〜最高 ' + yen(node.max) + '、中心は ' + yen(node.low) + '〜' + yen(node.high) + '）。');
+    if (t.recent30 && t.prev30) {
+      var d = t.recent30 - t.prev30;
+      out.lines.push('直近30日は ' + yen(t.recent30) + '（' + t.n30 + '件）、その前の30日は ' + yen(t.prev30) +
+        '（' + t.nPrev30 + '件）で、' + signed(d) + (pct != null ? '（' + pctText(pct) + '）' : '') + '。');
+    } else if (t.recent30) {
+      out.lines.push('直近30日の中央値は ' + yen(t.recent30) + '（' + t.n30 + '件）。前の30日は件数が少なく、比べられませんでした。');
+    }
+
+    if (pct != null && pct >= 5) {
+      out.idea = '上がっている時期は、ダブりや手放す候補を整理するなら売り時を検討しやすいかもしれません。' +
+        'このまま上がるかは分からないので、実際の買取価格もあわせて見ておくと安心です。';
+    } else if (pct != null && pct <= -5) {
+      out.idea = '下がり気味なので、売るつもりがあるなら早めの確認を、手元で楽しむなら焦らず様子見でもよさそうです。';
+    } else {
+      out.idea = '急いで売る必要は薄く、コレクションを楽しみながら様子を見る時期です。' +
+        'ダブりがあるなら、1枚残して整理するかどうかだけ決めておくと楽です。';
+    }
+
+    var other = autoNode(card ? card.k : '', v === '1' ? '0' : '1');
+    if (other && other.median != null && node.median >= other.median * 2.5) {
+      out.lines.push('同じ絵柄でも' + (v === '1' ? '通常版は ' + yen(other.median) : 'パラレルは ' + yen(other.median)) +
+        'と、レアリティで値段が大きく違います。見間違いに注意してください。');
+    }
+
+    out.dupe = dupeHint(card, v, node.n);
+    return out;
+  }
+
+  function renderComment(entries, card, v, autoNodeArg) {
+    var box = $('comment');
+    box.replaceChildren();
+    var c = autoNodeArg !== undefined ? buildAutoComment(autoNodeArg, card, v) : buildComment(entries, card, v);
+    var head = document.createElement('p');
+    head.className = 'c-head';
+    head.textContent = c.head;
+    box.appendChild(head);
+    c.lines.forEach(function (line) {
+      var p = document.createElement('p');
+      p.textContent = line;
+      box.appendChild(p);
+    });
+    if (c.idea) {
+      var idea = document.createElement('p');
+      idea.className = 'c-idea';
+      idea.textContent = c.idea;
+      box.appendChild(idea);
+    }
+    if (c.dupe) {
+      var dupe = document.createElement('p');
+      dupe.className = 'c-dupe';
+      dupe.textContent = c.dupe;
+      box.appendChild(dupe);
+    }
+    var note = document.createElement('p');
+    note.className = 'c-note';
+    note.textContent = c.note;
+    box.appendChild(note);
+  }
+
+  function setPriceMode(mode) {
+    priceMode = mode === 'manual' ? 'manual' : 'auto';
+    try { window.localStorage.setItem(MODE_KEY, priceMode); } catch (e) { /* 保存できなくても動く */ }
+    Array.prototype.forEach.call($('priceMode').children, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === priceMode ? 'true' : 'false');
+    });
+    editing = null;
+    $('editChip').hidden = true;
+    $('saveFeedback').hidden = true;
+    showPrice();
+  }
+
+  function showPrice() {
+    var k = $('priceCard').value;
+    var v = $('variant').value;
+    var card = O.byKey.get(k);
+    var key = priceKey(k, v);
+    var usable = hasVariant(card, v);
+    var entries = entriesOf(key);
+    var node = autoNode(k, v);
+    var useAuto = priceMode === 'auto';
+
+    $('manualBlock').hidden = useAuto;
+    $('autoBlock').hidden = !useAuto;
+    $('manualHistoryBlock').hidden = useAuto;
+    $('price').disabled = !usable || useAuto;
+    $('savePrice').disabled = !usable || useAuto;
+
+    if (useAuto) {
+      var av = node && node.median != null;
+      $('chartLead').textContent = card
+        ? card.k + ' ' + card.name + '（' + (v === '1' ? 'パラレル' : '通常') + '）・' +
+          (av ? '自動相場 ' + yen(node.median) + '（' + node.n + '件）' : '自動相場：データ不足')
+        : '選んでいるカードの相場を表示します。';
+      $('sumNote').textContent = '自動相場はフリマの落札（過去180日）から算出しています。セット売り・別カード・旧弾は除外。実売価格・買取価格を保証するものではありません。';
+      renderAutoPanel(card, v, node);
+      renderAutoStats(node);
+      renderAutoRange(node);
+      var ac = autoEntriesFor(node);
+      renderChart(ac.entries, card, v);
+      $('chartEmpty').hidden = ac.entries.length > 0;
+      $('chartNote').hidden = ac.entries.length === 0;
+      if (ac.entries.length) {
+        $('chartNote').textContent = ac.mode === 'monthly'
+          ? '※ 月ごとの落札中央値（記録がたまると日ごとの推移に切り替わります）'
+          : '※ 日ごとの落札中央値の記録';
+      }
+      renderComment([], card, v, node);
+      $('history').replaceChildren();
+    } else {
+      $('chartLead').textContent = card
+        ? card.k + ' ' + card.name + '（' + (v === '1' ? 'パラレル' : '通常') + '）・記録 ' + entries.length + '件'
+        : '選んでいるカードの記録を、日付順の折れ線で表示します。';
+      $('sumNote').textContent = '手入力の参考額だけで計算します。未入力のカードは除外。実売価格・買取価格を保証するものではありません。';
+      $('rangeWrap').hidden = true;
+      renderCurrent(card, v, key, entries);
+      renderHistory(key, entries);
+      renderStats(entries);
+      renderChart(entries, card, v);
+      $('chartNote').hidden = entries.length === 0;
+      if (entries.length) $('chartNote').textContent = '※ 横軸は記録した日付、縦軸は手入力の参考額です。';
+      renderComment(entries, card, v);
+    }
+    renderTotal();
   }
 
   function renderHistory(key, entries) {
@@ -988,7 +1398,7 @@
         x: (xL + xR) / 2, y: Math.min(H - 6, lastP[1] + 22),
         'text-anchor': 'middle', 'font-size': 9.5, 'font-family': 'inherit', fill: '#95798a'
       });
-      only.textContent = '1件目の記録';
+      only.textContent = entries[0].label ? '月別の中央値' : '1件目の記録';
       host.appendChild(only);
     }
 
@@ -998,14 +1408,16 @@
         x: xOf(i), y: H - 7, 'text-anchor': anchor,
         'font-size': 9, 'font-family': 'inherit', fill: '#8a6f7d'
       });
-      t.textContent = fmtShort(entries[i].date);
+      t.textContent = entries[i].label ? entries[i].label : fmtShort(entries[i].date);
       host.appendChild(t);
     }
     dateLab(0, 'start');
-    dateLab(entries.length - 1, 'end');
-    if (entries.length >= 3 && W >= 290) {
-      var mid = Math.floor((entries.length - 1) / 2);
-      if (mid > 0 && mid < entries.length - 1) dateLab(mid, 'middle');
+    if (entries.length > 1) {
+      dateLab(entries.length - 1, 'end');
+      if (entries.length >= 3 && W >= 290) {
+        var mid = Math.floor((entries.length - 1) / 2);
+        if (mid > 0 && mid < entries.length - 1) dateLab(mid, 'middle');
+      }
     }
 
     var first = entries[0], last = entries[entries.length - 1];
@@ -1170,60 +1582,6 @@
     return '';
   }
 
-  function renderComment(entries, card, v) {
-    var box = $('comment');
-    box.replaceChildren();
-    var c = buildComment(entries, card, v);
-    var head = document.createElement('p');
-    head.className = 'c-head';
-    head.textContent = c.head;
-    box.appendChild(head);
-    c.lines.forEach(function (line) {
-      var p = document.createElement('p');
-      p.textContent = line;
-      box.appendChild(p);
-    });
-    if (c.idea) {
-      var idea = document.createElement('p');
-      idea.className = 'c-idea';
-      idea.textContent = c.idea;
-      box.appendChild(idea);
-    }
-    if (c.dupe) {
-      var dupe = document.createElement('p');
-      dupe.className = 'c-dupe';
-      dupe.textContent = c.dupe;
-      box.appendChild(dupe);
-    }
-    var note = document.createElement('p');
-    note.className = 'c-note';
-    note.textContent = c.note;
-    box.appendChild(note);
-  }
-
-  function showPrice() {
-    var k = $('priceCard').value;
-    var v = $('variant').value;
-    var card = O.byKey.get(k);
-    var key = priceKey(k, v);
-    var usable = hasVariant(card, v);
-    var entries = entriesOf(key);
-
-    $('price').disabled = !usable;
-    $('savePrice').disabled = !usable;
-
-    $('chartLead').textContent = card
-      ? card.k + ' ' + card.name + '（' + (v === '1' ? 'パラレル' : '通常') + '）・記録 ' + entries.length + '件'
-      : '選んでいるカードの記録を、日付順の折れ線で表示します。';
-
-    renderCurrent(card, v, key, entries);
-    renderHistory(key, entries);
-    renderStats(entries);
-    renderChart(entries, card, v);
-    renderComment(entries, card, v);
-    renderTotal();
-  }
-
   function onSelection() {
     editing = null;
     $('editChip').hidden = true;
@@ -1323,6 +1681,10 @@
       if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); savePrice(); }
     });
     $('editCancel').addEventListener('click', cancelEdit);
+    Array.prototype.forEach.call($('priceMode').children, function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === priceMode ? 'true' : 'false');
+      b.addEventListener('click', function () { setPriceMode(b.getAttribute('data-mode')); });
+    });
     $('confirmYes').addEventListener('click', function () { settle(true); });
     $('confirmNo').addEventListener('click', function () { settle(false); });
     $('confirmDlg').addEventListener('close', function () {
@@ -1333,6 +1695,7 @@
     });
     showPrice();
     syncInput(priceKey($('priceCard').value, $('variant').value));
+    loadAuto();
     afterTheme = function () { showPrice(); };
     var rzTimer = null;
     window.addEventListener('resize', function () {
