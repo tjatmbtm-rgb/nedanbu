@@ -1,0 +1,23 @@
+# セキュリティヘッダ（推し活カード帳だけに適用。他のツールには影響しません）
+# CSP は各ページの <meta http-equiv="Content-Security-Policy"> で指定しています。
+
+/tools/oshikatsu-cards
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), usb=(), payment=()
+
+/tools/oshikatsu-cards/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), usb=(), payment=()
+
+/tools/oshikatsu-cards.html
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), usb=(), payment=()

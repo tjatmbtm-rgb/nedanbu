@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://dcd.aikatsu.com blob: data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+<meta name="referrer" content="same-origin">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<title>アイカツ！アンコール 推し活カード帳｜ねだん部</title>
+<meta name="description" content="アイカツ！アンコールのカードを集める楽しさを、そのまま手元に。公式カードリスト全190枚（第1弾97・第2弾50・プロモ43）をシリーズ別・レアリティ別に管理。所持・ダブり・コンプ率がタップで記録でき、登録不要・端末内保存。">
+<meta name="theme-color" content="#ffeef7">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   アイカツ！アンコール 推し活カード帳 — 無料版
+   ピンク×ラベンダーのパステル。「デジタルのカードファイルを眺める」感覚。
+   ========================================================================== */
+:root{
+  --bg:#fff7fb;
+  --paper:#fffdfe;
+  --panel:#ffffff;
+  --panel-2:#fff4f9;
+  --ink:#3f2533;
+  --ink-2:#6e5161;
+  --ink-3:#95798a;
+  --line:#f6dce8;
+  --line-strong:#efc6d9;
+  --pink:#e2608f;
+  --pink-deep:#c13c72;
+  --pink-soft:#ffe1ee;
+  --lav:#a98be6;
+  --lav-soft:#eee5ff;
+  --mint:#7cc7b6;
+  --mint-soft:#e0f5ef;
+  --gold:#c79a3e;
+  --gold-soft:#fbf0d8;
+  --shadow-s:0 2px 8px rgba(193,60,114,.07);
+  --shadow-m:0 8px 24px rgba(193,60,114,.10);
+  --shadow-l:0 18px 48px rgba(120,60,100,.16);
+  --r-s:12px;
+  --r-m:18px;
+  --r-l:26px;
+  --tap:44px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,-apple-system,sans-serif;
+  font-feature-settings:"palt" 0;
+  line-height:1.6;
+  background:
+    radial-gradient(760px 420px at 6% -8%, #ffe4f1 0%, rgba(255,228,241,0) 62%),
+    radial-gradient(700px 420px at 104% 2%, #ece3ff 0%, rgba(236,227,255,0) 58%),
+    linear-gradient(180deg,#fff9fc 0%,#fff6fb 44%,#fdf5ff 100%);
+  background-attachment:scroll;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--lav);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:8px;top:-60px;z-index:100;background:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow-m);text-decoration:none;color:var(--pink-deep)}
+.skip-link:focus{top:8px}
+
+/* ---------- ヒーロー ---------- */
+.hero{
+  position:relative;
+  padding:calc(12px + env(safe-area-inset-top)) 18px 18px;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 50% -30%, #fff 0%, rgba(255,255,255,0) 60%),
+    linear-gradient(158deg,#ffeaf4 0%,#fdeef9 38%,#f1e8ff 100%);
+  border-bottom-left-radius:32px;
+  border-bottom-right-radius:32px;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.9), 0 10px 30px rgba(193,60,114,.06);
+}
+.hero::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.85) 1.1px, transparent 1.2px);
+  background-size:14px 14px;
+  opacity:.5;
+  pointer-events:none;
+}
+.hero-top{position:relative;display:flex;align-items:center;gap:8px}
+.logo{
+  font-weight:900;font-size:12px;letter-spacing:.14em;
+  color:#fff;background:linear-gradient(135deg,#e2608f,#c13c72);
+  padding:4px 10px;border-radius:999px;box-shadow:0 3px 10px rgba(193,60,114,.28);
+}
+.tag-nonofficial{
+  font-size:10.5px;letter-spacing:.08em;color:var(--ink-2);
+  border:1px solid rgba(193,60,114,.22);background:rgba(255,255,255,.72);
+  padding:3px 8px;border-radius:999px;
+}
+.kicker{
+  position:relative;margin:12px 0 1px;
+  font-size:10.5px;letter-spacing:.16em;color:var(--pink-deep);font-weight:700;
+}
+.hero h1{
+  position:relative;margin:0;
+  font-size:clamp(27px,8.6vw,38px);
+  line-height:1.18;letter-spacing:.02em;font-weight:900;
+  color:var(--pink-deep);
+  text-shadow:0 1px 0 #fff, 0 6px 18px rgba(193,60,114,.14);
+}
+.hero h1 .ver{
+  display:inline-block;vertical-align:middle;
+  margin-left:7px;padding:2px 9px 3px;
+  font-size:10.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--pink-deep);background:rgba(255,255,255,.9);
+  border:1px solid rgba(193,60,114,.22);border-radius:999px;
+  text-shadow:none;
+}
+.lead{position:relative;margin:6px 0 0;font-size:12.5px;color:var(--ink-2)}
+.lead b{color:var(--pink-deep)}
+.hero-decoration{position:absolute;inset:0;pointer-events:none}
+.spark{position:absolute;color:#fff;filter:drop-shadow(0 1px 3px rgba(193,60,114,.28))}
+.spark svg{display:block;width:100%;height:100%}
+.sp1{width:16px;height:16px;right:20px;top:46px;color:#fff;animation:twinkle 3.8s ease-in-out infinite}
+.sp2{width:10px;height:10px;right:44px;top:74px;opacity:.8;animation:twinkle 4.6s ease-in-out .6s infinite}
+.sp3{width:12px;height:12px;left:16px;bottom:30px;color:#ffd7e6;animation:twinkle 5.2s ease-in-out 1.1s infinite}
+@keyframes twinkle{0%,100%{transform:scale(.8);opacity:.45}50%{transform:scale(1.15);opacity:1}}
+.ribbon-line{position:absolute;right:-6px;bottom:12px;width:112px;height:44px;opacity:.55;pointer-events:none}
+
+/* ---------- メイン ---------- */
+main{padding:0 12px 8px;max-width:760px;margin:0 auto}
+.section-title{
+  margin:16px 4px 6px;font-size:11px;letter-spacing:.14em;color:var(--ink-3);font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* ---------- ステータス ---------- */
+.stats{
+  margin:12px 0 0;
+  padding:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.86));
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:var(--r-l);
+  box-shadow:var(--shadow-m), inset 0 1px 0 #fff;
+}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.stat{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:0;
+  padding:7px 10px 8px;border-radius:14px;
+  background:linear-gradient(160deg,#fffafd,#fff4f9);
+  border:1px solid #fbe6f0;
+}
+.stat::after{
+  content:"";position:absolute;right:-14px;top:-18px;width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,203,226,.55),rgba(255,203,226,0) 70%);
+}
+.stat .slabel{font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);font-weight:700}
+.stat b{font-size:22px;font-weight:900;line-height:1.18;letter-spacing:-.02em;color:var(--pink-deep);font-variant-numeric:tabular-nums}
+.stat .sunit{font-size:9.5px;color:var(--ink-3);line-height:1.3}
+.stat.is-rate{background:linear-gradient(160deg,#fdfaff,#f3ecff);border-color:#ece1ff}
+.stat.is-rate b{color:#7a4fc9}
+.stat.is-rate::after{background:radial-gradient(circle,rgba(210,190,255,.5),rgba(210,190,255,0) 70%)}
+.prog{margin-top:9px}
+.prog-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--ink-2);margin-bottom:4px}
+.prog-head #scopeLabel{color:var(--ink-3);font-size:9.5px}
+.prog-bar{height:10px}
+.mini-bars{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.mini-row{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--ink-2)}
+.mini-row .mlabel{flex:0 0 42px;font-weight:700;color:var(--ink-2)}
+.mini-row .bar{flex:1}
+.mini-row .mnum{flex:0 0 auto;font-variant-numeric:tabular-nums;color:var(--ink-3);font-size:10px}
+.bar{height:7px;border-radius:99px;background:#f7dfea;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb0cf,#b79cf0);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.bar>i.is-gold{background:linear-gradient(90deg,#ffd79a,#e2608f)}
+.stats-more{
+  width:100%;margin:6px 0 0;min-height:34px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:11px;font-weight:700;color:var(--pink-deep);
+  background:rgba(255,255,255,.6);border:1px dashed rgba(193,60,114,.24);
+  border-radius:12px;
+}
+.stats-more svg{width:12px;height:12px;transition:transform .25s}
+.stats-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.breakdown{
+  margin-top:10px;padding:14px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);
+  box-shadow:var(--shadow-s);
+  display:flex;flex-direction:column;gap:14px;
+}
+.breakdown h3{margin:0 0 6px;font-size:11px;letter-spacing:.1em;color:var(--ink-3);font-weight:700}
+.bd-split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd-box{background:var(--panel-2);border-radius:14px;padding:10px 11px}
+.bd-box .t{display:block;font-size:10.5px;color:var(--ink-2);font-weight:700}
+.bd-box .v{display:block;font-size:19px;font-weight:900;line-height:1.2}
+.bd-box .v small{font-size:11px;color:var(--ink-3);font-weight:700}
+.bd-list{display:flex;flex-direction:column;gap:6px}
+.bd-row{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--ink-2)}
+.bd-row .k{flex:0 0 112px;display:flex;align-items:center;gap:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px}
+.bd-row .bar{flex:1}
+.bd-row .n{flex:0 0 44px;text-align:right;font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ---------- ツールバー ---------- */
+.sticky{
+  position:sticky;top:0;z-index:20;
+  margin:0 -12px;padding:10px 12px 8px;
+  background:linear-gradient(180deg,rgba(255,247,251,.97) 0%,rgba(255,247,251,.92) 76%,rgba(255,247,251,0) 100%);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1);
+}
+.sticky.is-hidden{transform:translateY(-104%)}
+.tabs{display:flex;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-s)}
+.tab{
+  flex:1;min-height:46px;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-size:12px;font-weight:700;color:var(--ink-2);
+  transition:background .18s,color .18s,box-shadow .18s;
+}
+.tab small{font-size:9.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:.02em;transition:color .18s}
+.tab[aria-selected="true"]{
+  color:#fff;background:linear-gradient(135deg,#e9749f,#c13c72);
+  box-shadow:0 4px 12px rgba(193,60,114,.26);
+}
+.tab[aria-selected="true"] small{color:rgba(255,255,255,.85)}
+.search-row{display:flex;gap:8px;margin-top:8px}
+.search{
+  position:relative;flex:1;display:flex;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-s);
+  padding-left:34px;height:var(--tap);
+}
+.search>svg{position:absolute;left:11px;width:16px;height:16px;color:var(--ink-3)}
+.search input{
+  width:100%;height:100%;border:0;background:none;outline:none;
+  font-size:14px;padding:0 34px 0 0;border-radius:14px;
+}
+.search input::placeholder{color:#c0a8b5}
+.search .clear{
+  position:absolute;right:4px;width:34px;height:34px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;color:var(--ink-3);
+}
+.search.has-value .clear{display:flex}
+.filter-btn{
+  position:relative;flex:0 0 auto;height:var(--tap);padding:0 12px;
+  display:flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:700;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-s);
+}
+.filter-btn svg{width:14px;height:14px}
+.filter-btn .fbadge{
+  position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;
+  display:none;align-items:center;justify-content:center;
+  font-size:10px;font-weight:900;color:#fff;background:var(--pink-deep);border-radius:999px;
+  box-shadow:0 2px 6px rgba(193,60,114,.4);
+}
+.filter-btn.is-active{border-color:var(--pink);color:var(--pink-deep);background:#fff6fa}
+.filter-btn.is-active .fbadge{display:flex}
+.filter-panel{
+  margin-top:8px;padding:12px;
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-m);
+  box-shadow:var(--shadow-m);
+  max-height:min(62vh,520px);overflow-y:auto;overscroll-behavior:contain;
+}
+.fgroup+.fgroup{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.fgroup .flabel{font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);font-weight:700;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  min-height:32px;padding:0 11px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:12px;font-weight:700;color:var(--ink-2);
+  background:var(--panel-2);border:1px solid var(--line);
+  transition:background .15s,color .15s,border-color .15s;
+}
+.chip[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,#e9749f,#c13c72);border-color:transparent;box-shadow:0 3px 9px rgba(193,60,114,.22)}
+.chip:active{transform:scale(.97)}
+.filter-foot{display:flex;gap:8px;margin-top:12px}
+.filter-foot .apply{flex:1;min-height:42px;border-radius:13px;background:linear-gradient(135deg,#e9749f,#c13c72);color:#fff;font-weight:800;font-size:13px;box-shadow:0 4px 12px rgba(193,60,114,.24)}
+.filter-foot .reset{flex:0 0 auto;min-height:42px;padding:0 14px;border-radius:13px;border:1px solid var(--line);color:var(--ink-2);font-weight:700;font-size:12px;background:#fff}
+.listbar{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 2px;min-height:26px}
+.result{font-size:11px;color:var(--ink-3);flex:1;min-width:0}
+.result b{color:var(--pink-deep);font-weight:900;font-size:12px}
+.sort-wrap{position:relative;flex:0 0 auto}
+.sort-wrap select{
+  appearance:none;-webkit-appearance:none;
+  height:28px;padding:0 24px 0 9px;font-size:11px;font-weight:700;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+}
+.sort-wrap svg{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:10px;height:10px;color:var(--ink-3);pointer-events:none}
+
+/* ---------- カード一覧 ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;padding:4px 0 20px;
+}
+@media (min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (min-width:740px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{
+  position:relative;
+  padding:7px 7px 6px;
+  background:#fff;
+  border:1px solid #fae3ee;
+  border-radius:18px;
+  box-shadow:0 3px 10px rgba(193,60,114,.07);
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  content-visibility:auto;
+  contain-intrinsic-size:auto 300px;
+}
+@media (hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(193,60,114,.13)}}
+.card.is-parallel{
+  border:1px solid transparent;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    linear-gradient(135deg,#ffd3e7,#d9c6ff 35%,#ffe9bb 65%,#c9f0e4) border-box;
+}
+.card.is-parallel::after{
+  content:"";position:absolute;inset:0;border-radius:18px;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.55) 47%,rgba(255,255,255,0) 56%);
+  background-size:260% 260%;
+  animation:holo 7s ease-in-out infinite;
+  mix-blend-mode:screen;
+}
+@keyframes holo{0%,100%{background-position:120% 0}50%{background-position:-20% 100%}}
+.artwrap{position:relative}
+.art{
+  position:relative;display:block;width:100%;
+  aspect-ratio:460/670;
+  border-radius:13px;overflow:hidden;
+  background:
+    radial-gradient(120% 80% at 50% 8%, #ffffff 0%, #fff4fa 55%, #f8ecfb 100%);
+  border:1px solid #fbeaf2;
+}
+.art img{
+  width:100%;height:100%;object-fit:contain;
+  transition:filter .22s ease, opacity .22s ease, transform .3s ease;
+  filter:saturate(.5) brightness(1.02);
+  opacity:.78;
+}
+.card.is-owned .art img{filter:none;opacity:1}
+.card:active .art img{transform:scale(.985)}
+.art .veil{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 62%,rgba(255,255,255,.34) 100%);
+  opacity:1;transition:opacity .22s;
+}
+.card.is-owned .art .veil{opacity:0}
+.art .fallback{
+  position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:#c9a8ba;font-size:10.5px;text-align:center;padding:10px;
+  background:repeating-linear-gradient(45deg,#fff7fb,#fff7fb 8px,#fdf0f7 8px,#fdf0f7 16px);
+}
+.card.no-img .art img{display:none}
+.card.no-img .art .fallback{display:flex}
+.fallback .fb-star{width:22px;height:22px;color:#e9c3d6}
+.rarity{
+  position:absolute;top:6px;left:6px;z-index:2;
+  min-width:26px;height:18px;padding:0 6px;border-radius:6px;
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  font-size:9.5px;font-weight:900;letter-spacing:.03em;
+  color:#5b5560;background:#f2eef4;box-shadow:0 1px 3px rgba(0,0,0,.08);
+}
+.rarity[data-r="R"]{color:#2f6ea8;background:#e4f0fc}
+.rarity[data-r="PR"]{color:#b32c62;background:#ffe0ec}
+.rarity[data-r="ER"]{color:#6b46b8;background:#eee4ff}
+.rarity[data-r="PR★"],.rarity[data-r="ER★"]{
+  color:#5c3f00;background:linear-gradient(135deg,#ffe6a8,#ffc9de 45%,#dcd0ff);
+  box-shadow:0 1px 3px rgba(0,0,0,.1), inset 0 0 0 1px rgba(255,255,255,.7);
+}
+.owned-flag{
+  position:absolute;right:6px;top:6px;z-index:2;
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#e2608f,#c13c72);color:#fff;
+  box-shadow:0 2px 6px rgba(193,60,114,.35);
+  opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s;
+}
+.owned-flag svg{width:11px;height:11px;stroke-width:3.2}
+.card.is-owned .owned-flag{opacity:1;transform:scale(1)}
+.info-btn{
+  position:absolute;right:5px;bottom:5px;z-index:3;
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink-2);background:rgba(255,255,255,.82);
+  border:1px solid rgba(246,220,232,.8);box-shadow:0 1px 4px rgba(120,60,100,.14);
+  opacity:.86;
+}
+.info-btn:hover,.info-btn:focus-visible{opacity:1;background:#fff}
+.info-btn svg{width:14px;height:14px}
+.meta{padding:7px 2px 0}
+.cname{
+  margin:0;font-size:11px;font-weight:700;line-height:1.42;letter-spacing:-.01em;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:2.84em;
+  word-break:auto-phrase;
+}
+.ccode{margin:2px 0 0;display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--ink-3);letter-spacing:.02em}
+.type-dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.t-cute{background:#f28ab0}.t-cool{background:#7fa9e8}.t-sexy{background:#b58ae0}.t-pop{background:#f0bb55}
+.stepper{
+  display:flex;align-items:center;gap:3px;margin-top:6px;
+  background:#fff7fb;border:1px solid #fae3ee;border-radius:11px;padding:2px;
+}
+.step-btn{
+  width:32px;height:32px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:900;color:var(--pink-deep);background:#fff;
+  box-shadow:0 1px 2px rgba(193,60,114,.10);
+}
+.step-btn:disabled{color:#ddc8d4;background:#fdf7fa;box-shadow:none}
+.step-count{
+  flex:1;min-width:0;height:32px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.card.is-owned .step-count{color:var(--pink-deep)}
+@keyframes pop{0%{transform:scale(.86)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+.card.just-changed .art{animation:pop .3s ease}
+
+/* ---------- 空表示 ---------- */
+.empty{margin:26px 6px 34px;text-align:center}
+.empty .eicon{width:56px;height:56px;margin:0 auto 10px;color:#e0bcd0}
+.empty p{margin:0 0 12px;font-size:13px;color:var(--ink-2);font-weight:700;line-height:1.7}
+.empty button{min-height:42px;padding:0 18px;border-radius:999px;background:#fff;border:1px solid var(--line-strong);color:var(--pink-deep);font-weight:800;font-size:12.5px;box-shadow:var(--shadow-s)}
+
+/* ---------- フッター ---------- */
+footer{padding:6px 12px calc(30px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+.premium{
+  position:relative;overflow:hidden;
+  padding:18px 16px;border-radius:var(--r-l);
+  background:linear-gradient(150deg,#fffdf8,#fff3f8 45%,#f3ecff);
+  border:1px solid #f2dfe8;
+  box-shadow:var(--shadow-m);
+}
+.premium::before{
+  content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,232,.8),rgba(255,214,232,0) 70%);
+}
+.premium .pm-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative}
+.pm-badge{
+  font-size:10px;font-weight:900;letter-spacing:.14em;color:#7a5a12;
+  background:linear-gradient(135deg,#ffe9b0,#f6d48a);padding:4px 9px;border-radius:999px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.premium h2{margin:8px 0 4px;font-size:17px;font-weight:900;color:var(--ink);position:relative}
+.premium p.pm-lead{margin:0 0 12px;font-size:12px;color:var(--ink-2);position:relative}
+.pm-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px;position:relative}
+.pm-list li{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:var(--ink-2);line-height:1.5}
+.pm-ic{
+  flex:0 0 26px;width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:#fff;box-shadow:0 2px 6px rgba(193,60,114,.10);color:var(--pink-deep);
+}
+.pm-ic svg{width:14px;height:14px}
+.pm-list b{color:var(--ink);font-weight:800}
+.pm-note{position:relative;margin:0 0 12px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.78);font-size:11px;color:var(--ink-2);border:1px dashed #ecd2df}
+.pm-actions{display:flex;gap:8px;position:relative}
+.pm-btn{
+  flex:1;min-height:42px;border-radius:13px;font-size:12.5px;font-weight:800;
+  background:#fff;border:1px solid var(--line-strong);color:var(--pink-deep);box-shadow:var(--shadow-s);
+}
+.pm-btn.primary{background:linear-gradient(135deg,#e9749f,#c13c72);color:#fff;border-color:transparent;box-shadow:0 5px 14px rgba(193,60,114,.25)}
+.foot-note{margin:18px 4px 0;font-size:10.5px;color:var(--ink-3);line-height:1.75}
+.foot-note strong{color:var(--ink-2)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 4px 0;font-size:10.5px}
+.foot-links a{color:var(--pink-deep);text-decoration:none;border-bottom:1px solid rgba(193,60,114,.28);padding-bottom:1px}
+.foot-brand{display:flex;align-items:center;gap:8px;margin:16px 4px 0;font-size:10px;color:var(--ink-3)}
+
+/* ---------- ダイアログ ---------- */
+dialog{
+  margin:auto auto 0;width:100%;max-width:560px;max-height:92vh;
+  padding:0;border:0;background:transparent;
+}
+dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
+.sheet{
+  background:linear-gradient(180deg,#fffdfe,#fff8fc);
+  border-radius:24px 24px 0 0;
+  padding:10px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow-l);
+  max-height:92vh;overflow-y:auto;overscroll-behavior:contain;
+}
+.sheet-grip{width:38px;height:4px;border-radius:99px;background:#efd4e0;margin:2px auto 12px}
+.sheet-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.sheet-head h2{margin:0;font-size:16px;font-weight:900;flex:1;line-height:1.4}
+.sheet-close{
+  flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:var(--ink-2);background:#fff;border:1px solid var(--line);
+}
+.sheet-close svg{width:15px;height:15px}
+.detail-media{position:relative;border-radius:18px;overflow:hidden;border:1px solid #f7e1ec;background:radial-gradient(120% 80% at 50% 0%,#fff,#fdf1f8)}
+.detail-media img{width:100%;max-height:46vh;object-fit:contain;margin:0 auto}
+.detail-media .flip{
+  position:absolute;right:8px;bottom:8px;min-height:32px;padding:0 11px;border-radius:999px;
+  font-size:11px;font-weight:800;color:var(--ink-2);background:rgba(255,255,255,.94);border:1px solid var(--line);
+}
+.detail-media .photo-flag{
+  position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:999px;
+  font-size:9.5px;font-weight:800;color:#7a4fc9;background:rgba(255,255,255,.94);border:1px solid #e6dbff;
+}
+.variant-tabs{display:flex;gap:6px;margin:10px 0}
+.variant-tabs button{
+  flex:1;min-height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  font-size:11.5px;font-weight:800;color:var(--ink-2);
+}
+.variant-tabs button[aria-pressed="true"]{background:linear-gradient(135deg,#e9749f,#c13c72);color:#fff;border-color:transparent;box-shadow:0 3px 9px rgba(193,60,114,.22)}
+.photo-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.photo-row button{min-height:40px;border-radius:12px;font-size:11.5px;font-weight:800;background:#fff;border:1px solid var(--line-strong);color:var(--ink-2)}
+.photo-row button.primary{background:#fff6fb;border-color:#f3c9d8;color:var(--pink-deep)}
+.photo-row button:disabled{opacity:.45}
+.art.is-photo img{object-fit:cover}
+.photo-badge{
+  position:absolute;left:6px;bottom:6px;z-index:2;padding:1px 6px;border-radius:999px;
+  font-size:8.5px;font-weight:800;color:#7a4fc9;background:rgba(255,255,255,.92);border:1px solid #e6dbff;
+}
+.detail-title{margin:12px 0 2px;font-size:17px;font-weight:900;line-height:1.4}
+.detail-sub{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--ink-3);margin:0 0 10px}
+.detail-sub .rarity{position:static;top:auto;left:auto;flex:0 0 auto}
+.bd-box .bar{display:block;width:100%;margin-top:5px}
+.detail-specs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 14px}
+.spec{background:var(--panel-2);border-radius:12px;padding:7px 10px}
+.spec dt{font-size:9.5px;color:var(--ink-3);letter-spacing:.05em;margin:0}
+.spec dd{margin:1px 0 0;font-size:12px;font-weight:800;color:var(--ink)}
+.detail-ctrl{display:flex;align-items:center;gap:8px;padding:8px;background:#fff7fb;border:1px solid #fae3ee;border-radius:16px}
+.detail-ctrl .step-btn{width:44px;height:44px;font-size:19px;background:#fff}
+.detail-count{flex:1;text-align:center;font-size:12px;font-weight:800;color:var(--ink-2)}
+.detail-count b{display:block;font-size:22px;font-weight:900;color:var(--pink-deep);line-height:1.2}
+.detail-copy{margin:10px 0 0;font-size:10.5px;color:var(--ink-3);line-height:1.6}
+
+/* シェア */
+.share-preview{
+  border-radius:18px;overflow:hidden;border:1px solid #f1d9e5;background:#fff6fb;box-shadow:var(--shadow-m);margin:0 auto 12px;max-width:330px;
+  aspect-ratio:1080/1350;
+}
+.share-preview img{width:100%;height:auto;display:block}
+.share-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.share-actions .wide{grid-column:1/-1}
+.share-btn{
+  min-height:46px;border-radius:14px;font-size:12.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:#fff;border:1px solid var(--line-strong);color:var(--ink);box-shadow:var(--shadow-s);
+}
+.share-btn svg{width:15px;height:15px}
+.share-btn.primary{background:linear-gradient(135deg,#e9749f,#c13c72);color:#fff;border-color:transparent;box-shadow:0 5px 14px rgba(193,60,114,.26)}
+.share-hint{margin:10px 0 0;font-size:10.5px;color:var(--ink-3);line-height:1.65}
+.share-hint code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:10px}
+
+/* バックアップ */
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.data-btn{
+  min-height:44px;border-radius:13px;font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:#fff;border:1px solid var(--line-strong);color:var(--ink);box-shadow:var(--shadow-s);
+}
+.data-btn svg{width:14px;height:14px}
+.data-btn.danger{color:#b3395d;border-color:#f3c9d8;grid-column:1/-1;background:#fff8fa;width:100%;margin-top:10px}
+.data-note{margin:10px 0 0;font-size:10.5px;color:var(--ink-3);line-height:1.7}
+.mig-card{
+  margin:10px 0 0;padding:12px 13px;border-radius:16px;
+  background:linear-gradient(135deg,#fff6fb,#f3ecff);
+  border:1px solid #ecd9ea;box-shadow:var(--shadow-s);
+}
+.mig-card h3{margin:0 0 4px;font-size:12.5px;font-weight:900;color:var(--pink-deep)}
+.mig-card p{margin:0 0 9px;font-size:11px;color:var(--ink-2);line-height:1.6}
+.mig-actions{display:flex;gap:7px}
+.mig-actions button{min-height:38px;border-radius:11px;font-size:11.5px;font-weight:800;padding:0 12px}
+.mig-actions .yes{background:linear-gradient(135deg,#e9749f,#c13c72);color:#fff;box-shadow:0 4px 10px rgba(193,60,114,.22)}
+.mig-actions .no{background:#fff;border:1px solid var(--line-strong);color:var(--ink-2)}
+
+/* 確認 */
+.confirm-body{padding:2px 2px 0}
+.confirm-body p{margin:0 0 14px;font-size:13px;color:var(--ink-2);line-height:1.7}
+.confirm-actions{display:flex;gap:8px}
+.confirm-actions button{flex:1;min-height:46px;border-radius:13px;font-size:13px;font-weight:800}
+.confirm-actions .cancel{background:#fff;border:1px solid var(--line-strong);color:var(--ink-2)}
+.confirm-actions .ok{background:linear-gradient(135deg,#e9749f,#c13c72);color:#fff;box-shadow:0 5px 14px rgba(193,60,114,.24)}
+
+/* トースト */
+.toast{
+  position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  z-index:90;max-width:calc(100% - 28px);
+  padding:11px 16px;border-radius:999px;
+  background:rgba(63,37,51,.94);color:#fff;font-size:12px;font-weight:700;
+  box-shadow:0 10px 26px rgba(63,37,51,.28);
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;
+  display:flex;align-items:center;gap:7px;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:14px;height:14px;color:#ffd0e2}
+
+/* 読み上げ専用のライブ */
+.live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="ic-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.7 6.2 5.1 10.6 11.3 11.3C17.1 12 12.7 16.4 12 22.6 11.3 16.4 6.9 12 .7 11.3 6.9 10.6 11.3 6.2 12 0Z"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5.2 5.2L20 6.5"/></symbol>
+  <symbol id="ic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="ic-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M6.5 12h11M10 18h4"/></symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.6"/></symbol>
+  <symbol id="ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="12" rx="2.4"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6a2.5 2.5 0 0 0-2.5 2.5v9"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 19.5h16"/></symbol>
+  <symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9Z"/></symbol>
+  <symbol id="ic-dress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3c0 2 .6 3 3 3s3-1 3-3"/><path d="M9 3 7 8l2 2-1 11h8l-1-11 2-2-2-5"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3S3.5 15.2 3.5 9.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.5 2.4c0 5.8-8.5 10.9-8.5 10.9Z"/></symbol>
+  <symbol id="ic-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12l9 9-7.5 7.5L3 12Z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+  <symbol id="ic-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-.9 2-2s-.8-2-.8-2.7c0-1 .8-1.8 1.9-1.8H18a3 3 0 0 0 3-3C21 6.5 17 3 12 3Z"/><circle cx="7.5" cy="10.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-yen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4l6 7 6-7M12 11v9M7.5 14h9M7.5 17.5h9"/></symbol>
+  <symbol id="ic-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1.2-1.6h6.2L16.3 6h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5Z"/><circle cx="12" cy="12.5" r="3.2"/></symbol>
+</svg>
+
+<a class="skip-link" href="#cards">カード一覧へ</a>
+
+<header class="hero">
+  <div class="hero-decoration" aria-hidden="true">
+    <span class="spark sp1"><svg><use href="#ic-spark"/></svg></span>
+    <span class="spark sp2"><svg><use href="#ic-spark"/></svg></span>
+    <span class="spark sp3"><svg><use href="#ic-spark"/></svg></span>
+    <svg class="ribbon-line" viewBox="0 0 112 44" fill="none" aria-hidden="true">
+      <path d="M2 36c18-4 26-12 40-12s20 8 34 6 24-10 34-16" stroke="#d9b6e8" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 6"/>
+      <path d="M70 10c4-3 8-4 12-3" stroke="#e8a9c4" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="hero-top">
+    <span class="logo">ねだん部</span>
+    <span class="tag-nonofficial">非公式ファンサイト</span>
+  </div>
+  <p class="kicker">DATA CARDDASS アイカツ！アンコール</p>
+  <h1>推し活カード帳<span class="ver">無料版</span></h1>
+  <p class="lead">全<b>190</b>枚。タップして、わたしのカード帳に。</p>
+</header>
+
+<main id="main">
+  <section class="stats" aria-label="コンプ状況">
+    <div class="stat-grid">
+      <div class="stat"><span class="slabel">所持種類</span><b id="ownedNum">0</b><span class="sunit" id="ownedUnit">/ 190 種類</span></div>
+      <div class="stat"><span class="slabel">総枚数</span><b id="copiesNum">0</b><span class="sunit">枚（ダブり込み）</span></div>
+      <div class="stat"><span class="slabel">ダブり</span><b id="dupeNum">0</b><span class="sunit">枚</span></div>
+      <div class="stat is-rate"><span class="slabel">達成率</span><b id="pctNum">0</b><span class="sunit">%</span></div>
+    </div>
+    <div class="prog">
+      <div class="prog-head"><span id="progText">コンプリートまで あと 190 種類</span><span id="scopeLabel">全190枚</span></div>
+      <div class="bar prog-bar"><i id="progFill"></i></div>
+    </div>
+    <div class="mini-bars" id="miniBars"></div>
+  </section>
+
+  <button class="stats-more" id="statsMore" aria-expanded="false" aria-controls="breakdown">
+    くわしい内訳を見る <svg aria-hidden="true"><use href="#ic-chevron"/></svg>
+  </button>
+  <div class="breakdown" id="breakdown" hidden></div>
+
+  <div class="sticky">
+    <div class="tabs" role="tablist" aria-label="シリーズで切り替え" id="tabs"></div>
+    <div class="search-row">
+      <label class="search" id="searchBox">
+        <svg aria-hidden="true"><use href="#ic-search"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+               placeholder="名前・型番で検索" aria-label="カード名・型番で検索">
+        <button class="clear" id="qClear" type="button" aria-label="検索をクリア"><svg width="14" height="14" aria-hidden="true"><use href="#ic-close"/></svg></button>
+      </label>
+      <button class="filter-btn" id="filterBtn" type="button" aria-expanded="false" aria-controls="filterPanel">
+        <svg aria-hidden="true"><use href="#ic-filter"/></svg>絞り込み
+        <span class="fbadge" id="fBadge">0</span>
+      </button>
+    </div>
+    <div class="filter-panel" id="filterPanel" hidden></div>
+  </div>
+  <div class="listbar">
+    <p class="result" id="resultText" aria-live="polite">190枚</p>
+    <div class="sort-wrap">
+      <select id="sort" aria-label="並び替え">
+        <option value="code">型番順</option>
+        <option value="rarity">レアリティ順</option>
+        <option value="owned">所持している順</option>
+        <option value="name">名前順</option>
+      </select>
+      <svg aria-hidden="true"><use href="#ic-chevron"/></svg>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="cards">カードファイル</h2>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <svg class="eicon" aria-hidden="true"><use href="#ic-search"/></svg>
+    <p>この条件のカードは見つかりませんでした。<br>ことばを変えるか、絞り込みをリセットしてみてください。</p>
+    <button type="button" id="emptyReset">条件をクリア</button>
+  </div>
+
+  <section class="section-title" style="margin-top:26px">あつめた記録</section>
+  <div class="data-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <button class="data-btn" id="shareBtn" type="button"><svg aria-hidden="true"><use href="#ic-camera"/></svg>シェア画像</button>
+    <button class="data-btn" id="dataBtn" type="button"><svg aria-hidden="true"><use href="#ic-download"/></svg>バックアップ</button>
+  </div>
+  <p class="data-note" id="saveNote">記録はこの端末の中だけに保存されます（登録不要・送信なし）。</p>
+</main>
+
+<footer>
+  <section class="premium" aria-labelledby="pmTitle">
+    <div class="pm-head"><span class="pm-badge">COMING SOON</span></div>
+    <h2 id="pmTitle">Premium版（500円・買い切り予定）</h2>
+    <p class="pm-lead">無料版はこのまま、ずっと全部つかえます。Premiumは「もっと推し活を楽しむ」追加の道具です。</p>
+    <ul class="pm-list">
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-palette"/></svg></span><span><b>着せ替えテーマ</b>：ピンク・ラベンダー・ミントなど、カード帳の雰囲気を4種類から。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-heart"/></svg></span><span><b>推し管理・お気に入り</b>：推しコーデをまとめて、いつでも眺められるコレクション画面。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-yen"/></svg></span><span><b>参考相場・参考総額</b>：集めたカードの目安金額を、控えめなレンジで。</span></li>
+    </ul>
+    <p class="pm-note">公開はこのページでお知らせします。無料版の機能が使えなくなることはありません。</p>
+    <div class="pm-actions">
+      <button class="pm-btn primary" id="pmBtn" type="button">くわしく見る</button>
+      <button class="pm-btn" id="howBtn" type="button">つかい方</button>
+    </div>
+    <a class="pm-btn" href="./premium.html" style="display:flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none;background:#fff8fc;border:1px dashed #e9c9d9;color:var(--pink-deep)">Premium版の試作画面をひらく</a>
+  </section>
+
+  <p class="foot-note">
+    <strong>本サイトは個人が運営する非公式のファンサイトです。</strong>
+    株式会社バンダイ・BNP・バンダイナムコエンターテインメントをはじめとする権利者とは一切関係ありません。
+    カード画像は<a href="https://dcd.aikatsu.com/encore/cardlist/" target="_blank" rel="noopener noreferrer">公式カードリスト</a>で公開されている画像を、カードを見分けるために表示しています。
+    権利者からのお申し出があれば、速やかに掲載を取り下げます。
+    「アイカツ！」は株式会社バンダイの登録商標です。
+  </p>
+  <p class="foot-note" style="margin-top:8px">
+    カードデータ：公式カードリスト掲載 190枚（通常177枚＋パラレル13枚／第1弾 97・第2弾 50・プロモ 43）・2026年12月8日時点。
+    第3弾以降も追加できる作りです。価格・相場は表示していません（無料版）。
+    登録した写真はこの端末の中だけに保存され、JSONバックアップには含まれません。
+  </p>
+  <div class="foot-brand">
+    <span class="logo" style="font-size:10px;padding:3px 8px">ねだん部</span>
+    <span>推し活カード帳 無料版</span>
+  </div>
+</footer>
+
+<!-- ===== カード詳細 ===== -->
+<dialog id="detailDlg" aria-labelledby="detailName">
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="detailName">カード</h2>
+      <button class="sheet-close" type="button" data-close aria-label="閉じる"><svg aria-hidden="true"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="detail-media">
+      <img id="detailImg" alt="" width="460" height="670">
+      <span class="photo-flag" id="detailPhotoFlag" hidden>わたしの写真</span>
+      <button class="flip" id="detailFlip" type="button">うら面を見る</button>
+    </div>
+    <div class="variant-tabs" id="variantTabs" hidden></div>
+    <p class="detail-sub" id="detailSub"></p>
+    <dl class="detail-specs" id="detailSpecs"></dl>
+    <div class="detail-ctrl">
+      <button class="step-btn" id="dMinus" type="button" aria-label="1枚へらす">−</button>
+      <span class="detail-count"><b id="dCount">0</b>枚もっている</span>
+      <button class="step-btn" id="dPlus" type="button" aria-label="1枚ふやす">＋</button>
+    </div>
+    <div class="photo-row">
+      <button type="button" id="photoAdd" class="primary">写真を登録</button>
+      <button type="button" id="photoDel">写真を削除</button>
+      <input type="file" id="photoFile" accept="image/*" hidden>
+    </div>
+    <p class="detail-copy">タップで所持・ダブりを記録します。記録はこの端末だけに保存されます。写真はこの端末の中だけに保存され、外部には送信しません。</p>
+  </div>
+</dialog>
+
+<!-- ===== シェア画像 ===== -->
+<dialog id="shareDlg" aria-labelledby="shareTitle">
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="shareTitle">収集状況をシェア</h2>
+      <button class="sheet-close" type="button" data-close aria-label="閉じる"><svg aria-hidden="true"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="share-preview"><img id="shareImg" alt="コンプ率をまとめたシェア画像のプレビュー"></div>
+    <div class="share-actions">
+      <button class="share-btn primary" id="shareSave" type="button"><svg aria-hidden="true"><use href="#ic-download"/></svg>画像を保存</button>
+      <button class="share-btn" id="shareCopy" type="button"><svg aria-hidden="true"><use href="#ic-copy"/></svg>文をコピー</button>
+      <button class="share-btn wide" id="shareX" type="button"><svg aria-hidden="true"><use href="#ic-share"/></svg>Xの投稿画面をひらく</button>
+    </div>
+    <p class="share-hint">Xには画像を直接添付できないため、先に画像を保存してからXアプリで添付してください。文とURLはコピーで入ります。</p>
+  </div>
+</dialog>
+
+<!-- ===== バックアップ ===== -->
+<dialog id="dataDlg" aria-labelledby="dataTitle">
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="dataTitle">バックアップと引き継ぎ</h2>
+      <button class="sheet-close" type="button" data-close aria-label="閉じる"><svg aria-hidden="true"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="data-grid">
+      <button class="data-btn" id="exportBtn" type="button"><svg aria-hidden="true"><use href="#ic-download"/></svg>書き出す</button>
+      <button class="data-btn" id="importBtn" type="button"><svg aria-hidden="true"><use href="#ic-upload"/></svg>読み込む</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <div id="migArea"></div>
+    <p class="data-note">
+      書き出したJSONファイルは、機種変更やブラウザのデータ消去の前に保存しておくと安心です。
+      読み込みはこのアプリの形式と、以前の「カード管理ツール」の形式のどちらにも対応しています。
+    </p>
+    <button class="data-btn danger" id="resetBtn" type="button" style="margin-top:10px">この端末の記録をすべて消す</button>
+  </div>
+</dialog>
+
+<!-- ===== 使い方 ===== -->
+<dialog id="howDlg" aria-labelledby="howTitle">
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="howTitle">つかい方</h2>
+      <button class="sheet-close" type="button" data-close aria-label="閉じる"><svg aria-hidden="true"><use href="#ic-close"/></svg></button>
+    </div>
+    <ul class="pm-list" style="gap:11px">
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-check"/></svg></span><span><b>もっているカードをタップ</b>すると所持に。もう一度タップで未所持に戻ります。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-star"/></svg></span><span><b>＋／−</b>でダブり枚数を記録。パラレルは★のカードで、通常カードとは別に数えます。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-search"/></svg></span><span><b>シリーズタブ・検索・絞り込み</b>で、集めたいカードだけを表示できます。統計は選んだシリーズだけに切り替わります。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-camera"/></svg></span><span><b>カードの「ⓘ」から写真を登録</b>すると、そのカードだけ自分の写真に変わります（端末内保存）。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-share"/></svg></span><span><b>シェア画像</b>で、いまのコンプ率をかわいい1枚に。Xに貼って推し活の記録に。</span></li>
+    </ul>
+    <p class="data-note">登録は不要です。記録は端末のブラウザ内（localStorage）だけに保存され、どこにも送信しません。写真は端末の IndexedDB に保存され、JSONバックアップには含まれません。ブラウザのデータを消すと記録も消えるため、ときどきバックアップを書き出してください。</p>
+  </div>
+</dialog>
+
+<!-- ===== くわしく（Premium） ===== -->
+<dialog id="pmDlg" aria-labelledby="pmDlgTitle">
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="pmDlgTitle">Premium版の予定</h2>
+      <button class="sheet-close" type="button" data-close aria-label="閉じる"><svg aria-hidden="true"><use href="#ic-close"/></svg></button>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--ink-2);line-height:1.75">
+      無料版は、カードの記録・コンプ率・検索・シェアまで全部このまま使えます。Premium版（500円・買い切り予定）は、そこに<b>楽しむための追加機能</b>を足す形にします。
+    </p>
+    <ul class="pm-list" style="gap:12px">
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-palette"/></svg></span><span><b>着せ替えテーマ（4種）</b><br>ピンク／ラベンダー／ミント／ナイト。カード帳の雰囲気を気分で変えられます。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-heart"/></svg></span><span><b>推し管理・お気に入り</b><br>推しコーデやパラレルをまとめて、専用のコレクション画面で眺められます。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-dress"/></svg></span><span><b>コーデ単位のコンプ</b><br>「オーロラキス」「天の川コズミック」など、コーデごとに揃ったかを確認。</span></li>
+      <li><span class="pm-ic"><svg aria-hidden="true"><use href="#ic-yen"/></svg></span><span><b>参考相場・参考総額</b><br>集めたカードの目安金額。高く見積もらず、控えめなレンジで出します。</span></li>
+    </ul>
+    <p class="data-note">価格・提供時期は確定していません。決まりしだい、このページと「ねだん部」の発信でお知らせします。</p>
+  </div>
+</dialog>
+
+<!-- ===== 確認 ===== -->
+<dialog id="confirmDlg" aria-labelledby="confirmTitle">
+  <div class="sheet">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="confirmTitle">確認</h2>
+      <button class="sheet-close" type="button" data-close aria-label="閉じる"><svg aria-hidden="true"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="confirm-body">
+      <p id="confirmText"></p>
+      <div class="confirm-actions">
+        <button class="cancel" id="confirmCancel" type="button">やめる</button>
+        <button class="ok" id="confirmOk" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="live" id="live" aria-live="polite"></p>
+
+<script src="./cards.js"></script>
+<script src="./photos.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
