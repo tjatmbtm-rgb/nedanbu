@@ -1155,13 +1155,19 @@
       renderAutoStats(node);
       renderAutoRange(node);
       var ac = autoEntriesFor(node);
-      renderChart(ac.entries, card, v);
-      $('chartEmpty').hidden = ac.entries.length > 0;
-      $('chartNote').hidden = ac.entries.length === 0;
-      if (ac.entries.length) {
+      if (ac.entries.length >= 2) {
+        renderChart(ac.entries, card, v);
+        $('chartEmpty').hidden = true;
+        $('chartNote').hidden = false;
         $('chartNote').textContent = ac.mode === 'monthly'
           ? '※ 月ごとの落札中央値（記録がたまると日ごとの推移に切り替わります）'
           : '※ 日ごとの落札中央値の記録';
+      } else {
+        // 1点だけの折れ線は推移に見えないので、帯（最安〜最高）と数字で見せる
+        renderChart([], card, v);
+        $('chartEmpty').hidden = true;
+        $('chartNote').hidden = false;
+        $('chartNote').textContent = '※ 落札データがまだ1か月分のため、推移グラフは2か月分たまると出ます。下の帯が180日の最安〜最高と中央値です。';
       }
       renderComment([], card, v, node);
       $('history').replaceChildren();
