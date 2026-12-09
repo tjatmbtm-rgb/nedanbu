@@ -6,78 +6,139 @@
 <title>アイカツ買取アラート｜アイカツ！アンコールの買取価格を毎日チェック</title>
 <meta name="description" content="アイカツ！アンコールのカード買取価格（フルコンプONLINE／ゴールデンホビー）を毎日記録し、値上がり・値下がりをお知らせ。パラレルをウォッチ登録して、売り時と買い時を逃さない。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff5fa;--card:#ffffff;--line:#f3c6da;--txt:#4a2545;--sub:#a5688d;--acc:#ff5c9e;--up:#ff4d6d;--down:#2f9fd8;--prem:#9b5cf6}
+:root{
+--bg:#faf7fc;--card:#ffffff;--line:#efe0ec;--line2:#f6eaf3;
+--txt:#3d1e3a;--sub:#96748c;--faint:#b99bb0;
+--pink:#ff5c9e;--mag:#e0447c;--pur:#9b5cf6;
+--grad:linear-gradient(92deg,#ff5c9e,#e0447c 48%,#9b5cf6);
+--up:#e0245e;--upbg:#fdeef4;--down:#1f8ac0;--downbg:#e9f5fb;
+--amber:#9a6a00;--amberbg:#fdf3d3;
+--shadow:0 1px 2px rgba(93,30,80,.05),0 10px 30px -12px rgba(122,52,110,.18);
+--shadow-sm:0 1px 2px rgba(93,30,80,.05),0 4px 14px -6px rgba(122,52,110,.14);
+--r-lg:20px;--r-md:16px;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--txt);background:linear-gradient(165deg,#fff0f6 0%,#f6efff 55%,#e9f7ff 100%);background-attachment:fixed}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#ffd3e8 1.6px,transparent 1.7px),radial-gradient(circle,#d9c8ff 1.4px,transparent 1.5px),radial-gradient(circle,#bde6ff 1.4px,transparent 1.5px);background-size:130px 130px,190px 190px,240px 240px;background-position:0 0,60px 80px,120px 30px;opacity:.5}
-.wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px;position:relative}
-.hero{background:linear-gradient(120deg,#ff7eb0,#ff5c9e 45%,#b388ff);border-radius:20px;padding:18px 18px 14px;color:#fff;box-shadow:0 6px 18px rgba(255,92,158,.28);margin-bottom:6px}
-h1{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:23px;margin:0 0 4px;letter-spacing:.02em;text-shadow:0 2px 0 rgba(160,30,90,.18)}
-.lead{color:#ffeef7;font-size:12.5px;line-height:1.65;margin:0}
-h2{font-family:"M PLUS Rounded 1c",sans-serif;font-size:16.5px;margin:24px 0 8px;color:#c2185b}
-h2:before{content:"\2726 ";color:var(--acc)}
-h2.prem{color:#7b3fd4}h2.prem:before{color:var(--prem)}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:11px 13px;margin:9px 0;box-shadow:0 2px 8px rgba(214,51,132,.07)}
-.card.alert{border-color:var(--up);box-shadow:0 0 0 2px #ffd3de,0 2px 8px rgba(214,51,132,.1)}
-.card.g-para{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(115deg,#ff8ac2,#ffd166,#8affd1,#8ac6ff,#d0a2ff,#ff8ac2) border-box;box-shadow:0 3px 12px rgba(255,138,194,.25)}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.name{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700;font-size:14.5px}
-.meta{color:var(--sub);font-size:11px;margin-top:2px;line-height:1.55}
-.price{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:16.5px;white-space:nowrap;color:#c2185b}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--txt);background:linear-gradient(180deg,#fdf9fc 0%,#f8f2fb 46%,#f3eefb 100%);background-attachment:fixed;line-height:1.6}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(214,51,132,.055) 1.3px,transparent 1.4px),radial-gradient(circle,rgba(155,92,246,.05) 1.2px,transparent 1.3px);background-size:120px 120px,180px 180px;background-position:0 0,54px 72px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 56px;position:relative}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px 18px;color:#fff;background:linear-gradient(118deg,#571f4e 0%,#a12c68 38%,#e0447c 68%,#9b5cf6 115%);box-shadow:0 18px 38px -14px rgba(161,44,104,.55),inset 0 1px 0 rgba(255,255,255,.35);margin-bottom:14px}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.85) 1.1px,transparent 1.3px),radial-gradient(circle,rgba(255,214,236,.8) 1.6px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.5) .8px,transparent 1px);background-size:110px 110px,170px 170px,70px 70px;background-position:8px 12px,52px 40px,20px 60px;opacity:.5}
+.hero:after{content:"";position:absolute;top:-70px;right:-50px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.32),rgba(255,255,255,0) 68%);pointer-events:none}
+.brand{display:inline-flex;align-items:center;gap:7px;position:relative;z-index:1;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:11.5px;letter-spacing:.14em;color:#ffe3f1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px 12px 3px 9px;backdrop-filter:blur(4px)}
+.brand i{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#ffd166,#ff5c9e);box-shadow:0 0 0 2px rgba(255,255,255,.35);display:inline-block}
+h1{position:relative;z-index:1;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:27px;line-height:1.25;margin:12px 0 8px;letter-spacing:.015em;text-shadow:0 2px 14px rgba(90,10,55,.35)}
+h1 .star{color:#ffd9ec}
+.lead{position:relative;z-index:1;color:rgba(255,240,248,.94);font-size:12.5px;line-height:1.75;margin:0}
+.hero-stats{position:relative;z-index:1;display:flex;gap:8px;margin-top:14px}
+.hstat{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);border-radius:14px;padding:8px 10px 7px;backdrop-filter:blur(5px);min-width:0}
+.hstat-num{display:block;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:16.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hstat-label{display:block;font-size:10px;color:rgba(255,233,245,.85);letter-spacing:.06em;margin-top:1px}
+/* ---------- headings ---------- */
+h2{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:17px;margin:30px 0 10px;color:var(--txt);letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+h2:before{content:"";width:5px;height:19px;border-radius:3px;background:var(--grad);box-shadow:0 2px 6px rgba(224,68,124,.35);flex:none}
+h2 .h2sub{font-family:-apple-system,"Hiragino Sans",sans-serif;font-weight:400;font-size:11px;color:var(--sub);letter-spacing:0}
+/* ---------- cards ---------- */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:15px 16px 13px;margin:10px 0;box-shadow:var(--shadow)}
+.card.alert{border-color:#ffc7d6;box-shadow:0 0 0 1px #ffc7d6,var(--shadow)}
+.card.g-para{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(115deg,#ff9ecb,#ffd166,#93e8c8,#93c5fd,#c4b5fd,#ff9ecb) border-box;background-size:auto,220% 220%;box-shadow:0 12px 30px -12px rgba(214,51,132,.35)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.c-main{min-width:0;flex:1}
+.name{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:15.5px;line-height:1.4;letter-spacing:.01em}
+.meta{color:var(--sub);font-size:11.5px;margin-top:3px;line-height:1.6}
+.c-price{text-align:right;flex:none}
+.price{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:21px;line-height:1.15;letter-spacing:.01em;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.diffline{font-size:11px;margin-top:3px}
+.dchip{display:inline-block;border-radius:999px;padding:1.5px 9px;font-weight:700;font-size:11px;font-variant-numeric:tabular-nums}
+.dup{background:var(--upbg);color:var(--up)}
+.ddn{background:var(--downbg);color:var(--down)}
+.dflat{background:#f6eef4;color:var(--sub);font-weight:600}
 .up{color:var(--up)}.down{color:var(--down)}
-button{background:linear-gradient(120deg,#ff7eb0,#ff5c9e);color:#fff;border:0;border-radius:999px;padding:6px 13px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 2px 6px rgba(255,92,158,.3)}
-button.ghost{background:#fff;color:#d63384;border:1.5px solid var(--line);box-shadow:none}
-button.prem{background:linear-gradient(120deg,#b388ff,#9b5cf6);color:#fff;box-shadow:0 2px 6px rgba(155,92,246,.3)}
-input[type=text],input[type=number]{padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--txt);font-size:14px}
-input[type=text]{width:100%;padding:11px 13px;border-radius:999px;font-size:15px}
-input[type=number]{width:90px}
-input:focus{outline:2px solid #ffb3d1;border-color:var(--acc)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.chip{border:1.5px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer}
-.chip.on{background:linear-gradient(120deg,#ff7eb0,#ff5c9e);color:#fff;font-weight:700;border-color:transparent}
-.chip.ron{background:linear-gradient(120deg,#b388ff,#9b5cf6);color:#fff;border-color:transparent;font-weight:700}
-.empty{color:var(--sub);font-size:13px;padding:14px 4px;line-height:1.7}
-.foot{color:var(--sub);font-size:11px;line-height:1.7;margin-top:28px}
-.badge{font-size:10px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:#d63384;background:#fff0f6}
-.pbadge{font-size:10px;border-radius:999px;padding:1px 7px;background:var(--prem);color:#fff;font-weight:700}
-.abadge{font-size:11px;border-radius:999px;padding:2px 8px;font-weight:700;display:inline-block;margin:2px 4px 2px 0}
-.aup{background:#ffe0ea;color:#d81b60}.adown{background:#dff3fb;color:#0277bd}.apeak{background:#fff3c4;color:#9a6a00}
-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
-td,th{border-bottom:1px solid #f9dce9;padding:5px 4px;text-align:left}
+.c-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}
+.sparkwrap{margin-top:10px}
+svg.chart{display:block;width:100%;background:linear-gradient(180deg,#fffdfd,#fdf5fa);border:1px solid var(--line2);border-radius:12px}
+svg.chart line.grid{stroke:#f3e4ef;stroke-width:1}
+svg.chart line.gapseg{stroke:#c9b3c6;stroke-width:1.6;stroke-dasharray:4 3}
+svg.chart circle.rpoint{fill:#f4eff3;stroke:#a08b9d;stroke-width:1.8}
+/* ---------- buttons / chips / inputs ---------- */
+button{font-family:"M PLUS Rounded 1c",sans-serif;background:var(--grad);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:12.5px;letter-spacing:.02em;cursor:pointer;box-shadow:0 6px 14px -6px rgba(224,68,124,.55);transition:transform .08s ease,box-shadow .15s ease}
+button:active{transform:scale(.97)}
+button.ghost{background:#fff;color:var(--mag);border:1.5px solid #f6c9dd;box-shadow:none;font-weight:700}
+button.prem{background:linear-gradient(92deg,#b388ff,#8b46e8);box-shadow:0 6px 14px -6px rgba(139,70,232,.55)}
+input[type=text],input[type=number]{padding:9px 11px;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--txt);font-size:14px;font-variant-numeric:tabular-nums}
+input[type=text]{width:100%;padding:13px 16px;border-radius:14px;font-size:15px;box-shadow:var(--shadow-sm)}
+input[type=number]{width:92px}
+input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3.5px rgba(255,92,158,.22)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--sub);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .12s ease}
+.chip.on{background:var(--grad);color:#fff;font-weight:800;border-color:transparent;box-shadow:0 6px 14px -6px rgba(224,68,124,.55)}
+.chip.ron{background:linear-gradient(92deg,#b388ff,#8b46e8);color:#fff;border-color:transparent;font-weight:800;box-shadow:0 6px 14px -6px rgba(139,70,232,.5)}
+.empty{color:var(--sub);font-size:13px;padding:16px 6px;line-height:1.75}
+.foot{color:var(--sub);font-size:11px;line-height:1.8;margin-top:32px;border-top:1px solid var(--line);padding-top:14px}
+.badge{font-size:10.5px;border:1px solid #f6c9dd;border-radius:999px;padding:2.5px 9px;color:var(--mag);background:#fdf0f6;font-weight:700}
+.pbadge{font-size:10px;border-radius:999px;padding:2px 8px;background:linear-gradient(92deg,#b388ff,#8b46e8);color:#fff;font-weight:800;letter-spacing:.05em;vertical-align:2px}
+.abadge{font-size:11px;border-radius:999px;padding:2.5px 10px;font-weight:700;display:inline-block;margin:8px 6px 0 0}
+.aup{background:var(--upbg);color:var(--up)}.adown{background:var(--downbg);color:var(--down)}.apeak{background:var(--amberbg);color:var(--amber)}
+.flagwarn{display:block;background:var(--amberbg);color:var(--amber);font-weight:700;font-size:11.5px;border-radius:10px;padding:7px 10px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px;font-variant-numeric:tabular-nums}
+th{color:var(--sub);font-size:11px;font-weight:600;letter-spacing:.04em;border-bottom:1.5px solid var(--line);padding:5px 4px;text-align:left}
+td{border-bottom:1px solid #f9eef5;padding:7px 4px;text-align:left}
+tr:last-child td{border-bottom:0}
 td.r,th.r{text-align:right}
-a{color:#d63384}
-.prembox{background:linear-gradient(120deg,#ff8ac2,#b388ff);border:0;border-radius:16px;padding:13px 15px;margin:12px 0;color:#fff;box-shadow:0 4px 14px rgba(179,136,255,.3)}
-.setrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;margin:6px 0}
+a{color:var(--mag)}
+/* ---------- premium ---------- */
+.prembox{position:relative;overflow:hidden;background:linear-gradient(118deg,#3d1e3a,#5c2353 55%,#7b2d8f);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-lg);padding:16px 17px;margin:12px 0;color:#fff;box-shadow:0 16px 32px -14px rgba(61,30,58,.6)}
+.prembox:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.7) 1px,transparent 1.2px),radial-gradient(circle,rgba(255,190,225,.6) 1.4px,transparent 1.6px);background-size:130px 130px,210px 210px;background-position:10px 6px,60px 44px;opacity:.35}
+.prembox .ptitle{position:relative;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:15.5px;display:flex;align-items:center;gap:9px}
+.premtag{font-size:9.5px;font-weight:800;letter-spacing:.16em;background:var(--grad);border-radius:5px;padding:2.5px 7px;color:#fff}
+.prembox .meta{position:relative;color:rgba(255,231,245,.82);margin-top:5px}
+.setrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;margin:8px 0}
 label{font-size:13px}
-.detail{display:none;margin-top:8px;border-top:1.5px dashed var(--line);padding-top:8px}
+.setcard .stitle{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:14.5px;margin-bottom:4px}
+.detail{display:none;margin-top:12px;border-top:1px solid var(--line);background:linear-gradient(180deg,#fdf8fc,#fff);border-radius:0 0 14px 14px;padding:12px 4px 2px}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#f6eef4;color:var(--sub);font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:12px;margin-right:7px;vertical-align:1px}
+.rank.top{background:var(--grad);color:#fff;box-shadow:0 4px 10px -4px rgba(224,68,124,.6)}
+.mover-pct{font-size:12.5px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.total-num{font-size:27px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gradLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5c9e"/><stop offset=".52" stop-color="#e0447c"/><stop offset="1" stop-color="#9b5cf6"/></linearGradient>
+<linearGradient id="gradArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c9e" stop-opacity=".26"/><stop offset=".6" stop-color="#e0447c" stop-opacity=".10"/><stop offset="1" stop-color="#9b5cf6" stop-opacity=".02"/></linearGradient>
+</defs></svg>
 <div class="wrap">
 <div class="hero">
-<h1>✦ アイカツ買取アラート ✦</h1>
+<div class="brand"><i></i>ねだん部</div>
+<h1><span class="star">✦</span> アイカツ買取アラート <span class="star">✦</span></h1>
 <p class="lead">買取価格を毎日記録して、<b>値上がり・値下がりしたカードとBOX</b>をお知らせします。<br>
 対象 74 件（アイカツ！アンコール第1弾・プロモーション）｜データ：2026-12-09 時点｜フルコンプONLINEの買取リストは2026年12月3日更新分<span id="prevNote"></span><br>
 自前の価格記録は2026年12月8日から毎日続けています（グラフの点は1日ごとに増えます）。2026年10月8日の点は、当時のフルコンプ買取価格を日付つきで引用していた攻略大百科の記事から復元した実データです。観測できた日だけを表示し、あいだの推定・補間はしていません。</p>
+<div class="hero-stats">
+<div class="hstat"><span class="hstat-num">74件</span><span class="hstat-label">対象アイテム</span></div>
+<div class="hstat"><span class="hstat-num">2026-12-09</span><span class="hstat-label">データ時点</span></div>
+<div class="hstat"><span class="hstat-num">2店舗</span><span class="hstat-label">価格を毎日記録</span></div>
+</div>
 </div>
 
 <div class="prembox">
-<div style="font-weight:800">⭐ プレミアム（月額プラン・準備中）</div>
-<div class="meta" style="color:#ffeef7">ウォッチ中のカードが上がったら知らせる「売り時アラート」、資産総額レポート、店舗別の価格推移、長期グラフはプレミアム機能です。現在はこのページ内で先行公開中。LINEへの通知は公式アカウント開設後に始まります。</div>
+<div class="ptitle"><span class="premtag">PREMIUM</span>プレミアム（月額プラン・準備中）</div>
+<div class="meta">ウォッチ中のカードが上がったら知らせる「売り時アラート」、資産総額レポート、店舗別の価格推移、長期グラフはプレミアム機能です。現在はこのページ内で先行公開中。LINEへの通知は公式アカウント開設後に始まります。</div>
 </div>
 
-<h2>📈 値上がりランキング（前日比）</h2>
+<h2>値上がりランキング<span class="h2sub">前日比</span></h2>
 <div id="risers"></div>
 
-<h2>📉 値下がりランキング（前日比）</h2>
+<h2>値下がりランキング<span class="h2sub">前日比</span></h2>
 <div id="fallers"></div>
 
-<h2 class="prem">⭐ マイウォッチ <span class="pbadge">プレミアム</span></h2>
+<h2>マイウォッチ <span class="pbadge">プレミアム</span></h2>
 <div id="total"></div>
-<div class="card">
-<div style="font-weight:700;font-size:14px">🔔 アラート設定</div>
+<div class="card setcard">
+<div class="stitle">アラート設定</div>
 <div class="setrow"><label>値上がり通知：前日比 <input type="number" id="setPct" min="0" step="0.5"> ％以上 かつ <input type="number" id="setYen" min="0" step="100"> 円以上</label></div>
 <div class="setrow"><label><input type="checkbox" id="setDown"> 値下がり（買い時）も知らせる</label><label><input type="checkbox" id="setPeak"> 過去最高値の更新を知らせる</label></div>
 <div class="setrow"><button class="prem" onclick="saveSettings()">設定を保存</button><span class="meta">※LINE通知は準備中です。今はこのページを開くと条件に合ったカードが光ります。</span></div>
@@ -85,7 +146,7 @@ label{font-size:13px}
 </div>
 <div id="watch"></div>
 
-<h2>🔍 カード・BOXを探す</h2>
+<h2>カード・BOXを探す</h2>
 <input type="text" id="q" placeholder="カード名・型番で検索（例：オデットスワン、E1-30）">
 <div class="chips" id="chips"></div>
 <div id="results"></div>
@@ -109,38 +170,44 @@ const esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&
 function persist(){try{localStorage.setItem(LS,JSON.stringify({watch:watch,settings:settings}))}catch(e){}}
 function cutoffMs(){if(!rangeDays) return 0; return Date.parse("2026-12-09")-(rangeDays-1)*86400000}
 function histF(k){const h=HIST[k]||[]; if(!rangeDays) return h; const c=cutoffMs(); return h.filter(function(p){return Date.parse(p[0])>=c})}
-function sparkSvg(pts,w,ht){const pad=4; const vals=pts.map(function(p){return p[1]}); let mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals); if(mx===mn)mx=mn+1; const step=pts.length>1?(w-2*pad)/(pts.length-1):0; const xy=pts.map(function(p,i){const x=pts.length>1?pad+i*step:w/2; const y=ht-pad-((p[1]-mn)/(mx-mn))*(ht-2*pad); return [x,y]}); const col=pts[pts.length-1][1]>=pts[0][1]?"#ff4d6d":"#2f9fd8"; let inner=""; let run=[]; function flush(){if(run.length>1) inner+='<polyline points="'+run.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ")+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'; run=[]} pts.forEach(function(p,i){if(p[2]) flush(); else run.push(xy[i])}); flush(); for(let i=0;i<pts.length-1;i++){if(!!pts[i][2]!==!!pts[i+1][2]) inner+='<line class="gapseg" x1="'+xy[i][0].toFixed(1)+'" y1="'+xy[i][1].toFixed(1)+'" x2="'+xy[i+1][0].toFixed(1)+'" y2="'+xy[i+1][1].toFixed(1)+'" stroke="#b3a6ad" stroke-width="1.6" stroke-dasharray="4 3"/>'} inner+=pts.map(function(p,i){const q=xy[i]; if(p[2]) return '<circle class="rpoint" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3" fill="#f1eef0" stroke="#9b8a97" stroke-width="1.8"/>'; return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(pts.length>1?"2.6":"3.6")+'" fill="#fff" stroke="'+col+'" stroke-width="2"/>'}).join(""); return '<svg width="100%" height="'+ht+'" viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none" style="display:block;background:#fff7fb;border:1px solid var(--line);border-radius:8px">'+inner+'</svg>'}
-function detailSvg(pts,w,ht){const pad=6; const vals=pts.map(function(p){return p[1]}); let mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals); if(mx===mn)mx=mn+1; const ts=pts.map(function(p){return Date.parse(p[0])}); const t0=ts[0],t1=ts[ts.length-1]; const xy=pts.map(function(p,i){const x=t1>t0?pad+(ts[i]-t0)/(t1-t0)*(w-2*pad):w/2; const y=ht-pad-((p[1]-mn)/(mx-mn))*(ht-2*pad); return [x,y]}); const col=pts[pts.length-1][1]>=pts[0][1]?"#ff4d6d":"#2f9fd8"; const GAP=3*86400000; let inner=""; let run=[]; function flush(){if(run.length>1) inner+='<polyline points="'+run.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" ")+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'; run=[]} pts.forEach(function(p,i){if(i>0&&ts[i]-ts[i-1]>GAP) flush(); run.push(xy[i])}); flush(); for(let i=0;i<pts.length-1;i++){if(ts[i+1]-ts[i]>GAP) inner+='<line class="gapseg" x1="'+xy[i][0].toFixed(1)+'" y1="'+xy[i][1].toFixed(1)+'" x2="'+xy[i+1][0].toFixed(1)+'" y2="'+xy[i+1][1].toFixed(1)+'" stroke="#b3a6ad" stroke-width="1.6" stroke-dasharray="4 3"/>'} inner+=pts.map(function(p,i){const q=xy[i]; if(p[2]) return '<circle class="rpoint" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.2" fill="#f1eef0" stroke="#9b8a97" stroke-width="1.8"/>'; return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="2.8" fill="#fff" stroke="'+col+'" stroke-width="2"/>'}).join(""); return '<svg width="100%" height="'+ht+'" viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none" style="display:block;background:#fff7fb;border:1px solid var(--line);border-radius:8px">'+inner+'</svg>'}
-function spark(k){const h=histF(k); if(!h.length) return ""; const hasR=h.some(function(p){return p[2]}); return sparkSvg(h,260,30)+'<div class="meta">'+h[0][0]+' 〜 '+h[h.length-1][0]+' の最高買取価格'+(h.length<3?'（記録は2026/12/8から開始・点は日ごとに増えます）':'')+(hasR?' ※2026-10-08の点は復元データ（出典：攻略大百科）で、その間は観測データがありません':'')+'</div>'}
-function diffHtml(k){const d=DIFFS[k]; if(!d) return '<span style="color:var(--sub)">前日比：データ蓄積中</span>'; const pct=d[1]; if(pct===0) return ' <span style="color:var(--sub)">前日比 ±0円（変わらず）</span>'; const cls=pct>0?"up":"down"; const sign=pct>0?"+":""; return ' <span class="'+cls+'">'+sign+pct+'%（前日 '+yen(d[0])+'）</span>'}
+function fmtPt(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}
+function smoothPath(xy){if(xy.length<2) return ""; let d="M"+fmtPt(xy[0]); if(xy.length===2) return d+" L"+fmtPt(xy[1]);
+for(let i=0;i<xy.length-1;i++){const p0=xy[Math.max(0,i-1)],p1=xy[i],p2=xy[i+1],p3=xy[Math.min(xy.length-1,i+2)];
+const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6], c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+d+=" C"+fmtPt(c1)+" "+fmtPt(c2)+" "+fmtPt(p2)} return d}
+function areaPath(xy,baseY){const line=smoothPath(xy); if(!line) return ""; return line+" L"+xy[xy.length-1][0].toFixed(1)+","+baseY.toFixed(1)+" L"+xy[0][0].toFixed(1)+","+baseY.toFixed(1)+" Z"}
+function sparkSvg(pts,w,ht){const pad=5; const vals=pts.map(function(p){return p[1]}); let mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals); if(mx===mn)mx=mn+1; const step=pts.length>1?(w-2*pad)/(pts.length-1):0; const xy=pts.map(function(p,i){const x=pts.length>1?pad+i*step:w/2; const y=ht-pad-((p[1]-mn)/(mx-mn))*(ht-2*pad); return [x,y]}); let inner=""; let run=[],runIdx=[]; function flush(){if(run.length>1){inner+='<path class="sarea" d="'+areaPath(run,ht-1.5)+'" fill="url(#gradArea)" stroke="none"/>'; inner+='<path class="sline" d="'+smoothPath(run)+'" fill="none" stroke="url(#gradLine)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'} run=[]; runIdx=[]} pts.forEach(function(p,i){if(p[2]) flush(); else {run.push(xy[i]); runIdx.push(i)}}); flush(); for(let i=0;i<pts.length-1;i++){if(!!pts[i][2]!==!!pts[i+1][2]) inner+='<line class="gapseg" x1="'+xy[i][0].toFixed(1)+'" y1="'+xy[i][1].toFixed(1)+'" x2="'+xy[i+1][0].toFixed(1)+'" y2="'+xy[i+1][1].toFixed(1)+'"/>'} inner+=pts.map(function(p,i){const q=xy[i]; if(p[2]) return '<circle class="rpoint" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.2"/>'; return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(pts.length>1?"2.8":"3.8")+'" fill="#fff" stroke="url(#gradLine)" stroke-width="2.2"/>'}).join(""); return '<svg class="chart" width="100%" height="'+ht+'" viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none">'+inner+'</svg>'}
+function detailSvg(pts,w,ht){const pad=7; const vals=pts.map(function(p){return p[1]}); let mn=Math.min.apply(null,vals),mx=Math.max.apply(null,vals); if(mx===mn)mx=mn+1; const ts=pts.map(function(p){return Date.parse(p[0])}); const t0=ts[0],t1=ts[ts.length-1]; const xy=pts.map(function(p,i){const x=t1>t0?pad+(ts[i]-t0)/(t1-t0)*(w-2*pad):w/2; const y=ht-pad-((p[1]-mn)/(mx-mn))*(ht-2*pad); return [x,y]}); const GAP=3*86400000; let inner=""; [0.25,0.55,0.85].forEach(function(fr){const gy=(ht*fr).toFixed(1); inner+='<line class="grid" x1="0" y1="'+gy+'" x2="'+w+'" y2="'+gy+'"/>'}); let run=[]; function flush(){if(run.length>1){inner+='<path class="sarea" d="'+areaPath(run,ht-1.5)+'" fill="url(#gradArea)" stroke="none"/>'; inner+='<path class="sline" d="'+smoothPath(run)+'" fill="none" stroke="url(#gradLine)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'} run=[]} pts.forEach(function(p,i){if(i>0&&ts[i]-ts[i-1]>GAP) flush(); run.push(xy[i])}); flush(); for(let i=0;i<pts.length-1;i++){if(ts[i+1]-ts[i]>GAP) inner+='<line class="gapseg" x1="'+xy[i][0].toFixed(1)+'" y1="'+xy[i][1].toFixed(1)+'" x2="'+xy[i+1][0].toFixed(1)+'" y2="'+xy[i+1][1].toFixed(1)+'"/>'} inner+=pts.map(function(p,i){const q=xy[i]; if(p[2]) return '<circle class="rpoint" cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3.4"/>'; return '<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="3" fill="#fff" stroke="url(#gradLine)" stroke-width="2.2"/>'}).join(""); return '<svg class="chart" width="100%" height="'+ht+'" viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none">'+inner+'</svg>'}
+function spark(k){const h=histF(k); if(!h.length) return ""; const hasR=h.some(function(p){return p[2]}); return sparkSvg(h,260,34)+'<div class="meta">'+h[0][0]+' 〜 '+h[h.length-1][0]+' の最高買取価格'+(h.length<3?'（記録は2026/12/8から開始・点は日ごとに増えます）':'')+(hasR?' ※2026-10-08の点は復元データ（出典：攻略大百科）で、その間は観測データがありません':'')+'</div>'}
+function diffHtml(k){const d=DIFFS[k]; if(!d) return '<span class="dchip dflat">前日比：データ蓄積中</span>'; const pct=d[1]; if(pct===0) return '<span class="dchip dflat">前日比 ±0円（変わらず）</span>'; const cls=pct>0?"dup":"ddn"; const sign=pct>0?"+":""; return '<span class="dchip '+cls+'">前日比 '+sign+pct+'%（前日 '+yen(d[0])+'）</span>'}
 function alertsFor(k){const out=[]; const r=byKey[k]; if(!r) return out; const d=DIFFS[k]; const best=r[5];
-if(d){const gain=best-d[0]; if(d[1]>0&&d[1]>=settings.upPct&&gain>=settings.upYen) out.push(["up","🔔 値上がり条件に一致"]);
-if(settings.downOn&&d[1]<0&&d[1]<=-settings.upPct&&-gain>=settings.upYen) out.push(["down","🟢 値下がり（買い時）条件に一致"])}
-if(settings.peakOn){const h=HIST[k]||[]; if(h.length>=2&&d&&d[1]>0){let mx=0; h.forEach(function(p){if(p[1]>mx)mx=p[1]}); if(best>=mx) out.push(["peak","📈 過去最高値を更新"])}}
+if(d){const gain=best-d[0]; if(d[1]>0&&d[1]>=settings.upPct&&gain>=settings.upYen) out.push(["up","値上がり条件に一致"]);
+if(settings.downOn&&d[1]<0&&d[1]<=-settings.upPct&&-gain>=settings.upYen) out.push(["down","値下がり（買い時）条件に一致"])}
+if(settings.peakOn){const h=HIST[k]||[]; if(h.length>=2&&d&&d[1]>0){let mx=0; h.forEach(function(p){if(p[1]>mx)mx=p[1]}); if(best>=mx) out.push(["peak","過去最高値を更新"])}}
 return out}
-function detailHtml(k){const r=byKey[k]; if(!r) return ""; const h=HIST[k]||[]; const rdates=h.filter(function(p){return p[2]}).map(function(p){return p[0]}); let s=(FLAGS[k]?'<div class="meta" style="color:#9a6a00;font-weight:700">⚠ 要確認：'+esc(FLAGS[k].join("／"))+'</div>':"")+'<div class="meta">価格推移（'+(h.length?h[0][0]+' 〜 '+h[h.length-1][0]:'')+'・横軸は日付に比例）</div>'+(h.length?detailSvg(h,260,92):'<div class="empty">履歴がありません</div>')+(rdates.length?'<div class="meta">※'+rdates.join('・')+'の点は復元データ（出典：攻略大百科に掲載された当時のフルコンプ買取価格）です。点線でつないだ期間は観測データがありません。</div>':"");
+function detailHtml(k){const r=byKey[k]; if(!r) return ""; const h=HIST[k]||[]; const rdates=h.filter(function(p){return p[2]}).map(function(p){return p[0]}); let s=(FLAGS[k]?'<span class="flagwarn">⚠ 要確認：'+esc(FLAGS[k].join("／"))+'</span>':"")+'<div class="meta">価格推移（'+(h.length?h[0][0]+' 〜 '+h[h.length-1][0]:'')+'・横軸は日付に比例）</div>'+(h.length?detailSvg(h,260,96):'<div class="empty">履歴がありません</div>')+(rdates.length?'<div class="meta">※'+rdates.join('・')+'の点は復元データ（出典：攻略大百科に掲載された当時のフルコンプ買取価格）です。点線でつないだ期間は観測データがありません。</div>':"");
 if(h.length){let mx=-1,mn=Infinity; h.forEach(function(p){if(p[1]>mx)mx=p[1]; if(p[1]<mn)mn=p[1]}); s+='<div class="meta">最高 '+yen(mx)+' ／ 最安 '+yen(mn)+(mx>r[5]?' ／ 過去最高まであと '+yen(mx-r[5])+'（+'+(((mx-r[5])/r[5])*100).toFixed(1)+'%）':' ／ いま過去最高水準')+'</div>'}
 if(r[9]&&r[9][0]!==r[5]) s+='<div class="meta" style="margin-top:6px">直近30日の最高買取：'+yen(r[9][0])+'（'+esc(r[9][1])+'・'+esc(r[9][2])+'時点）</div>'; else if(!r[9]&&r[8]&&ageDays(r[8])>30) s+='<div class="meta" style="margin-top:6px">直近30日の価格データはありません。表示価格は'+esc(r[8])+'時点のものです。</div>';
- s+='<div class="meta" style="margin-top:6px">店舗別の買取価格（本日）</div>';
+ s+='<div class="meta" style="margin-top:8px;font-weight:700;color:var(--txt)">店舗別の買取価格（本日）</div>';
 if(r[7]&&r[7].length){s+='<table><tr><th>店舗</th><th class="r">買取価格</th><th class="r">価格日</th><th class="r">前日比</th></tr>'+r[7].map(function(o){const sd=(SDIFFS[k]||{})[o[0]]; const dh=sd?('<span class="'+(sd[1]>0?"up":"down")+'">'+(sd[1]>0?"+":"")+sd[1]+'%</span>'):'<span style="color:var(--sub)">―</span>'; return '<tr><td>'+esc(o[0])+'</td><td class="r">'+yen(o[1])+'</td><td class="r">'+(o[2]?esc(o[2])+'時点':'<span style="color:var(--sub)">不明</span>')+'</td><td class="r">'+dh+'</td></tr>'}).join("")+'</table>'; if(r[7].some(function(o){return o[0]==="ゴールデンホビー"})) s+='<div class="meta">ゴールデンホビーは買取リストの更新日を公開していないため、同店の価格日は不明です。</div>'}
 else s+='<div class="empty">店舗別価格の記録がありません。</div>';
-s+='<div class="meta" style="margin-top:6px">買取リストで確認：<a href="https://inspire-jp.net/fc-onlineshop/aikatsu/" target="_blank" rel="noopener">フルコンプONLINE</a> ／ <a href="https://buy-gh.tokyo/collections/buy-aikatsu-encore" target="_blank" rel="noopener">ゴールデンホビー</a></div>';
+s+='<div class="meta" style="margin-top:8px">買取リストで確認：<a href="https://inspire-jp.net/fc-onlineshop/aikatsu/" target="_blank" rel="noopener">フルコンプONLINE</a> ／ <a href="https://buy-gh.tokyo/collections/buy-aikatsu-encore" target="_blank" rel="noopener">ゴールデンホビー</a></div>';
 s+='<div class="meta" style="margin-top:4px">参考（公式買取検索）：<a href="https://www.mandarake.co.jp/search/kaitori/list.php?keyword='+encodeURIComponent(r[3])+'" target="_blank" rel="noopener">まんだらけ</a> ／ <a href="https://shop.lashinbang.com/kaitori/" target="_blank" rel="noopener">らしんばん</a> ／ <a href="https://www.suruga-ya.jp/search?category=&search_word='+encodeURIComponent(r[3])+'" target="_blank" rel="noopener">駿河屋</a></div>';
 return s}
 function ageDays(ds){if(!ds) return 0; const base=new Date("2026-12-09T00:00:00"); const p=String(ds).split("/"); if(p.length<2) return 0; let dt=new Date(base.getFullYear(),parseInt(p[0],10)-1,parseInt(p[1],10)); if(dt-base>30*86400000) dt=new Date(base.getFullYear()-1,parseInt(p[0],10)-1,parseInt(p[1],10)); return Math.round((base-dt)/86400000)}
 function rowHtml(r,btn,withDetail){const al=alertsFor(r[0]); const chips=al.map(function(a){return '<span class="abadge a'+a[0]+'">'+a[1]+'</span>'}).join(""); const stale=r[8]&&ageDays(r[8])>30;
-return '<div class="card g-'+r[1]+(al.length?" alert":"")+'"><div class="row"><div><div class="name">'+esc(r[3])+(stale?' <span class="abadge apeak">⚠ 古い価格</span>':'')+(FLAGS[r[0]]?' <span class="abadge apeak">⚠ 要確認</span>':'')+'</div><div class="meta">'+GL[r[1]]+'｜'+(r[2]==="box"?"BOX":"カード")+(r[4]?"｜"+esc(r[4]):"")+'｜最高買取：'+esc(r[6])+(r[8]?'（'+esc(r[8])+'時点）':'')+'</div></div><div style="text-align:right"><div class="price">'+yen(r[5])+'</div><div style="font-size:11px">'+diffHtml(r[0])+'</div></div></div>'+(chips?'<div>'+chips+'</div>':'')+'<div style="margin-top:6px">'+btn+(withDetail?' <button class="ghost" onclick="toggleDetail(this,\''+r[0]+'\')">店舗別・グラフ詳細</button>':'')+'</div><div style="margin-top:6px">'+spark(r[0])+'</div>'+(withDetail?'<div class="detail" id="dt-'+r[0].replace(/[^a-zA-Z0-9]/g,"_")+'"></div>':'')+'</div>'}
+return '<div class="card g-'+r[1]+(al.length?" alert":"")+'"><div class="row"><div class="c-main"><div class="name">'+esc(r[3])+(stale?' <span class="abadge apeak">⚠ 古い価格</span>':'')+(FLAGS[r[0]]?' <span class="abadge apeak">⚠ 要確認</span>':'')+'</div><div class="meta">'+GL[r[1]]+'｜'+(r[2]==="box"?"BOX":"カード")+(r[4]?"｜"+esc(r[4]):"")+'｜最高買取：'+esc(r[6])+(r[8]?'（'+esc(r[8])+'時点）':'')+'</div></div><div class="c-price"><div class="price">'+yen(r[5])+'</div><div class="diffline">'+diffHtml(r[0])+'</div></div></div>'+(chips?'<div>'+chips+'</div>':'')+'<div class="c-actions">'+btn+(withDetail?' <button class="ghost" onclick="toggleDetail(this,\''+r[0]+'\')">店舗別・グラフ詳細</button>':'')+'</div><div class="sparkwrap">'+spark(r[0])+'</div>'+(withDetail?'<div class="detail" id="dt-'+r[0].replace(/[^a-zA-Z0-9]/g,"_")+'"></div>':'')+'</div>'}
 function toggleDetail(btn,k){const card=btn.closest(".card"); const el=card?card.querySelector(".detail"):null; if(!el) return; if(el.style.display==="block"){el.style.display="none"; return} if(!el.innerHTML) el.innerHTML=detailHtml(k); el.style.display="block"}
 function moverHtml(list,up){if(!list.length) return '<div class="empty">価格データを蓄積中です。ランキングは、2日分のデータがそろう次回更新から表示されます。</div>';
-return list.map(function(x,i){return '<div class="card g-'+x.g+'"><div class="row"><div><div class="name">'+(i+1)+'. '+esc(x.name)+'</div><div class="meta">'+GL[x.g]+'｜'+(x.kind==="box"?"BOX":"カード")+'｜'+esc(x.shop)+'</div></div><div style="text-align:right"><div class="price">'+yen(x.prev)+' → '+yen(x.best)+'</div><div class="'+(up?"up":"down")+'" style="font-size:12px;font-weight:700">'+(up?"+":"")+yen(x.diff)+'（'+(up?"+":"")+x.pct+'%）</div></div></div></div>'}).join("")}
+return list.map(function(x,i){return '<div class="card g-'+x.g+'"><div class="row"><div class="c-main"><div class="name"><span class="rank'+(i<3?" top":"")+'">'+(i+1)+'</span>'+esc(x.name)+'</div><div class="meta">'+GL[x.g]+'｜'+(x.kind==="box"?"BOX":"カード")+'｜'+esc(x.shop)+'</div></div><div class="c-price"><div class="price" style="font-size:17px">'+yen(x.prev)+' → '+yen(x.best)+'</div><div class="mover-pct '+(up?"up":"down")+'">'+(up?"+":"")+yen(x.diff)+'（'+(up?"+":"")+x.pct+'%）</div></div></div></div>'}).join("")}
 function renderRisers(){document.getElementById("risers").innerHTML=moverHtml(RISERS,true)}
 function renderFallers(){document.getElementById("fallers").innerHTML=moverHtml(FALLERS,false)}
 function totalSeries(){const dates={}; watch.forEach(function(k){(HIST[k]||[]).forEach(function(p){dates[p[0]]=1})}); const ds=Object.keys(dates).sort(); if(!ds.length) return []; const last={}; return ds.map(function(dt){let sum=0; watch.forEach(function(k){const h=HIST[k]||[]; for(let i=0;i<h.length;i++){if(h[i][0]<=dt) last[k]=h[i][1]} if(last[k]) sum+=last[k]}); return [dt,sum]})}
 function renderTotal(){const el=document.getElementById("total"); if(!watch.length){el.innerHTML=""; return}
 let now=0,prev=0,hasPrev=false; watch.forEach(function(k){const r=byKey[k]; if(!r) return; now+=r[5]; const d=DIFFS[k]; if(d){prev+=d[0]; hasPrev=true} else prev+=r[5]});
 const ser=totalSeries().filter(function(p){return!rangeDays||Date.parse(p[0])>=cutoffMs()});
-let dh=""; if(hasPrev&&prev>0){const pct=((now-prev)/prev*100).toFixed(1); dh=' <span class="'+(now>=prev?"up":"down")+'">前日比 '+(now>=prev?"+":"")+yen(now-prev)+'（'+(now>=prev?"+":"")+pct+'%）</span>'}
-el.innerHTML='<div class="card"><div class="meta">マイウォッチ資産総額（今全部売るといくら）</div><div class="price" style="font-size:22px">'+yen(now)+'</div><div style="font-size:12px">'+dh+'</div>'+(ser.length?sparkSvg(ser,260,54):'')+'</div>'}
+let dh=""; if(hasPrev&&prev>0){const pct=((now-prev)/prev*100).toFixed(1); dh='<span class="dchip '+(now>=prev?"dup":"ddn")+'">前日比 '+(now>=prev?"+":"")+yen(now-prev)+'（'+(now>=prev?"+":"")+pct+'%）</span>'}
+el.innerHTML='<div class="card"><div class="meta">マイウォッチ資産総額（今全部売るといくら）</div><div class="price total-num">'+yen(now)+'</div><div class="diffline">'+dh+'</div>'+(ser.length?'<div class="sparkwrap">'+sparkSvg(ser,260,54)+'</div>':'')+'</div>'}
 function renderWatch(){const el=document.getElementById("watch"); renderTotal();
 if(!watch.length){el.innerHTML='<div class="empty">まだ登録がありません。下の検索から持っているカードを登録すると、売り時・買い時のチェックと資産総額の記録ができます。</div>'; return}
 el.innerHTML=watch.map(function(k){const r=byKey[k]; if(!r) return ""; return rowHtml(r,'<button class="ghost" onclick="unwatch(\''+k+'\')">ウォッチ解除</button>',true)}).join("")}
