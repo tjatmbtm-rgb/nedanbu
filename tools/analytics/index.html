@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ねだん部 X・note記録</title>
+<meta name="description" content="ねだん部（@nedanbu）のXフォロワー・ポスト別パフォーマンスとnote記事の記録ダッシュボード">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #faf8f9;
+    --surface: #ffffff;
+    --surface-2: #f3eff2;
+    --border: rgba(30, 20, 28, 0.09);
+    --text: #1c171a;
+    --muted: #6d6168;
+    --accent: #e04f7b;
+    --accent-soft: rgba(224, 79, 123, 0.12);
+    --blue: #2563eb;
+    --blue-soft: rgba(37, 99, 235, 0.12);
+    --green: #0f9d68;
+    --green-soft: rgba(15, 157, 104, 0.12);
+    --shadow: 0 2px 10px rgba(28, 23, 26, 0.05);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121012;
+      --surface: #1b181b;
+      --surface-2: #252024;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3eef1;
+      --muted: #a89ca3;
+      --accent: #ff6b98;
+      --accent-soft: rgba(255, 107, 152, 0.16);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.16);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.15);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 14px calc(32px + env(safe-area-inset-bottom));
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge-live {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .updated {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 8px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  @media (max-width: 400px) {
+    .tab-btn { font-size: 12px; padding: 9px 4px; }
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 680px) {
+    .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    word-break: break-word;
+  }
+  .kpi-sub {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .delta {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 11px;
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .delta.pink {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .card-note {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .chart-wrap {
+    width: 100%;
+    overflow: hidden;
+  }
+  svg.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .sort-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+  }
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .post-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    background: var(--bg);
+    min-width: 0;
+  }
+  .post-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .post-label {
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .post-time {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--mono);
+    white-space: nowrap;
+  }
+  .post-snip {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+  }
+  .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .m-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .m-chip span { color: var(--muted); }
+  .m-chip b { font-family: var(--mono); font-size: 12px; }
+  .m-chip.imp { border-color: var(--accent-soft); }
+  .m-chip.imp b { color: var(--accent); }
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 420px;
+  }
+  th, td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--mono);
+    white-space: nowrap;
+  }
+  .camp-item {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    margin-bottom: 8px;
+  }
+  .camp-item:last-child { margin-bottom: 0; }
+  .camp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .camp-name { font-weight: 800; font-size: 13px; }
+  .camp-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    white-space: nowrap;
+  }
+  .camp-status.live {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .camp-meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-family: var(--mono); }
+  .camp-stats { font-size: 12px; line-height: 1.5; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 740px) {
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+  .bar-bg {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .state-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .state-box b { color: var(--text); }
+  .retry-btn {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="title-block">
+      <h1>📊 ねだん部 X・note記録 <span class="badge-live">2h自動更新</span></h1>
+    </div>
+    <div class="updated" id="updatedAt">読み込み中…</div>
+  </div>
+
+  <div id="stateBox" class="state-box">データを読み込んでいます…</div>
+
+  <div id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="all" role="tab">サマリー</button>
+      <button class="tab-btn" data-tab="x" role="tab">X (@nedanbu)</button>
+      <button class="tab-btn" data-tab="note" role="tab">note (28日)</button>
+    </div>
+
+    <!-- サマリータブ -->
+    <section class="panel active" id="panel-all">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">X フォロワー推移</h2>
+            <span class="card-note" id="xRangeNote">-</span>
+          </div>
+          <div class="chart-wrap" id="xChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">note 日別インプレッション</h2>
+            <span class="card-note" id="noteDailyRange">-</span>
+          </div>
+          <div class="chart-wrap" id="noteDailyChart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">直近の主力ポストTOP3</h2>
+          <span class="card-note">インプレッション順</span>
+        </div>
+        <div class="post-list" id="topPostsSummary"></div>
+      </div>
+    </section>
+
+    <!-- Xタブ -->
+    <section class="panel" id="panel-x">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">ポスト別パフォーマンス</h2>
+          <div class="sort-row" id="xSortRow">
+            <button class="pill active" data-sort="imp">インプ順</button>
+            <button class="pill" data-sort="bm">保存(BM)順</button>
+            <button class="pill" data-sort="eng">反応計順</button>
+          </div>
+        </div>
+        <div class="post-list" id="xPostList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">プレゼント企画 実績</h2>
+        </div>
+        <div id="xCampaigns"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">フォロワー・投稿数 記録ログ</h2>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>日時</th><th class="num">フォロワー</th><th class="num">投稿数</th><th>メモ</th></tr>
+            </thead>
+            <tbody id="xHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- noteタブ -->
+    <section class="panel" id="panel-note">
+      <div class="kpi-grid" id="noteKpiGrid"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">記事別パフォーマンス</h2>
+          <span class="card-note" id="noteUpdatedNote">-</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>公開</th><th>記事タイトル</th><th class="num">PV</th><th class="num">表示</th><th class="num">スキ</th></tr>
+            </thead>
+            <tbody id="noteArticlesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">過去28日 累計推移ログ</h2>
+          <span class="card-note" id="notePeriod">-</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>集計日時</th><th class="num">インプ</th><th class="num">PV</th><th class="num">スキ</th></tr>
+            </thead>
+            <tbody id="noteHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Xの数値は2時間おきの監視で自動更新されます。<br>
+      noteの詳細PVは非公開のため、スクショ・共有時に反映します。
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const fmt = n => (n === null || n === undefined) ? "-" : Number(n).toLocaleString("ja-JP");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  let DATA = null;
+  let currentSort = "imp";
+
+  function renderLineChart(el, points) {
+    if (!points || !points.length) { el.innerHTML = ""; return; }
+    const w = 440, h = 190, padL = 38, padR = 16, padT = 18, padB = 28;
+    const maxV = Math.max(...points.map(p => p.followers), 100);
+    const niceMax = Math.ceil(maxV / 100) * 100;
+    const cw = w - padL - padR, ch = h - padT - padB;
+    const coords = points.map((p, i) => {
+      const x = padL + (points.length === 1 ? cw / 2 : (i / (points.length - 1)) * cw);
+      const y = padT + ch - (p.followers / niceMax) * ch;
+      return { x, y, followers: p.followers, date: String(p.date || "") };
+    });
+    const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+    const area = `${padL},${(padT + ch).toFixed(1)} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${(padT + ch).toFixed(1)}`;
+    const gridLines = [0, 0.5, 1].map(r => {
+      const y = padT + ch * (1 - r);
+      const val = Math.round(niceMax * r);
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.1"/>
+            <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.6">${val}</text>`;
+    }).join("");
+    const dots = coords.map((c, i) => {
+      const showLbl = i === 0 || i === coords.length - 1 || i === Math.floor(coords.length / 2);
+      return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>
+      ${showLbl ? `<text x="${c.x.toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.65">${esc(c.date.split(" ")[0])}</text>` : ""}
+      ${i === coords.length - 1 ? `<text x="${(c.x - 4).toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="end" font-size="11" font-weight="800" fill="var(--accent)">${c.followers}</text>` : ""}`;
+    }).join("");
+    el.innerHTML = `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Xフォロワー推移グラフ">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0"/>
+    </linearGradient></defs>
+    ${gridLines}
+    <polygon points="${area}" fill="url(#g1)"/>
+    <polyline points="${poly}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${dots}
+  </svg>`;
+  }
+
+  function renderBarChart(el, items) {
+    if (!items || !items.length) { el.innerHTML = ""; return; }
+    const w = 440, h = 190, padL = 42, padR = 14, padT = 20, padB = 28;
+    const maxV = Math.max(...items.map(d => d.impressions), 100);
+    const niceMax = Math.max(1, Math.ceil(maxV / 500) * 500);
+    const cw = w - padL - padR, ch = h - padT - padB;
+    const slot = cw / items.length;
+    const bw = Math.min(38, slot * 0.56);
+    const grid = [0, 0.5, 1].map(r => {
+      const y = padT + ch * (1 - r);
+      return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.1"/>
+            <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.6">${fmt(Math.round(niceMax * r))}</text>`;
+    }).join("");
+    const bars = items.map((d, i) => {
+      const bh = (d.impressions / niceMax) * ch;
+      const x = padL + slot * i + (slot - bw) / 2;
+      const y = padT + ch - bh;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, bh).toFixed(1)}" rx="6" fill="var(--blue)" opacity="0.85"/>
+      <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${fmt(d.impressions)}</text>
+      <text x="${(x + bw / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">${esc(d.date)}</text>`;
+    }).join("");
+    el.innerHTML = `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="note日別インプレッション">${grid}${bars}</svg>`;
+  }
+
+  function renderPostCard(p) {
+    const diff = (p.prevImpressions != null && p.impressions > p.prevImpressions) ? (p.impressions - p.prevImpressions) : 0;
+    return `<div class="post-item">
+    <div class="post-top">
+      <span class="post-label">${esc(p.label)}</span>
+      <span class="post-time">${esc(p.posted)}</span>
+    </div>
+    <div class="post-snip">${esc(p.snippet)}</div>
+    <div class="metrics">
+      <div class="m-chip imp"><span>インプ</span><b>${fmt(p.impressions)}</b>${diff ? `<span class="delta">+${fmt(diff)}</span>` : ""}</div>
+      <div class="m-chip"><span>いいね</span><b>${fmt(p.likes)}</b></div>
+      <div class="m-chip"><span>RP</span><b>${fmt(p.reposts)}</b></div>
+      <div class="m-chip"><span>返信</span><b>${fmt(p.replies)}</b></div>
+      <div class="m-chip"><span>BM</span><b>${fmt(p.bookmarks)}</b></div>
+    </div>
+  </div>`;
+  }
+
+  function renderXPosts() {
+    const data = DATA;
+    const arr = [...data.x.postsLatest].sort((a, b) => {
+      if (currentSort === "bm") return (b.bookmarks || 0) - (a.bookmarks || 0);
+      if (currentSort === "eng") return ((b.likes + b.reposts + b.replies + b.bookmarks) || 0) - ((a.likes + a.reposts + a.replies + a.bookmarks) || 0);
+      return (b.impressions || 0) - (a.impressions || 0);
+    });
+    $("xPostList").innerHTML = arr.map(renderPostCard).join("");
+  }
+
+  function render() {
+    const data = DATA;
+    if (!data) return;
+
+    $("updatedAt").textContent = `更新: ${data.updatedAt || "-"}`;
+
+    const xHist = data.x.followerHistory || [];
+    const daily = data.note.dailyImpressions || [];
+    const topPost = [...(data.x.postsLatest || [])].sort((a, b) => (b.impressions || 0) - (a.impressions || 0))[0] || {};
+    const topImp = topPost.impressions || 0;
+    const deltaStr = data.x.current.deltaFollowers ? `+${fmt(data.x.current.deltaFollowers)}` : "±0";
+
+    $("kpiGrid").innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">X フォロワー</div>
+      <div class="kpi-val">${fmt(data.x.current.followers)}</div>
+      <div class="kpi-sub"><span class="delta">${deltaStr}</span><span>投稿 ${fmt(data.x.current.posts)}件</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">X 最高インプ</div>
+      <div class="kpi-val">${fmt(topImp)}</div>
+      <div class="kpi-sub"><span class="delta pink">${esc(topPost.label || "-")}</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">note 28日PV</div>
+      <div class="kpi-val">${fmt(data.note.summary.pv)}</div>
+      <div class="kpi-sub"><span class="delta">1,000突破</span><span>スキ ${fmt(data.note.summary.likes)}</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">note 28日インプ</div>
+      <div class="kpi-val">${fmt(data.note.summary.impressions)}</div>
+      <div class="kpi-sub"><span>記事 ${(data.note.articles || []).length}本</span></div>
+    </div>`;
+
+    $("xRangeNote").textContent = xHist.length ? `${xHist[0].date.split(" ")[0]}〜現在` : "-";
+    if (daily.length) {
+      $("noteDailyRange").textContent = `${daily[0].date}〜${daily[daily.length - 1].date}`;
+    }
+    $("notePeriod").textContent = data.note.period || "-";
+
+    renderLineChart($("xChart"), xHist);
+    renderBarChart($("noteDailyChart"), daily);
+
+    const sortedByImp = [...(data.x.postsLatest || [])].sort((a, b) => (b.impressions || 0) - (a.impressions || 0));
+    $("topPostsSummary").innerHTML = sortedByImp.slice(0, 3).map(renderPostCard).join("");
+
+    renderXPosts();
+
+    $("xCampaigns").innerHTML = (data.x.campaigns || []).map(c => `
+    <div class="camp-item">
+      <div class="camp-head">
+        <span class="camp-name">${esc(c.name)}</span>
+        <span class="camp-status ${c.status === "実施中" ? "live" : ""}">${esc(c.status)}</span>
+      </div>
+      <div class="camp-meta">${esc(c.period)}</div>
+      <div class="camp-stats">${esc(c.stats)}</div>
+    </div>`).join("");
+
+    $("xHistoryBody").innerHTML = [...xHist].reverse().map(r => `
+    <tr>
+      <td style="font-family:var(--mono);white-space:nowrap">${esc(r.date)}</td>
+      <td class="num"><b>${fmt(r.followers)}</b></td>
+      <td class="num">${fmt(r.posts)}</td>
+      <td>${esc(r.memo)}</td>
+    </tr>`).join("");
+
+    $("noteKpiGrid").innerHTML = `
+    <div class="kpi"><div class="kpi-label">累計PV (28日)</div><div class="kpi-val">${fmt(data.note.summary.pv)}</div></div>
+    <div class="kpi"><div class="kpi-label">累計インプ (28日)</div><div class="kpi-val">${fmt(data.note.summary.impressions)}</div></div>
+    <div class="kpi"><div class="kpi-label">スキ / コメント</div><div class="kpi-val">${fmt(data.note.summary.likes)} <span style="font-size:14px;color:var(--muted)">/ ${fmt(data.note.summary.comments)}</span></div></div>
+    <div class="kpi"><div class="kpi-label">フォロワー増</div><div class="kpi-val">+${fmt(data.note.summary.followerDelta)}</div></div>`;
+
+    $("noteUpdatedNote").textContent = `最終集計: ${data.note.updatedAt || "-"}`;
+    const articles = data.note.articles || [];
+    const maxPv = Math.max(...articles.map(a => a.pv || 0), 1);
+    $("noteArticlesBody").innerHTML = [...articles].sort((a, b) => (b.pv || 0) - (a.pv || 0)).map(a => `
+    <tr>
+      <td style="font-family:var(--mono);white-space:nowrap">${esc(a.date)}</td>
+      <td>
+        <div style="font-weight:700">${esc(a.title)}</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.max(3, Math.round((a.pv || 0) / maxPv * 100))}%"></div></div>
+      </td>
+      <td class="num"><b>${fmt(a.pv)}</b></td>
+      <td class="num">${fmt(a.views)}</td>
+      <td class="num">${fmt(a.likes)}</td>
+    </tr>`).join("");
+
+    $("noteHistoryBody").innerHTML = [...(data.note.history || [])].reverse().map(r => `
+    <tr>
+      <td style="font-family:var(--mono);white-space:nowrap">${esc(r.date)}</td>
+      <td class="num">${fmt(r.impressions)}</td>
+      <td class="num"><b>${fmt(r.pv)}</b></td>
+      <td class="num">${fmt(r.likes)}</td>
+    </tr>`).join("");
+  }
+
+  function showError(msg) {
+    const box = $("stateBox");
+    box.innerHTML = `<b>データを読み込めませんでした。</b><br>${esc(msg)}<br>
+      <button class="retry-btn" type="button" id="retryBtn">再読み込み</button>`;
+    $("retryBtn").addEventListener("click", boot);
+  }
+
+  async function boot() {
+    $("stateBox").hidden = false;
+    $("stateBox").textContent = "データを読み込んでいます…";
+    $("app").hidden = true;
+    try {
+      const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("data.json の取得に失敗しました（HTTP " + res.status + "）");
+      const json = await res.json();
+      if (!json || !json.x || !json.note) throw new Error("data.json の形式が想定と異なります");
+      DATA = json;
+      $("stateBox").hidden = true;
+      $("stateBox").textContent = "";
+      $("app").hidden = false;
+      render();
+    } catch (e) {
+      showError(e && e.message ? e.message : String(e));
+    }
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const panel = $("panel-" + btn.dataset.tab);
+      if (panel) panel.classList.add("active");
+    });
+  });
+
+  $("xSortRow").addEventListener("click", e => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    currentSort = btn.dataset.sort;
+    document.querySelectorAll("#xSortRow .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    if (DATA) renderXPosts();
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>
