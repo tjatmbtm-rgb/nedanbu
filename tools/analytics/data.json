@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-10 12:22 JST",
+  "updatedAt": "2026-12-10 14:22 JST",
   "x": {
     "current": {
-      "followers": 902,
+      "followers": 937,
       "following": 8,
       "posts": 226,
-      "deltaFollowers": 27,
-      "note": "フォロワー900人突破！店舗ガイド3.27万インプ・第2回プレキャン1.93万インプ"
+      "deltaFollowers": 35,
+      "note": "店舗ガイド3.44万インプ・第2回プレキャン2.18万インプ（フォロワー937人）"
     },
     "followerHistory": [
       { "date": "11/30 22:38", "followers": 3, "posts": 57, "memo": "運用初期" },
@@ -22,7 +22,8 @@
       { "date": "12/10 05:34", "followers": 846, "posts": 224, "memo": "+3人（明け方・静かに増加）" },
       { "date": "12/10 07:34", "followers": 852, "posts": 224, "memo": "+6人（朝850人突破）" },
       { "date": "12/10 10:22", "followers": 875, "posts": 226, "memo": "+23人（午前も増加）" },
-      { "date": "12/10 12:22", "followers": 902, "posts": 226, "memo": "+27人（900人突破！）" }
+      { "date": "12/10 12:22", "followers": 902, "posts": 226, "memo": "+27人（900人突破！）" },
+      { "date": "12/10 14:22", "followers": 937, "posts": 226, "memo": "+35人（店舗ガイド3.44万imp）" }
     ],
     "postsLatest": [
       {
@@ -30,24 +31,24 @@
         "label": "稼働店舗ガイド",
         "posted": "12/09 19頃",
         "snippet": "アイカツ！アンコールの稼働店舗ガイドを作りました🎀 全国1408店の設置台数と…",
-        "impressions": 32742,
-        "prevImpressions": 31356,
+        "impressions": 34468,
+        "prevImpressions": 32742,
         "replies": 0,
-        "reposts": 38,
-        "likes": 398,
-        "bookmarks": 451
+        "reposts": 41,
+        "likes": 415,
+        "bookmarks": 482
       },
       {
         "id": "giveaway2",
         "label": "第2回プレキャン (固定)",
         "posted": "12/09 20:15",
         "snippet": "🎀第2回プレゼントキャンペーン🎀 有志の方からご提供いただいたサンタコーデ5セット…",
-        "impressions": 19377,
-        "prevImpressions": 17861,
-        "replies": 396,
-        "reposts": 471,
-        "likes": 658,
-        "bookmarks": 86
+        "impressions": 21822,
+        "prevImpressions": 19377,
+        "replies": 428,
+        "reposts": 514,
+        "likes": 733,
+        "bookmarks": 92
       },
       {
         "id": "opchat",
@@ -66,8 +67,8 @@
         "label": "note相場検証(1,795件)",
         "posted": "12/09 12頃",
         "snippet": "アイカツ！アンコール第1弾の相場1,795件を調べたら「3,000円の壁」がありました…",
-        "impressions": 1846,
-        "prevImpressions": 1759,
+        "impressions": 1890,
+        "prevImpressions": 1846,
         "replies": 0,
         "reposts": 0,
         "likes": 5,
@@ -78,8 +79,8 @@
         "label": "2弾カードリスト",
         "posted": "12/08",
         "snippet": "アイカツ2弾、「欲しいカード」を決める時間も楽しい。公式カードリストが昨日12/7に更新…",
-        "impressions": 944,
-        "prevImpressions": 932,
+        "impressions": 956,
+        "prevImpressions": 944,
         "replies": 0,
         "reposts": 0,
         "likes": 2,
@@ -90,8 +91,8 @@
         "label": "C109巡回ツール",
         "posted": "12/08",
         "snippet": "コミケC109 推しのジャンルだけ効率よく回りたい人へ。全10ジャンル・3,894サークル対応…",
-        "impressions": 478,
-        "prevImpressions": 455,
+        "impressions": 500,
+        "prevImpressions": 478,
         "replies": 0,
         "reposts": 0,
         "likes": 1,
@@ -109,16 +110,16 @@
         "name": "第2回 サンタ＆パラレル企画",
         "period": "12/09 20:15 〜 12/13 23:59",
         "status": "実施中",
-        "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 現在 19,377imp / 396返信 / 471RP / 658いいね（2026-12-10 12:22 JST時点）"
+        "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 現在 21,822imp / 428返信 / 514RP / 733いいね（2026-12-10 14:22 JST時点）"
       }
     ]
   },
   "note": {
-    "updatedAt": "2026-12-10 11:48 JST",
+    "updatedAt": "2026-12-10 13:49 JST",
     "period": "過去28日間 (11/13〜12/10)",
     "summary": {
-      "impressions": 3192,
-      "pv": 1053,
+      "impressions": 3217,
+      "pv": 1056,
       "likes": 29,
       "comments": 1,
       "followerDelta": 1
@@ -135,7 +136,8 @@
       { "date": "12/10 05:20", "impressions": 3096, "pv": 1041, "likes": 24 },
       { "date": "12/10 07:20", "impressions": 3097, "pv": 1046, "likes": 24 },
       { "date": "12/10 09:43", "impressions": 3167, "pv": 1049, "likes": 31 },
-      { "date": "12/10 11:48", "impressions": 3192, "pv": 1053, "likes": 29 }
+      { "date": "12/10 11:48", "impressions": 3192, "pv": 1053, "likes": 29 },
+      { "date": "12/10 13:49", "impressions": 3217, "pv": 1056, "likes": 29 }
     ],
     "dailyImpressions": [
       { "date": "12/01", "impressions": 3 },
@@ -147,15 +149,15 @@
       { "date": "12/07", "impressions": 1447 },
       { "date": "12/08", "impressions": 409 },
       { "date": "12/09", "impressions": 274 },
-      { "date": "12/10", "impressions": 119 }
+      { "date": "12/10", "impressions": 144 }
     ],
     "articles": [
-      { "date": "12/03", "title": "アイカツ「並んで引く vs フリマ」", "views": 470, "pv": 915, "likes": 7, "comments": 1 },
-      { "date": "12/06", "title": "アイカツツール3つまとめ", "views": 207, "pv": 39, "likes": 2, "comments": 0 },
-      { "date": "12/07", "title": "C109 午後入場記事", "views": 835, "pv": 36, "likes": 4, "comments": 0 },
-      { "date": "12/09", "title": "第1弾カード1,795件データ分析", "views": 45, "pv": 28, "likes": 2, "comments": 0 },
+      { "date": "12/03", "title": "アイカツ「並んで引く vs フリマ」", "views": 476, "pv": 915, "likes": 7, "comments": 1 },
+      { "date": "12/06", "title": "アイカツツール3つまとめ", "views": 211, "pv": 40, "likes": 2, "comments": 0 },
+      { "date": "12/07", "title": "C109 午後入場記事", "views": 841, "pv": 36, "likes": 4, "comments": 0 },
+      { "date": "12/09", "title": "第1弾カード1,795件データ分析", "views": 50, "pv": 30, "likes": 2, "comments": 0 },
       { "date": "12/01", "title": "送料無料あと500円", "views": 367, "pv": 15, "likes": 7, "comments": 0 },
-      { "date": "12/07", "title": "C109 ツールまとめ", "views": 814, "pv": 12, "likes": 3, "comments": 0 },
+      { "date": "12/07", "title": "C109 ツールまとめ", "views": 818, "pv": 12, "likes": 3, "comments": 0 },
       { "date": "12/03", "title": "送料無料25パターン", "views": 454, "pv": 8, "likes": 4, "comments": 0 }
     ]
   }
