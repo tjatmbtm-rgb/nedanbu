@@ -691,31 +691,31 @@
     },
 
     ring: function (g, p) {
-      // バンド（太い指輪）
-      g.beginPath(); g.ellipse(0, 0.26, 0.64, 0.56, 0, 0, Math.PI * 2);
-      g.lineWidth = 0.26; g.strokeStyle = p.deep; g.stroke();
-      g.lineWidth = 0.17; g.strokeStyle = p.main; g.stroke();
-      g.beginPath(); g.ellipse(0, 0.26, 0.64, 0.56, 0, Math.PI * 0.86, Math.PI * 1.16);
-      g.lineWidth = 0.06; g.strokeStyle = "rgba(255,255,255,.85)"; g.stroke();
+      // バンド（下に広がる輪）
+      g.beginPath(); g.ellipse(0, 0.42, 0.60, 0.40, 0, 0, Math.PI * 2);
+      g.lineWidth = 0.24; g.strokeStyle = p.deep; g.stroke();
+      g.lineWidth = 0.14; g.strokeStyle = p.main; g.stroke();
+      g.beginPath(); g.ellipse(0, 0.42, 0.60, 0.40, 0, Math.PI * 0.10, Math.PI * 0.46);
+      g.lineWidth = 0.05; g.strokeStyle = "rgba(255,255,255,.9)"; g.stroke();
       // 石
       g.beginPath();
-      g.moveTo(-0.38, -0.28); g.lineTo(-0.18, -0.76); g.lineTo(0.18, -0.76);
-      g.lineTo(0.38, -0.28); g.lineTo(0, 0.16);
+      g.moveTo(-0.30, -0.30); g.lineTo(-0.15, -0.66); g.lineTo(0.15, -0.66);
+      g.lineTo(0.30, -0.30); g.lineTo(0, 0.02);
       g.closePath();
-      var gr = g.createLinearGradient(0, -0.78, 0, 0.18);
+      var gr = g.createLinearGradient(0, -0.68, 0, 0.04);
       gr.addColorStop(0, p.light); gr.addColorStop(0.55, p.main); gr.addColorStop(1, p.deep);
       g.fillStyle = gr; g.fill();
-      g.lineWidth = 0.075; g.strokeStyle = p.deep; g.stroke();
-      g.strokeStyle = "rgba(255,255,255,.75)"; g.lineWidth = 0.045;
-      g.beginPath(); g.moveTo(-0.38, -0.28); g.lineTo(0.38, -0.28); g.stroke();
-      g.beginPath(); g.moveTo(-0.18, -0.76); g.lineTo(0, 0.16); g.stroke();
+      g.lineWidth = 0.07; g.strokeStyle = p.deep; g.stroke();
+      g.strokeStyle = "rgba(255,255,255,.78)"; g.lineWidth = 0.04;
+      g.beginPath(); g.moveTo(-0.30, -0.30); g.lineTo(0.30, -0.30); g.stroke();
+      g.beginPath(); g.moveTo(-0.15, -0.66); g.lineTo(0, 0.02); g.stroke();
       // 留め具
       g.fillStyle = p.deep;
-      [[-0.38, -0.26], [0.38, -0.26], [-0.18, -0.76], [0.18, -0.76]].forEach(function (q) {
-        g.beginPath(); g.arc(q[0], q[1], 0.055, 0, 7); g.fill();
+      [[-0.30, -0.28], [0.30, -0.28], [-0.15, -0.64], [0.15, -0.64]].forEach(function (q) {
+        g.beginPath(); g.arc(q[0], q[1], 0.05, 0, 7); g.fill();
       });
       g.fillStyle = "rgba(255,255,255,.95)";
-      sparklePath(g, 0.52, -0.44, 0.16); g.fill();
+      sparklePath(g, 0.50, -0.40, 0.15); g.fill();
     },
 
     card: function (g, p) {
