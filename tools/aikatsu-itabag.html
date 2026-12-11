@@ -1672,24 +1672,29 @@
     g.restore();
   }
 
-  function drawBadges(g) {
+  function drawBadges(g, preview) {
     var m = gridMetrics();
-    var i, c, item, ghostFrom = drag && drag.active ? drag.from : -1;
+    var i, c, item, ghostFrom = (preview && drag && drag.active) ? drag.from : -1;
     for (i = 0; i < m.cap; i++) {
       c = cellCenter(i, m);
       item = state.cells[i];
       if (!item) {
-        g.save();
-        g.setLineDash([8, 10]);
-        g.lineWidth = 2.4;
-        g.strokeStyle = "rgba(120,70,100,.15)";
-        g.beginPath(); g.arc(c[0], c[1], m.r * 0.97, 0, 7); g.stroke();
-        g.restore();
+        // 空きマスの点線は編集中のプレビューにだけ出す（保存画像には入れない）
+        if (preview) {
+          g.save();
+          g.setLineDash([8, 10]);
+          g.lineWidth = 2.4;
+          g.strokeStyle = "rgba(120,70,100,.15)";
+          g.beginPath(); g.arc(c[0], c[1], m.r * 0.97, 0, 7); g.stroke();
+          g.restore();
+        }
         continue;
       }
       if (i === ghostFrom) continue;
       drawItemBadge(g, c[0], c[1], m.r, item);
     }
+
+    if (!preview) return;
 
     // えらんでいる位置
     if (state.sel >= 0 && state.sel < m.cap) {
@@ -1727,7 +1732,7 @@
     }
   }
 
-  function drawSceneTo(g) {
+  function drawSceneTo(g, preview) {
     var bag = BAGS[state.bag] || BAGS.pink;
     g.save();
     g.lineJoin = "round";
@@ -1736,7 +1741,7 @@
     drawHandles(g, bag);
     drawBagBody(g, bag);
     drawWindow(g, bag);
-    drawBadges(g);
+    drawBadges(g, preview);
     drawFrame(g, bag);
     drawTitleLabel(g, bag);
     drawDeco(g, bag);
@@ -1754,7 +1759,7 @@
     if (!ctxt) return;
     ctxt.setTransform(1, 0, 0, 1, 0, 0);
     ctxt.clearRect(0, 0, W, H);
-    drawSceneTo(ctxt);
+    drawSceneTo(ctxt, true);
   }
 
   /* ============================================================
@@ -1766,7 +1771,7 @@
     c.height = H * 2;
     var g = c.getContext("2d");
     g.scale(2, 2);
-    drawSceneTo(g);
+    drawSceneTo(g, false);
     return c;
   }
 
