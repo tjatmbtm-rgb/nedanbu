@@ -691,22 +691,31 @@
     },
 
     ring: function (g, p) {
-      g.beginPath();
-      g.ellipse(0, 0.34, 0.58, 0.50, 0, Math.PI * 0.02, Math.PI * 0.98);
+      // バンド（太い指輪）
+      g.beginPath(); g.ellipse(0, 0.26, 0.64, 0.56, 0, 0, Math.PI * 2);
+      g.lineWidth = 0.26; g.strokeStyle = p.deep; g.stroke();
       g.lineWidth = 0.17; g.strokeStyle = p.main; g.stroke();
-      g.lineWidth = 0.07; g.strokeStyle = p.light; g.stroke();
+      g.beginPath(); g.ellipse(0, 0.26, 0.64, 0.56, 0, Math.PI * 0.86, Math.PI * 1.16);
+      g.lineWidth = 0.06; g.strokeStyle = "rgba(255,255,255,.85)"; g.stroke();
       // 石
       g.beginPath();
-      g.moveTo(-0.34, -0.32); g.lineTo(-0.16, -0.64); g.lineTo(0.16, -0.64);
-      g.lineTo(0.34, -0.32); g.lineTo(0, 0.04);
+      g.moveTo(-0.38, -0.28); g.lineTo(-0.18, -0.76); g.lineTo(0.18, -0.76);
+      g.lineTo(0.38, -0.28); g.lineTo(0, 0.16);
       g.closePath();
-      var gr = g.createLinearGradient(0, -0.66, 0, 0.05);
-      gr.addColorStop(0, p.light); gr.addColorStop(0.6, p.main); gr.addColorStop(1, p.deep);
+      var gr = g.createLinearGradient(0, -0.78, 0, 0.18);
+      gr.addColorStop(0, p.light); gr.addColorStop(0.55, p.main); gr.addColorStop(1, p.deep);
       g.fillStyle = gr; g.fill();
-      g.lineWidth = 0.06; g.strokeStyle = p.deep; g.stroke();
-      g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 0.04;
-      g.beginPath(); g.moveTo(-0.34, -0.32); g.lineTo(0.34, -0.32); g.stroke();
-      g.beginPath(); g.moveTo(-0.16, -0.64); g.lineTo(0, 0.04); g.stroke();
+      g.lineWidth = 0.075; g.strokeStyle = p.deep; g.stroke();
+      g.strokeStyle = "rgba(255,255,255,.75)"; g.lineWidth = 0.045;
+      g.beginPath(); g.moveTo(-0.38, -0.28); g.lineTo(0.38, -0.28); g.stroke();
+      g.beginPath(); g.moveTo(-0.18, -0.76); g.lineTo(0, 0.16); g.stroke();
+      // 留め具
+      g.fillStyle = p.deep;
+      [[-0.38, -0.26], [0.38, -0.26], [-0.18, -0.76], [0.18, -0.76]].forEach(function (q) {
+        g.beginPath(); g.arc(q[0], q[1], 0.055, 0, 7); g.fill();
+      });
+      g.fillStyle = "rgba(255,255,255,.95)";
+      sparklePath(g, 0.52, -0.44, 0.16); g.fill();
     },
 
     card: function (g, p) {
@@ -764,24 +773,33 @@
     },
 
     mic: function (g, p) {
-      g.save(); g.translate(0, 0.12); g.rotate(-0.32);
-      rr(g, -0.12, 0.14, 0.24, 0.78, 0.12);
+      g.save(); g.translate(0, 0.10); g.rotate(-0.30);
+      // 持ち手
+      rr(g, -0.14, 0.16, 0.28, 0.84, 0.13);
       g.fillStyle = p.deep; g.fill();
-      g.lineWidth = 0.05; g.strokeStyle = p.deep; g.stroke();
-      g.beginPath(); g.arc(0, -0.20, 0.46, 0, 7);
-      var gr = g.createRadialGradient(-0.18, -0.34, 0.06, 0, -0.12, 0.56);
-      gr.addColorStop(0, "#FFFFFF"); gr.addColorStop(0.4, p.light); gr.addColorStop(1, p.main);
+      rr(g, -0.14, 0.16, 0.28, 0.84, 0.13);
+      g.fillStyle = "rgba(255,255,255,.22)"; g.fill();
+      // 首
+      g.beginPath(); g.rect(-0.09, 0.10, 0.18, 0.14);
+      g.fillStyle = p.deep; g.fill();
+      // マイクの頭
+      g.beginPath(); g.arc(0, -0.30, 0.54, 0, 7);
+      var gr = g.createRadialGradient(-0.20, -0.46, 0.06, 0, -0.22, 0.62);
+      gr.addColorStop(0, "#FFFFFF"); gr.addColorStop(0.38, p.light); gr.addColorStop(1, p.main);
       g.fillStyle = gr; g.fill();
-      g.lineWidth = 0.06; g.strokeStyle = p.deep; g.stroke();
+      g.lineWidth = 0.07; g.strokeStyle = p.deep; g.stroke();
+      // メッシュ
       g.save();
-      g.beginPath(); g.arc(0, -0.20, 0.44, 0, 7); g.clip();
-      g.strokeStyle = "rgba(90,60,90,.30)"; g.lineWidth = 0.035;
-      for (var i = -2; i <= 2; i++) {
-        g.beginPath(); g.moveTo(i * 0.18, -0.68); g.lineTo(i * 0.18, 0.28); g.stroke();
-        g.beginPath(); g.moveTo(-0.48, -0.20 + i * 0.18); g.lineTo(0.48, -0.20 + i * 0.18); g.stroke();
+      g.beginPath(); g.arc(0, -0.30, 0.50, 0, 7); g.clip();
+      g.strokeStyle = "rgba(70,45,70,.42)"; g.lineWidth = 0.035;
+      for (var i = -3; i <= 3; i++) {
+        g.beginPath(); g.moveTo(i * 0.16, -0.82); g.lineTo(i * 0.16, 0.22); g.stroke();
+        g.beginPath(); g.moveTo(-0.56, -0.30 + i * 0.16); g.lineTo(0.56, -0.30 + i * 0.16); g.stroke();
       }
       g.restore();
       g.restore();
+      g.fillStyle = "rgba(255,255,255,.95)";
+      sparklePath(g, 0.62, -0.52, 0.15); g.fill();
     },
 
     cat: function (g, p) {
@@ -1325,7 +1343,7 @@
   function drawWindow(g, bag) {
     var x = WIN.x, y = WIN.y, w = WIN.w, h = WIN.h, r = WIN.r;
     var base = mix(bag.hex, "#ffffff", 0.82);
-    var ink = mix(bag.hex, "#ffffff", 0.40);
+    var ink = mix(bag.hex, "#ffffff", 0.34);
 
     // 内側の影
     g.save();
@@ -2311,7 +2329,6 @@
   function disarmClear() {
     clearBtn.dataset.armed = "0";
     clearBtn.textContent = "ぜんぶはずす";
-    clearBtn.classList.remove("warn");
   }
   clearBtn.addEventListener("click", function () {
     if (clearBtn.dataset.armed === "1") {
@@ -2322,7 +2339,7 @@
     } else {
       clearBtn.dataset.armed = "1";
       clearBtn.textContent = "もう1回タップで ぜんぶはずす";
-      clearTimer = setTimeout(disarmClear, 3500);
+      clearTimer = setTimeout(disarmClear, 6000);
     }
   });
 
@@ -2419,7 +2436,7 @@
     } else {
       resetBtn.dataset.armed = "1";
       resetBtn.textContent = "もう1回タップで 全消去";
-      resetTimer = setTimeout(disarmReset, 3500);
+      resetTimer = setTimeout(disarmReset, 6000);
     }
   });
 
