@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-13 02:22 JST",
+  "updatedAt": "2026-12-13 04:22 JST",
   "x": {
     "current": {
       "followers": 1003,
       "following": 21,
       "posts": 238,
-      "deltaFollowers": 2,
-      "note": "深夜・フォロワー1,003人！稼働店舗ガイド6.24万imp・同X記事6,215imp・ちいかわX記事5,041imp"
+      "deltaFollowers": 0,
+      "note": "未明・フォロワー1,003人維持。稼働店舗ガイド6.24万imp・同X記事6,383imp・ちいかわX記事5,064imp"
     },
     "followerHistory": [
       {
@@ -242,6 +242,12 @@
         "followers": 1003,
         "posts": 238,
         "memo": "+2人（深夜・店舗ガイド6.24万imp・稼働店舗ガイドX記事6,215imp・ちいかわX記事5,041imp）"
+      },
+      {
+        "date": "12/13 04:22",
+        "followers": 1003,
+        "posts": 238,
+        "memo": "+0人（未明・店舗ガイド6.24万imp・稼働店舗ガイドX記事6,383imp・ちいかわX記事5,064imp）"
       }
     ],
     "postsLatest": [
@@ -250,20 +256,20 @@
         "label": "稼働店舗ガイド X記事",
         "posted": "12/12 14:17",
         "snippet": "【土曜740閲覧】15分おき更新×現地報告！アイカツ稼働・カード切れが丸見えの無料ツール",
-        "impressions": 6215,
-        "prevImpressions": 5875,
+        "impressions": 6383,
+        "prevImpressions": 6215,
         "replies": 0,
         "reposts": 5,
-        "likes": 18,
-        "bookmarks": 19
+        "likes": 19,
+        "bookmarks": 21
       },
       {
         "id": "chiikawakuji",
         "label": "エニマイくじ ちいかわ X記事",
         "posted": "12/11 23:48",
         "snippet": "【今夜中】明日12/12発売「エニマイくじ ちいかわ」1ロット7万円がメルカリ10万円超え…定価で買う方法",
-        "impressions": 5041,
-        "prevImpressions": 4988,
+        "impressions": 5064,
+        "prevImpressions": 5041,
         "replies": 0,
         "reposts": 0,
         "likes": 1,
@@ -274,8 +280,8 @@
         "label": "冬コミC109攻略ガイド X記事",
         "posted": "12/11 20:02",
         "snippet": "【保存版】冬コミC109攻略ガイド｜入場料で1,680円損しない方法と会場の回り方",
-        "impressions": 728,
-        "prevImpressions": 712,
+        "impressions": 735,
+        "prevImpressions": 728,
         "replies": 0,
         "reposts": 0,
         "likes": 1,
@@ -286,8 +292,8 @@
         "label": "冬コミC109 X記事",
         "posted": "12/10 21:03",
         "snippet": "約10年コミケに通う私が辿り着いた「冬コミC109」で無駄なお金と体力を捨てない6つのチェックリスト",
-        "impressions": 3291,
-        "prevImpressions": 3261,
+        "impressions": 3307,
+        "prevImpressions": 3291,
         "replies": 0,
         "reposts": 1,
         "likes": 7,
@@ -298,8 +304,8 @@
         "label": "稼働店舗ガイド (固定)",
         "posted": "12/09 19頃",
         "snippet": "アイカツ！アンコールの稼働店舗ガイドを作りました🎀 全国1408店の設置台数と…",
-        "impressions": 62419,
-        "prevImpressions": 62246,
+        "impressions": 62489,
+        "prevImpressions": 62419,
         "replies": 0,
         "reposts": 61,
         "likes": 547,
@@ -310,8 +316,8 @@
         "label": "第2回プレキャン",
         "posted": "12/09 20:15",
         "snippet": "🎀第2回プレゼントキャンペーン🎀 有志の方からご提供いただいたサンタコーデ5セット…",
-        "impressions": 31293,
-        "prevImpressions": 31220,
+        "impressions": 31318,
+        "prevImpressions": 31293,
         "replies": 508,
         "reposts": 619,
         "likes": 907,
@@ -322,8 +328,8 @@
         "label": "オプチャ告知",
         "posted": "12/07",
         "snippet": "全国のアイカツ！好きが集まれるオープンチャット「全国のアイカツ好きとの語り部や」…",
-        "impressions": 15934,
-        "prevImpressions": 15924,
+        "impressions": 15939,
+        "prevImpressions": 15934,
         "replies": 0,
         "reposts": 2,
         "likes": 25,
@@ -334,8 +340,8 @@
         "label": "note相場検証(1,795件)",
         "posted": "12/09 12頃",
         "snippet": "アイカツ！アンコール第1弾の相場1,795件を調べたら「3,000円の壁」がありました…",
-        "impressions": 2491,
-        "prevImpressions": 2483,
+        "impressions": 2497,
+        "prevImpressions": 2491,
         "replies": 0,
         "reposts": 0,
         "likes": 6,
@@ -346,8 +352,8 @@
         "label": "2弾カードリスト",
         "posted": "12/08",
         "snippet": "アイカツ2弾、「欲しいカード」を決める時間も楽しい。公式カードリストが昨日12/7に更新…",
-        "impressions": 1095,
-        "prevImpressions": 1091,
+        "impressions": 1098,
+        "prevImpressions": 1095,
         "replies": 0,
         "reposts": 0,
         "likes": 3,
@@ -358,8 +364,8 @@
         "label": "C109巡回ツール",
         "posted": "12/08",
         "snippet": "コミケC109 推しのジャンルだけ効率よく回りたい人へ。全10ジャンル・3,894サークル対応…",
-        "impressions": 698,
-        "prevImpressions": 694,
+        "impressions": 702,
+        "prevImpressions": 698,
         "replies": 0,
         "reposts": 0,
         "likes": 1,
@@ -377,16 +383,16 @@
         "name": "第2回 サンタ＆パラレル企画",
         "period": "12/09 20:15 〜 12/13 23:59",
         "status": "実施中",
-        "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 現在 31,293imp / 508返信 / 619RP / 907いいね（2026-12-13 02:22 JST時点）"
+        "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 現在 31,318imp / 508返信 / 619RP / 907いいね（2026-12-13 04:22 JST時点）"
       }
     ]
   },
   "note": {
-    "updatedAt": "2026-12-13 01:32 JST",
+    "updatedAt": "2026-12-13 04:13 JST",
     "period": "過去28日間 (11/16〜12/13)",
     "summary": {
-      "impressions": 3651,
-      "pv": 1110,
+      "impressions": 3658,
+      "pv": 1111,
       "likes": 31,
       "comments": 1,
       "followerDelta": 1
@@ -607,6 +613,12 @@
         "impressions": 3651,
         "pv": 1110,
         "likes": 31
+      },
+      {
+        "date": "12/13 04:13",
+        "impressions": 3658,
+        "pv": 1111,
+        "likes": 31
       }
     ],
     "dailyImpressions": [
@@ -660,14 +672,14 @@
       },
       {
         "date": "12/13",
-        "impressions": 0
+        "impressions": 7
       }
     ],
     "articles": [
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 547,
+        "views": 549,
         "pv": 924,
         "likes": 7,
         "comments": 1
@@ -683,15 +695,15 @@
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 121,
-        "pv": 58,
+        "views": 123,
+        "pv": 59,
         "likes": 2,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 974,
+        "views": 976,
         "pv": 44,
         "likes": 4,
         "comments": 0
@@ -707,7 +719,7 @@
       {
         "date": "12/07",
         "title": "C109 ツールまとめ",
-        "views": 893,
+        "views": 894,
         "pv": 13,
         "likes": 3,
         "comments": 0
