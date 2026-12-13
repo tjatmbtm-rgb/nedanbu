@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-14 06:22 JST",
+  "updatedAt": "2026-12-14 08:23 JST",
   "x": {
     "current": {
       "followers": 1016,
       "following": 21,
       "posts": 242,
       "deltaFollowers": 0,
-      "note": "早朝・フォロワー1,016人(+0)。保存版ツールまとめ655imp・稼働店舗ガイド6.54万imp・同X記事10,459imp・第2回プレキャン3.41万imp"
+      "note": "朝・フォロワー1,016人(+0)。保存版ツールまとめ717imp・稼働店舗ガイド6.55万imp・同X記事10,498imp・第2回プレキャン3.41万imp"
     },
     "followerHistory": [
       {
@@ -320,6 +320,12 @@
         "followers": 1016,
         "posts": 242,
         "memo": "+0人（早朝・保存版ツールまとめ655imp・店舗ガイド6.54万imp・同X記事10,459imp）"
+      },
+      {
+        "date": "12/14 08:23",
+        "followers": 1016,
+        "posts": 242,
+        "memo": "+0人（朝・保存版ツールまとめ717imp・店舗ガイド6.55万imp・同X記事10,498imp）"
       }
     ],
     "postsLatest": [
@@ -328,8 +334,8 @@
         "label": "保存版無料ツール＆オプチャまとめ (固定)",
         "posted": "12/13 22:18",
         "snippet": "【保存版】アイカツ！アンコール勢向けの無料ツール＆オプチャ、全部1ページにまとめました🎀",
-        "impressions": 655,
-        "prevImpressions": 632,
+        "impressions": 717,
+        "prevImpressions": 655,
         "replies": 0,
         "reposts": 0,
         "likes": 3,
@@ -340,8 +346,8 @@
         "label": "オプチャ案内（ツール記載）",
         "posted": "12/13 13:39",
         "snippet": "LINEオプチャには各種ツールかすぐ使えるよう記載してあります。アイカツ関連のツールは全てこちらに…",
-        "impressions": 312,
-        "prevImpressions": 305,
+        "impressions": 331,
+        "prevImpressions": 312,
         "replies": 0,
         "reposts": 0,
         "likes": 1,
@@ -352,8 +358,8 @@
         "label": "交換詐欺5秒チェックツール",
         "posted": "12/13 11:20",
         "snippet": "Xでのカード交換・グッズ譲渡、「返信する前に5秒チェック」できる無料ツールを公開しました。",
-        "impressions": 299,
-        "prevImpressions": 293,
+        "impressions": 318,
+        "prevImpressions": 299,
         "replies": 0,
         "reposts": 0,
         "likes": 0,
@@ -364,8 +370,8 @@
         "label": "第2回プレキャン当日リマインド",
         "posted": "12/13 11:20頃",
         "snippet": "こちら本日の【23時59分】までの締切となります！まだ一部条件を満たしていない方も…",
-        "impressions": 991,
-        "prevImpressions": 986,
+        "impressions": 1001,
+        "prevImpressions": 991,
         "replies": 0,
         "reposts": 4,
         "likes": 31,
@@ -376,8 +382,8 @@
         "label": "稼働店舗ガイド X記事",
         "posted": "12/12 14:17",
         "snippet": "【土曜740閲覧】15分おき更新×現地報告！アイカツ稼働・カード切れが丸見えの無料ツール",
-        "impressions": 10459,
-        "prevImpressions": 10439,
+        "impressions": 10498,
+        "prevImpressions": 10459,
         "replies": 0,
         "reposts": 5,
         "likes": 30,
@@ -388,8 +394,8 @@
         "label": "エニマイくじ ちいかわ X記事",
         "posted": "12/11 23:48",
         "snippet": "【今夜中】明日12/12発売「エニマイくじ ちいかわ」1ロット7万円がメルカリ10万円超え…定価で買う方法",
-        "impressions": 5466,
-        "prevImpressions": 5464,
+        "impressions": 5473,
+        "prevImpressions": 5466,
         "replies": 0,
         "reposts": 0,
         "likes": 1,
@@ -400,8 +406,8 @@
         "label": "冬コミC109攻略ガイド X記事",
         "posted": "12/11 20:02",
         "snippet": "【保存版】冬コミC109攻略ガイド｜入場料で1,680円損しない方法と会場の回り方",
-        "impressions": 857,
-        "prevImpressions": 856,
+        "impressions": 858,
+        "prevImpressions": 857,
         "replies": 0,
         "reposts": 0,
         "likes": 1,
@@ -412,8 +418,8 @@
         "label": "冬コミC109 X記事",
         "posted": "12/10 21:03",
         "snippet": "約10年コミケに通う私が辿り着いた「冬コミC109」で無駄なお金と体力を捨てない6つのチェックリスト",
-        "impressions": 3633,
-        "prevImpressions": 3626,
+        "impressions": 3643,
+        "prevImpressions": 3633,
         "replies": 0,
         "reposts": 1,
         "likes": 7,
@@ -424,8 +430,8 @@
         "label": "稼働店舗ガイド",
         "posted": "12/09 19頃",
         "snippet": "アイカツ！アンコールの稼働店舗ガイドを作りました🎀 全国1408店の設置台数と…",
-        "impressions": 65478,
-        "prevImpressions": 65450,
+        "impressions": 65530,
+        "prevImpressions": 65478,
         "replies": 0,
         "reposts": 62,
         "likes": 550,
@@ -436,8 +442,8 @@
         "label": "第2回プレキャン",
         "posted": "12/09 20:15",
         "snippet": "🎀第2回プレゼントキャンペーン🎀 有志の方からご提供いただいたサンタコーデ5セット…",
-        "impressions": 34124,
-        "prevImpressions": 34102,
+        "impressions": 34179,
+        "prevImpressions": 34124,
         "replies": 541,
         "reposts": 657,
         "likes": 946,
@@ -448,8 +454,8 @@
         "label": "オプチャ告知",
         "posted": "12/07",
         "snippet": "全国のアイカツ！好きが集まれるオープンチャット「全国のアイカツ好きとの語り部や」…",
-        "impressions": 16337,
-        "prevImpressions": 16329,
+        "impressions": 16355,
+        "prevImpressions": 16337,
         "replies": 0,
         "reposts": 2,
         "likes": 25,
@@ -460,8 +466,8 @@
         "label": "note相場検証(1,795件)",
         "posted": "12/09 12頃",
         "snippet": "アイカツ！アンコール第1弾の相場1,795件を調べたら「3,000円の壁」がありました…",
-        "impressions": 2619,
-        "prevImpressions": 2617,
+        "impressions": 2623,
+        "prevImpressions": 2619,
         "replies": 0,
         "reposts": 0,
         "likes": 6,
@@ -472,8 +478,8 @@
         "label": "2弾カードリスト",
         "posted": "12/08",
         "snippet": "アイカツ2弾、「欲しいカード」を決める時間も楽しい。公式カードリストが昨日12/7に更新…",
-        "impressions": 1127,
-        "prevImpressions": 1126,
+        "impressions": 1130,
+        "prevImpressions": 1127,
         "replies": 0,
         "reposts": 0,
         "likes": 3,
@@ -484,8 +490,8 @@
         "label": "C109巡回ツール",
         "posted": "12/08",
         "snippet": "コミケC109 推しのジャンルだけ効率よく回りたい人へ。全10ジャンル・3,894サークル対応…",
-        "impressions": 727,
-        "prevImpressions": 726,
+        "impressions": 728,
+        "prevImpressions": 727,
         "replies": 0,
         "reposts": 0,
         "likes": 1,
@@ -508,11 +514,11 @@
     ]
   },
   "note": {
-    "updatedAt": "2026-12-14 05:41 JST",
+    "updatedAt": "2026-12-14 07:43 JST",
     "period": "過去28日間 (11/17〜12/14)",
     "summary": {
-      "impressions": 3828,
-      "pv": 1148,
+      "impressions": 3832,
+      "pv": 1149,
       "likes": 34,
       "comments": 1,
       "followerDelta": 1
@@ -811,6 +817,12 @@
         "impressions": 3828,
         "pv": 1148,
         "likes": 34
+      },
+      {
+        "date": "12/14 07:43",
+        "impressions": 3832,
+        "pv": 1149,
+        "likes": 34
       }
     ],
     "dailyImpressions": [
@@ -868,22 +880,22 @@
       },
       {
         "date": "12/14",
-        "impressions": 9
+        "impressions": 13
       }
     ],
     "articles": [
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 6,
-        "pv": 23,
+        "views": 7,
+        "pv": 24,
         "likes": 2,
         "comments": 0
       },
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 575,
+        "views": 576,
         "pv": 926,
         "likes": 7,
         "comments": 1
@@ -899,7 +911,7 @@
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 154,
+        "views": 155,
         "pv": 70,
         "likes": 2,
         "comments": 0
@@ -915,7 +927,7 @@
       {
         "date": "12/01",
         "title": "送料無料あと500円",
-        "views": 402,
+        "views": 403,
         "pv": 15,
         "likes": 8,
         "comments": 0
