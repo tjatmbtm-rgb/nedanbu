@@ -1060,12 +1060,12 @@ var acts;
 if(r.level==='good'){
 acts=['心当たりのない連絡なら、リンクを押さずに<b>公式アプリ・公式サイト</b>で確認する習慣を。',
 '相手がXのDMなら、返信せず<b>ブロック・通報</b>で構いません。',
-'少しでも不安なら、<a class="tel" href="tel:188">消費者ホットライン 188</a> ／ <a class="tel" href="tel:%231110">警察相談専用電話 #9110</a> へ。'];
+'少しでも不安なら、<a class="tel" href="tel:188">消費者ホットライン 188</a> ／ <a class="tel" href="tel:%239110">警察相談専用電話 #9110</a> へ。ねだん部（X <a class="tel" href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu</a> のDMでも相談可）。'];
 }else{
 acts=['<b>リンクは押さない。電話番号にもかけ直さない。</b>',
 '本物かどうかは、<b>公式アプリ・公式サイト・カード裏面の電話番号</b>から自分で確認する。',
 'すでにリンクを押して情報を入力してしまったら、<b>カード会社へすぐ連絡</b>して利用停止を。パスワードも変更を。',
-'相談先：<a class="tel" href="tel:188">消費者ホットライン 188</a> ／ <a class="tel" href="tel:%231110">警察相談専用電話 #9110</a>（どちらも無料相談）'];
+'相談先：<a class="tel" href="tel:188">消費者ホットライン 188</a> ／ <a class="tel" href="tel:%239110">警察相談専用電話 #9110</a>（どちらも無料相談）。ねだん部（X <a class="tel" href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu</a> のDMでも相談可）'];
 }
 $('actList').innerHTML=acts.map(function(a,i){
 var urgent=(i===2||(i===0&&r.level==='bad'))?' class="urgent"':'';
