@@ -921,7 +921,7 @@ function applyActivity(id) {
     s.lessons++;
     out.push('レッスンで歌・ダンス・ビジュアルを磨いた。');
   } else if (id === 'work') {
-    const m = Math.round(((s.debuted ? 420000 : 52000) * (1 + avg(s) / 55) * (1 + s.fans / (s.debuted ? 60000 : 1500)) * moneyMod(s)) / 10000) * 10000;
+    const m = Math.round(((s.debuted ? 600000 : 60000) * (1 + avg(s) / 55) * (1 + s.fans / (s.debuted ? 60000 : 1500)) * moneyMod(s)) / 10000) * 10000;
     s.money += m;
     s.fans += Math.round((s.debuted ? 200 : 20) + s.fans * fanRate(s) * 0.35);
     s.visual = clamp(s.visual + 2 * gainMod(s, 'visual'), 0, 100);
@@ -939,9 +939,9 @@ function applyActivity(id) {
     const score = avg(s) + s.stamina / 10 + rnd(-12, 12);
     const grade = score >= 85 ? 'S' : score >= 70 ? 'A' : score >= 55 ? 'B' : score >= 40 ? 'C' : 'D';
     s.lives++;
-    const add = Math.round(800 + oldFans * fanRate(s) * 2.0);
+    const add = Math.round(800 + oldFans * fanRate(s) * 2.8);
     s.fans += add;
-    const m = Math.round(((1100000 * (1 + avg(s) / 45) * (1 + oldFans / 90000) * moneyMod(s)) / 10000)) * 10000;
+    const m = Math.round(((1500000 * (1 + avg(s) / 45) * (1 + oldFans / 90000) * moneyMod(s)) / 10000)) * 10000;
     s.money += m;
     let tr = false;
     if (grade === 'A' || grade === 'S') { s.liveA++; s.trophies++; tr = true; }
@@ -1170,7 +1170,7 @@ function finishRun(reason) {
   state.retired = true;
   state.retireReason = reason || '';
   const st = stageFor(state);
-  const crown = st.id === 'legend' || (state.trophies >= 10 && state.fans >= 400000);
+  const crown = st.id === 'legend' || (state.trophies >= 9 && state.fans >= 250000);
   state.hall = crown;
   if (!state.events.includes('graduation')) { state.events.push('graduation'); unlock('event:graduation'); }
   state.timeline.push({ age: state.age, t: (reason || '引退した') + '。', i: '🌅' });
@@ -1244,7 +1244,7 @@ function renderGame() {
     <div class="num"><span>天性</span><b style="font-size:.78rem;">${t.icon} ${esc(t.name)}</b></div>`;
   const base = s.debuted ? '' : '16歳のデビューをめざそう。';
   $('turnTitle').textContent = `${s.age}歳の1年（${s.debuted ? 'アイドル' : 'スクール'}）`;
-  $('turnHint').innerHTML = s.mustRest ? '療養中です。今年は「休養」で体を休めよう。' : `${base}この1年、どう過ごしますか？`;
+  $('turnHint').innerHTML = s.mustRest ? '療養中です。今年は「休養」で体を休めよう。' : `${base}この1年（12ヶ月）をどう過ごしますか？`;
   const list = ['lesson', 'work', 'meet', 'live', 'rest'];
   $('activityGrid').innerHTML = list.map((k) => {
     const A = ACTS[k];
