@@ -1,0 +1,1697 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e5447e" />
+    <meta name="description" content="名前を入れるだけで始められる、アイドル育成シミュレーション。10歳から引退まで、レッスン・お仕事・ライブで育てて、生涯で稼いだ額と記念カードつきの「〇〇の一生」をXでシェア。登録不要・完全無料・広告なし・ブラウザだけで完結。" />
+    <link rel="icon" href="data:," />
+    <title>マイキャラ育成記｜ねだん部</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root {
+        --bg: #fff6f9;
+        --bg-soft: #ffeef5;
+        --panel: #ffffff;
+        --panel-2: #fff0f6;
+        --ink: #40222f;
+        --ink-soft: #7a5a68;
+        --line: #f3cfdd;
+        --pink: #e5447e;
+        --pink-deep: #c22a63;
+        --pink-soft: #ffd9e8;
+        --gold: #d98a16;
+        --gold-soft: #fdeecb;
+        --teal: #0e7d74;
+        --teal-soft: #d3f0ec;
+        --blue: #4a6ee0;
+        --shadow: 0 2px 10px rgba(194, 42, 99, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1119;
+          --bg-soft: #26141f;
+          --panel: #2b1a26;
+          --panel-2: #33202d;
+          --ink: #ffeef5;
+          --ink-soft: #d8b3c3;
+          --line: #553144;
+          --pink: #ff7eb0;
+          --pink-deep: #ff9ec2;
+          --pink-soft: #57293f;
+          --gold: #f2b04a;
+          --gold-soft: #4d3a14;
+          --teal: #4ec9bc;
+          --teal-soft: #173f3b;
+          --blue: #8aa6ff;
+          --shadow: 0 2px 10px rgba(0,0,0,.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 12px 12px 48px; }
+      @media (max-width: 480px) { .wrap { padding: 10px 8px 40px; } }
+      h1 { font-size: 1.25rem; font-weight: 900; line-height: 1.35; margin: 0 0 4px; }
+      h1 .star { color: var(--gold); }
+      .lead { color: var(--ink-soft); font-size: .82rem; margin: 0 0 10px; max-width: 62em; line-height: 1.65; }
+      .lead strong { color: var(--pink-deep); }
+      .save-note {
+        background: var(--teal-soft); border: 1px solid var(--teal);
+        border-radius: 10px; padding: 8px 10px; font-size: .78rem; line-height: 1.55;
+      }
+      .save-note strong { color: var(--teal); }
+
+      .tabs { display: flex; gap: 6px; margin: 12px 0 10px; flex-wrap: wrap; }
+      .tab {
+        font: inherit; font-size: .8rem; font-weight: 800; padding: 6px 14px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer;
+      }
+      .tab[aria-selected="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+      .tab .n { font-size: .68rem; opacity: .8; margin-left: 3px; }
+
+      .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 11px 13px; margin-bottom: 10px; }
+      .panel h2 { font-size: .95rem; font-weight: 900; margin: 0 0 4px; display: flex; align-items: center; gap: 6px; }
+      .panel .hint { font-size: .72rem; color: var(--ink-soft); margin: 0 0 8px; line-height: 1.55; }
+      .sub-h { font-size: .76rem; font-weight: 800; color: var(--ink-soft); margin: 10px 0 5px; }
+
+      .btn {
+        font: inherit; font-weight: 800; font-size: .86rem; padding: 9px 16px; border-radius: 999px;
+        border: 0; background: var(--pink); color: #fff; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.08);
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn.plain { background: var(--bg-soft); color: var(--pink-deep); border: 1.5px solid var(--pink); }
+      .btn.ghost { background: transparent; color: var(--ink-soft); border: 1.5px solid var(--line); }
+      .btn.small { font-size: .76rem; padding: 6px 12px; }
+      .btn.wide { width: 100%; }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .status { font-size: .76rem; color: var(--teal); min-height: 1.2em; margin: 6px 0 0; }
+
+      /* ---------- create ---------- */
+      .create-grid { display: grid; gap: 12px; margin-top: 12px; }
+      @media (min-width: 820px) { .create-grid { grid-template-columns: 360px minmax(0, 1fr); align-items: start; } }
+      .char-stage {
+        background: radial-gradient(circle at 50% 35%, var(--panel-2), var(--panel) 70%);
+        border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+        padding: 10px 10px 6px; text-align: center; position: sticky; top: 10px;
+      }
+      @media (max-width: 819px) { .char-stage { position: static; } }
+      .char-stage svg { width: 100%; max-width: 290px; height: auto; display: block; margin: 0 auto; animation: bob 3.2s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      .char-cap { font-size: .74rem; color: var(--ink-soft); margin: 2px 0 0; min-height: 2.6em; }
+      .char-cap b { color: var(--pink-deep); }
+      .name-row { display: flex; align-items: baseline; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+      .name-row b { font-size: 1.05rem; font-weight: 900; }
+      .name-row span { font-size: .8rem; color: var(--ink-soft); font-weight: 700; }
+
+      .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+      .opt {
+        font: inherit; font-size: .78rem; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--bg); color: var(--ink-soft); cursor: pointer; min-height: 36px;
+      }
+      .opt small { display: block; font-size: .64rem; font-weight: 600; opacity: .8; }
+      .opt[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+      label.field-label { display: block; font-size: .74rem; font-weight: 800; color: var(--ink-soft); margin: 8px 0 3px; }
+      input[type="text"] {
+        width: 100%; font: inherit; font-size: .95rem; padding: 8px 10px; border: 1.5px solid var(--line);
+        border-radius: 10px; background: var(--bg); color: var(--ink); min-height: 2.4rem;
+      }
+      input[type="text"]:focus { outline: 2px solid var(--pink); outline-offset: 1px; }
+      .resume { margin-top: 10px; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 10px; padding: 9px 10px; font-size: .78rem; }
+      .resume b { color: var(--gold); }
+
+      /* ---------- game ---------- */
+      .game-grid { display: grid; gap: 12px; margin-top: 8px; }
+      @media (min-width: 900px) { .game-grid { grid-template-columns: 340px minmax(0,1fr); align-items: start; } }
+      .stat-list { display: grid; gap: 6px; margin-top: 8px; }
+      .stat { font-size: .76rem; }
+      .stat .row { display: flex; justify-content: space-between; font-weight: 800; }
+      .stat .row small { color: var(--ink-soft); font-weight: 600; }
+      .bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 2px; }
+      .bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--pink), var(--gold)); transition: width .35s ease; }
+      .bar.sta > i { background: linear-gradient(90deg, var(--teal), #7fd8c9); }
+      .bar.sta.low > i { background: linear-gradient(90deg, #e0503c, #f2a04a); }
+      .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+      .num { background: var(--bg-soft); border-radius: 10px; padding: 5px 8px; }
+      .num span { display: block; font-size: .66rem; color: var(--ink-soft); font-weight: 700; }
+      .num b { font-size: .92rem; font-weight: 900; }
+      .num.money b { color: var(--gold); }
+      .stage-badge {
+        display: inline-block; font-size: .7rem; font-weight: 900; padding: 2px 10px; border-radius: 999px;
+        background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold);
+      }
+
+      .acts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 7px; margin-top: 4px; }
+      .act {
+        text-align: left; font: inherit; background: var(--bg); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 8px 10px; cursor: pointer; color: var(--ink); position: relative;
+      }
+      .act:active { transform: translateY(1px); }
+      .act b { display: block; font-size: .86rem; font-weight: 900; }
+      .act small { display: block; font-size: .66rem; color: var(--ink-soft); line-height: 1.45; margin-top: 1px; }
+      .act .cost { position: absolute; top: 7px; right: 9px; font-size: .62rem; font-weight: 800; color: var(--teal); }
+      .act .cost.zero { color: var(--gold); }
+      .act:disabled { opacity: .45; }
+      .act.live { border-color: var(--pink); background: var(--panel-2); }
+      .fastrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); }
+
+      .quest .qtext { font-size: .84rem; font-weight: 800; margin: 2px 0; }
+      .quest .qmeta { font-size: .7rem; color: var(--ink-soft); }
+      .quest .bar { margin-top: 5px; }
+      .quest.done { border-color: var(--gold); }
+
+      .log-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
+      .log-list li { font-size: .76rem; padding: 5px 0; border-bottom: 1px dashed var(--line); line-height: 1.5; }
+      .log-list li:last-child { border-bottom: 0; }
+      .log-list .age { display: inline-block; font-size: .64rem; font-weight: 900; color: var(--pink-deep); background: var(--pink-soft); border-radius: 999px; padding: 0 7px; margin-right: 5px; }
+      .log-list .ev { color: var(--gold); font-weight: 800; }
+      .log-empty { font-size: .75rem; color: var(--ink-soft); }
+
+      /* ---------- result ---------- */
+      .shared-banner {
+        background: var(--gold-soft); border: 1.5px solid var(--gold); border-radius: 12px;
+        padding: 9px 11px; font-size: .8rem; margin-bottom: 10px;
+      }
+      .shared-banner b { color: var(--gold); }
+      .result-wrap { display: grid; gap: 12px; }
+      @media (min-width: 900px) { .result-wrap { grid-template-columns: minmax(0,1fr) 330px; align-items: start; } }
+      .result-card {
+        background: radial-gradient(circle at 50% 0%, var(--panel-2), var(--panel) 60%);
+        border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 14px 16px;
+      }
+      .rc-kicker { font-size: .66rem; font-weight: 900; letter-spacing: .08em; color: var(--gold); text-align: center; }
+      .result-card h2 { text-align: center; font-size: 1.32rem; font-weight: 900; margin: 2px 0 2px; line-height: 1.35; }
+      .rc-nick { text-align: center; font-size: .84rem; color: var(--pink-deep); font-weight: 800; margin: 0 0 6px; }
+      .rc-char { text-align: center; }
+      .rc-char svg { width: 190px; max-width: 55%; height: auto; }
+      .rc-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0 10px; }
+      .crown { background: var(--gold); color: #fff; border: 0; }
+      .rc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 10px 0 4px; }
+      .rc-grid > div { background: var(--bg); border-radius: 10px; padding: 6px 9px; }
+      .rc-grid span { display: block; font-size: .66rem; color: var(--ink-soft); font-weight: 700; }
+      .rc-grid b { font-size: .98rem; font-weight: 900; }
+      .rc-grid .money b { color: var(--gold); }
+      .result-card h3 { font-size: .88rem; font-weight: 900; margin: 14px 0 5px; }
+      .timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--pink-soft); }
+      .timeline li { position: relative; padding: 3px 0 3px 14px; font-size: .76rem; line-height: 1.55; }
+      .timeline li:before { content: ""; position: absolute; left: -5px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
+      .timeline .age { font-weight: 900; color: var(--pink-deep); margin-right: 4px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+      .chip { font-size: .7rem; font-weight: 800; background: var(--pink-soft); color: var(--pink-deep); border-radius: 999px; padding: 2px 10px; }
+      .chip.gold { background: var(--gold-soft); color: var(--gold); }
+
+      /* ---------- dex ---------- */
+      .dex-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .dex-rate { font-size: 1.5rem; font-weight: 900; color: var(--pink-deep); }
+      .dex-sub { font-size: .74rem; color: var(--ink-soft); }
+      .dex-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 10px; }
+      .dex-tabs .opt { font-size: .74rem; padding: 4px 10px; min-height: 32px; }
+      .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 7px; }
+      .dex-item { border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 9px; background: var(--bg); }
+      .dex-item b { font-size: .8rem; display: block; }
+      .dex-item small { font-size: .66rem; color: var(--ink-soft); line-height: 1.45; display: block; }
+      .dex-item.locked { opacity: .55; }
+      .dex-item.locked b { color: var(--ink-soft); }
+      .dex-item.unlocked { border-color: var(--gold); background: var(--gold-soft); }
+      .dex-item .ic { font-size: .7rem; }
+
+      /* ---------- history ---------- */
+      .hist-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 9px; }
+      .hist-card { display: flex; gap: 8px; align-items: center; text-align: left; font: inherit; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 9px; cursor: pointer; }
+      .hist-card:hover { border-color: var(--pink); }
+      .hist-card svg { width: 62px; height: auto; flex: none; }
+      .hist-card b { font-size: .84rem; display: block; }
+      .hist-card small { font-size: .66rem; color: var(--ink-soft); display: block; line-height: 1.45; }
+      .hist-card .mini-badge { font-size: .62rem; font-weight: 900; color: var(--gold); }
+      .filter-row { display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+
+      /* ---------- howto / footer ---------- */
+      .howto { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 12px; box-shadow: var(--shadow); }
+      .howto h2 { font-size: .95rem; margin: 0 0 6px; font-weight: 900; }
+      .howto ol { margin: 0; padding-left: 1.2em; font-size: .78rem; line-height: 1.7; }
+      .howto p { font-size: .74rem; color: var(--ink-soft); margin: 8px 0 0; }
+      footer { margin-top: 18px; font-size: .7rem; color: var(--ink-soft); line-height: 1.65; }
+      footer p { margin: 0 0 6px; }
+      footer a { color: var(--pink-deep); }
+
+      /* ---------- modal / toast ---------- */
+      .modal-back { position: fixed; inset: 0; background: rgba(64, 34, 47, .45); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50; }
+      .modal-back[hidden] { display: none; }
+      .modal { background: var(--panel); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.28); padding: 14px; max-width: 460px; width: 100%; max-height: 88vh; overflow-y: auto; }
+      .modal h2 { font-size: 1.02rem; margin: 0 0 6px; font-weight: 900; }
+      .modal p { font-size: .84rem; line-height: 1.65; margin: 0 0 8px; }
+      .modal .m-acts { display: grid; gap: 6px; margin-top: 8px; }
+      .modal .m-acts .btn { width: 100%; text-align: left; }
+      .modal.choice .m-acts .btn { text-align: left; }
+      .modal .result-text { background: var(--bg-soft); border-radius: 10px; padding: 9px 10px; font-size: .84rem; line-height: 1.65; margin: 6px 0 4px; }
+      .modal img { max-width: 100%; border-radius: 10px; display: block; margin: 6px auto; }
+      .modal .ev-icon { font-size: 1.8rem; line-height: 1; }
+      .toast {
+        position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(20px);
+        background: rgba(64,34,47,.92); color: #fff; font-size: .8rem; font-weight: 700;
+        padding: 8px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .25s; z-index: 80; max-width: 90vw; text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .share-url { display: flex; gap: 6px; margin-top: 6px; }
+      .share-url input { font-size: .68rem; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1><span class="star">★</span> マイキャラ育成記 <span class="star">★</span></h1>
+        <p class="lead">
+          名前を入れるだけで始まる、<strong>アイドル育成シミュレーション</strong>です。10歳から引退まで、レッスン・お仕事・ファン交流・ライブを選んで育てると、最後に「<strong>〇〇の一生</strong>」ができます。
+          ねだん部らしく、結果には<strong>生涯で稼いだ額</strong>と<strong>記念カードPNG</strong>、そして<strong>URLをひらけば誰でも読める共有</strong>つき。
+        </p>
+        <div class="save-note" role="note">
+          <strong>登録不要・完全無料・広告なし。</strong>ゲームはこのページの中だけで動きます。育成の記録と図鑑はこの端末のブラウザに保存され（ほかの人には見えません）、共有URLに入れたぶんだけが相手に読まれます。
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="画面">
+        <button type="button" class="tab" id="tabPlay" data-view="create" role="tab" aria-selected="true">🎀 育成</button>
+        <button type="button" class="tab" id="tabDex" data-view="dex" role="tab" aria-selected="false">📖 図鑑<span class="n" id="tabDexRate"></span></button>
+        <button type="button" class="tab" id="tabHist" data-view="history" role="tab" aria-selected="false">🗂 わたしの育成記<span class="n" id="tabHistN"></span></button>
+      </nav>
+
+      <!-- ============ 作成 ============ -->
+      <section id="view-create" class="view">
+        <div class="create-grid">
+          <div class="char-stage">
+            <div id="charPreview" aria-label="キャラクターのプレビュー"></div>
+            <div class="name-row"><b id="prevName">ひかり</b><span id="prevMeta">10歳・キュート</span></div>
+            <p class="char-cap" id="charCap">性格とタイプを選ぶと、表情と色がかわります。</p>
+          </div>
+
+          <div>
+            <div class="panel">
+              <h2>🎀 あなたのアイドルをつくる</h2>
+              <p class="hint"><b>名前だけ</b>でスタートできます。下の項目はお好みで（あとから変えられませんが、育て直せばOK）。</p>
+
+              <label class="field-label" for="nameInput">名前（12字まで）</label>
+              <input type="text" id="nameInput" maxlength="12" placeholder="例：星野ひかり" autocomplete="off" />
+
+              <div class="sub-h">性格</div>
+              <div class="opts" id="personOpts" role="group" aria-label="性格"></div>
+
+              <div class="sub-h">タイプ</div>
+              <div class="opts" id="typeOpts" role="group" aria-label="タイプ"></div>
+
+              <div class="sub-h">お気に入りブランド（オリジナル）</div>
+              <div class="opts" id="brandOpts" role="group" aria-label="ブランド"></div>
+
+              <div class="sub-h">夢</div>
+              <div class="opts" id="dreamOpts" role="group" aria-label="夢"></div>
+
+              <button type="button" class="btn wide" id="startBtn" style="margin-top:14px;">この子で育てはじめる</button>
+              <p class="hint" style="margin-top:6px;">10歳からスタート。16歳のデビューをめざして、1年ずつ進みます。</p>
+
+              <div class="resume" id="resumeBox" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="howto" aria-label="あそびかた">
+          <h2>🫧 あそびかた</h2>
+          <ol>
+            <li>名前を入れて（空でもOK）、性格・タイプ・ブランド・夢を選んで「育てはじめる」。</li>
+            <li>毎年「レッスン／お仕事／ファン交流／ライブ挑戦／休養」から1つ選ぶと、12ヶ月が進みます。体力を使い切ると倒れて、翌年は療養になります。</li>
+            <li>16歳でデビューオーディション。受かるまで何度でも挑戦できます（22歳まで）。</li>
+            <li>途中のイベントは選択で結果が変わります。ねだん部的な「グッズの値段」の決断も出てきます。</li>
+            <li>「今週のお題」を達成するとボーナス。「⏩ 早送り」で何年分もまとめて進められます。</li>
+            <li>引退すると「〇〇の一生」が完成。記念カードPNG・共有URL・Xシェアが使えます。育成記と図鑑はこの端末に保存されます。</li>
+          </ol>
+          <p>アイドル一本なら40歳で自動引退。デビュー後に「兼任ルート」へ進むと、最大65歳まで続けられます。</p>
+        </section>
+      </section>
+
+      <!-- ============ ゲーム ============ -->
+      <section id="view-game" class="view" hidden>
+        <div class="game-grid">
+          <div>
+            <div class="char-stage">
+              <div id="charGame" aria-label="育成中のキャラクター"></div>
+              <div class="name-row"><b id="gName"></b><span id="gAge"></span></div>
+              <p class="char-cap" id="gPhase"></p>
+              <div class="stat" style="margin-top:8px;">
+                <div class="row"><span>体力</span><small id="gStaminaTxt"></small></div>
+                <div class="bar sta" id="gStaminaBar"><i style="width:100%"></i></div>
+              </div>
+              <div class="stat-list" id="gStats"></div>
+              <div class="nums" id="gNums"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel">
+              <h2 id="turnTitle">10歳の1年</h2>
+              <p class="hint" id="turnHint">この1年、どう過ごしますか？</p>
+              <div class="acts-grid" id="activityGrid"></div>
+              <div class="fastrow">
+                <button type="button" class="btn plain small" id="ff5">⏩ 5年早送り</button>
+                <button type="button" class="btn ghost small" id="ffEnd">⏩ 引退まで</button>
+                <button type="button" class="btn ghost small" id="dualBtn" hidden>🌗 兼任ルートへ</button>
+                <button type="button" class="btn ghost small" id="retireBtn" hidden>🌅 引退する</button>
+              </div>
+            </div>
+
+            <div class="panel quest" id="questPanel"></div>
+
+            <div class="panel">
+              <h2>📜 これまでの記録</h2>
+              <ul class="log-list" id="logList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 結果 ============ -->
+      <section id="view-result" class="view" hidden>
+        <div class="shared-banner" id="sharedBanner" hidden></div>
+        <div class="result-wrap">
+          <div class="result-card" id="resultCard"></div>
+          <div>
+            <div class="panel">
+              <h2>📤 この子を残す</h2>
+              <p class="hint">記念カードはPNGで保存、URLは開いた人に同じ「〇〇の一生」が見えます。</p>
+              <button type="button" class="btn wide" id="cardBtn">🖼 記念カードPNGをつくる</button>
+              <div class="acts">
+                <button type="button" class="btn plain small" id="shareUrlBtn">🔗 共有URLをコピー</button>
+                <button type="button" class="btn plain small" id="xBtn">𝕏 でシェア</button>
+              </div>
+              <div class="share-url" id="shareUrlRow" hidden>
+                <input type="text" id="shareUrlInput" readonly aria-label="共有URL" />
+              </div>
+              <p class="status" id="resultStatus"></p>
+            </div>
+            <div class="panel" id="resultActions">
+              <button type="button" class="btn wide" id="againBtn">🌱 もう一度育てる</button>
+              <div class="acts">
+                <button type="button" class="btn ghost small" id="toDexBtn">📖 図鑑を見る</button>
+                <button type="button" class="btn ghost small" id="toHistBtn">🗂 わたしの育成記</button>
+              </div>
+            </div>
+            <div class="panel" id="sharedActions" hidden>
+              <p class="hint">この育成記は共有URLから開いています。あなたも自分の子を育ててみませんか？</p>
+              <button type="button" class="btn wide" id="startMineBtn">🌱 自分も育ててみる</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 図鑑 ============ -->
+      <section id="view-dex" class="view" hidden>
+        <div class="panel">
+          <h2>📖 図鑑</h2>
+          <div class="dex-head">
+            <div class="dex-rate"><span id="dexRate">0</span>%</div>
+            <div class="dex-sub">集めた項目 <b id="dexCount">0</b> / <span id="dexTotal">0</span>種<br />育てるほど、いろいろな称号・天性・出来事が埋まります。</div>
+          </div>
+          <div class="bar" style="margin-top:8px;"><i id="dexBar" style="width:0%"></i></div>
+        </div>
+        <div class="panel">
+          <div class="dex-tabs" id="dexTabs" role="group" aria-label="図鑑の種類"></div>
+          <div class="dex-grid" id="dexGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============ わたしの育成記 ============ -->
+      <section id="view-history" class="view" hidden>
+        <div class="panel">
+          <h2>🗂 わたしの育成記</h2>
+          <p class="hint">この端末で育てた子の一覧です（最大30件）。カードを押すと、その子の「一生」をもう一度読めます。</p>
+          <div class="filter-row" id="histFilters">
+            <button type="button" class="opt" data-filter="all" aria-pressed="true">すべて</button>
+            <button type="button" class="opt" data-filter="crown" aria-pressed="false">👑 殿堂入り</button>
+            <button type="button" class="opt" data-filter="legend" aria-pressed="false">✨ 伝説</button>
+          </div>
+          <div class="hist-list" id="histList"></div>
+          <p class="status" id="histEmpty" hidden>まだ育成記がありません。「育成」から1人目を育ててみましょう。</p>
+        </div>
+      </section>
+
+      <footer>
+        <p>このツールはファンが個人で楽しむための非公式ツールです。バンダイおよび公式とは関係ありません。「アイカツ！」はバンダイの登録商標です。登場するキャラクター・ブランド・店名はすべてこのページのオリジナルで、公式の絵柄・名称ではありません。</p>
+        <p>あわせてどうぞ：<a href="./aikatsu-cards.html">アイカツ！アンコール カード管理ツール</a>／<a href="./aikatsu-calc.html">並ぶ？買う？損得計算機</a>／<a href="./aikatsu-shops.html">アイカツ！アンコール 買える店まとめ</a>／<a href="./aikatsu-itabag.html">デジタル痛バッグメーカー</a></p>
+        <p>© ねだん部 / nedanbu</p>
+      </footer>
+    </div>
+
+    <div class="modal-back" id="modalBack" hidden>
+      <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-label="ダイアログ"></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+/* ===================== 基本ユーティリティ ===================== */
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const byId = (arr, id) => arr.find((x) => x.id === id);
+const avg = (s) => (s.sing + s.dance + s.visual) / 3;
+let uidN = 0;
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function fmtNum(n) { return Math.round(n).toLocaleString('ja-JP'); }
+function fmtYen(n) {
+  n = Math.round(n);
+  if (n >= 100000000) return (n / 100000000).toFixed(n >= 1000000000 ? 0 : 2).replace(/\.00$/, '') + '億円';
+  if (n >= 10000) return fmtNum(n / 10000) + '万円';
+  return fmtNum(n) + '円';
+}
+function fmtFans(n) {
+  n = Math.round(n);
+  if (n >= 10000) return fmtNum(n / 10000) + '万人';
+  return fmtNum(n) + '人';
+}
+function shade(hex, p) {
+  const v = parseInt(hex.slice(1), 16);
+  const r = clamp(((v >> 16) & 255) + p, 0, 255);
+  const g = clamp(((v >> 8) & 255) + p, 0, 255);
+  const b = clamp((v & 255) + p, 0, 255);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+function starPath(cx, cy, r, inner) {
+  let d = '';
+  for (let i = 0; i < 10; i++) {
+    const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rr = i % 2 === 0 ? r : r * inner;
+    d += (i ? 'L' : 'M') + (cx + Math.cos(ang) * rr).toFixed(1) + ' ' + (cy + Math.sin(ang) * rr).toFixed(1);
+  }
+  return d + 'Z';
+}
+let toastTimer = null;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ===================== データ ===================== */
+const TYPES = [
+  { id: 'cute', name: 'キュート', color: '#ff6fa8', light: '#ffd6e6', bg: '#fff2f7', adj: 'きらめきの', emoji: '🌸', desc: 'ピンクとリボン。愛されキャラの王道' },
+  { id: 'cool', name: 'クール', color: '#5b8def', light: '#d7e3ff', bg: '#f0f5ff', adj: '静謐の', emoji: '❄️', desc: '青と銀。静かな強さで魅せる' },
+  { id: 'sexy', name: 'セクシー', color: '#a35bd8', light: '#e9d8ff', bg: '#f8f0ff', adj: '艶やかな', emoji: '🌹', desc: '紫と薔薇。大人の色気' },
+  { id: 'pop', name: 'ポップ', color: '#ff9a2e', light: '#ffe6c4', bg: '#fff7ec', adj: 'はじける', emoji: '🍊', desc: 'オレンジ。元気と笑顔で駆けぬける' }
+];
+const PERSONALITIES = [
+  { id: 'genki', name: '明るく元気', desc: '体力の減りが少しゆるやか', costMod: 0.9, icon: '☀️' },
+  { id: 'cool', name: 'クール', desc: 'ダンスの伸びが良い', gain: { dance: 1.15 }, icon: '🌙' },
+  { id: 'calm', name: 'おっとり', desc: '休養の回復が大きい', restMod: 1.25, icon: '🍵' },
+  { id: 'passion', name: '情熱的', desc: '歌唱力の伸びが良い', gain: { sing: 1.15 }, icon: '🔥' },
+  { id: 'mystery', name: 'ミステリアス', desc: 'ビジュアルの伸びが良い', gain: { visual: 1.15 }, icon: '🌫' }
+];
+const BRANDS = [
+  { id: 'ribbon', name: 'スイートリボン', color: '#ff7fae', icon: '🎀' },
+  { id: 'moon', name: 'ムーンライト', color: '#6b7cff', icon: '🌙' },
+  { id: 'floral', name: 'フローラルガーデン', color: '#3fae8a', icon: '🌿' },
+  { id: 'sunny', name: 'サニーポップ', color: '#ffb02e', icon: '🌻' },
+  { id: 'nocturne', name: 'ノクターン', color: '#8b5cf6', icon: '✨' },
+  { id: 'none', name: 'まだ決めてない', color: '#b9a7b3', icon: '⚪' }
+];
+const DREAMS = [
+  { id: 'top', name: 'トップアイドル', icon: '🎤' },
+  { id: 'designer', name: 'デザイナー', icon: '✏️' },
+  { id: 'actress', name: '女優', icon: '🎬' },
+  { id: 'legend', name: '伝説のライブ', icon: '✨' }
+];
+const TALENTS = [
+  { id: 'diva', name: '歌姫の卵', desc: '歌唱力の伸び +40%', mods: { sing: 1.4 }, icon: '🎵' },
+  { id: 'dancer', name: 'ダンサー気質', desc: 'ダンスの伸び +40%', mods: { dance: 1.4 }, icon: '💃' },
+  { id: 'beauty', name: '美の化身', desc: 'ビジュアルの伸び +40%', mods: { visual: 1.4 }, icon: '💄' },
+  { id: 'iron', name: '鉄人', desc: '体力の消費 -25%', mods: { cost: 0.75 }, icon: '🛡' },
+  { id: 'merchant', name: '商売上手', desc: '稼ぎ +30%', mods: { money: 1.3 }, icon: '💰' },
+  { id: 'charmer', name: '人たらし', desc: 'ファンの伸び +25%', mods: { fans: 1.25 }, icon: '💖' },
+  { id: 'lucky', name: 'ラッキーガール', desc: 'イベントで良いことが起きやすい', mods: { luck: 1 }, icon: '🍀' },
+  { id: 'effort', name: '努力の天才', desc: 'すべての能力の伸び +15%', mods: { all: 1.15 }, icon: '🔥' }
+];
+const SKILLS = [
+  { id: 'hitone', name: 'ハイトーン', desc: '歌唱力60で開花', icon: '🎶', cond: (s) => s.sing >= 60 },
+  { id: 'divavoice', name: '歌姫の喉', desc: '歌唱力90で開花', icon: '👑', cond: (s) => s.sing >= 90 },
+  { id: 'sharpdance', name: 'キレのあるダンス', desc: 'ダンス60で開花', icon: '💫', cond: (s) => s.dance >= 60 },
+  { id: 'perfect', name: '完璧な振付', desc: 'ダンス90で開花', icon: '🩰', cond: (s) => s.dance >= 90 },
+  { id: 'photogenic', name: '写真映え', desc: 'ビジュアル60で開花', icon: '📷', cond: (s) => s.visual >= 60 },
+  { id: 'ironbody', name: '鉄の体力', desc: '体力100を維持', icon: '🛡', cond: (s) => s.stamina >= 100 },
+  { id: 'saver', name: '貯金体質', desc: '累計1,000万円で開花', icon: '🏦', cond: (s) => s.money >= 10000000 },
+  { id: 'okuman', name: '億り人', desc: '累計1億円で開花', icon: '💎', cond: (s) => s.money >= 100000000 },
+  { id: 'charisma', name: 'カリスマ', desc: 'ファン10万人で開花', icon: '🌟', cond: (s) => s.fans >= 100000 },
+  { id: 'comeback', name: 'カムバック', desc: '倒れたあと体力80まで回復', icon: '🌅', cond: (s) => s.collapses >= 1 && s.stamina >= 80 },
+  { id: 'multi', name: 'マルチタレント', desc: '兼任ルートに進む', icon: '🌗', cond: (s) => !!s.dual },
+  { id: 'livemaster', name: 'ライブマスター', desc: 'ライブA評価5回で開花', icon: '🎤', cond: (s) => s.liveA >= 5 }
+];
+const TITLES = [
+  { id: 'schoolstar', name: 'スクールの星', desc: '15歳までに平均能力55', icon: '⭐', cond: (s) => s.age >= 15 && avg(s) >= 55 },
+  { id: 'newcomer', name: '新人賞', desc: 'デビューを果たす', icon: '🎉', cond: (s) => s.debuted },
+  { id: 'ace', name: '最優秀新人賞', desc: 'デビュー時平均能力72', icon: '🏅', cond: (s) => s.debuted && (s.debutAvg || 0) >= 72 },
+  { id: 'arena', name: 'アリーナの主', desc: 'ファン2万人', icon: '🎪', cond: (s) => s.fans >= 20000 },
+  { id: 'stadium', name: 'スタジアムの歌姫', desc: 'ファン8万人', icon: '🏟', cond: (s) => s.fans >= 80000 },
+  { id: 'dome', name: 'ドームの女王', desc: 'ファン30万人', icon: '🏛', cond: (s) => s.fans >= 300000 },
+  { id: 'legend', name: '伝説のアイドル', desc: 'ファン100万人', icon: '✨', cond: (s) => s.fans >= 1000000 },
+  { id: 'hardworker', name: '努力の天才', desc: 'レッスン8回', icon: '📚', cond: (s) => s.lessons >= 8 },
+  { id: 'livestar', name: 'ライブの申し子', desc: 'ライブA評価6回', icon: '🌟', cond: (s) => s.liveA >= 6 },
+  { id: 'fanfirst', name: 'ファン思い', desc: 'ファン交流8回', icon: '💌', cond: (s) => s.meets >= 8 },
+  { id: 'ironwill', name: '折れない心', desc: '一度も倒れず30歳', icon: '🪨', cond: (s) => s.collapses === 0 && s.age >= 30 },
+  { id: 'billionaire', name: '億万長者', desc: '累計1億円', icon: '💰', cond: (s) => s.money >= 100000000 },
+  { id: 'hall', name: '殿堂入り', desc: '引退時に殿堂入り判定', icon: '👑', cond: (s) => !!s.hall },
+  { id: 'dreamchaser', name: '夢追い人', desc: 'デビューできずに終える', icon: '🌠', cond: (s) => !s.debuted && s.age >= 23 }
+];
+const STAGES = [
+  { id: 'school', name: 'スクール', icon: '🎒', desc: '教室とレッスン室の毎日。夢の入り口。' },
+  { id: 'arena', name: 'アリーナ', icon: '🎪', desc: '数千人の声が届く、最初の大きなステージ。' },
+  { id: 'stadium', name: 'スタジアム', icon: '🏟', desc: '数万人のペンライトが、海になる。' },
+  { id: 'dome', name: 'ドーム', icon: '🏛', desc: '天井まで届く歓声。日本の頂点。' },
+  { id: 'legend', name: '伝説', icon: '✨', desc: '語り継がれる存在。伝説のステージへ。' }
+];
+const ACTS = {
+  lesson: { icon: '📚', label: 'レッスン', school: 'レッスン', desc: '歌・ダンス・ビジュアルをバランスよく', cost: 20 },
+  work: { icon: '💼', label: 'お仕事', school: '習い事の仕事', desc: '収入と知名度。体力もそこそこ', cost: 24 },
+  meet: { icon: '💌', label: 'ファン交流', school: 'ファンレター返し', desc: 'ファンが増えやすい。収入は少なめ', cost: 15 },
+  live: { icon: '🎤', label: 'ライブ挑戦', school: '文化祭ライブ', desc: 'トロフィーとファンの大チャンス', cost: 32 },
+  rest: { icon: '🛌', label: '休養', school: '休養', desc: '体力を大きく回復。ファンは少し減る', cost: 0 }
+};
+const QUESTS = [
+  { id: 'liveA5', text: 'ライブ評価A以上を5回とる', need: 5, kind: 'delta', key: 'liveA', reward: { fans: 30000, money: 3000000 }, icon: '🎤' },
+  { id: 'fans100k', text: 'ファン数を10万人にする', need: 100000, kind: 'abs', key: 'fans', reward: { money: 5000000, fans: 0 }, icon: '💖' },
+  { id: 'trophy3', text: 'トロフィーを3個集める', need: 3, kind: 'delta', key: 'trophies', reward: { fans: 20000, money: 2000000 }, icon: '🏆' },
+  { id: 'money100m', text: '累計で1億円を稼ぐ', need: 100000000, kind: 'delta', key: 'money', reward: { fans: 50000, money: 0 }, icon: '💰' },
+  { id: 'sing80', text: '歌唱力を80にする', need: 80, kind: 'abs', key: 'sing', reward: { fans: 20000, money: 3000000 }, icon: '🎶' },
+  { id: 'lives8', text: 'ライブに8回挑戦する', need: 8, kind: 'delta', key: 'lives', reward: { money: 4000000, fans: 0 }, icon: '🎪' },
+  { id: 'meets6', text: 'ファン交流を6回する', need: 6, kind: 'delta', key: 'meets', reward: { fans: 40000, money: 0 }, icon: '💌' },
+  { id: 'dance70', text: 'ダンスを70にする', need: 70, kind: 'abs', key: 'dance', reward: { money: 2500000, fans: 0 }, icon: '💃' },
+  { id: 'trophy8', text: 'トロフィーを8個集める', need: 8, kind: 'delta', key: 'trophies', reward: { fans: 80000, money: 8000000 }, icon: '🏆' }
+];
+const EVENTS = [
+  { id: 'cmoffer', icon: '📺', title: 'CMオファー', minAge: 17, needDebut: true, text: '大手化粧品のCMオファーが来た。撮影は3日がかりで、レッスンはしばらくお休みになる。', choices: [
+    { label: '受ける（ギャラ重視）', text: 'CMが放映され、街で「あの子だ」と言われるように。ギャラもたっぷり。', fx: { money: 2800000, fansMul: 1.06, stamina: -12, visual: 3 } },
+    { label: '断ってレッスンに集中', text: 'CMは断ったけれど、歌とダンスが一段と磨かれた。', fx: { sing: 6, dance: 6, stamina: -8 } }
+  ] },
+  { id: 'livemain', icon: '🎫', title: 'ライブ本番', minAge: 16, needDebut: true, text: '今夜はホールライブ本番。セットリストは完璧だけど、本番前に緊張で手が震えている。', choices: [
+    { label: '全力で挑む', text: '声が届いた。アンコールが鳴りやまない。', fx: { fansMul: 1.18, stamina: -18, money: 900000 } },
+    { label: '安全にまとめる', text: '大きなミスなく終えた。及第点のステージ。', fx: { fansMul: 1.05, stamina: -10, money: 600000 } }
+  ] },
+  { id: 'unit', icon: '🤝', title: 'ユニット結成', minAge: 17, needDebut: true, text: '人気の3人組からユニット結成の誘いが。ソロを貫くか、一緒に大きくなるか。', choices: [
+    { label: 'ユニットを組む', text: '4人でのパフォーマンスが話題に。ファン層が一気に広がった。', fx: { fansMul: 1.12, money: 1500000, stamina: -8 } },
+    { label: 'ソロを貫く', text: 'ひとりのステージを磨いた。歌唱力とダンスに手応え。', fx: { sing: 6, dance: 6, stamina: -6 } }
+  ] },
+  { id: 'goods', icon: '🏷', title: 'グッズの値段検証', minAge: 16, needDebut: true, text: '記念グッズを作ることになった。原価は1個600円。値段をどうする？', choices: [
+    { label: '500円（赤字ギリギリ）', text: '即完売。でも利益はほぼゼロ。「安い」は強いけど、ねだん部としては…', fx: { fansMul: 1.05, money: 400000 } },
+    { label: '1,500円（適正価格）', text: '原価の2.5倍。ファンも納得の適正価格で、利益もちゃんと残った。', fx: { fansMul: 1.08, money: 5000000 } },
+    { label: '3,000円（強気）', text: '売れたけれどSNSで「高すぎ」と話題に。次は値段を見直そう。', fx: { fansMul: 0.97, money: 2600000 } }
+  ] },
+  { id: 'rival', icon: '⚔️', title: 'ライバル登場', minAge: 16, needDebut: true, text: '同世代のライバルが雑誌の表紙に。悔しさで胸が熱くなる。', choices: [
+    { label: '正面から受けて立つ', text: 'ライバル心が燃料になった。ステージの迫力が増した。', fx: { fansMul: 1.08, stamina: -12, money: 500000 } },
+    { label: '仲間になる', text: '意外な友情が生まれた。共演が話題を呼ぶ。', fx: { fansMul: 1.06, money: 800000 } }
+  ] },
+  { id: 'scandal', icon: '📰', title: '週刊誌の記事', minAge: 18, text: '週刊誌に「人気アイドル、深夜の路上で急に泣き出す」と書かれた。', choices: [
+    { label: '正直に話す', text: '「あの日は疲れていた」とラジオで話すと、逆に共感が集まった。', fx: { fansMul: 0.98, stamina: -5 } },
+    { label: '黙秘する', text: '何も言わないまま、記事が独り歩きした。', fx: { fansMul: 0.9 } },
+    { label: 'ネタにする', text: '自虐ネタで返したら笑いが取れた。炎上、意外と悪くない。', fx: { fansMul: 1.07, stamina: -8 } }
+  ] },
+  { id: 'throat', icon: '🤒', title: '声帯トラブル', minAge: 17, text: '喉が痛い。明日は大事な収録。', choices: [
+    { label: '休む', text: '声を休めた。長い目で見れば正解。', fx: { stamina: 20, sing: 2, fansMul: 0.99 } },
+    { label: '歌い切る', text: '気合いで歌い切った。が、声はガラガラ。', fx: { money: 1200000, sing: -4, fansMul: 1.04 } }
+  ] },
+  { id: 'fanletter', icon: '💌', title: 'ファンレター', minAge: 16, text: 'ファンレターが段ボール3箱分届いた。', choices: [
+    { label: '全部に目を通す', text: '一晩かけて全部読んだ。ファンとの距離が近づいた。', fx: { stamina: -9, fansMul: 1.06 } },
+    { label: '代表して数通読む', text: '時間を区切って読んだ。感謝はちゃんと伝えた。', fx: { stamina: -2, fansMul: 1.02 } }
+  ] },
+  { id: 'costume', icon: '👗', title: '衣装デザイン', minAge: 17, text: '新衣装のデザインを任された。', choices: [
+    { label: '自分でデザインする', text: 'ステージで映える衣装が完成。センスが話題に。', fx: { visual: 5, fansMul: 1.04, stamina: -6 } },
+    { label: 'プロに任せる', text: 'プロの仕事はさすが。安心してステージに立てた。', fx: { visual: 2, fansMul: 1.02, money: 300000 } }
+  ] },
+  { id: 'tv', icon: '📺', title: 'バラエティ出演', minAge: 18, text: 'バラエティ番組のオファー。持ち味を出すか、歌で魅せるか。', choices: [
+    { label: 'バラエティ全開', text: '笑いを取って、お茶の間に顔を売った。', fx: { fansMul: 1.1, stamina: -14, money: 900000 } },
+    { label: '歌で魅せる', text: '歌で魅せた。音楽ファンからの評判が良い。', fx: { sing: 4, fansMul: 1.06, money: 600000 } }
+  ] },
+  { id: 'overseas', icon: '✈️', title: '海外遠征', minAge: 20, text: 'アジアツアーの誘い。2週間の遠征になる。', choices: [
+    { label: '行く', text: '海外のファンの熱量に驚いた。世界が広がった。', fx: { fansMul: 1.12, money: 4000000, stamina: -18 } },
+    { label: '国内を優先', text: '国内の仕事を大切にした。地元ファンが喜んでくれた。', fx: { fansMul: 1.03 } }
+  ] },
+  { id: 'senpai', icon: '🌱', title: '後輩の相談', minAge: 20, text: '事務所の後輩が「辞めたい」と相談に来た。', choices: [
+    { label: '親身に話を聞く', text: '後輩は残った。スタッフからの信頼も厚くなった。', fx: { fansMul: 1.03, stamina: -6 } },
+    { label: '自分の練習を優先', text: '自分のステージを磨いた。ダンスと歌にキレが出る。', fx: { dance: 5, sing: 3 } }
+  ] },
+  { id: 'sns', icon: '📱', title: 'SNSの伸び', minAge: 16, text: 'SNSの投稿が伸びない。どう動く？', choices: [
+    { label: '自撮りを投稿', text: '自撮りがバズった。フォロワーが一気に増えた。', fx: { fansMul: 1.09, stamina: -4 } },
+    { label: 'スタッフに任せる', text: '運用をプロに任せた。数字はゆるやかに伸びた。', fx: { fansMul: 1.02, money: 200000 } }
+  ] },
+  { id: 'photobook', icon: '📕', title: '写真集', minAge: 20, text: '写真集の企画が来た。', choices: [
+    { label: '出す', text: '写真集が重版。ビジュアルも評価された。', fx: { money: 6000000, fansMul: 1.1, stamina: -12, visual: 3 } },
+    { label: '今は出さない', text: '今はステージに集中。ビジュアルを磨いた。', fx: { visual: 4 } }
+  ] }
+];
+const DEPT_TOTAL = TITLES.length + TYPES.length + PERSONALITIES.length + TALENTS.length + SKILLS.length + EVENTS.length;
+EVENTS.push(
+  { id: 'audition', icon: '🎬', title: 'デビューオーディション', special: true, text: '16歳。夢の舞台への切符をつかむための、最初の大きな審査。', choices: [] },
+  { id: 'recoup', icon: '🩹', title: '療養', special: true, text: '体力を使い切って倒れ、翌年は療養に。無理は禁物。', choices: [] },
+  { id: 'graduation', icon: '🌅', title: '卒業ライブ', special: true, text: '引退の日。最後のステージに、これまでのファンが集まった。', choices: [] }
+);
+
+/* ===================== キャラクター（SVG） ===================== */
+function browsSVG(pid) {
+  const st = 'stroke="#4a2a20" stroke-width="3" stroke-linecap="round" fill="none"';
+  if (pid === 'cool') return `<path d="M87 91 q10 -2 18 4" ${st}/><path d="M135 95 q9 -5 18 -3" ${st}/>`;
+  if (pid === 'calm') return `<path d="M87 93 q9 -4 18 -1" ${st}/><path d="M135 92 q9 -3 18 1" ${st}/>`;
+  if (pid === 'passion') return `<path d="M86 95 q10 -8 19 -3" ${st}/><path d="M135 92 q9 -5 19 3" ${st}/>`;
+  if (pid === 'mystery') return `<path d="M87 92 q9 -2 18 1" ${st}/><path d="M135 93 q9 -3 18 -1" ${st}/>`;
+  return `<path d="M87 93 q9 -6 18 -2" ${st}/><path d="M135 91 q9 -4 18 2" ${st}/>`;
+}
+function eyesSVG(pid) {
+  const dark = '#3a2430';
+  if (pid === 'cool') {
+    return `<ellipse cx="99" cy="112" rx="9" ry="6.5" fill="${dark}"/><ellipse cx="141" cy="112" rx="9" ry="6.5" fill="${dark}"/>
+    <path d="M90 108 q9 2 18 0" stroke="${dark}" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <path d="M132 108 q9 -2 18 0" stroke="${dark}" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <circle cx="102" cy="111" r="2.2" fill="#fff"/><circle cx="144" cy="111" r="2.2" fill="#fff"/>`;
+  }
+  if (pid === 'calm') {
+    return `<path d="M90 112 q9 9 18 0" stroke="${dark}" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <path d="M132 112 q9 9 18 0" stroke="${dark}" stroke-width="3.2" stroke-linecap="round" fill="none"/>`;
+  }
+  if (pid === 'mystery') {
+    return `<path d="M99 106 q9 0 9 6 q0 6 -9 6 q-9 0 -9 -6 q0 -6 9 -6Z" fill="${dark}"/>
+    <path d="M141 106 q9 0 9 6 q0 6 -9 6 q-9 0 -9 -6 q0 -6 9 -6Z" fill="${dark}"/>
+    <path d="M90 107 q9 -3 18 -1" stroke="${dark}" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M132 106 q9 -2 18 1" stroke="${dark}" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle cx="96" cy="114" r="1.8" fill="#fff" opacity=".85"/><circle cx="138" cy="114" r="1.8" fill="#fff" opacity=".85"/>`;
+  }
+  if (pid === 'passion') {
+    return `<ellipse cx="99" cy="112" rx="9.5" ry="12" fill="${dark}"/><ellipse cx="141" cy="112" rx="9.5" ry="12" fill="${dark}"/>
+    <path d="${starPath(102, 108, 3.6, 0.45)}" fill="#fff"/><path d="${starPath(144, 108, 3.6, 0.45)}" fill="#fff"/>
+    <circle cx="96" cy="117" r="1.6" fill="#fff" opacity=".8"/><circle cx="138" cy="117" r="1.6" fill="#fff" opacity=".8"/>`;
+  }
+  return `<ellipse cx="99" cy="112" rx="9.5" ry="11.5" fill="${dark}"/><ellipse cx="141" cy="112" rx="9.5" ry="11.5" fill="${dark}"/>
+    <circle cx="102.5" cy="108" r="3.6" fill="#fff"/><circle cx="144.5" cy="108" r="3.6" fill="#fff"/>
+    <circle cx="96" cy="116" r="1.7" fill="#fff" opacity=".8"/><circle cx="138" cy="116" r="1.7" fill="#fff" opacity=".8"/>`;
+}
+function mouthSVG(pid) {
+  if (pid === 'cool') return `<path d="M113 134 q7 2 14 0" stroke="#8a4a5c" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+  if (pid === 'calm') return `<path d="M112 132 q8 6 16 0" stroke="#8a4a5c" stroke-width="2.8" stroke-linecap="round" fill="none"/>`;
+  if (pid === 'mystery') return `<path d="M112 133 q9 6 16 -2" stroke="#8a4a5c" stroke-width="2.8" stroke-linecap="round" fill="none"/>`;
+  if (pid === 'passion') return `<path d="M107 129 q13 16 26 0 Z" fill="#b83c5c"/><path d="M114 134 q6 4 12 0" fill="#fff" opacity=".55"/>`;
+  return `<path d="M110 130 q10 14 20 0 Z" fill="#b83c5c"/>`;
+}
+function accSVG(dreamId, accent) {
+  if (dreamId === 'top') return `<g><rect x="176" y="176" width="11" height="28" rx="5.5" fill="#5b4a55"/><circle cx="181.5" cy="172" r="9" fill="#d9d3dc" stroke="#9c93a0" stroke-width="1.5"/><path d="M177 172 h9 M181.5 168 v9" stroke="#9c93a0" stroke-width="1.2"/></g>`;
+  if (dreamId === 'designer') return `<g transform="rotate(-20 69 215)"><rect x="64" y="196" width="9" height="22" rx="3" fill="#f2b04a"/><path d="M64 218 l4.5 7 l4.5 -7 z" fill="#4a3a2a"/></g>`;
+  if (dreamId === 'actress') return `<g transform="translate(76 70)"><circle cx="0" cy="-9" r="6" fill="${accent}"/><circle cx="9" cy="-3" r="6" fill="${accent}"/><circle cx="5" cy="8" r="6" fill="${accent}"/><circle cx="-5" cy="8" r="6" fill="${accent}"/><circle cx="-9" cy="-3" r="6" fill="${accent}"/><circle cx="0" cy="0" r="4" fill="#fff5cf"/></g>`;
+  return `<g><path d="M183 201 L210 148" stroke="#e0a616" stroke-width="5" stroke-linecap="round"/><path d="${starPath(212, 144, 13, 0.45)}" fill="#ffcf4a" stroke="#e0a616" stroke-width="1.2"/></g>`;
+}
+function charSVG(o) {
+  o = o || {};
+  const type = byId(TYPES, o.type) || TYPES[0];
+  const pers = byId(PERSONALITIES, o.personality) || PERSONALITIES[0];
+  const brand = byId(BRANDS, o.brand) || BRANDS[5];
+  const dream = byId(DREAMS, o.dream) || DREAMS[0];
+  const u = 'c' + ++uidN;
+  const skin = '#ffe2d2', skinS = '#f2c2ac', hair = '#4a2a20', hairD = '#34190f', hairL = '#704636';
+  const c = type.color, cl = type.light, cd = shade(c, -22), accent = brand.color;
+  const crown = o.crown
+    ? `<g transform="translate(120 20) scale(.95)"><path d="M-26 6 L-20 -12 L-8 -2 L0 -18 L8 -2 L20 -12 L26 6 Z" fill="#ffcf4a" stroke="#e0a616" stroke-width="1.6" stroke-linejoin="round"/><circle cx="0" cy="-18" r="2.6" fill="#ff7fae"/><circle cx="-20" cy="-12" r="2" fill="#fff"/><circle cx="20" cy="-12" r="2" fill="#fff"/></g>`
+    : '';
+  return `<svg viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="マイキャラのイラスト">
+  <defs>
+    <linearGradient id="dg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cl}"/><stop offset="1" stop-color="${c}"/></linearGradient>
+    <radialGradient id="bg${u}" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="${type.bg}"/><stop offset="1" stop-color="${type.bg}" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="120" cy="140" r="112" fill="url(#bg${u})"/>
+  <path d="${starPath(36, 72, 8, 0.45)}" fill="${c}" opacity=".5"/>
+  <path d="${starPath(206, 118, 6.5, 0.45)}" fill="${accent}" opacity=".55"/>
+  <path d="${starPath(50, 214, 5.5, 0.45)}" fill="${c}" opacity=".4"/>
+  <path d="${starPath(194, 236, 7, 0.45)}" fill="${accent}" opacity=".45"/>
+  <circle cx="208" cy="62" r="3" fill="${c}" opacity=".5"/>
+  <circle cx="30" cy="160" r="2.6" fill="${accent}" opacity=".5"/>
+  <ellipse cx="120" cy="280" rx="56" ry="9" fill="#000" opacity=".08"/>
+  <ellipse cx="46" cy="158" rx="17" ry="44" fill="${hairD}" transform="rotate(10 46 158)"/>
+  <ellipse cx="194" cy="158" rx="17" ry="44" fill="${hairD}" transform="rotate(-10 194 158)"/>
+  <circle cx="50" cy="122" r="9" fill="${accent}"/><circle cx="190" cy="122" r="9" fill="${accent}"/>
+  <path d="M120 148 C 101 148 86 157 80 176 L 62 250 L 178 250 L 160 176 C 154 157 139 148 120 148 Z" fill="url(#dg${u})" stroke="${cd}" stroke-width="1.5" stroke-opacity=".35"/>
+  <path d="M62 250 q14 -9 29 0 q14 9 29 0 q14 -9 29 0 q14 9 29 0 L 178 250 Z" fill="#fffdfd" opacity=".95"/>
+  <path d="M80 202 h80" stroke="${accent}" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+  <path d="M120 196 l-16 -10 v20 z" fill="${accent}"/><path d="M120 196 l16 -10 v20 z" fill="${accent}"/><circle cx="120" cy="196" r="5" fill="${cd}"/>
+  <path d="M84 164 C 70 172 66 192 70 212" stroke="${skin}" stroke-width="15" stroke-linecap="round" fill="none"/>
+  <path d="M156 164 C 172 168 180 184 182 200" stroke="${skin}" stroke-width="15" stroke-linecap="round" fill="none"/>
+  <circle cx="69" cy="215" r="8.5" fill="${skin}"/><circle cx="183" cy="203" r="8.5" fill="${skin}"/>
+  <rect x="111" y="136" width="18" height="18" rx="8" fill="${skinS}"/>
+  <ellipse cx="66" cy="106" rx="7.5" ry="11" fill="${skin}"/><ellipse cx="174" cy="106" rx="7.5" ry="11" fill="${skin}"/>
+  <ellipse cx="120" cy="100" rx="60" ry="62" fill="${hairD}"/>
+  <ellipse cx="120" cy="102" rx="54" ry="56" fill="${skin}"/>
+  <path d="M64 98 C 62 48 88 28 120 28 C 152 28 178 48 176 98 C 166 78 154 68 140 64 C 132 80 116 86 102 78 C 90 72 76 80 64 98 Z" fill="${hair}"/>
+  <path d="M64 98 C 58 118 60 136 66 146 C 58 130 56 108 62 94 Z" fill="${hair}"/>
+  <path d="M176 98 C 182 118 180 136 174 146 C 182 130 184 108 178 94 Z" fill="${hair}"/>
+  <path d="M92 48 C 104 40 122 38 134 42" stroke="${hairL}" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/>
+  ${browsSVG(pers.id)}
+  ${eyesSVG(pers.id)}
+  <ellipse cx="88" cy="126" rx="10" ry="6" fill="#ff8fb3" opacity=".45"/>
+  <ellipse cx="152" cy="126" rx="10" ry="6" fill="#ff8fb3" opacity=".45"/>
+  ${mouthSVG(pers.id)}
+  <g transform="translate(164 58) rotate(12)"><path d="${starPath(0, 0, 12, 0.45)}" fill="#ffcf4a" stroke="#e0a616" stroke-width="1"/></g>
+  ${crown}
+  ${accSVG(dream.id, accent)}
+</svg>`;
+}
+/* ===================== 保存 ===================== */
+const LS = { run: 'ikusei_run_v1', dex: 'ikusei_dex_v1', hist: 'ikusei_hist_v1' };
+let state = null;
+let currentView = 'create';
+let dex = { unlocked: {} };
+let hist = [];
+let selected = { personality: 'genki', type: 'cute', brand: 'ribbon', dream: 'top' };
+let busy = false;
+let ffMode = false;
+let currentPayload = null;
+let currentShareUrl = '';
+let historyFilter = 'all';
+
+function readLS(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+}
+function saveRun() {
+  try { if (state) localStorage.setItem(LS.run, JSON.stringify(state)); else localStorage.removeItem(LS.run); } catch (e) {}
+}
+function saveDex() { try { localStorage.setItem(LS.dex, JSON.stringify(dex)); } catch (e) {} }
+function saveHist() { try { localStorage.setItem(LS.hist, JSON.stringify(hist)); } catch (e) {} }
+function unlock(key) {
+  if (dex.unlocked[key]) return false;
+  dex.unlocked[key] = new Date().toISOString();
+  saveDex();
+  updateDexBadges();
+  return true;
+}
+function dexTotal() { return TITLES.length + TYPES.length + PERSONALITIES.length + TALENTS.length + SKILLS.length + EVENTS.length; }
+function dexCount() { return Object.keys(dex.unlocked).length; }
+function updateDexBadges() {
+  const total = dexTotal();
+  const pct = total ? Math.round((dexCount() / total) * 100) : 0;
+  $('tabDexRate').textContent = pct + '%';
+  $('tabHistN').textContent = hist.length ? String(hist.length) : '';
+}
+
+/* ===================== 画面切りかえ ===================== */
+function showView(name) {
+  currentView = name;
+  ['create', 'game', 'result', 'dex', 'history'].forEach((v) => { $('view-' + v).hidden = v !== name; });
+  document.querySelectorAll('.tab').forEach((t) => {
+    const v = t.dataset.view;
+    const on = v === name || (v === 'create' && (name === 'game' || name === 'result'));
+    t.setAttribute('aria-selected', String(on));
+  });
+  if (name === 'dex') renderDex();
+  if (name === 'history') renderHistory();
+  if (name === 'create') refreshResume();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===================== 作成画面 ===================== */
+function renderOpts(containerId, arr, key) {
+  const box = $(containerId);
+  box.innerHTML = arr.map((x) =>
+    `<button type="button" class="opt" data-id="${x.id}" aria-pressed="${selected[key] === x.id}">${x.icon || ''} ${esc(x.name)}${x.desc ? `<small>${esc(x.desc)}</small>` : ''}</button>`
+  ).join('');
+  box.querySelectorAll('.opt').forEach((b) => {
+    b.onclick = () => { selected[key] = b.dataset.id; renderOpts(containerId, arr, key); updatePreview(); };
+  });
+}
+function updatePreview() {
+  const name = ($('nameInput').value || '').trim() || 'ひかり';
+  const t = byId(TYPES, selected.type) || TYPES[0];
+  const p = byId(PERSONALITIES, selected.personality) || PERSONALITIES[0];
+  $('prevName').textContent = name;
+  $('prevMeta').textContent = `10歳・${t.name}`;
+  $('charPreview').innerHTML = charSVG(selected);
+  $('charCap').innerHTML = `<b>${esc(p.name)}</b>：${esc(p.desc)}。天性は育てはじめたときに決まります。`;
+}
+function refreshResume() {
+  const s = readLS(LS.run, null);
+  const box = $('resumeBox');
+  if (!s || !s.name) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = `<b>つづきがあります：</b>${esc(s.name)}（${s.age}歳・${s.debuted ? 'アイドル' : 'スクール'}）<div class="acts"><button type="button" class="btn small" id="resumeBtn">つづきから</button><button type="button" class="btn ghost small" id="discardBtn">すてて新しく育てる</button></div>`;
+  $('resumeBtn').onclick = () => {
+    state = s; busy = false; showView('game'); renderGame();
+  };
+  $('discardBtn').onclick = () => {
+    if (!confirm('保存中の育成をすてて、新しく育てますか？')) return;
+    state = null; saveRun(); refreshResume(); toast('保存中の育成をすてました');
+  };
+}
+function startGame() {
+  const name = (($('nameInput').value || '').trim() || 'ひかり').slice(0, 12);
+  const talent = pick(TALENTS);
+  state = {
+    name, personality: selected.personality, type: selected.type, brand: selected.brand, dream: selected.dream,
+    talent: talent.id, age: 10, stamina: 100, sing: 12, dance: 12, visual: 12,
+    fans: 0, trophies: 0, money: 0, lessons: 0, works: 0, meets: 0, lives: 0, rests: 0,
+    liveA: 0, collapses: 0, debuts: 0, debuted: false, debutAge: 0, debutAvg: 0, dual: false, dualOffered: false,
+    mustRest: false, hall: false, retired: false, retireReason: '',
+    timeline: [{ age: 10, t: `${name}、10歳。アイドルをめざして小さな一歩を踏み出した。`, i: '🌱' }],
+    log: [{ age: 10, text: `${name}の物語がはじまった。天性は「${talent.name}」。`, kind: 'big' }],
+    skills: [], titles: [], events: [], questSeq: 0, questDone: 0, started: new Date().toISOString()
+  };
+  state.quest = makeQuest(0, 10);
+  unlock('type:' + selected.type);
+  unlock('pers:' + selected.personality);
+  unlock('talent:' + talent.id);
+  busy = false; ffMode = false;
+  saveRun(); showView('game'); renderGame();
+  toast(`天性は「${talent.name}」！`);
+}
+
+/* ===================== ゲーム進行 ===================== */
+function makeQuest(seq, age) {
+  const q = QUESTS[seq % QUESTS.length];
+  return { id: q.id, startAge: age, endAge: age + 3, base: { liveA: state.liveA, trophies: state.trophies, money: state.money, lives: state.lives, meets: state.meets } };
+}
+function stageFor(s) {
+  if (!s.debuted) return STAGES[0];
+  if (s.fans >= 1000000) return STAGES[4];
+  if (s.fans >= 300000) return STAGES[3];
+  if (s.fans >= 80000) return STAGES[2];
+  return STAGES[1];
+}
+function talentOf(s) { return byId(TALENTS, s.talent) || TALENTS[0]; }
+function persOf(s) { return byId(PERSONALITIES, s.personality) || PERSONALITIES[0]; }
+function gainMod(s, k) {
+  const t = talentOf(s).mods || {};
+  const p = persOf(s).gain || {};
+  return (t.all || 1) * (t[k] || 1) * (p[k] || 1);
+}
+function fanRate(s) {
+  return (0.02 + (avg(s) / 100) * 0.16) * ((talentOf(s).mods || {}).fans || 1);
+}
+function moneyMod(s) { return (talentOf(s).mods || {}).money || 1; }
+function costOf(s, actId) {
+  const t = talentOf(s).mods || {};
+  return Math.round(ACTS[actId].cost * (t.cost || 1) * (persOf(s).costMod || 1));
+}
+function applyActivity(id) {
+  const out = [];
+  const s = state;
+  const cost = costOf(s, id);
+  if (id !== 'rest') s.stamina = clamp(s.stamina - cost, 0, 100);
+  if (id === 'lesson') {
+    const base = s.debuted ? 6 : 7;
+    s.sing = clamp(s.sing + base * gainMod(s, 'sing'), 0, 100);
+    s.dance = clamp(s.dance + base * gainMod(s, 'dance'), 0, 100);
+    s.visual = clamp(s.visual + base * 0.85 * gainMod(s, 'visual'), 0, 100);
+    s.fans += Math.round(s.fans * fanRate(s) * 0.06);
+    s.lessons++;
+    out.push('レッスンで歌・ダンス・ビジュアルを磨いた。');
+  } else if (id === 'work') {
+    const m = Math.round(((s.debuted ? 420000 : 52000) * (1 + avg(s) / 55) * (1 + s.fans / (s.debuted ? 60000 : 1500)) * moneyMod(s)) / 10000) * 10000;
+    s.money += m;
+    s.fans += Math.round((s.debuted ? 200 : 20) + s.fans * fanRate(s) * 0.35);
+    s.visual = clamp(s.visual + 2 * gainMod(s, 'visual'), 0, 100);
+    s.works++;
+    out.push(`お仕事で ${fmtYen(m)} を稼いだ。`);
+  } else if (id === 'meet') {
+    const add = Math.round((s.debuted ? 600 : 80) + s.fans * fanRate(s) * 0.95);
+    s.fans += add;
+    const m = Math.round(((s.debuted ? 150000 : 8000) * moneyMod(s)) / 1000) * 1000;
+    s.money += m;
+    s.meets++;
+    out.push(`ファン交流でファンが ${fmtFans(add)} 増えた。`);
+  } else if (id === 'live') {
+    const oldFans = s.fans;
+    const score = avg(s) + s.stamina / 10 + rnd(-12, 12);
+    const grade = score >= 85 ? 'S' : score >= 70 ? 'A' : score >= 55 ? 'B' : score >= 40 ? 'C' : 'D';
+    s.lives++;
+    const add = Math.round(800 + oldFans * fanRate(s) * 2.0);
+    s.fans += add;
+    const m = Math.round(((1100000 * (1 + avg(s) / 45) * (1 + oldFans / 90000) * moneyMod(s)) / 10000)) * 10000;
+    s.money += m;
+    let tr = false;
+    if (grade === 'A' || grade === 'S') { s.liveA++; s.trophies++; tr = true; }
+    out.push(`ライブ評価は【${grade}】。ファン+${fmtFans(add)}、${fmtYen(m)}。${tr ? ' トロフィーを獲得！' : ''}`);
+  } else if (id === 'rest') {
+    const heal = Math.round(50 * (persOf(s).restMod || 1));
+    s.stamina = clamp(s.stamina + heal, 0, 100);
+    s.fans = Math.round(s.fans * 0.995);
+    s.rests++;
+    if (s.mustRest) s.mustRest = false;
+    out.push(`休養して体力が ${heal} 回復した。`);
+  }
+  if (id !== 'rest' && s.stamina <= 0) {
+    s.collapses++;
+    s.stamina = 25;
+    s.mustRest = true;
+    s.fans = Math.round(s.fans * 0.92);
+    out.push('体力を使い切って倒れた。翌年は療養…。');
+    if (!s.events.includes('recoup')) { s.events.push('recoup'); unlock('event:recoup'); }
+    s.timeline.push({ age: s.age, t: '倒れて療養することに。無理は禁物。', i: '🩹' });
+  }
+  return out;
+}
+function doActivity(id) {
+  if (!state || state.retired || busy) return;
+  if (state.mustRest && id !== 'rest') { toast('今年は療養です。「休養」を選んでください。'); return; }
+  busy = true;
+  const results = applyActivity(id);
+  results.forEach((t) => state.log.push({ age: state.age, text: t, kind: 'act' }));
+  checkQuest(); checkTitles(); checkSkills();
+  saveRun();
+  const ev = pickEvent();
+  if (ev) { showEvent(ev, () => advanceYear(false)); }
+  else advanceYear(false);
+}
+function autoActivity() {
+  const s = state;
+  if (s.mustRest) return 'rest';
+  if (s.stamina < 34) return 'rest';
+  if (!s.debuted) return 'lesson';
+  const r = Math.random();
+  if (avg(s) < 75 && r < 0.42) return 'lesson';
+  if (s.stamina >= 55) return r < 0.78 ? 'live' : 'meet';
+  return r < 0.5 ? 'work' : 'meet';
+}
+function advanceYear(silent) {
+  if (!state || state.retired) return;
+  state.age++;
+  checkQuest(); checkTitles(); checkSkills();
+  if (state.retired) return;
+  saveRun();
+  if (!silent) { busy = false; renderGame(); }
+  let needAudition = false;
+  if (!state.debuted) {
+    if (state.age >= 16 && state.age <= 22) {
+      if (silent) autoAudition();
+      else needAudition = true;
+    } else if (state.age > 22) { finishRun('デビューに届かず、夢を追い続けた'); return; }
+  } else {
+    const limit = state.dual ? 65 : 40;
+    if (state.age > limit) { finishRun(state.dual ? '65歳。兼任ルートの最後の日を迎えた' : '40歳。アイドル生活の幕を閉じた'); return; }
+  }
+  if (silent) return;
+  busy = false;
+  if (needAudition) { showAudition(); return; }
+  if (state.debuted && !state.dual && !state.dualOffered && state.age >= 24) { state.dualOffered = true; showDualOffer(); return; }
+}
+
+/* ---------- お題・称号・スキル ---------- */
+function checkQuest() {
+  const qd = state.quest;
+  if (!qd) return;
+  const q = byId(QUESTS, qd.id);
+  if (!q) return;
+  const val = q.kind === 'abs' ? state[q.key] : state[q.key] - qd.base[q.key];
+  if (val >= q.need) {
+    if (q.reward.money) state.money += q.reward.money;
+    if (q.reward.fans) state.fans += q.reward.fans;
+    state.questDone = (state.questDone || 0) + 1;
+    state.log.push({ age: state.age, text: `🎯 今週のお題「${q.text}」達成！ ボーナス ${fmtYen(q.reward.money || 0)}・ファン+${fmtFans(q.reward.fans || 0)}`, kind: 'quest' });
+    state.timeline.push({ age: state.age, t: `お題「${q.text}」を達成。`, i: '🎯' });
+    state.questSeq = (state.questSeq || 0) + 1;
+    state.quest = makeQuest(state.questSeq, state.age);
+    if (!ffMode) toast('お題達成！ボーナス獲得');
+  } else if (state.age > qd.endAge) {
+    state.log.push({ age: state.age, text: `お題「${q.text}」は期限切れ…。次のお題へ。`, kind: 'quest' });
+    state.questSeq = (state.questSeq || 0) + 1;
+    state.quest = makeQuest(state.questSeq, state.age);
+  }
+}
+function checkTitles() {
+  TITLES.forEach((t) => {
+    if (t.id === 'hall' || t.id === 'dreamchaser') return;
+    if (!state.titles.includes(t.id) && t.cond(state)) awardTitle(t);
+  });
+}
+function awardTitle(t) {
+  state.titles.push(t.id);
+  unlock('title:' + t.id);
+  state.log.push({ age: state.age, text: `称号「${t.name}」を獲得！`, kind: 'title' });
+  state.timeline.push({ age: state.age, t: `称号「${t.name}」を獲得。`, i: t.icon || '🏅' });
+  if (!ffMode) toast(`称号「${t.name}」を獲得！`);
+}
+function checkSkills() {
+  SKILLS.forEach((k) => {
+    if (!state.skills.includes(k.id) && k.cond(state)) {
+      state.skills.push(k.id);
+      unlock('skill:' + k.id);
+      state.log.push({ age: state.age, text: `スキル「${k.name}」が開花！`, kind: 'skill' });
+      if (!ffMode) toast(`スキル「${k.name}」開花！`);
+    }
+  });
+}
+
+/* ---------- イベント ---------- */
+function pickEvent() {
+  if (!state.debuted) return null;
+  if (Math.random() > 0.52) return null;
+  const pool = EVENTS.filter((e) => !e.special && !state.events.includes(e.id) && (!e.minAge || state.age >= e.minAge) && (!e.needDebut || state.debuted));
+  if (!pool.length) return null;
+  return pick(pool);
+}
+function applyFx(fx) {
+  if (!fx || !state) return;
+  if (fx.money) { const scale = 1 + state.fans / 150000; state.money += Math.round((fx.money * scale) / 10000) * 10000; }
+  if (fx.fansMul) state.fans = Math.round(state.fans * fx.fansMul);
+  if (fx.fans) state.fans += fx.fans;
+  ['stamina', 'sing', 'dance', 'visual'].forEach((k) => { if (fx[k]) state[k] = clamp(state[k] + fx[k], 0, 100); });
+  if (fx.trophies) state.trophies = Math.max(0, state.trophies + fx.trophies);
+}
+function showEvent(ev, done) {
+  busy = true;
+  if (!state.events.includes(ev.id)) { state.events.push(ev.id); unlock('event:' + ev.id); }
+  const html = `<div class="ev-icon">${ev.icon}</div><h2>${esc(ev.title)}</h2><p>${esc(ev.text)}</p><div class="m-acts">${ev.choices.map((c, i) => `<button type="button" class="btn plain" data-ci="${i}">${esc(c.label)}</button>`).join('')}</div>`;
+  openModal(html, 'choice');
+  $('modalBox').querySelectorAll('[data-ci]').forEach((btn) => {
+    btn.onclick = () => {
+      const c = ev.choices[+btn.dataset.ci];
+      applyFx(c.fx);
+      state.log.push({ age: state.age, text: `【${ev.title}】${c.label} → ${c.text}`, kind: 'event' });
+      state.timeline.push({ age: state.age, t: `${ev.title}：${c.text}`, i: ev.icon });
+      checkQuest(); checkTitles(); checkSkills();
+      $('modalBox').innerHTML = `<div class="ev-icon">${ev.icon}</div><h2>${esc(ev.title)}</h2><div class="result-text">${esc(c.text)}</div><button type="button" class="btn wide" id="evDone">つづける</button>`;
+      $('evDone').onclick = () => { closeModal(); done && done(); };
+    };
+  });
+}
+function resolveEventAuto(ev) {
+  if (!state.events.includes(ev.id)) { state.events.push(ev.id); unlock('event:' + ev.id); }
+  const c = ev.choices[0];
+  if (!c) return;
+  applyFx(c.fx);
+  state.log.push({ age: state.age, text: `【${ev.title}】${c.label} → ${c.text}`, kind: 'event' });
+  state.timeline.push({ age: state.age, t: `${ev.title}：${c.text}`, i: ev.icon });
+}
+
+/* ---------- オーディション ---------- */
+function auditionNeed() { return 42 + Math.max(0, state.age - 16) * 4; }
+function doAudition() {
+  const score = avg(state) + rnd(-6, 6) + Math.min(6, state.fans / 1000);
+  const need = auditionNeed();
+  unlock('event:audition');
+  if (score >= need) { debut(); return { pass: true, score: Math.round(score), need }; }
+  return { pass: false, score: Math.round(score), need };
+}
+function debut() {
+  state.debuted = true;
+  state.debutAge = state.age;
+  state.debutAvg = Math.round(avg(state) * 10) / 10;
+  state.fans = Math.max(state.fans, 1200) + 800;
+  state.money += 1000000;
+  state.timeline.push({ age: state.age, t: 'デビューオーディション合格！ ステージに立った。', i: '🎉' });
+  state.log.push({ age: state.age, text: 'デビューオーディションに合格！ アイドルとしての人生がはじまった。', kind: 'big' });
+  checkTitles(); checkSkills(); saveRun();
+  if (!ffMode) toast('デビューおめでとう！');
+}
+function autoAudition() {
+  const r = doAudition();
+  if (!r.pass) state.log.push({ age: state.age, text: `デビューオーディションは不合格（${r.score} / 必要${r.need}）。来年リベンジ。`, kind: 'bad' });
+}
+function showAudition() {
+  if (!state || state.retired || state.debuted) return;
+  busy = true;
+  const need = auditionNeed();
+  const canWait = state.age < 22;
+  openModal(`<div class="ev-icon">🎬</div><h2>${state.age}歳・デビューオーディション</h2>
+    <p>${esc(state.name)}の最初の大きな審査。歌唱力・ダンス・ビジュアルの平均と、これまでのファン数で決まります。</p>
+    <p>いまの平均能力：<b>${Math.round(avg(state))}</b> ／ 合格ライン：<b>${need}</b></p>
+    <div class="m-acts"><button type="button" class="btn" id="audGo">オーディションを受ける</button>${canWait ? '<button type="button" class="btn ghost" id="audWait">もう1年レッスンしてから</button>' : ''}</div>`);
+  $('audGo').onclick = () => {
+    const r = doAudition();
+    $('modalBox').innerHTML = `<div class="ev-icon">${r.pass ? '🎉' : '💧'}</div><h2>${r.pass ? '合格！' : '不合格…'}</h2>
+      <div class="result-text">${r.pass ? `${esc(state.name)}は見事、デビューを勝ち取った！ ファンとお金も少しついてくる。` : `結果は不合格（${r.score} / 必要${r.need}）。もう1年レッスンして、来年また挑戦しよう。`}</div>
+      <button type="button" class="btn wide" id="audDone">つづける</button>`;
+    $('audDone').onclick = () => { closeModal(); busy = false; renderGame(); saveRun(); };
+  };
+  if (canWait) $('audWait').onclick = () => { closeModal(); busy = false; renderGame(); toast('来年また挑戦できます'); };
+}
+
+/* ---------- 兼任ルート ---------- */
+function showDualOffer() {
+  busy = true;
+  openModal(`<div class="ev-icon">🌗</div><h2>兼任ルートの誘い</h2>
+    <p>アイドルを続けながら、プロデュース業もはじめてみない？ 長く続けられるけれど、ステージに立てる時間は少し減る。兼任ルートなら<b>最大65歳</b>まで続けられます。</p>
+    <div class="m-acts"><button type="button" class="btn" id="dualYes">兼任ルートに進む（65歳まで）</button><button type="button" class="btn ghost" id="dualNo">アイドル一本でいく（40歳まで）</button></div>`);
+  $('dualYes').onclick = () => {
+    state.dual = true;
+    state.money += 5000000;
+    state.timeline.push({ age: state.age, t: '兼任ルートへ。プロデュース業もはじめた。', i: '🌗' });
+    state.log.push({ age: state.age, text: '兼任ルートに進んだ。最大65歳まで続けられる。', kind: 'big' });
+    checkSkills(); saveRun(); closeModal(); busy = false; renderGame(); toast('兼任ルートに進みました');
+  };
+  $('dualNo').onclick = () => { closeModal(); busy = false; renderGame(); };
+}
+
+/* ---------- 引退・結果 ---------- */
+function askRetire() {
+  if (!state || state.retired) return;
+  if (!state.debuted) { toast('デビューしてから引退できます'); return; }
+  openModal(`<h2>🌅 引退しますか？</h2><p>${esc(state.name)}のアイドル生活にピリオドを打って、「${esc(state.name)}の一生」をつくります。引退した記録は「わたしの育成記」に残ります。</p><div class="m-acts"><button type="button" class="btn" id="rbYes">引退して結果を見る</button><button type="button" class="btn ghost" id="rbNo">まだ続ける</button></div>`);
+  $('rbYes').onclick = () => { closeModal(); finishRun('自分の意志で、ステージに別れを告げた'); };
+  $('rbNo').onclick = () => closeModal();
+}
+function finishRun(reason) {
+  if (!state || state.retired) return;
+  state.retired = true;
+  state.retireReason = reason || '';
+  const st = stageFor(state);
+  const crown = st.id === 'legend' || (state.trophies >= 10 && state.fans >= 400000);
+  state.hall = crown;
+  if (!state.events.includes('graduation')) { state.events.push('graduation'); unlock('event:graduation'); }
+  state.timeline.push({ age: state.age, t: (reason || '引退した') + '。', i: '🌅' });
+  state.log.push({ age: state.age, text: reason || '引退した。', kind: 'big' });
+  TITLES.forEach((t) => {
+    if (!state.titles.includes(t.id) && t.cond(state)) { state.titles.push(t.id); unlock('title:' + t.id); }
+  });
+  const payload = {
+    v: 1, n: state.name, ty: state.type, pe: state.personality, br: state.brand, dr: state.dream, ta: state.talent,
+    age: state.age, st: st.id, fa: Math.round(state.fans), tr: state.trophies, mo: Math.round(state.money), cr: crown ? 1 : 0,
+    ti: state.titles.slice(), sk: state.skills.slice(), ev: state.events.slice(), db: state.debuted ? 1 : 0, dbage: state.debutAge || 0,
+    rs: reason || '', da: new Date().toISOString().slice(0, 10),
+    tl: state.timeline.slice(-26).map((x) => [x.age, x.t.length > 80 ? x.t.slice(0, 80) + '…' : x.t, x.i || ''])
+  };
+  const rec = { id: Date.now() + '-' + rnd(100, 999), date: payload.da, payload, crown, stage: st.id, name: state.name, fans: payload.fa, trophies: payload.tr, money: payload.mo, age: state.age };
+  hist.unshift(rec);
+  hist = hist.slice(0, 30);
+  saveHist();
+  state = null;
+  busy = false;
+  ffMode = false;
+  saveRun();
+  updateDexBadges();
+  showResult(payload, { mine: true });
+}
+
+/* ---------- 早送り ---------- */
+function fastForward(years) {
+  if (!state || busy || state.retired) return;
+  busy = true; ffMode = true;
+  let i = 0;
+  const target = years === 'end' ? 200 : years;
+  while (i < target && state && !state.retired) {
+    const first = i === 0;
+    if (first && !state.debuted && state.age >= 16 && state.age <= 22) autoAudition();
+    if (state && !state.retired) {
+      const results = applyActivity(autoActivity());
+      results.forEach((t) => state.log.push({ age: state.age, text: t, kind: 'act' }));
+      checkQuest(); checkTitles(); checkSkills();
+      const ev = pickEvent();
+      if (ev) resolveEventAuto(ev);
+      if (state && !state.retired) advanceYear(true);
+    }
+    i++;
+  }
+  if (state && !state.retired) { saveRun(); busy = false; ffMode = false; renderGame(); toast(`${i}年分まとめて進めました`); }
+}
+
+/* ---------- ゲーム画面の描画 ---------- */
+function barRow(label, val, extra) {
+  return `<div class="stat"><div class="row"><span>${label}</span><small>${Math.round(val)}/100${extra || ''}</small></div><div class="bar"><i style="width:${clamp(val, 0, 100)}%"></i></div></div>`;
+}
+function renderGame() {
+  if (!state) return;
+  const s = state;
+  const st = stageFor(s);
+  const t = talentOf(s);
+  $('charGame').innerHTML = charSVG({ type: s.type, personality: s.personality, brand: s.brand, dream: s.dream, crown: s.hall || (s.fans >= 1000000) });
+  $('gName').textContent = s.name;
+  $('gAge').textContent = `${s.age}歳・${s.debuted ? 'アイドル' : 'スクール'}${s.dual ? '（兼任）' : ''}`;
+  $('gPhase').innerHTML = `${st.icon} <b>${st.name}</b> — ${esc(st.desc)}`;
+  const sta = Math.round(s.stamina);
+  $('gStaminaTxt').textContent = `${sta} / 100${s.mustRest ? '（療養中）' : ''}`;
+  $('gStaminaBar').querySelector('i').style.width = sta + '%';
+  $('gStaminaBar').classList.toggle('low', sta < 30);
+  $('gStats').innerHTML = barRow('歌唱力', s.sing) + barRow('ダンス', s.dance) + barRow('ビジュアル', s.visual);
+  $('gNums').innerHTML = `
+    <div class="num"><span>ファン数</span><b>${fmtFans(s.fans)}</b></div>
+    <div class="num"><span>トロフィー</span><b>${s.trophies}個</b></div>
+    <div class="num money"><span>累計で稼いだ額</span><b>${fmtYen(s.money)}</b></div>
+    <div class="num"><span>天性</span><b style="font-size:.78rem;">${t.icon} ${esc(t.name)}</b></div>`;
+  const base = s.debuted ? '' : '16歳のデビューをめざそう。';
+  $('turnTitle').textContent = `${s.age}歳の1年（${s.debuted ? 'アイドル' : 'スクール'}）`;
+  $('turnHint').innerHTML = s.mustRest ? '療養中です。今年は「休養」で体を休めよう。' : `${base}この1年、どう過ごしますか？`;
+  const list = ['lesson', 'work', 'meet', 'live', 'rest'];
+  $('activityGrid').innerHTML = list.map((k) => {
+    const A = ACTS[k];
+    const label = s.debuted ? A.label : A.school;
+    const cost = costOf(s, k);
+    const dis = (busy || (s.mustRest && k !== 'rest')) ? 'disabled' : '';
+    const desc = k === 'rest' && s.mustRest ? '療養から回復する' : A.desc;
+    return `<button type="button" class="act ${k}" data-act="${k}" ${dis}><span class="cost ${cost ? '' : 'zero'}">${cost ? '体力-' + cost : '回復'}</span><b>${A.icon} ${label}</b><small>${desc}</small></button>`;
+  }).join('');
+  $('activityGrid').querySelectorAll('[data-act]').forEach((b) => { b.onclick = () => doActivity(b.dataset.act); });
+  $('retireBtn').hidden = !s.debuted;
+  $('dualBtn').hidden = !(s.debuted && !s.dual && s.age >= 22);
+  renderQuest();
+  const logs = s.log.slice(-14).reverse();
+  $('logList').innerHTML = logs.length ? logs.map((l) => {
+    const cls = l.kind === 'title' || l.kind === 'skill' || l.kind === 'quest' ? ' class="ev"' : '';
+    return `<li><span class="age">${l.age}歳</span><span${cls}>${esc(l.text)}</span></li>`;
+  }).join('') : '<li class="log-empty">まだ記録がありません。</li>';
+}
+function renderQuest() {
+  const s = state;
+  if (!s || !s.quest) { $('questPanel').innerHTML = ''; return; }
+  const q = byId(QUESTS, s.quest.id);
+  const val = q.kind === 'abs' ? s[q.key] : s[q.key] - s.quest.base[q.key];
+  const pct = clamp((val / q.need) * 100, 0, 100);
+  const left = s.quest.endAge - s.age;
+  $('questPanel').innerHTML = `<h2>🎯 今週のお題</h2>
+    <p class="qtext">${q.icon} ${esc(q.text)}</p>
+    <p class="qmeta">期限：あと${Math.max(0, left)}年 ／ 報酬：${q.reward.money ? fmtYen(q.reward.money) : ''}${q.reward.money && q.reward.fans ? '・' : ''}${q.reward.fans ? 'ファン+' + fmtFans(q.reward.fans) : ''}</p>
+    <div class="row" style="display:flex;justify-content:space-between;font-size:.7rem;font-weight:800;"><span>進捗 ${q.kind === 'abs' ? fmtNum(val) : Math.floor(val)} / ${fmtNum(q.need)}</span><span>${Math.round(pct)}%</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>`;
+}
+/* ===================== モーダル ===================== */
+function openModal(html, cls) {
+  $('modalBox').className = 'modal' + (cls ? ' ' + cls : '');
+  $('modalBox').innerHTML = html;
+  $('modalBack').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  $('modalBack').hidden = true;
+  $('modalBox').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+/* ===================== 共有URL ===================== */
+function encPayload(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = '';
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decPayload(str) {
+  let s = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function payloadToUrl(p) {
+  const u = new URL(location.href);
+  u.hash = '';
+  u.search = '';
+  u.searchParams.set('r', encPayload(p));
+  return u.href;
+}
+function regionNick(p) {
+  const type = byId(TYPES, p.ty) || TYPES[0];
+  const map = { school: '研究生', arena: 'アリーナの星', stadium: 'スタジアムの歌姫', dome: 'ドームの女王', legend: '伝説のアイドル' };
+  return type.adj + (map[p.st] || 'アイドル');
+}
+
+/* ===================== 結果 ===================== */
+function showResult(p, opts) {
+  opts = opts || {};
+  const mode = opts.mode || 'mine';
+  currentPayload = p;
+  const stage = byId(STAGES, p.st) || STAGES[0];
+  const type = byId(TYPES, p.ty) || TYPES[0];
+  const pers = byId(PERSONALITIES, p.pe) || PERSONALITIES[0];
+  const brand = byId(BRANDS, p.br) || BRANDS[5];
+  const dream = byId(DREAMS, p.dr) || DREAMS[0];
+  const talent = byId(TALENTS, p.ta) || TALENTS[0];
+  const crown = !!p.cr;
+  const titleNames = (p.ti || []).map((id) => byId(TITLES, id)).filter(Boolean);
+  const skillNames = (p.sk || []).map((id) => byId(SKILLS, id)).filter(Boolean);
+  const tl = p.tl || [];
+  $('resultCard').innerHTML = `
+    <div class="rc-kicker">ねだん部 / nedanbu ・ #マイキャラ育成記</div>
+    <h2>${esc(p.n)}の一生</h2>
+    <p class="rc-nick">${esc(regionNick(p))}</p>
+    ${p.rs ? `<p class="rc-reason" style="text-align:center;font-size:.74rem;color:var(--ink-soft);margin:0 0 4px;">${esc(p.rs)}</p>` : ''}
+    <div class="rc-char">${charSVG({ type: p.ty, personality: p.pe, brand: p.br, dream: p.dr, crown })}</div>
+    <div class="rc-badges">
+      <span class="stage-badge">${stage.icon} 到達ステージ：${stage.name}</span>
+      ${crown ? '<span class="stage-badge crown">👑 殿堂入り</span>' : ''}
+    </div>
+    <div class="rc-grid">
+      <div><span>引退年齢</span><b>${p.age}歳</b></div>
+      <div><span>トロフィー</span><b>${p.tr}個</b></div>
+      <div><span>最終ファン数</span><b>${fmtFans(p.fa)}</b></div>
+      <div class="money"><span>生涯で稼いだ額</span><b>${fmtYen(p.mo)}</b></div>
+    </div>
+    <div class="rc-grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:0;">
+      <div><span>天性</span><b style="font-size:.76rem;">${talent.icon} ${esc(talent.name)}</b></div>
+      <div><span>タイプ</span><b style="font-size:.76rem;">${type.emoji} ${esc(type.name)}</b></div>
+      <div><span>デビュー</span><b style="font-size:.76rem;">${p.dbage ? p.dbage + '歳' : 'なし'}</b></div>
+    </div>
+    <h3>📜 思い出年表</h3>
+    <ol class="timeline">${tl.length ? tl.map((x) => `<li><span class="age">${x[0]}歳</span>${x[2] ? esc(x[2]) + ' ' : ''}${esc(x[1])}</li>`).join('') : '<li>記録がありません。</li>'}</ol>
+    <h3>🏅 あつめた称号 <span style="font-size:.7rem;color:var(--ink-soft);font-weight:700;">${titleNames.length}個</span></h3>
+    <div class="chips">${titleNames.length ? titleNames.map((t) => `<span class="chip ${t.id === 'hall' ? 'gold' : ''}">${t.icon} ${esc(t.name)}</span>`).join('') : '<span class="chip">まだなし</span>'}</div>
+    <h3>✨ 開花したスキル</h3>
+    <div class="chips">${skillNames.length ? skillNames.map((t) => `<span class="chip">${t.icon} ${esc(t.name)}</span>`).join('') : '<span class="chip">まだなし</span>'}</div>
+    <p style="font-size:.66rem;color:var(--ink-soft);margin:12px 0 0;text-align:center;">性格：${esc(pers.name)} ／ ブランド：${esc(brand.name)} ／ 夢：${esc(dream.name)}<br />© ねだん部 / nedanbu</p>`;
+  const banner = $('sharedBanner');
+  if (mode === 'shared') {
+    banner.hidden = false;
+    banner.innerHTML = `🔗 このページは<b>共有された育成記</b>です。${esc(p.n)}の一生（${esc(p.da || '')}）。`;
+  } else if (mode === 'history') {
+    banner.hidden = false;
+    banner.innerHTML = `🗂 <b>わたしの育成記</b>から開いています（${esc(p.da || '')}）。`;
+  } else {
+    banner.hidden = true;
+  }
+  $('sharedActions').hidden = mode !== 'shared';
+  $('resultActions').hidden = mode === 'shared';
+  $('resultStatus').textContent = mode === 'shared' ? '自分の子も育てられます' : '結果はこの端末にも保存されています';
+  $('shareUrlRow').hidden = true;
+  showView('result');
+}
+
+/* ===================== 記念カード（Canvas） ===================== */
+function cvPath(ctx, d, fill, stroke, lw, alpha) {
+  const p = new Path2D(d);
+  if (fill) { ctx.fillStyle = fill; ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.fill(p); ctx.globalAlpha = 1; }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(p); }
+}
+function cvEll(ctx, x, y, rx, ry, fill) { ctx.fillStyle = fill; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); }
+function cvRound(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+function drawCharaCanvas(ctx, cx, cy, sc, o) {
+  const type = byId(TYPES, o.type) || TYPES[0];
+  const pers = byId(PERSONALITIES, o.personality) || PERSONALITIES[0];
+  const brand = byId(BRANDS, o.brand) || BRANDS[5];
+  const dream = byId(DREAMS, o.dream) || DREAMS[0];
+  const skin = '#ffe2d2', skinS = '#f2c2ac', hair = '#4a2a20', hairD = '#34190f';
+  const c = type.color, cl = type.light, cd = shade(c, -22), accent = brand.color;
+  ctx.save();
+  ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-120, -150);
+  cvEll(ctx, 120, 280, 56, 9, 'rgba(0,0,0,.08)');
+  cvEll(ctx, 46, 158, 17, 44, hairD); cvEll(ctx, 194, 158, 17, 44, hairD);
+  cvEll(ctx, 50, 122, 9, 9, accent); cvEll(ctx, 190, 122, 9, 9, accent);
+  const dg = ctx.createLinearGradient(0, 148, 0, 250); dg.addColorStop(0, cl); dg.addColorStop(1, c);
+  cvPath(ctx, 'M120 148 C101 148 86 157 80 176 L62 250 L178 250 L160 176 C154 157 139 148 120 148 Z', dg, cd, 1.5, 0.35);
+  cvPath(ctx, 'M62 250 q14 -9 29 0 q14 9 29 0 q14 -9 29 0 q14 9 29 0 L178 250 Z', '#fffdfd');
+  ctx.strokeStyle = accent; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(80, 202); ctx.lineTo(160, 202); ctx.stroke();
+  cvPath(ctx, 'M120 196 l-16 -10 v20 z', accent); cvPath(ctx, 'M120 196 l16 -10 v20 z', accent);
+  cvEll(ctx, 120, 196, 5, 5, cd);
+  ctx.strokeStyle = skin; ctx.lineWidth = 15; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(84, 164); ctx.bezierCurveTo(70, 172, 66, 192, 70, 212); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(156, 164); ctx.bezierCurveTo(172, 168, 180, 184, 182, 200); ctx.stroke();
+  cvEll(ctx, 69, 215, 8.5, 8.5, skin); cvEll(ctx, 183, 203, 8.5, 8.5, skin);
+  ctx.fillStyle = skinS; cvRound(ctx, 111, 136, 18, 18, 8); ctx.fill();
+  cvEll(ctx, 66, 106, 7.5, 11, skin); cvEll(ctx, 174, 106, 7.5, 11, skin);
+  cvEll(ctx, 120, 100, 60, 62, hairD);
+  cvEll(ctx, 120, 102, 54, 56, skin);
+  cvPath(ctx, 'M64 98 C62 48 88 28 120 28 C152 28 178 48 176 98 C166 78 154 68 140 64 C132 80 116 86 102 78 C90 72 76 80 64 98 Z', hair);
+  cvPath(ctx, 'M64 98 C58 118 60 136 66 146 C58 130 56 108 62 94 Z', hair);
+  cvPath(ctx, 'M176 98 C182 118 180 136 174 146 C182 130 184 108 178 94 Z', hair);
+  ctx.strokeStyle = '#704636'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(92, 48); ctx.bezierCurveTo(104, 40, 122, 38, 134, 42); ctx.stroke();
+  ctx.strokeStyle = hair; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  if (pers.id === 'cool') {
+    ctx.beginPath(); ctx.moveTo(87, 91); ctx.quadraticCurveTo(96, 89, 105, 95); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(135, 95); ctx.quadraticCurveTo(144, 90, 153, 92); ctx.stroke();
+    cvEll(ctx, 99, 112, 9, 6.5, '#3a2430'); cvEll(ctx, 141, 112, 9, 6.5, '#3a2430');
+    ctx.strokeStyle = '#3a2430'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(90, 108); ctx.lineTo(108, 108); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(132, 108); ctx.lineTo(150, 108); ctx.stroke();
+    cvEll(ctx, 102, 111, 2.2, 2.2, '#fff'); cvEll(ctx, 144, 111, 2.2, 2.2, '#fff');
+  } else if (pers.id === 'calm') {
+    ctx.beginPath(); ctx.moveTo(87, 93); ctx.quadraticCurveTo(96, 89, 105, 92); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(135, 92); ctx.quadraticCurveTo(144, 89, 153, 93); ctx.stroke();
+    ctx.strokeStyle = '#3a2430'; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.moveTo(90, 112); ctx.quadraticCurveTo(99, 121, 108, 112); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(132, 112); ctx.quadraticCurveTo(141, 121, 150, 112); ctx.stroke();
+  } else if (pers.id === 'mystery') {
+    ctx.beginPath(); ctx.moveTo(87, 92); ctx.quadraticCurveTo(96, 90, 105, 93); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(135, 93); ctx.quadraticCurveTo(144, 90, 153, 92); ctx.stroke();
+    cvEll(ctx, 99, 112, 9, 6, '#3a2430'); cvEll(ctx, 141, 112, 9, 6, '#3a2430');
+    ctx.strokeStyle = '#3a2430'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(90, 107); ctx.quadraticCurveTo(99, 104, 108, 108); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(132, 106); ctx.quadraticCurveTo(141, 104, 150, 107); ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.moveTo(87, 93); ctx.quadraticCurveTo(96, 87, 105, 91); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(135, 91); ctx.quadraticCurveTo(144, 87, 153, 93); ctx.stroke();
+    cvEll(ctx, 99, 112, 9.5, pers.id === 'passion' ? 12 : 11.5, '#3a2430');
+    cvEll(ctx, 141, 112, 9.5, pers.id === 'passion' ? 12 : 11.5, '#3a2430');
+    cvEll(ctx, 102, 108, 3.5, 3.5, '#fff'); cvEll(ctx, 144, 108, 3.5, 3.5, '#fff');
+    cvEll(ctx, 96, 116, 1.7, 1.7, '#fff'); cvEll(ctx, 138, 116, 1.7, 1.7, '#fff');
+  }
+  cvEll(ctx, 88, 126, 10, 6, 'rgba(255,143,179,.45)'); cvEll(ctx, 152, 126, 10, 6, 'rgba(255,143,179,.45)');
+  ctx.strokeStyle = '#8a4a5c'; ctx.fillStyle = '#b83c5c'; ctx.lineWidth = 2.8; ctx.lineCap = 'round';
+  if (pers.id === 'cool') { ctx.beginPath(); ctx.moveTo(113, 134); ctx.quadraticCurveTo(120, 136, 127, 134); ctx.stroke(); }
+  else if (pers.id === 'calm') { ctx.beginPath(); ctx.moveTo(112, 132); ctx.quadraticCurveTo(120, 138, 128, 132); ctx.stroke(); }
+  else if (pers.id === 'mystery') { ctx.beginPath(); ctx.moveTo(112, 133); ctx.quadraticCurveTo(121, 139, 128, 131); ctx.stroke(); }
+  else { cvPath(ctx, 'M110 130 q10 14 20 0 Z', '#b83c5c'); }
+  ctx.save(); ctx.translate(164, 58); cvPath(ctx, starPath(0, 0, 12, 0.45), '#ffcf4a', '#e0a616', 1); ctx.restore();
+  if (o.crown) {
+    ctx.save(); ctx.translate(120, 20); ctx.scale(0.95, 0.95);
+    cvPath(ctx, 'M-26 6 L-20 -12 L-8 -2 L0 -18 L8 -2 L20 -12 L26 6 Z', '#ffcf4a', '#e0a616', 1.6);
+    cvEll(ctx, 0, -18, 2.6, 2.6, '#ff7fae'); cvEll(ctx, -20, -12, 2, 2, '#fff'); cvEll(ctx, 20, -12, 2, 2, '#fff');
+    ctx.restore();
+  }
+  if (dream.id === 'top') {
+    ctx.fillStyle = '#5b4a55'; ctx.fillRect(176, 176, 11, 28);
+    cvEll(ctx, 181.5, 172, 9, 9, '#d9d3dc'); ctx.strokeStyle = '#9c93a0'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(181.5, 172, 9, 0, Math.PI * 2); ctx.stroke();
+  } else if (dream.id === 'designer') {
+    ctx.save(); ctx.translate(69, 215); ctx.rotate(-0.35); ctx.fillStyle = '#f2b04a'; ctx.fillRect(-5, -19, 9, 22); ctx.fillStyle = '#4a3a2a'; ctx.beginPath(); ctx.moveTo(-5, 3); ctx.lineTo(0, 10); ctx.lineTo(5, 3); ctx.closePath(); ctx.fill(); ctx.restore();
+  } else if (dream.id === 'actress') {
+    const petals = [[0, -9], [9, -3], [5, 8], [-5, 8], [-9, -3]];
+    petals.forEach((q) => cvEll(ctx, 76 + q[0], 70 + q[1], 6, 6, accent));
+    cvEll(ctx, 76, 70, 4, 4, '#fff5cf');
+  } else {
+    ctx.strokeStyle = '#e0a616'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(183, 201); ctx.lineTo(210, 148); ctx.stroke();
+    cvPath(ctx, starPath(212, 144, 13, 0.45), '#ffcf4a', '#e0a616', 1.2);
+  }
+  ctx.restore();
+}
+function drawCard(p) {
+  const W = 1080, H = 1350;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const type = byId(TYPES, p.ty) || TYPES[0];
+  const stage = byId(STAGES, p.st) || STAGES[0];
+  const brand = byId(BRANDS, p.br) || BRANDS[5];
+  const crown = !!p.cr;
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, type.bg); g.addColorStop(0.55, '#fffafc'); g.addColorStop(1, '#fff3f8');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const blob = ctx.createRadialGradient(140, 160, 0, 140, 160, 460);
+  blob.addColorStop(0, type.light); blob.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = blob; ctx.fillRect(0, 0, W, H);
+  const blob2 = ctx.createRadialGradient(980, 300, 0, 980, 300, 380);
+  blob2.addColorStop(0, 'rgba(255,207,74,.30)'); blob2.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = blob2; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(217,138,22,.55)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(60, 96); ctx.lineTo(1020, 96); ctx.stroke();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = '800 26px "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif'; ctx.fillStyle = '#8a6a78';
+  ctx.fillText('ねだん部 / nedanbu', 60, 70);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = type.color;
+  ctx.fillText('#マイキャラ育成記', 1020, 70);
+  ctx.textAlign = 'center';
+  if (crown) {
+    cvRound(ctx, 400, 114, 280, 56, 28); ctx.fillStyle = '#fdeecb'; ctx.fill();
+    ctx.strokeStyle = '#d98a16'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = '#b8790c'; ctx.font = '900 30px "Zen Maru Gothic", sans-serif';
+    ctx.fillText('👑 殿堂入り', 540, 152);
+  }
+  drawCharaCanvas(ctx, 540, 452, 2.0, { type: p.ty, personality: p.pe, brand: p.br, dream: p.dr, crown });
+  ctx.textAlign = 'center';
+  const nm = p.n || 'ひかり';
+  const nameSize = nm.length >= 12 ? 62 : nm.length >= 10 ? 72 : nm.length >= 8 ? 82 : 92;
+  ctx.fillStyle = '#3d2030'; ctx.font = `900 ${nameSize}px "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif`;
+  ctx.fillText(nm, 540, 852);
+  ctx.fillStyle = type.color; ctx.font = '800 38px "Zen Maru Gothic", sans-serif';
+  ctx.fillText(regionNick(p), 540, 908);
+  cvRound(ctx, 390, 932, 300, 54, 27); ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.strokeStyle = '#d98a16'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.fillStyle = '#b8790c'; ctx.font = '900 28px "Zen Maru Gothic", sans-serif';
+  ctx.fillText(`${stage.icon} ${stage.name}`, 540, 969);
+  const stats = [
+    ['トロフィー', p.tr + '個'],
+    ['ファン数', fmtFans(p.fa)],
+    ['生涯で稼いだ額', fmtYen(p.mo)]
+  ];
+  const bw = 300, gap = 30, startX = (W - (bw * 3 + gap * 2)) / 2, by = 1004, bh = 142;
+  stats.forEach((sv, i) => {
+    const x = startX + i * (bw + gap);
+    cvRound(ctx, x, by, bw, bh, 20); ctx.fillStyle = 'rgba(255,255,255,.86)'; ctx.fill();
+    ctx.strokeStyle = i === 2 ? '#e8c98a' : '#f0d2de'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#8a6a78'; ctx.font = '700 22px "Zen Maru Gothic", sans-serif'; ctx.fillText(sv[0], x + bw / 2, by + 42);
+    let vs = 40;
+    if (sv[1].length > 8) vs = 32;
+    if (sv[1].length > 11) vs = 28;
+    ctx.fillStyle = i === 2 ? '#b8790c' : '#3d2030';
+    ctx.font = `900 ${vs}px "Zen Maru Gothic", "M PLUS Rounded 1c", sans-serif`;
+    ctx.fillText(sv[1], x + bw / 2, by + 100);
+  });
+  ctx.strokeStyle = 'rgba(217,138,22,.45)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(60, 1200); ctx.lineTo(1020, 1200); ctx.stroke();
+  ctx.fillStyle = '#8a6a78'; ctx.font = '700 24px "Zen Maru Gothic", sans-serif';
+  ctx.fillText('© ねだん部 / nedanbu ・ #マイキャラ育成記', 540, 1246);
+  ctx.fillStyle = '#b39aa7'; ctx.font = '600 20px "Zen Maru Gothic", sans-serif';
+  ctx.fillText('tjatmbtm-rgb.github.io/nedanbu/tools/aikatsu-ikusei.html', 540, 1284);
+  const decos = [[110, 250, 9], [980, 190, 8], [90, 980, 7], [1000, 1080, 9], [170, 1160, 6], [920, 700, 7]];
+  decos.forEach((q) => { cvPath(ctx, starPath(q[0], q[1], q[2], 0.45), type.color, null, 0, 0.35); });
+  return cv;
+}
+async function saveCard() {
+  if (!currentPayload) return;
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
+  const cv = drawCard(currentPayload);
+  const fname = (String(currentPayload.n || 'ikusei').replace(/[\\/:*?"<>|]/g, '')) + '-issei.png';
+  cv.toBlob((b) => {
+    if (!b) { toast('画像をつくれませんでした'); return; }
+    const url = URL.createObjectURL(b);
+    openModal(`<h2>🖼 記念カード</h2><p>画像を<strong>長押し</strong>して「写真に追加」で保存できます。</p><img src="${url}" alt="記念カード" /><div class="m-acts"><a class="btn" style="display:block;text-align:center;text-decoration:none;" href="${url}" download="${esc(fname)}">ファイルとして保存</a><button type="button" class="btn ghost" id="imgClose">とじる</button></div>`);
+    $('imgClose').onclick = () => { closeModal(); URL.revokeObjectURL(url); };
+  }, 'image/png');
+}
+
+/* ===================== 共有ボタン ===================== */
+async function copyShare() {
+  if (!currentPayload) return;
+  const url = payloadToUrl(currentPayload);
+  currentShareUrl = url;
+  $('shareUrlInput').value = url;
+  $('shareUrlRow').hidden = false;
+  let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {}
+  $('resultStatus').textContent = ok ? `共有URLをコピーしました（${url.length}文字）` : `下のURLを長押しでコピーしてください（${url.length}文字）`;
+  toast(ok ? '共有URLをコピーしました' : 'URLを表示しました（長押しでコピー）');
+}
+function shareX() {
+  if (!currentPayload) return;
+  const p = currentPayload;
+  const stage = byId(STAGES, p.st) || STAGES[0];
+  const text = `${p.n}の一生\n${stage.name}到達｜トロフィー${p.tr}個｜ファン${fmtFans(p.fa)}｜生涯で稼いだ額${fmtYen(p.mo)}${p.cr ? '｜殿堂入り' : ''}\n#ねだん部マイキャラ育成記`;
+  const url = payloadToUrl(p);
+  const includeUrl = url.length < 1700;
+  let t = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+  if (includeUrl) t += '&url=' + encodeURIComponent(url);
+  window.open(t, '_blank', 'noopener');
+  if (!includeUrl) toast('URLは長いので、投稿欄に貼り付けてね');
+}
+
+/* ===================== 図鑑 ===================== */
+let dexTab = 'title';
+function dexCats() {
+  return [
+    { key: 'title', name: '称号', icon: '🏅', arr: TITLES },
+    { key: 'type', name: 'タイプ', icon: '🌸', arr: TYPES },
+    { key: 'pers', name: '性格', icon: '💭', arr: PERSONALITIES },
+    { key: 'talent', name: '天性', icon: '🌟', arr: TALENTS },
+    { key: 'skill', name: 'スキル', icon: '✨', arr: SKILLS },
+    { key: 'event', name: '出来事', icon: '📜', arr: EVENTS }
+  ];
+}
+function renderDex() {
+  const cats = dexCats();
+  const total = cats.reduce((a, c) => a + c.arr.length, 0);
+  const got = dexCount();
+  const pct = total ? Math.round((got / total) * 100) : 0;
+  $('dexRate').textContent = pct;
+  $('dexCount').textContent = got;
+  $('dexTotal').textContent = total;
+  $('dexBar').style.width = pct + '%';
+  $('dexTabs').innerHTML = cats.map((c) => {
+    const n = c.arr.filter((x) => dex.unlocked[c.key + ':' + x.id]).length;
+    return `<button type="button" class="opt" data-cat="${c.key}" aria-pressed="${dexTab === c.key}">${c.icon} ${c.name} <small style="display:inline;font-size:.64rem;">${n}/${c.arr.length}</small></button>`;
+  }).join('');
+  $('dexTabs').querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => { dexTab = b.dataset.cat; renderDex(); }; });
+  const cat = cats.find((c) => c.key === dexTab) || cats[0];
+  $('dexGrid').innerHTML = cat.arr.map((x) => {
+    const on = !!dex.unlocked[cat.key + ':' + x.id];
+    return `<div class="dex-item ${on ? 'unlocked' : 'locked'}"><b>${on ? (x.icon || cat.icon) + ' ' + esc(x.name) : '？？？'}</b><small>${on ? esc(x.desc || '') : 'まだ出会っていない'}</small></div>`;
+  }).join('');
+}
+
+/* ===================== わたしの育成記 ===================== */
+function renderHistory() {
+  const list = hist.filter((r) => historyFilter === 'all' || (historyFilter === 'crown' && r.crown) || (historyFilter === 'legend' && r.stage === 'legend'));
+  $('histList').innerHTML = list.map((r) => {
+    const stage = byId(STAGES, r.stage) || STAGES[0];
+    return `<button type="button" class="hist-card" data-id="${r.id}">
+      <div>${charSVG({ type: r.payload.ty, personality: r.payload.pe, brand: r.payload.br, dream: r.payload.dr, crown: r.crown })}</div>
+      <div><b>${esc(r.name)}</b><small>${stage.icon} ${stage.name} ／ ${r.age}歳<br />${fmtFans(r.fans)}・${fmtYen(r.money)}<br />${esc(r.date)}${r.crown ? ' <span class="mini-badge">👑 殿堂入り</span>' : ''}</small></div>
+    </button>`;
+  }).join('');
+  $('histEmpty').hidden = list.length > 0;
+  $('histList').querySelectorAll('.hist-card').forEach((b) => {
+    b.onclick = () => {
+      const r = hist.find((x) => String(x.id) === b.dataset.id);
+      if (r) { showResult(r.payload, { mode: 'history' }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    };
+  });
+}
+
+/* ===================== 初期化 ===================== */
+function goCreate() {
+  state = null; saveRun(); busy = false; ffMode = false;
+  if (location.search.indexOf('r=') >= 0) history.replaceState(null, '', location.pathname);
+  showView('create'); refreshResume();
+}
+function init() {
+  dex = readLS(LS.dex, { unlocked: {} });
+  if (!dex || !dex.unlocked) dex = { unlocked: {} };
+  hist = readLS(LS.hist, []);
+  if (!Array.isArray(hist)) hist = [];
+  renderOpts('personOpts', PERSONALITIES, 'personality');
+  renderOpts('typeOpts', TYPES, 'type');
+  renderOpts('brandOpts', BRANDS, 'brand');
+  renderOpts('dreamOpts', DREAMS, 'dream');
+  updatePreview();
+  $('nameInput').addEventListener('input', updatePreview);
+  $('startBtn').onclick = startGame;
+  document.querySelectorAll('.tab').forEach((t) => {
+    t.onclick = () => {
+      const v = t.dataset.view;
+      if (v === 'create') { showView(state ? 'game' : 'create'); if (state) renderGame(); }
+      else showView(v);
+    };
+  });
+  $('ff5').onclick = () => fastForward(5);
+  $('ffEnd').onclick = () => fastForward('end');
+  $('retireBtn').onclick = askRetire;
+  $('dualBtn').onclick = showDualOffer;
+  $('cardBtn').onclick = saveCard;
+  $('shareUrlBtn').onclick = copyShare;
+  $('xBtn').onclick = shareX;
+  $('againBtn').onclick = goCreate;
+  $('startMineBtn').onclick = goCreate;
+  $('toDexBtn').onclick = () => showView('dex');
+  $('toHistBtn').onclick = () => showView('history');
+  document.querySelectorAll('#histFilters [data-filter]').forEach((b) => {
+    b.onclick = () => {
+      historyFilter = b.dataset.filter;
+      document.querySelectorAll('#histFilters [data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      renderHistory();
+    };
+  });
+  updateDexBadges();
+  const r = new URL(location.href).searchParams.get('r');
+  if (r) {
+    try {
+      const p = decPayload(r);
+      showResult(p, { mode: 'shared' });
+      return;
+    } catch (e) { toast('共有URLを読み込めませんでした'); }
+  }
+  showView('create');
+}
+init();
+    </script>
+  </body>
+</html>
