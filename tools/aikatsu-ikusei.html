@@ -937,7 +937,7 @@ function applyActivity(id) {
   } else if (id === 'live') {
     const oldFans = s.fans;
     const score = avg(s) + s.stamina / 10 + rnd(-12, 12);
-    const grade = score >= 84 ? 'S' : score >= 68 ? 'A' : score >= 54 ? 'B' : score >= 40 ? 'C' : 'D';
+    const grade = score >= 80 ? 'S' : score >= 62 ? 'A' : score >= 50 ? 'B' : score >= 38 ? 'C' : 'D';
     s.lives++;
     const add = Math.round(800 + oldFans * fanRate(s) * 2.8);
     s.fans += add;
@@ -982,9 +982,9 @@ function autoActivity() {
   if (s.mustRest) return 'rest';
   if (s.stamina < 30) return 'rest';
   if (!s.debuted) return 'lesson';
-  const r = Math.random();
-  if (avg(s) < 70 && s.stamina > 60 && r < 0.4) return 'lesson';
-  if (s.stamina >= 35) return r < 0.8 ? 'live' : 'meet';
+  const r1 = Math.random(), r2 = Math.random();
+  if (avg(s) < 78 && s.stamina > 45 && r1 < 0.38) return 'lesson';
+  if (s.stamina >= 35) return r2 < 0.8 ? 'live' : 'meet';
   return 'meet';
 }
 function advanceYear(silent) {
