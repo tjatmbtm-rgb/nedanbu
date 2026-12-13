@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#e5447e" />
-    <meta name="description" content="アイカツ!のカード買取価格を、竜のしっぽ宅配買取の基準価格から5%OFF（1円未満切り捨て）で計算した全131枚の一覧。カード名・番号・レアリティで検索、レアリティや弾で絞り込み、選んだカードの合計査定額のシミュレーションもできます。登録不要・無料・ブラウザだけで動きます。" />
+    <meta name="description" content="ねだん部のアイカツ! 買取金額リスト（全131枚）。カード名・番号・レアリティで検索し、手持ちのカードを選ぶと合計の査定額がその場でわかります。選んだ内容はコピーして、そのままX（@nedanbu）のDMへ送れます。登録不要・無料・ブラウザだけで動きます。" />
     <link rel="icon" href="data:," />
-    <title>アイカツ! 買取表（5%OFF）｜ねだん部</title>
+    <title>ねだん部｜アイカツ! 買取表</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -92,9 +92,9 @@
       h1 { font-size: 1.3rem; font-weight: 900; line-height: 1.35; margin: 0 0 5px; position: relative; z-index: 1; }
       @media (max-width: 480px) { h1 { font-size: 1.15rem; } }
       h1 .star { color: var(--gold); }
-      h1 .off {
-        display: inline-block; margin-left: 6px; font-size: .62rem; font-weight: 900; vertical-align: middle;
-        background: var(--pink); color: #fff; border-radius: 999px; padding: 2px 9px; letter-spacing: .03em;
+      h1 .brandtag {
+        display: inline-block; margin-right: 4px; font-size: .68rem; font-weight: 900; vertical-align: middle;
+        background: var(--pink); color: #fff; border-radius: 999px; padding: 2px 10px; letter-spacing: .04em;
       }
       .lead { color: var(--ink-soft); font-size: .8rem; margin: 0 0 9px; max-width: 64em; line-height: 1.6; position: relative; z-index: 1; }
       .lead strong { color: var(--ink); }
@@ -191,11 +191,34 @@
       .card {
         background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
         padding: 7px; box-shadow: var(--shadow); display: flex; flex-direction: column;
-        transition: transform .14s, border-color .14s, box-shadow .14s; min-width: 0;
+        transition: transform .14s, border-color .14s, box-shadow .14s; min-width: 0; cursor: pointer;
       }
       .card:hover { transform: translateY(-2px); border-color: #eea8c4; box-shadow: 0 5px 16px rgba(194, 42, 99, .14); }
-      .thumb { border-radius: 10px; overflow: hidden; background: var(--panel-2); line-height: 0; }
-      .thumb svg { width: 100%; height: auto; display: block; }
+      .thumb {
+        position: relative; border-radius: 10px; overflow: hidden;
+        background: var(--panel-2); line-height: 0; aspect-ratio: 510 / 740;
+      }
+      .thumb svg { width: 100%; height: 100%; display: block; }
+      .thumb .cimg {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: contain; object-position: center; display: block;
+      }
+      .thumb::after {
+        content: ""; position: absolute; inset: 0; border-radius: 10px; pointer-events: none;
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6), inset 0 0 0 3px rgba(224, 169, 42, 0);
+        transition: box-shadow .15s;
+      }
+      .thumb.par::after {
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55), inset 0 0 0 3px rgba(224, 169, 42, .95);
+      }
+      .thumb .pbadge {
+        position: absolute; top: 4px; right: 4px; z-index: 2; pointer-events: none;
+        font-size: .58rem; font-weight: 900; letter-spacing: .03em; line-height: 1.5;
+        padding: 0 7px; border-radius: 999px;
+        background: linear-gradient(135deg, #f9d24d, #f2a81f); color: #4a2c00;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+      }
+      .thumb.imgfail .pbadge { display: none; }
       .body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
       .row1 { display: flex; align-items: center; gap: 5px; margin: 7px 0 2px; flex-wrap: wrap; }
       .badge {
@@ -263,21 +286,9 @@
       @media (prefers-color-scheme: dark) { .errbox { background: #33131f; } }
       .skeleton { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 10px; }
       .skeleton[hidden] { display: none; }
-      .skeleton div { aspect-ratio: 3 / 4.2; border-radius: 14px; background: linear-gradient(100deg, var(--panel-2), var(--bg-soft), var(--panel-2)); background-size: 200% 100%; animation: sk 1.1s linear infinite; }
+      .skeleton div { aspect-ratio: 510 / 740; border-radius: 14px; background: linear-gradient(100deg, var(--panel-2), var(--bg-soft), var(--panel-2)); background-size: 200% 100%; animation: sk 1.1s linear infinite; }
       @keyframes sk { to { background-position: -200% 0; } }
       @media (max-width: 640px) { .skeleton { grid-template-columns: 1fr 1fr; } }
-
-      /* ---------- 注記 ---------- */
-      .notes {
-        margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-        padding: 12px 16px; box-shadow: var(--shadow);
-      }
-      .notes h2 { font-size: .95rem; font-weight: 900; margin: 0 0 6px; }
-      .notes ul { margin: 0; padding-left: 1.1em; }
-      .notes li { font-size: .76rem; color: var(--ink-soft); line-height: 1.65; margin-bottom: 3px; }
-      .notes li strong { color: var(--ink); }
-      .notes a { color: var(--pink-deep); }
-      .copy { text-align: center; font-size: .68rem; color: var(--ink-soft); margin-top: 14px; }
 
       /* ---------- 下部固定バー ---------- */
       .cartbar {
@@ -296,14 +307,47 @@
       .cv { font-size: .84rem; font-weight: 800; white-space: nowrap; }
       .cv strong { color: #ffd86b; font-size: 1.07rem; font-variant-numeric: tabular-nums; }
       .cv .sep { opacity: .38; margin: 0 4px; }
-      .btn-gold {
-        margin-left: auto; flex: 0 0 auto;
-        background: linear-gradient(180deg, #ffd451, #f0a92a); color: #4a2c00;
-        border: 0; border-radius: 11px; font: inherit; font-size: .86rem; font-weight: 900;
-        padding: 10px 16px; min-height: 44px; cursor: pointer; box-shadow: 0 2px 0 #b57c11;
+      .bacts { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+      .barbtn {
+        font: inherit; border: 0; border-radius: 11px; min-height: 42px; padding: 9px 13px;
+        display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+        font-weight: 900; white-space: nowrap; text-decoration: none; line-height: 1.2;
       }
-      .btn-gold:active { transform: translateY(1px); box-shadow: 0 1px 0 #b57c11; }
-      @media (max-width: 380px) { .btn-gold { padding: 10px 12px; font-size: .8rem; } .cv { font-size: .78rem; } }
+      .barbtn.ghost2 { background: rgba(255, 255, 255, .16); color: #fff; font-size: .78rem; }
+      .barbtn.dm {
+        background: linear-gradient(180deg, #ffd451, #f0a92a); color: #4a2c00; font-size: .84rem;
+        box-shadow: 0 2px 0 #b57c11;
+      }
+      .barbtn.dm:active { transform: translateY(1px); box-shadow: 0 1px 0 #b57c11; }
+      @media (max-width: 380px) {
+        .barbtn { padding: 9px 10px; min-height: 40px; }
+        .barbtn.ghost2 { font-size: .72rem; }
+        .barbtn.dm { font-size: .78rem; }
+        .cv { font-size: .76rem; }
+      }
+
+      /* ---------- コピー完了のお知らせ ---------- */
+      .copied {
+        position: fixed; left: 10px; right: 10px; bottom: calc(74px + env(safe-area-inset-bottom)); z-index: 55;
+        display: flex; align-items: center; gap: 8px;
+        background: rgba(40, 20, 34, .95); color: #fff; border-radius: 14px; padding: 9px 10px 9px 12px;
+        box-shadow: 0 8px 24px rgba(30, 16, 26, .35);
+        animation: copyin .18s ease-out;
+      }
+      .copied[hidden] { display: none; }
+      @keyframes copyin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      body:not(.has-cart) .copied { bottom: calc(14px + env(safe-area-inset-bottom)); }
+      .copied .cm { flex: 1; min-width: 0; font-size: .73rem; font-weight: 700; line-height: 1.5; }
+      .copied .cdm {
+        flex: 0 0 auto; background: linear-gradient(180deg, #ffd451, #f0a92a); color: #4a2c00;
+        border-radius: 10px; padding: 8px 11px; font-size: .74rem; font-weight: 900;
+        text-decoration: none; white-space: nowrap;
+      }
+      .copied .cx {
+        flex: 0 0 auto; width: 26px; height: 26px; min-height: 26px; border-radius: 50%; border: 0;
+        background: rgba(255, 255, 255, .18); color: #fff; font-size: .9rem; font-weight: 900; line-height: 1; cursor: pointer;
+      }
+      @media (max-width: 380px) { .copied .cm { font-size: .69rem; } .copied .cdm { font-size: .7rem; padding: 8px 9px; } }
 
       /* ---------- モーダル ---------- */
       .modal-back {
@@ -337,8 +381,10 @@
         border: 1.5px solid var(--pink); background: var(--pink); color: #fff; cursor: pointer; min-height: 44px; flex: 1;
       }
       .btn.plain { background: var(--panel); color: var(--pink-deep); }
+      .btn.gold { background: linear-gradient(180deg, #ffd451, #f0a92a); color: #4a2c00; border-color: #e0a92a; }
       .btn.ghost { background: transparent; color: var(--ink-soft); border-color: var(--line); flex: 0 0 auto; }
-      .mnote { font-size: .68rem; color: var(--ink-soft); line-height: 1.5; }
+      .mprof { font-size: .68rem; color: var(--ink-soft); line-height: 1.55; margin: 0; }
+      .mprof a { color: var(--pink-deep); font-weight: 800; }
 
       /* ---------- トースト・トップへ ---------- */
       .toast {
@@ -363,17 +409,16 @@
   <body>
     <div class="wrap">
       <header class="hero">
-        <h1><span class="star">★</span> アイカツ! 買取表 <span class="off">5%OFF</span></h1>
+        <h1><span class="star">★</span> <span class="brandtag">ねだん部</span> アイカツ! 買取表</h1>
         <p class="lead">
-          竜のしっぽ宅配買取の「アイカツ!」買取表をもとに、<strong>基準価格の5%OFF（1円未満切り捨て）</strong>で計算した全カードの買取金額リストです。
-          カード名・番号・レアリティで探して、持っているカードを足していくと<strong>合計の査定額</strong>がその場でわかります。登録不要・無料。
+          ねだん部のアイカツ! 買取金額リストです。カード名・番号・レアリティで検索でき、手持ちのカードを選ぶと<strong>合計の査定額</strong>がその場でわかります。
+          選んだ内容はコピーして、そのまま<strong>X（@nedanbu）のDM</strong>へ送れます。登録不要・無料。
         </p>
         <div class="chips">
           <span class="chip">更新 <b id="updAt">—</b></span>
-          <span class="chip">基準価格 <b id="srcAt">—</b> 更新</span>
           <span class="chip">全 <b id="totalAll">—</b> 枚</span>
           <span class="chip">最高 <b id="maxPrice">—</b> 円</span>
-          <span class="chip accent">毎日13時ごろ自動更新・基準価格の5%OFF（1円未満切り捨て）</span>
+          <span class="chip accent">タップでコピー → X（@nedanbu）のDMへ</span>
         </div>
       </header>
 
@@ -430,18 +475,6 @@
         <button type="button" class="btn plain" style="margin-top:10px;max-width:220px" onclick="location.reload()">再読み込みする</button>
       </div>
 
-      <section class="notes">
-        <h2>この表の見かた</h2>
-        <ul>
-          <li>買取金額は、竜のしっぽ宅配買取店の公開買取表の<strong>基準価格から5%OFF（1円未満切り捨て）</strong>で計算した目安です（例: 40,000円 → 38,000円）。</li>
-          <li>実際の買取額は<strong>カードの状態（キズ・欠品・反り）やキャンペーン</strong>で変わります。この表と一致しないことがあります。</li>
-          <li>カードの絵柄は、このページで描いた<strong>オリジナルのイメージ</strong>です。元サイトのカード画像は使っていません。</li>
-          <li>当ページは<strong>非公式</strong>のまとめです。基準データ: <a id="srcLink" href="https://www.ryuunoshippo-buy.com/product-group/297" target="_blank" rel="noopener">竜のしっぽ宅配買取「アイカツ!」</a></li>
-          <li>毎日13時ごろ、基準価格を取得して自動更新します（価格に動きがあった日だけデータが入れ替わります）。</li>
-        </ul>
-      </section>
-
-      <p class="copy">© ねだん部 / <a href="../" style="color:inherit">nedanbu</a></p>
     </div>
 
     <div class="cartbar" id="cartbar" hidden>
@@ -449,7 +482,16 @@
         <div class="cl">査定シミュレーション</div>
         <div class="cv"><strong id="cartCount">0</strong>枚<span class="sep">/</span>合計 <strong id="cartTotal">0</strong>円</div>
       </div>
-      <button type="button" class="btn-gold" id="openModal">内訳を見る</button>
+      <div class="bacts">
+        <button type="button" class="barbtn ghost2" id="openModal">内訳</button>
+        <a class="barbtn dm" id="dmBar" href="https://x.com/messages/compose?recipient_id=2125240699826388992" target="_blank" rel="noopener">DMで送る →</a>
+      </div>
+    </div>
+
+    <div class="copied" id="copied" role="status" aria-live="polite" hidden>
+      <div class="cm" id="copiedMsg">コピーしました！そのままXのねだん部（@nedanbu）へDMで貼り付けて送ってください</div>
+      <a class="cdm" id="copiedDm" href="https://x.com/messages/compose?recipient_id=2125240699826388992" target="_blank" rel="noopener">DMを開く</a>
+      <button type="button" class="cx" id="copiedClose" aria-label="閉じる">×</button>
     </div>
 
     <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -461,10 +503,11 @@
         <div class="msum">選択 <strong id="mCount">0</strong>枚 / 合計 <strong id="mTotal">0</strong>円</div>
         <ul class="mlist" id="mList"></ul>
         <div class="macts">
-          <button type="button" class="btn" id="copyBtn">内訳をコピー</button>
+          <a class="btn gold" id="dmModal" href="https://x.com/messages/compose?recipient_id=2125240699826388992" target="_blank" rel="noopener">コピーしてDMへ送る</a>
+          <button type="button" class="btn plain" id="copyBtn">コピーだけ</button>
           <button type="button" class="btn ghost" id="clearBtn">すべて外す</button>
         </div>
-        <p class="mnote">※5%OFF（1円未満切り捨て）で計算した目安です。実際の査定額はカードの状態で変わります。申し込みは<a href="https://www.ryuunoshippo-buy.com/" target="_blank" rel="noopener" style="color:inherit">竜のしっぽ宅配買取</a>へ直接どうぞ。</p>
+        <p class="mprof">送り先：<a href="https://x.com/nedanbu" target="_blank" rel="noopener">ねだん部（@nedanbu）</a>。DM画面が開かないときは、@nedanbu のDMに貼り付けて送ってください。</p>
       </div>
     </div>
 
@@ -476,6 +519,8 @@
         "use strict";
 
         var PAGE_URL = "https://tjatmbtm-rgb.github.io/nedanbu/tools/aikatsu-kaitori.html";
+        var DM_URL = "https://x.com/messages/compose?recipient_id=2125240699826388992";
+        var PROFILE_URL = "https://x.com/nedanbu";
         var DATA_URL = "./aikatsu-kaitori-data.json";
         var K_CART = "aikatsuKaitori.cart.v1";
         var K_PREF = "aikatsuKaitori.pref.v1";
@@ -677,6 +722,7 @@
                   variant: String(it.variant || ""),
                   sourcePrice: isFinite(src) ? src : null,
                   price: price,
+                  img: String(it.img || ""),
                   type: it.type || typeOf(it.name)
                 };
                 o.hay = norm(o.name + " " + o.code + " " + o.rarity + " " + o.series + " " + o.variant + " " + o.type + " パラレル");
@@ -704,11 +750,9 @@
 
         function renderMeta() {
           $("#updAt").textContent = fmtDateTime(DATA.updatedAt);
-          $("#srcAt").textContent = fmtDateTime(DATA.sourceUpdatedAt);
           $("#totalAll").textContent = items.length;
           var max = items.reduce(function (a, b) { return Math.max(a, b.price); }, 0);
           $("#maxPrice").textContent = fmt(max);
-          if (DATA.sourceUrl) $("#srcLink").href = DATA.sourceUrl;
         }
 
         /* ---------- 絞り込み・並べ替え ---------- */
@@ -786,8 +830,13 @@
         function cardHtml(it, seq) {
           var R = RAR[it.rarity] || RAR["N"];
           var on = S.cart.indexOf(it.uid) >= 0;
+          var par = /パラレル/.test(it.variant || "");
+          var img = it.img
+            ? '<img class="cimg" src="' + esc(it.img) + '" alt="' + esc(it.name + " " + it.code + " " + it.rarity) + '" loading="lazy" decoding="async">'
+            : "";
           return '<article class="card" data-uid="' + esc(it.uid) + '">' +
-            '<div class="thumb">' + svgFor(it, seq) + '</div>' +
+            '<div class="thumb' + (par ? ' par' : '') + '">' + svgFor(it, seq) + img +
+              (par ? '<span class="pbadge">★P</span>' : '') + '</div>' +
             '<div class="body">' +
               '<div class="row1">' +
                 '<span class="badge ' + R.badge + '">' + esc(it.rarity) + '</span>' +
@@ -858,17 +907,22 @@
 
         function toggleCart(uid) {
           var i = S.cart.indexOf(uid);
-          if (i >= 0) {
-            S.cart.splice(i, 1);
-            toast("査定から外しました");
-          } else {
+          var added = i < 0;
+          if (added) {
             S.cart.push(uid);
-            toast("査定に追加しました");
+          } else {
+            S.cart.splice(i, 1);
           }
           saveCart();
           syncAddButtons(uid);
           updateCartUI();
           if ($("#modalBack").classList.contains("show")) renderModal();
+          if (added) {
+            copyCartAndPrompt();
+          } else {
+            hideCopied();
+            toast("査定から外しました");
+          }
         }
 
         function syncAddButtons(uid) {
@@ -914,14 +968,12 @@
 
         function cartText() {
           var list = cartItems();
-          var out = ["アイカツ! 買取表 査定シミュレーション", "（基準価格の5%OFF・1円未満切り捨て）", ""];
+          var out = ["【ねだん部 買取査定依頼】"];
           for (var i = 0; i < list.length; i++) {
             var it = list[i];
-            out.push((i + 1) + ". " + it.name + (it.variant ? "（" + it.variant + "）" : "") + " " + it.code + " " + it.rarity + " … " + fmt(it.price) + "円");
+            out.push("・" + it.rarity + " " + it.code + " " + it.name + (it.variant ? "（" + it.variant + "）" : "") + " ×1：" + fmt(it.price) + "円");
           }
-          out.push("");
-          out.push("合計 " + list.length + "枚 / " + fmt(cartTotal()) + "円");
-          out.push(PAGE_URL);
+          out.push("合計：" + list.length + "枚 / " + fmt(cartTotal()) + "円");
           return out.join("\n");
         }
 
@@ -948,24 +1000,66 @@
         }
 
         function copyText(t) {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            return navigator.clipboard.writeText(t).then(function () { toast("コピーしました"); },
-              function () { legacyCopy(t); });
-          }
-          legacyCopy(t);
+          copyPlain(t).then(function (ok) {
+            toast(ok ? "コピーしました" : "コピーできませんでした。内訳を長押しで選択してください");
+          });
         }
-        function legacyCopy(t) {
-          var ta = document.createElement("textarea");
-          ta.value = t;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.top = "-1000px";
-          document.body.appendChild(ta);
-          ta.select();
-          var ok = false;
-          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-          document.body.removeChild(ta);
-          toast(ok ? "コピーしました" : "コピーできませんでした。内訳を長押しで選択してください");
+        function copyPlain(t) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(t).then(
+              function () { return true; },
+              function () { return legacyCopyPlain(t); }
+            );
+          }
+          return Promise.resolve(legacyCopyPlain(t));
+        }
+        function legacyCopyPlain(t) {
+          var ta = null;
+          try {
+            ta = document.createElement("textarea");
+            ta.value = t;
+            ta.setAttribute("readonly", "");
+            ta.setAttribute("aria-hidden", "true");
+            ta.style.position = "fixed";
+            ta.style.top = "-1000px";
+            ta.style.left = "0";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try { ta.setSelectionRange(0, ta.value.length); } catch (e2) {}
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e3) { ok = false; }
+            return ok;
+          } catch (e1) {
+            return false;
+          } finally {
+            if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+          }
+        }
+
+        var copiedTimer = null;
+        function showCopied(msg) {
+          var el = $("#copied");
+          if (!el) return;
+          $("#copiedMsg").textContent = msg;
+          el.hidden = false;
+          clearTimeout(copiedTimer);
+          copiedTimer = setTimeout(hideCopied, 9000);
+        }
+        function hideCopied() {
+          var el = $("#copied");
+          if (el) el.hidden = true;
+          clearTimeout(copiedTimer);
+        }
+        function copyCartAndPrompt() {
+          if (!S.cart.length) return;
+          var t = cartText();
+          copyPlain(t).then(function (ok) {
+            showCopied(ok
+              ? "コピーしました！そのままXのねだん部（@nedanbu）へDMで貼り付けて送ってください"
+              : "下の「DMで送る」を押すと、内訳がコピーされてDM画面が開きます");
+          });
         }
 
         /* ---------- イベント ---------- */
@@ -1008,8 +1102,27 @@
         });
         $("#grid").addEventListener("click", function (e) {
           var b = e.target.closest("button[data-act='add']");
-          if (!b) return;
-          toggleCart(b.dataset.uid);
+          if (b) { toggleCart(b.dataset.uid); return; }
+          var card = e.target.closest(".card[data-uid]");
+          if (card) toggleCart(card.dataset.uid);
+        });
+
+        /* 画像が読み込めないときは、元からあるカード絵（SVG）に戻す */
+        document.addEventListener("error", function (e) {
+          var t = e.target;
+          if (!t || t.tagName !== "IMG" || String(t.className).indexOf("cimg") < 0) return;
+          var p = t.parentNode;
+          if (p && p.classList) p.classList.add("imgfail");
+          if (p) p.removeChild(t);
+        }, true);
+
+        $("#copiedClose").addEventListener("click", hideCopied);
+        Array.prototype.forEach.call(document.querySelectorAll("#dmBar, #dmModal, #copiedDm"), function (a) {
+          a.addEventListener("click", function () {
+            if (!S.cart.length) { toast("カードを選んでください"); return; }
+            copyPlain(cartText());
+            toast("コピーしました。DM画面に貼り付けて送信してください");
+          });
         });
         $("#openModal").addEventListener("click", openModal);
         $("#closeModal").addEventListener("click", closeModal);
