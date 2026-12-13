@@ -566,9 +566,9 @@ const TITLES = [
   { id: 'newcomer', name: '新人賞', desc: 'デビューを果たす', icon: '🎉', cond: (s) => s.debuted },
   { id: 'ace', name: '最優秀新人賞', desc: 'デビュー時平均能力72', icon: '🏅', cond: (s) => s.debuted && (s.debutAvg || 0) >= 72 },
   { id: 'arena', name: 'アリーナの主', desc: 'ファン2万人', icon: '🎪', cond: (s) => s.fans >= 20000 },
-  { id: 'stadium', name: 'スタジアムの歌姫', desc: 'ファン8万人', icon: '🏟', cond: (s) => s.fans >= 80000 },
-  { id: 'dome', name: 'ドームの女王', desc: 'ファン30万人', icon: '🏛', cond: (s) => s.fans >= 300000 },
-  { id: 'legend', name: '伝説のアイドル', desc: 'ファン100万人', icon: '✨', cond: (s) => s.fans >= 1000000 },
+  { id: 'stadium', name: 'スタジアムの歌姫', desc: 'ファン5万人', icon: '🏟', cond: (s) => s.fans >= 50000 },
+  { id: 'dome', name: 'ドームの女王', desc: 'ファン20万人', icon: '🏛', cond: (s) => s.fans >= 200000 },
+  { id: 'legend', name: '伝説のアイドル', desc: 'ファン60万人', icon: '✨', cond: (s) => s.fans >= 600000 },
   { id: 'hardworker', name: '努力の天才', desc: 'レッスン8回', icon: '📚', cond: (s) => s.lessons >= 8 },
   { id: 'livestar', name: 'ライブの申し子', desc: 'ライブA評価6回', icon: '🌟', cond: (s) => s.liveA >= 6 },
   { id: 'fanfirst', name: 'ファン思い', desc: 'ファン交流8回', icon: '💌', cond: (s) => s.meets >= 8 },
@@ -887,9 +887,9 @@ function makeQuest(seq, age) {
 }
 function stageFor(s) {
   if (!s.debuted) return STAGES[0];
-  if (s.fans >= 1000000) return STAGES[4];
-  if (s.fans >= 300000) return STAGES[3];
-  if (s.fans >= 80000) return STAGES[2];
+  if (s.fans >= 600000) return STAGES[4];
+  if (s.fans >= 200000) return STAGES[3];
+  if (s.fans >= 50000) return STAGES[2];
   return STAGES[1];
 }
 function talentOf(s) { return byId(TALENTS, s.talent) || TALENTS[0]; }
@@ -1228,7 +1228,7 @@ function renderGame() {
   const s = state;
   const st = stageFor(s);
   const t = talentOf(s);
-  $('charGame').innerHTML = charSVG({ type: s.type, personality: s.personality, brand: s.brand, dream: s.dream, crown: s.hall || (s.fans >= 1000000) });
+  $('charGame').innerHTML = charSVG({ type: s.type, personality: s.personality, brand: s.brand, dream: s.dream, crown: s.hall || (s.fans >= 600000) });
   $('gName').textContent = s.name;
   $('gAge').textContent = `${s.age}歳・${s.debuted ? 'アイドル' : 'スクール'}${s.dual ? '（兼任）' : ''}`;
   $('gPhase').innerHTML = `${st.icon} <b>${st.name}</b> — ${esc(st.desc)}`;
