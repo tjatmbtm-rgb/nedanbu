@@ -1,0 +1,1322 @@
+{
+ "title": "アイカツ! 買取表",
+ "sourceUrl": "https://www.ryuunoshippo-buy.com/product-group/297",
+ "sourceName": "竜のしっぽ宅配買取店",
+ "sourceUpdatedAt": "2026/12/13 14:22",
+ "updatedAt": "2026-12-13T23:55:00+09:00",
+ "discountRate": 0.05,
+ "discountNote": "基準価格の5%OFF・1円未満切り捨て",
+ "totalCount": 131,
+ "items": [
+  {
+   "id": "E1-30|ER★|パラレル|0",
+   "rarity": "ER★",
+   "code": "E1-30",
+   "series": "第1弾",
+   "name": "オデットスワン",
+   "variant": "パラレル",
+   "sourcePrice": 40000,
+   "price": 38000
+  },
+  {
+   "id": "E1-31|ER★|パラレル|1",
+   "rarity": "ER★",
+   "code": "E1-31",
+   "series": "第1弾",
+   "name": "リルリボンストーリー",
+   "variant": "パラレル",
+   "sourcePrice": 10000,
+   "price": 9500
+  },
+  {
+   "id": "E1-50|ER★|パラレル|2",
+   "rarity": "ER★",
+   "code": "E1-50",
+   "series": "第1弾",
+   "name": "ドリームエミネンス",
+   "variant": "パラレル",
+   "sourcePrice": 10000,
+   "price": 9500
+  },
+  {
+   "id": "E1-01|PR★|パラレル|3",
+   "rarity": "PR★",
+   "code": "E1-01",
+   "series": "第1弾",
+   "name": "オーロラキスキャミソール",
+   "variant": "パラレル",
+   "sourcePrice": 8000,
+   "price": 7600
+  },
+  {
+   "id": "E1-04|PR★|パラレル|4",
+   "rarity": "PR★",
+   "code": "E1-04",
+   "series": "第1弾",
+   "name": "オーロラキスリボン",
+   "variant": "パラレル",
+   "sourcePrice": 8000,
+   "price": 7600
+  },
+  {
+   "id": "E1-32|ER★|パラレル|5",
+   "rarity": "ER★",
+   "code": "E1-32",
+   "series": "第1弾",
+   "name": "オーロラペガサス",
+   "variant": "パラレル",
+   "sourcePrice": 8000,
+   "price": 7600
+  },
+  {
+   "id": "E1-02|PR★|パラレル|6",
+   "rarity": "PR★",
+   "code": "E1-02",
+   "series": "第1弾",
+   "name": "オーロラキスドレープスカート",
+   "variant": "パラレル",
+   "sourcePrice": 7000,
+   "price": 6650
+  },
+  {
+   "id": "E1-03|PR★|パラレル|7",
+   "rarity": "PR★",
+   "code": "E1-03",
+   "series": "第1弾",
+   "name": "オーロラキスバレエシューズ",
+   "variant": "パラレル",
+   "sourcePrice": 6500,
+   "price": 6175
+  },
+  {
+   "id": "E1-35|PR★|パラレル|8",
+   "rarity": "PR★",
+   "code": "E1-35",
+   "series": "第1弾",
+   "name": "天の川コズミックブーツ",
+   "variant": "パラレル",
+   "sourcePrice": 3500,
+   "price": 3325
+  },
+  {
+   "id": "E1-33|PR★|パラレル|9",
+   "rarity": "PR★",
+   "code": "E1-33",
+   "series": "第1弾",
+   "name": "天の川コズミックワンショルダー",
+   "variant": "パラレル",
+   "sourcePrice": 3000,
+   "price": 2850
+  },
+  {
+   "id": "E1-34|PR★|パラレル|10",
+   "rarity": "PR★",
+   "code": "E1-34",
+   "series": "第1弾",
+   "name": "天の川コズミックスカート",
+   "variant": "パラレル",
+   "sourcePrice": 3000,
+   "price": 2850
+  },
+  {
+   "id": "E1-36|PR★|パラレル|11",
+   "rarity": "PR★",
+   "code": "E1-36",
+   "series": "第1弾",
+   "name": "天の川コズミックカチューシャ",
+   "variant": "パラレル",
+   "sourcePrice": 3000,
+   "price": 2850
+  },
+  {
+   "id": "E1-01|PR||12",
+   "rarity": "PR",
+   "code": "E1-01",
+   "series": "第1弾",
+   "name": "オーロラキスキャミソール",
+   "variant": "",
+   "sourcePrice": 800,
+   "price": 760
+  },
+  {
+   "id": "E1-03|PR||13",
+   "rarity": "PR",
+   "code": "E1-03",
+   "series": "第1弾",
+   "name": "オーロラキスバレエシューズ",
+   "variant": "",
+   "sourcePrice": 800,
+   "price": 760
+  },
+  {
+   "id": "E1-04|PR||14",
+   "rarity": "PR",
+   "code": "E1-04",
+   "series": "第1弾",
+   "name": "オーロラキスリボン",
+   "variant": "",
+   "sourcePrice": 800,
+   "price": 760
+  },
+  {
+   "id": "E1-02|PR||15",
+   "rarity": "PR",
+   "code": "E1-02",
+   "series": "第1弾",
+   "name": "オーロラキスドレープスカート",
+   "variant": "",
+   "sourcePrice": 700,
+   "price": 665
+  },
+  {
+   "id": "E1-33|PR||16",
+   "rarity": "PR",
+   "code": "E1-33",
+   "series": "第1弾",
+   "name": "天の川コズミックワンショルダー",
+   "variant": "",
+   "sourcePrice": 350,
+   "price": 332
+  },
+  {
+   "id": "E1-35|PR||17",
+   "rarity": "PR",
+   "code": "E1-35",
+   "series": "第1弾",
+   "name": "天の川コズミックブーツ",
+   "variant": "",
+   "sourcePrice": 250,
+   "price": 237
+  },
+  {
+   "id": "E1-36|PR||18",
+   "rarity": "PR",
+   "code": "E1-36",
+   "series": "第1弾",
+   "name": "天の川コズミックカチューシャ",
+   "variant": "",
+   "sourcePrice": 250,
+   "price": 237
+  },
+  {
+   "id": "E1-34|PR||19",
+   "rarity": "PR",
+   "code": "E1-34",
+   "series": "第1弾",
+   "name": "天の川コズミックスカート",
+   "variant": "",
+   "sourcePrice": 200,
+   "price": 190
+  },
+  {
+   "id": "E1-71|PR||20",
+   "rarity": "PR",
+   "code": "E1-71",
+   "series": "第1弾",
+   "name": "サンシャインスターウェイトップス",
+   "variant": "",
+   "sourcePrice": 200,
+   "price": 190
+  },
+  {
+   "id": "E1-72|PR||21",
+   "rarity": "PR",
+   "code": "E1-72",
+   "series": "第1弾",
+   "name": "サンシャインスターウェイスカート",
+   "variant": "",
+   "sourcePrice": 200,
+   "price": 190
+  },
+  {
+   "id": "E1-73|PR||22",
+   "rarity": "PR",
+   "code": "E1-73",
+   "series": "第1弾",
+   "name": "サンシャインスターウェイシューズ",
+   "variant": "",
+   "sourcePrice": 200,
+   "price": 190
+  },
+  {
+   "id": "E1-74|PR||23",
+   "rarity": "PR",
+   "code": "E1-74",
+   "series": "第1弾",
+   "name": "サンシャインスターウェイカチューシャ",
+   "variant": "",
+   "sourcePrice": 200,
+   "price": 190
+  },
+  {
+   "id": "E1-75|PR||24",
+   "rarity": "PR",
+   "code": "E1-75",
+   "series": "第1弾",
+   "name": "サンライズスターウェイトップス",
+   "variant": "",
+   "sourcePrice": 150,
+   "price": 142
+  },
+  {
+   "id": "E1-76|PR||25",
+   "rarity": "PR",
+   "code": "E1-76",
+   "series": "第1弾",
+   "name": "サンライズスターウェイスカート",
+   "variant": "",
+   "sourcePrice": 150,
+   "price": 142
+  },
+  {
+   "id": "E1-77|PR||26",
+   "rarity": "PR",
+   "code": "E1-77",
+   "series": "第1弾",
+   "name": "サンライズスターウェイシューズ",
+   "variant": "",
+   "sourcePrice": 150,
+   "price": 142
+  },
+  {
+   "id": "E1-78|PR||27",
+   "rarity": "PR",
+   "code": "E1-78",
+   "series": "第1弾",
+   "name": "サンライズスターウェイカチューシャ",
+   "variant": "",
+   "sourcePrice": 150,
+   "price": 142
+  },
+  {
+   "id": "E1-79|PR||28",
+   "rarity": "PR",
+   "code": "E1-79",
+   "series": "第1弾",
+   "name": "サンセットスターウェイトップス",
+   "variant": "",
+   "sourcePrice": 150,
+   "price": 142
+  },
+  {
+   "id": "E1-80|PR||29",
+   "rarity": "PR",
+   "code": "E1-80",
+   "series": "第1弾",
+   "name": "サンセットスターウェイスカート",
+   "variant": "",
+   "sourcePrice": 150,
+   "price": 142
+  },
+  {
+   "id": "E1-81|PR||30",
+   "rarity": "PR",
+   "code": "E1-81",
+   "series": "第1弾",
+   "name": "サンセットスターウェイシューズ",
+   "variant": "",
+   "sourcePrice": 150,
+   "price": 142
+  },
+  {
+   "id": "E1-82|PR||31",
+   "rarity": "PR",
+   "code": "E1-82",
+   "series": "第1弾",
+   "name": "サンセットスターウェイカチューシャ",
+   "variant": "",
+   "sourcePrice": 150,
+   "price": 142
+  },
+  {
+   "id": "E1-30|ER||32",
+   "rarity": "ER",
+   "code": "E1-30",
+   "series": "第1弾",
+   "name": "オデットスワン",
+   "variant": "",
+   "sourcePrice": 100,
+   "price": 95
+  },
+  {
+   "id": "E1-51|PR||33",
+   "rarity": "PR",
+   "code": "E1-51",
+   "series": "第1弾",
+   "name": "レジェンダリールージュドレス",
+   "variant": "",
+   "sourcePrice": 100,
+   "price": 95
+  },
+  {
+   "id": "E1-52|PR||34",
+   "rarity": "PR",
+   "code": "E1-52",
+   "series": "第1弾",
+   "name": "レジェンダリールージュパンプス",
+   "variant": "",
+   "sourcePrice": 100,
+   "price": 95
+  },
+  {
+   "id": "E1-31|ER||35",
+   "rarity": "ER",
+   "code": "E1-31",
+   "series": "第1弾",
+   "name": "リルリボンストーリー",
+   "variant": "",
+   "sourcePrice": 50,
+   "price": 47
+  },
+  {
+   "id": "E1-32|ER||36",
+   "rarity": "ER",
+   "code": "E1-32",
+   "series": "第1弾",
+   "name": "オーロラペガサス",
+   "variant": "",
+   "sourcePrice": 50,
+   "price": 47
+  },
+  {
+   "id": "E1-50|ER||37",
+   "rarity": "ER",
+   "code": "E1-50",
+   "series": "第1弾",
+   "name": "ドリームエミネンス",
+   "variant": "",
+   "sourcePrice": 50,
+   "price": 47
+  },
+  {
+   "id": "E1-37|R||38",
+   "rarity": "R",
+   "code": "E1-37",
+   "series": "第1弾",
+   "name": "プリズムサイバーグラフィックワンピ",
+   "variant": "",
+   "sourcePrice": 20,
+   "price": 19
+  },
+  {
+   "id": "E1-05|R||39",
+   "rarity": "R",
+   "code": "E1-05",
+   "series": "第1弾",
+   "name": "アイスブルーフリルキャミソール",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-06|R||40",
+   "rarity": "R",
+   "code": "E1-06",
+   "series": "第1弾",
+   "name": "アイスブルーフリルパニエ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-07|R||41",
+   "rarity": "R",
+   "code": "E1-07",
+   "series": "第1弾",
+   "name": "アイスブルーフリルシューズ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-08|R||42",
+   "rarity": "R",
+   "code": "E1-08",
+   "series": "第1弾",
+   "name": "ジュエルつきパープルリボン",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-09|R||43",
+   "rarity": "R",
+   "code": "E1-09",
+   "series": "第1弾",
+   "name": "小花柄イエローワンピ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-10|R||44",
+   "rarity": "R",
+   "code": "E1-10",
+   "series": "第1弾",
+   "name": "ドリーミースタートップス",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-11|R||45",
+   "rarity": "R",
+   "code": "E1-11",
+   "series": "第1弾",
+   "name": "ドリーミースタースカート",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-12|R||46",
+   "rarity": "R",
+   "code": "E1-12",
+   "series": "第1弾",
+   "name": "ドリーミースターパンプス",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-13|R||47",
+   "rarity": "R",
+   "code": "E1-13",
+   "series": "第1弾",
+   "name": "チャーミーリボントップス",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-14|R||48",
+   "rarity": "R",
+   "code": "E1-14",
+   "series": "第1弾",
+   "name": "チャーミーリボンスカート",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-15|R||49",
+   "rarity": "R",
+   "code": "E1-15",
+   "series": "第1弾",
+   "name": "チャーミーリボンサンダル",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-16|R||50",
+   "rarity": "R",
+   "code": "E1-16",
+   "series": "第1弾",
+   "name": "チャーミーリボンアクセ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-17|R||51",
+   "rarity": "R",
+   "code": "E1-17",
+   "series": "第1弾",
+   "name": "クリアネスイエロートップス",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-18|R||52",
+   "rarity": "R",
+   "code": "E1-18",
+   "series": "第1弾",
+   "name": "クリアネスイエロースカート",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-19|R||53",
+   "rarity": "R",
+   "code": "E1-19",
+   "series": "第1弾",
+   "name": "クリアネスイエローパンプス",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-20|R||54",
+   "rarity": "R",
+   "code": "E1-20",
+   "series": "第1弾",
+   "name": "クリアネスイエローアクセ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-38|R||55",
+   "rarity": "R",
+   "code": "E1-38",
+   "series": "第1弾",
+   "name": "ブラックモダンボレロ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-39|R||56",
+   "rarity": "R",
+   "code": "E1-39",
+   "series": "第1弾",
+   "name": "ブラックフューチャーエナメルショートパンツ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-40|R||57",
+   "rarity": "R",
+   "code": "E1-40",
+   "series": "第1弾",
+   "name": "ブラックフューチャーブーツ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-53|R||58",
+   "rarity": "R",
+   "code": "E1-53",
+   "series": "第1弾",
+   "name": "アゲハレッドコクーンワンンピ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-54|R||59",
+   "rarity": "R",
+   "code": "E1-54",
+   "series": "第1弾",
+   "name": "アゲハレッドミュール",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-55|R||60",
+   "rarity": "R",
+   "code": "E1-55",
+   "series": "第1弾",
+   "name": "パープルジュエリーワンピ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-56|R||61",
+   "rarity": "R",
+   "code": "E1-56",
+   "series": "第1弾",
+   "name": "ゴールドチェーングラディエーター",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-57|R||62",
+   "rarity": "R",
+   "code": "E1-57",
+   "series": "第1弾",
+   "name": "アゲハロゴフリルトップス",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-58|R||63",
+   "rarity": "R",
+   "code": "E1-58",
+   "series": "第1弾",
+   "name": "アゲハファーつきスカート",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-59|R||64",
+   "rarity": "R",
+   "code": "E1-59",
+   "series": "第1弾",
+   "name": "ブラックシフォンカチューシャ",
+   "variant": "",
+   "sourcePrice": 10,
+   "price": 9
+  },
+  {
+   "id": "E1-21|N||65",
+   "rarity": "N",
+   "code": "E1-21",
+   "series": "第1弾",
+   "name": "ピンクステージベスト",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-22|N||66",
+   "rarity": "N",
+   "code": "E1-22",
+   "series": "第1弾",
+   "name": "ピンクステージスカート",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-23|N||67",
+   "rarity": "N",
+   "code": "E1-23",
+   "series": "第1弾",
+   "name": "ピンクステージシューズ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-24|N||68",
+   "rarity": "N",
+   "code": "E1-24",
+   "series": "第1弾",
+   "name": "パフスリーブレモンカラーボレロ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-25|N||69",
+   "rarity": "N",
+   "code": "E1-25",
+   "series": "第1弾",
+   "name": "ラベンダーフリルスカート",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-26|N||70",
+   "rarity": "N",
+   "code": "E1-26",
+   "series": "第1弾",
+   "name": "イエロー編み上げブーツ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-27|N||71",
+   "rarity": "N",
+   "code": "E1-27",
+   "series": "第1弾",
+   "name": "ピンクブロッサムトップス",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-28|N||72",
+   "rarity": "N",
+   "code": "E1-28",
+   "series": "第1弾",
+   "name": "ピンクブロッサムスカート",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-29|N||73",
+   "rarity": "N",
+   "code": "E1-29",
+   "series": "第1弾",
+   "name": "ピンクブロッサムブーツ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-41|N||74",
+   "rarity": "N",
+   "code": "E1-41",
+   "series": "第1弾",
+   "name": "ブルーステージブラウス",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-42|N||75",
+   "rarity": "N",
+   "code": "E1-42",
+   "series": "第1弾",
+   "name": "ブルーステージスカート",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-43|N||76",
+   "rarity": "N",
+   "code": "E1-43",
+   "series": "第1弾",
+   "name": "ブルーステージブーツ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-44|N||77",
+   "rarity": "N",
+   "code": "E1-44",
+   "series": "第1弾",
+   "name": "ブラックストライプジャケット",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-45|N||78",
+   "rarity": "N",
+   "code": "E1-45",
+   "series": "第1弾",
+   "name": "ダイヤモンドチェックスカート",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-46|N||79",
+   "rarity": "N",
+   "code": "E1-46",
+   "series": "第1弾",
+   "name": "ブルーストライプシューズ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-47|N||80",
+   "rarity": "N",
+   "code": "E1-47",
+   "series": "第1弾",
+   "name": "ネイビーブロッサムトップス",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-48|N||81",
+   "rarity": "N",
+   "code": "E1-48",
+   "series": "第1弾",
+   "name": "ネイビーブロッサムスカート",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-49|N||82",
+   "rarity": "N",
+   "code": "E1-49",
+   "series": "第1弾",
+   "name": "ネイビーブロッサムブーツ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-60|N||83",
+   "rarity": "N",
+   "code": "E1-60",
+   "series": "第1弾",
+   "name": "パープルステージトップス",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-61|N||84",
+   "rarity": "N",
+   "code": "E1-61",
+   "series": "第1弾",
+   "name": "パープルステージスカート",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-62|N||85",
+   "rarity": "N",
+   "code": "E1-62",
+   "series": "第1弾",
+   "name": "パープルステージニーハイパンプス",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-63|N||86",
+   "rarity": "N",
+   "code": "E1-63",
+   "series": "第1弾",
+   "name": "プッチがらシャイニングトップス",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-64|N||87",
+   "rarity": "N",
+   "code": "E1-64",
+   "series": "第1弾",
+   "name": "ブラックウォッシュデニムミニ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-65|N||88",
+   "rarity": "N",
+   "code": "E1-65",
+   "series": "第1弾",
+   "name": "セクシーロゴチューブトップ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-66|N||89",
+   "rarity": "N",
+   "code": "E1-66",
+   "series": "第1弾",
+   "name": "ベルトつきレザースカート",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-67|N||90",
+   "rarity": "N",
+   "code": "E1-67",
+   "series": "第1弾",
+   "name": "サイハイレザーブーツ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-68|N||91",
+   "rarity": "N",
+   "code": "E1-68",
+   "series": "第1弾",
+   "name": "パープルブロッサムトップス",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-69|N||92",
+   "rarity": "N",
+   "code": "E1-69",
+   "series": "第1弾",
+   "name": "パープルブロッサムスカート",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-70|N||93",
+   "rarity": "N",
+   "code": "E1-70",
+   "series": "第1弾",
+   "name": "パープルブロッサムブーツ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-83|N||94",
+   "rarity": "N",
+   "code": "E1-83",
+   "series": "第1弾",
+   "name": "イエローブロッサムトップス",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-84|N||95",
+   "rarity": "N",
+   "code": "E1-84",
+   "series": "第1弾",
+   "name": "イエローブロッサムスカート",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "E1-85|N||96",
+   "rarity": "N",
+   "code": "E1-85",
+   "series": "第1弾",
+   "name": "イエローブロッサムブーツ",
+   "variant": "",
+   "sourcePrice": 5,
+   "price": 4
+  },
+  {
+   "id": "EP-010|N||97",
+   "rarity": "N",
+   "code": "EP-010",
+   "series": "プロモーションカード",
+   "name": "ピンクリボンカチューシャ",
+   "variant": "",
+   "sourcePrice": 2000,
+   "price": 1900
+  },
+  {
+   "id": "EP-007|N||98",
+   "rarity": "N",
+   "code": "EP-007",
+   "series": "プロモーションカード",
+   "name": "ピンクアーガイルコーデ",
+   "variant": "",
+   "sourcePrice": 1500,
+   "price": 1425
+  },
+  {
+   "id": "EP-008|N||99",
+   "rarity": "N",
+   "code": "EP-008",
+   "series": "プロモーションカード",
+   "name": "ピンクプリーツスカート",
+   "variant": "",
+   "sourcePrice": 1500,
+   "price": 1425
+  },
+  {
+   "id": "EP-009|N||100",
+   "rarity": "N",
+   "code": "EP-009",
+   "series": "プロモーションカード",
+   "name": "ガーリーローファー",
+   "variant": "",
+   "sourcePrice": 1500,
+   "price": 1425
+  },
+  {
+   "id": "EP-011|N||101",
+   "rarity": "N",
+   "code": "EP-011",
+   "series": "プロモーションカード",
+   "name": "スターライト学園ピンクジャージ",
+   "variant": "",
+   "sourcePrice": 1500,
+   "price": 1425
+  },
+  {
+   "id": "EP-012|N||102",
+   "rarity": "N",
+   "code": "EP-012",
+   "series": "プロモーションカード",
+   "name": "スターライト学園ブルージャージ",
+   "variant": "",
+   "sourcePrice": 1500,
+   "price": 1425
+  },
+  {
+   "id": "EP-013|N||103",
+   "rarity": "N",
+   "code": "EP-013",
+   "series": "プロモーションカード",
+   "name": "スターライト学園パープルジャージ",
+   "variant": "",
+   "sourcePrice": 1500,
+   "price": 1425
+  },
+  {
+   "id": "EP-014|N||104",
+   "rarity": "N",
+   "code": "EP-014",
+   "series": "プロモーションカード",
+   "name": "スターライト学園オレンジジャージ",
+   "variant": "",
+   "sourcePrice": 1500,
+   "price": 1425
+  },
+  {
+   "id": "EP-042|PR||105",
+   "rarity": "PR",
+   "code": "EP-042",
+   "series": "プロモーションカード",
+   "name": "たまごっちパラダイスカチューシャ",
+   "variant": "",
+   "sourcePrice": 1200,
+   "price": 1140
+  },
+  {
+   "id": "EP-002|PR||106",
+   "rarity": "PR",
+   "code": "EP-002",
+   "series": "プロモーションカード",
+   "name": "レジェンダリールージュティアラ",
+   "variant": "",
+   "sourcePrice": 1100,
+   "price": 1045
+  },
+  {
+   "id": "EP-003|N||107",
+   "rarity": "N",
+   "code": "EP-003",
+   "series": "プロモーションカード",
+   "name": "エメラルドコクーンワンピ",
+   "variant": "",
+   "sourcePrice": 1000,
+   "price": 950
+  },
+  {
+   "id": "EP-004|N||108",
+   "rarity": "N",
+   "code": "EP-004",
+   "series": "プロモーションカード",
+   "name": "エメラルドアゲハミュール",
+   "variant": "",
+   "sourcePrice": 1000,
+   "price": 950
+  },
+  {
+   "id": "EP-017|N||109",
+   "rarity": "N",
+   "code": "EP-017",
+   "series": "プロモーションカード",
+   "name": "ピンクの小花柄ワンピ",
+   "variant": "",
+   "sourcePrice": 1000,
+   "price": 950
+  },
+  {
+   "id": "EP-005|N||110",
+   "rarity": "N",
+   "code": "EP-005",
+   "series": "プロモーションカード",
+   "name": "ピンクシフォンカチューシャ",
+   "variant": "",
+   "sourcePrice": 800,
+   "price": 760
+  },
+  {
+   "id": "EP-016|N||111",
+   "rarity": "N",
+   "code": "EP-016",
+   "series": "プロモーションカード",
+   "name": "ブラックダイヤモンドジュエリーワンピ",
+   "variant": "",
+   "sourcePrice": 800,
+   "price": 760
+  },
+  {
+   "id": "EP-018|N||112",
+   "rarity": "N",
+   "code": "EP-018",
+   "series": "プロモーションカード",
+   "name": "編み上げラベンダーブーツ",
+   "variant": "",
+   "sourcePrice": 800,
+   "price": 760
+  },
+  {
+   "id": "EP-037|N||113",
+   "rarity": "N",
+   "code": "EP-037",
+   "series": "プロモーションカード",
+   "name": "エンブレムつきセーラーマリントップス&スカート",
+   "variant": "",
+   "sourcePrice": 800,
+   "price": 760
+  },
+  {
+   "id": "EP-038|N||114",
+   "rarity": "N",
+   "code": "EP-038",
+   "series": "プロモーションカード",
+   "name": "ブルーワークブーツ",
+   "variant": "",
+   "sourcePrice": 800,
+   "price": 760
+  },
+  {
+   "id": "EP-031|R||115",
+   "rarity": "R",
+   "code": "EP-031",
+   "series": "プロモーションカード",
+   "name": "ガーリーデビルトップス",
+   "variant": "",
+   "sourcePrice": 600,
+   "price": 570
+  },
+  {
+   "id": "EP-036|R||116",
+   "rarity": "R",
+   "code": "EP-036",
+   "series": "プロモーションカード",
+   "name": "モンスターキャットファーブーツ",
+   "variant": "",
+   "sourcePrice": 600,
+   "price": 570
+  },
+  {
+   "id": "EP-032|R||117",
+   "rarity": "R",
+   "code": "EP-032",
+   "series": "プロモーションカード",
+   "name": "ガーリーデビルスカート",
+   "variant": "",
+   "sourcePrice": 500,
+   "price": 475
+  },
+  {
+   "id": "EP-033|R||118",
+   "rarity": "R",
+   "code": "EP-033",
+   "series": "プロモーションカード",
+   "name": "ガーリーデビルパンプス",
+   "variant": "",
+   "sourcePrice": 500,
+   "price": 475
+  },
+  {
+   "id": "EP-034|R||119",
+   "rarity": "R",
+   "code": "EP-034",
+   "series": "プロモーションカード",
+   "name": "モンスターキャットトップス",
+   "variant": "",
+   "sourcePrice": 500,
+   "price": 475
+  },
+  {
+   "id": "EP-035|R||120",
+   "rarity": "R",
+   "code": "EP-035",
+   "series": "プロモーションカード",
+   "name": "モンスターキャットスカート",
+   "variant": "",
+   "sourcePrice": 500,
+   "price": 475
+  },
+  {
+   "id": "EP-021|N||121",
+   "rarity": "N",
+   "code": "EP-021",
+   "series": "プロモーションカード",
+   "name": "エンジェリーベアスニーカー",
+   "variant": "",
+   "sourcePrice": 400,
+   "price": 380
+  },
+  {
+   "id": "EP-022|N||122",
+   "rarity": "N",
+   "code": "EP-022",
+   "series": "プロモーションカード",
+   "name": "エンジェリーベアリボン",
+   "variant": "",
+   "sourcePrice": 400,
+   "price": 380
+  },
+  {
+   "id": "EP-015|N||123",
+   "rarity": "N",
+   "code": "EP-015",
+   "series": "プロモーションカード",
+   "name": "スターライト学園スニーカー",
+   "variant": "",
+   "sourcePrice": 300,
+   "price": 285
+  },
+  {
+   "id": "EP-019|N||124",
+   "rarity": "N",
+   "code": "EP-019",
+   "series": "プロモーションカード",
+   "name": "エンジェリーベアフリルトップス",
+   "variant": "",
+   "sourcePrice": 300,
+   "price": 285
+  },
+  {
+   "id": "EP-020|N||125",
+   "rarity": "N",
+   "code": "EP-020",
+   "series": "プロモーションカード",
+   "name": "エンジェリーベアパステルスカート",
+   "variant": "",
+   "sourcePrice": 300,
+   "price": 285
+  },
+  {
+   "id": "EP-039|R||126",
+   "rarity": "R",
+   "code": "EP-039",
+   "series": "プロモーションカード",
+   "name": "ホワイトサンタパーカー&スカート",
+   "variant": "",
+   "sourcePrice": 300,
+   "price": 285
+  },
+  {
+   "id": "EP-040|R||127",
+   "rarity": "R",
+   "code": "EP-040",
+   "series": "プロモーションカード",
+   "name": "ホワイトサンタショートブーツ",
+   "variant": "",
+   "sourcePrice": 300,
+   "price": 285
+  },
+  {
+   "id": "EP-001|N||128",
+   "rarity": "N",
+   "code": "EP-001",
+   "series": "プロモーションカード",
+   "name": "ピンクステージベスト&スカート",
+   "variant": "",
+   "sourcePrice": 250,
+   "price": 237
+  },
+  {
+   "id": "EP-029|R||129",
+   "rarity": "R",
+   "code": "EP-029",
+   "series": "プロモーションカード",
+   "name": "スターライト学園制服",
+   "variant": "",
+   "sourcePrice": 200,
+   "price": 190
+  },
+  {
+   "id": "EP-030|R||130",
+   "rarity": "R",
+   "code": "EP-030",
+   "series": "プロモーションカード",
+   "name": "スターライト学園ブーツ",
+   "variant": "",
+   "sourcePrice": 100,
+   "price": 95
+  }
+ ]
+}

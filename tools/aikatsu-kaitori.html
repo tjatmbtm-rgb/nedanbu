@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#e5447e" />
+    <meta name="description" content="アイカツ!のカード買取価格を、竜のしっぽ宅配買取の基準価格から5%OFF（1円未満切り捨て）で計算した全131枚の一覧。カード名・番号・レアリティで検索、レアリティや弾で絞り込み、選んだカードの合計査定額のシミュレーションもできます。登録不要・無料・ブラウザだけで動きます。" />
+    <link rel="icon" href="data:," />
+    <title>アイカツ! 買取表（5%OFF）｜ねだん部</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      :root {
+        --bg: #fff6f9;
+        --bg-soft: #ffeef5;
+        --panel: #ffffff;
+        --panel-2: #fff0f6;
+        --ink: #40222f;
+        --ink-soft: #7a5a68;
+        --line: #f3cfdd;
+        --pink: #e5447e;
+        --pink-deep: #c22a63;
+        --pink-soft: #ffd9e8;
+        --gold: #d98a16;
+        --gold-soft: #fdeecb;
+        --teal: #0e7d74;
+        --teal-soft: #d3f0ec;
+        --navy-1: #332b4d;
+        --navy-2: #211c35;
+        --shadow: 0 2px 10px rgba(194, 42, 99, .10);
+        --cols: 4;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1c1119;
+          --bg-soft: #26141f;
+          --panel: #2b1a26;
+          --panel-2: #33202d;
+          --ink: #ffeef5;
+          --ink-soft: #d8b3c3;
+          --line: #553144;
+          --pink: #ff7eb0;
+          --pink-deep: #ff9ec2;
+          --pink-soft: #57293f;
+          --gold: #f2b04a;
+          --gold-soft: #4d3a14;
+          --teal: #4ec9bc;
+          --teal-soft: #173f3b;
+          --navy-1: #241c38;
+          --navy-2: #171226;
+          --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
+        line-height: 1.6;
+        transition: padding-bottom .2s;
+      }
+      body.has-cart { padding-bottom: 92px; }
+      .wrap { max-width: 1480px; margin: 0 auto; padding: 12px 12px 40px; }
+      @media (max-width: 480px) { .wrap { padding: 10px 8px 32px; } }
+
+      /* ---------- ヒーロー ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ffffff 0%, #fff1f7 55%, #ffe0ee 100%);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 15px 17px 13px;
+        box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) {
+        .hero { background: linear-gradient(135deg, #2d1c28 0%, #33202d 55%, #3d1f31 100%); }
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -60px; top: -80px;
+        width: 240px; height: 240px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 214, 232, .85), rgba(255, 214, 232, 0) 70%);
+        pointer-events: none;
+      }
+      h1 { font-size: 1.3rem; font-weight: 900; line-height: 1.35; margin: 0 0 5px; position: relative; z-index: 1; }
+      @media (max-width: 480px) { h1 { font-size: 1.15rem; } }
+      h1 .star { color: var(--gold); }
+      h1 .off {
+        display: inline-block; margin-left: 6px; font-size: .62rem; font-weight: 900; vertical-align: middle;
+        background: var(--pink); color: #fff; border-radius: 999px; padding: 2px 9px; letter-spacing: .03em;
+      }
+      .lead { color: var(--ink-soft); font-size: .8rem; margin: 0 0 9px; max-width: 64em; line-height: 1.6; position: relative; z-index: 1; }
+      .lead strong { color: var(--ink); }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 1; }
+      .chip {
+        font-size: .69rem; font-weight: 700; background: rgba(255, 255, 255, .82);
+        border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; color: var(--ink-soft);
+        display: inline-flex; gap: 5px; align-items: center;
+      }
+      @media (prefers-color-scheme: dark) { .chip { background: rgba(255, 255, 255, .06); } }
+      .chip b { color: var(--ink); font-variant-numeric: tabular-nums; font-size: .74rem; }
+      .chip.accent { background: var(--pink-soft); border-color: #f0a7c6; color: var(--pink-deep); }
+      .chip.accent b { color: inherit; }
+
+      /* ---------- ツールバー ---------- */
+      .toolbar {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+        padding: 10px; box-shadow: var(--shadow); margin-top: 10px;
+      }
+      .search { position: relative; display: flex; align-items: center; }
+      .search .mag { position: absolute; left: 12px; width: 17px; height: 17px; pointer-events: none; opacity: .55; }
+      .search input {
+        width: 100%; font: inherit; font-size: .92rem; font-weight: 700; color: var(--ink);
+        padding: 10px 40px; border-radius: 999px; border: 2px solid var(--line);
+        background: var(--bg); outline: none; transition: border-color .15s, box-shadow .15s;
+        -webkit-appearance: none; appearance: none;
+      }
+      .search input:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(229, 68, 126, .16); }
+      .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+      .qclear {
+        position: absolute; right: 8px; width: 28px; height: 28px; min-height: 28px; border-radius: 50%;
+        border: 0; background: var(--line); color: var(--ink); font-size: 1rem; font-weight: 900;
+        line-height: 1; cursor: pointer; padding: 0;
+      }
+      .qclear[hidden] { display: none; }
+
+      .selrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+      @media (max-width: 520px) { .selrow { grid-template-columns: 1fr; } }
+      .sel { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+      .sel > span { font-size: .64rem; font-weight: 900; color: var(--ink-soft); letter-spacing: .05em; }
+      select {
+        font: inherit; font-size: .82rem; font-weight: 700; color: var(--ink);
+        padding: 8px 30px 8px 11px; border-radius: 10px; border: 1.5px solid var(--line);
+        background: var(--panel) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239a7d8b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;
+        -webkit-appearance: none; appearance: none; cursor: pointer; min-height: 40px; width: 100%;
+      }
+      select:focus { outline: none; border-color: var(--pink); }
+
+      .rarrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .rbtn {
+        font: inherit; font-size: .74rem; font-weight: 800; display: inline-flex; align-items: center; gap: 5px;
+        padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--bg); color: var(--ink-soft); cursor: pointer; min-height: 34px; transition: .12s;
+      }
+      .rbtn:hover { border-color: var(--pink); color: var(--pink-deep); }
+      .rbtn[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+      .rbtn .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .9); }
+      .rbtn .cnt {
+        font-size: .65rem; font-weight: 900; padding: 0 5px; border-radius: 999px;
+        background: rgba(90, 50, 70, .08); min-width: 20px; text-align: center; font-variant-numeric: tabular-nums;
+      }
+      .rbtn[aria-pressed="true"] .cnt { background: rgba(255, 255, 255, .3); }
+      .rbtn.is-zero { opacity: .48; }
+
+      .resrow {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line);
+      }
+      .rescount { font-size: .8rem; font-weight: 800; white-space: nowrap; }
+      .rescount strong { font-size: 1.12rem; color: var(--pink-deep); font-variant-numeric: tabular-nums; }
+      .ressum { font-size: .7rem; font-weight: 700; color: var(--ink-soft); }
+      .ressum strong { color: var(--teal); font-variant-numeric: tabular-nums; }
+      .views { margin-left: auto; display: flex; align-items: center; gap: 7px; }
+      .cols { display: flex; align-items: center; gap: 1px; border: 1.5px solid var(--line); border-radius: 999px; padding: 1px; background: var(--bg); }
+      .cols button {
+        width: 30px; height: 30px; min-height: 30px; border: 0; background: transparent; color: var(--ink-soft);
+        font: inherit; font-size: 1.05rem; font-weight: 900; line-height: 1; cursor: pointer; border-radius: 50%; padding: 0;
+      }
+      .cols button:disabled { opacity: .3; cursor: default; }
+      .cols button:not(:disabled):hover { background: var(--pink-soft); color: var(--pink-deep); }
+      .cols .cnum { font-size: .67rem; font-weight: 900; color: var(--ink-soft); min-width: 32px; text-align: center; font-variant-numeric: tabular-nums; }
+      .vsw { display: flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--bg); }
+      .vsw button {
+        border: 0; background: transparent; font: inherit; font-size: .72rem; font-weight: 900; color: var(--ink-soft);
+        padding: 5px 11px; cursor: pointer; min-height: 32px;
+      }
+      .vsw button[aria-pressed="true"] { background: var(--pink); color: #fff; }
+
+      /* ---------- グリッド ---------- */
+      .grid {
+        display: grid; gap: 10px; margin-top: 10px;
+        grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+      }
+      .card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+        padding: 7px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+        transition: transform .14s, border-color .14s, box-shadow .14s; min-width: 0;
+      }
+      .card:hover { transform: translateY(-2px); border-color: #eea8c4; box-shadow: 0 5px 16px rgba(194, 42, 99, .14); }
+      .thumb { border-radius: 10px; overflow: hidden; background: var(--panel-2); line-height: 0; }
+      .thumb svg { width: 100%; height: auto; display: block; }
+      .body { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+      .row1 { display: flex; align-items: center; gap: 5px; margin: 7px 0 2px; flex-wrap: wrap; }
+      .badge {
+        font-size: .61rem; font-weight: 900; line-height: 1.5; padding: 1px 6px; border-radius: 999px;
+        letter-spacing: .02em; white-space: nowrap;
+      }
+      .b-er1 { background: linear-gradient(135deg, #f3c94f, #fff0b8); color: #5a3700; border: 1px solid #e0a92a; }
+      .b-pr1 { background: linear-gradient(135deg, #c9a8ff, #ece0ff); color: #40207a; border: 1px solid #a87ff0; }
+      .b-pr  { background: #ffd9e8; color: #a3245a; border: 1px solid #f0a7c6; }
+      .b-er  { background: #d9eaff; color: #1f5a9e; border: 1px solid #a8cdf0; }
+      .b-r   { background: #d3f0ec; color: #0a5f58; border: 1px solid #8fd8cc; }
+      .b-n   { background: #eeeaf3; color: #5b5466; border: 1px solid #d6cfe0; }
+      .code { font-size: .65rem; font-weight: 900; color: var(--ink-soft); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+      .series { font-size: .58rem; font-weight: 700; color: var(--ink-soft); opacity: .9; margin-left: auto; white-space: nowrap; }
+      .name {
+        font-size: .8rem; font-weight: 800; line-height: 1.35; margin: 0 0 2px;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        min-height: 2.16em; word-break: break-word;
+      }
+      .par { font-size: .61rem; font-weight: 900; color: var(--gold); line-height: 1.4; }
+      .par.spacer { visibility: hidden; }
+      .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; margin-top: 5px; }
+      .price { font-size: 1.06rem; font-weight: 900; color: var(--pink-deep); line-height: 1.05; font-variant-numeric: tabular-nums; }
+      .price small { font-size: .62rem; font-weight: 900; margin-left: 1px; }
+      .add {
+        font: inherit; font-size: .7rem; font-weight: 900; white-space: nowrap;
+        border: 1.5px solid var(--pink); background: var(--panel); color: var(--pink-deep);
+        border-radius: 9px; padding: 5px 8px; min-height: 33px; cursor: pointer; transition: .12s;
+      }
+      .add:hover { background: var(--pink-soft); }
+      .add[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+      @media (max-width: 480px) {
+        .grid { gap: 8px; }
+        .card { padding: 6px; border-radius: 12px; }
+        .add .lbl { display: none; }
+        .add { padding: 5px 8px; font-size: .82rem; }
+        .name { font-size: .76rem; }
+        .price { font-size: .98rem; }
+      }
+
+      /* リスト表示 */
+      .grid.list { display: flex; flex-direction: column; gap: 6px; }
+      .grid.list .card { flex-direction: row; align-items: center; gap: 10px; padding: 6px 8px; }
+      .grid.list .thumb { flex: 0 0 46px; width: 46px; border-radius: 8px; }
+      .grid.list .body { flex: 1; flex-direction: row; align-items: center; gap: 9px; flex-wrap: wrap; }
+      .grid.list .row1 { margin: 0; flex: 0 0 auto; }
+      .grid.list .name { flex: 1 1 150px; min-height: 0; margin: 0; -webkit-line-clamp: 1; }
+      .grid.list .par { flex: 0 0 auto; }
+      .grid.list .foot { margin: 0 0 0 auto; flex: 0 0 auto; align-items: center; }
+      .grid.list .add .lbl { display: inline; }
+      @media (max-width: 560px) {
+        .grid.list .thumb { flex: 0 0 40px; width: 40px; }
+        .grid.list .name { flex: 1 1 100%; }
+        .grid.list .foot { margin-left: 0; }
+        .grid.list .series { display: none; }
+      }
+
+      /* 空・エラー・読み込み */
+      .empty, .errbox {
+        margin-top: 16px; background: var(--panel); border: 1px dashed var(--line); border-radius: 14px;
+        padding: 22px; text-align: center; color: var(--ink-soft); font-size: .86rem;
+      }
+      .empty strong, .errbox strong { color: var(--ink); }
+      .errbox { border-color: #f0a7c6; background: #fff5f8; }
+      @media (prefers-color-scheme: dark) { .errbox { background: #33131f; } }
+      .skeleton { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 10px; }
+      .skeleton[hidden] { display: none; }
+      .skeleton div { aspect-ratio: 3 / 4.2; border-radius: 14px; background: linear-gradient(100deg, var(--panel-2), var(--bg-soft), var(--panel-2)); background-size: 200% 100%; animation: sk 1.1s linear infinite; }
+      @keyframes sk { to { background-position: -200% 0; } }
+      @media (max-width: 640px) { .skeleton { grid-template-columns: 1fr 1fr; } }
+
+      /* ---------- 注記 ---------- */
+      .notes {
+        margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+        padding: 12px 16px; box-shadow: var(--shadow);
+      }
+      .notes h2 { font-size: .95rem; font-weight: 900; margin: 0 0 6px; }
+      .notes ul { margin: 0; padding-left: 1.1em; }
+      .notes li { font-size: .76rem; color: var(--ink-soft); line-height: 1.65; margin-bottom: 3px; }
+      .notes li strong { color: var(--ink); }
+      .notes a { color: var(--pink-deep); }
+      .copy { text-align: center; font-size: .68rem; color: var(--ink-soft); margin-top: 14px; }
+
+      /* ---------- 下部固定バー ---------- */
+      .cartbar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        display: flex; align-items: center; gap: 10px;
+        padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+        background: linear-gradient(180deg, var(--navy-1), var(--navy-2));
+        border-top: 1px solid rgba(255, 255, 255, .14);
+        box-shadow: 0 -8px 24px rgba(30, 20, 50, .35); color: #fff;
+        animation: barin .2s ease-out;
+      }
+      @keyframes barin { from { transform: translateY(100%); } to { transform: translateY(0); } }
+      .cartbar[hidden] { display: none; }
+      .cinfo { min-width: 0; }
+      .cl { font-size: .63rem; font-weight: 700; opacity: .72; letter-spacing: .04em; }
+      .cv { font-size: .84rem; font-weight: 800; white-space: nowrap; }
+      .cv strong { color: #ffd86b; font-size: 1.07rem; font-variant-numeric: tabular-nums; }
+      .cv .sep { opacity: .38; margin: 0 4px; }
+      .btn-gold {
+        margin-left: auto; flex: 0 0 auto;
+        background: linear-gradient(180deg, #ffd451, #f0a92a); color: #4a2c00;
+        border: 0; border-radius: 11px; font: inherit; font-size: .86rem; font-weight: 900;
+        padding: 10px 16px; min-height: 44px; cursor: pointer; box-shadow: 0 2px 0 #b57c11;
+      }
+      .btn-gold:active { transform: translateY(1px); box-shadow: 0 1px 0 #b57c11; }
+      @media (max-width: 380px) { .btn-gold { padding: 10px 12px; font-size: .8rem; } .cv { font-size: .78rem; } }
+
+      /* ---------- モーダル ---------- */
+      .modal-back {
+        position: fixed; inset: 0; z-index: 60; display: none; align-items: flex-end; justify-content: center;
+        background: rgba(38, 18, 32, .62); padding: 0;
+      }
+      .modal-back.show { display: flex; }
+      @media (min-width: 560px) { .modal-back { align-items: center; padding: 16px; } }
+      .modal {
+        background: var(--panel); width: 100%; max-width: 580px; max-height: 88vh;
+        display: flex; flex-direction: column; gap: 8px;
+        border-radius: 18px 18px 0 0; padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+        border: 1px solid var(--line);
+      }
+      @media (min-width: 560px) { .modal { border-radius: 18px; padding: 16px; } }
+      .mhead { display: flex; align-items: center; gap: 8px; }
+      .mhead h2 { font-size: 1rem; font-weight: 900; margin: 0; }
+      .mhead .x { margin-left: auto; width: 34px; height: 34px; min-height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-size: 1.05rem; font-weight: 900; line-height: 1; cursor: pointer; }
+      .msum { background: var(--pink-soft); border: 1px solid #f0a7c6; border-radius: 12px; padding: 8px 12px; font-size: .82rem; font-weight: 800; color: var(--pink-deep); }
+      .msum strong { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+      .mlist { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; -webkit-overflow-scrolling: touch; }
+      .mrow { display: flex; align-items: center; gap: 8px; padding: 7px 2px; border-bottom: 1px dashed var(--line); }
+      .mrow:last-child { border-bottom: 0; }
+      .mi { flex: 1; min-width: 0; font-size: .76rem; line-height: 1.45; }
+      .mname { font-weight: 800; }
+      .mp { font-weight: 900; color: var(--pink-deep); font-size: .84rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .mrm { flex: 0 0 auto; width: 30px; height: 30px; min-height: 30px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink-soft); font-size: .9rem; font-weight: 900; line-height: 1; cursor: pointer; }
+      .macts { display: flex; gap: 8px; flex-wrap: wrap; }
+      .btn {
+        font: inherit; font-size: .82rem; font-weight: 900; border-radius: 11px; padding: 10px 14px;
+        border: 1.5px solid var(--pink); background: var(--pink); color: #fff; cursor: pointer; min-height: 44px; flex: 1;
+      }
+      .btn.plain { background: var(--panel); color: var(--pink-deep); }
+      .btn.ghost { background: transparent; color: var(--ink-soft); border-color: var(--line); flex: 0 0 auto; }
+      .mnote { font-size: .68rem; color: var(--ink-soft); line-height: 1.5; }
+
+      /* ---------- トースト・トップへ ---------- */
+      .toast {
+        position: fixed; left: 50%; bottom: 104px; transform: translate(-50%, 12px); z-index: 70;
+        background: rgba(48, 24, 38, .94); color: #fff; font-size: .8rem; font-weight: 800;
+        padding: 9px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .22s;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, .25); max-width: 90vw; text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      .totop {
+        position: fixed; right: 12px; bottom: 96px; z-index: 35;
+        width: 42px; height: 42px; min-height: 42px; border-radius: 50%;
+        border: 1px solid var(--line); background: var(--panel); color: var(--ink-soft);
+        font-size: 1.05rem; font-weight: 900; line-height: 1; cursor: pointer;
+        box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s;
+      }
+      .totop.show { opacity: 1; pointer-events: auto; }
+      body:not(.has-cart) .totop { bottom: 16px; }
+      body:not(.has-cart) .toast { bottom: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <h1><span class="star">★</span> アイカツ! 買取表 <span class="off">5%OFF</span></h1>
+        <p class="lead">
+          竜のしっぽ宅配買取の「アイカツ!」買取表をもとに、<strong>基準価格の5%OFF（1円未満切り捨て）</strong>で計算した全カードの買取金額リストです。
+          カード名・番号・レアリティで探して、持っているカードを足していくと<strong>合計の査定額</strong>がその場でわかります。登録不要・無料。
+        </p>
+        <div class="chips">
+          <span class="chip">更新 <b id="updAt">—</b></span>
+          <span class="chip">基準価格 <b id="srcAt">—</b> 更新</span>
+          <span class="chip">全 <b id="totalAll">—</b> 枚</span>
+          <span class="chip">最高 <b id="maxPrice">—</b> 円</span>
+          <span class="chip accent">毎日13時ごろ自動更新・基準価格の5%OFF（1円未満切り捨て）</span>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="検索と絞り込み">
+        <div class="search">
+          <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg>
+          <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="カード名・番号・レアリティで検索（例: オデット / E1-30 / ER★）" aria-label="カード名・番号・レアリティで検索" />
+          <button type="button" class="qclear" id="clearQ" aria-label="検索をクリア" hidden>×</button>
+        </div>
+
+        <div class="selrow">
+          <label class="sel"><span>弾・商品</span><select id="series" aria-label="弾・商品で絞り込む"></select></label>
+          <label class="sel"><span>並べ替え</span>
+            <select id="sort" aria-label="並べ替え">
+              <option value="rec">おすすめ順</option>
+              <option value="high">買取価格の高い順</option>
+              <option value="low">買取価格の低い順</option>
+              <option value="code">カード番号順</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="rarrow" id="rarRow" role="group" aria-label="レアリティで絞り込む"></div>
+
+        <div class="resrow">
+          <div class="rescount"><strong id="hitCount">0</strong>件</div>
+          <div class="ressum" id="hitSum"></div>
+          <div class="views">
+            <div class="cols" role="group" aria-label="1行の列数">
+              <button type="button" id="colMinus" aria-label="列数を減らす">−</button>
+              <span class="cnum" id="colNum">4列</span>
+              <button type="button" id="colPlus" aria-label="列数を増やす">＋</button>
+            </div>
+            <div class="vsw" role="group" aria-label="表示切替">
+              <button type="button" data-view="card" aria-pressed="true">カード</button>
+              <button type="button" data-view="list" aria-pressed="false">リスト</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="skeleton" id="skeleton" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+
+      <main id="grid" class="grid" aria-label="買取金額リスト"></main>
+
+      <div class="empty" id="empty" hidden>
+        <strong>条件に合うカードがありません。</strong><br />
+        検索語を短くするか、「すべて」のレアリティを選んでみてください。
+      </div>
+
+      <div class="errbox" id="err" hidden>
+        <strong>買取データを読み込めませんでした。</strong><br />
+        <span id="errMsg"></span><br />
+        <button type="button" class="btn plain" style="margin-top:10px;max-width:220px" onclick="location.reload()">再読み込みする</button>
+      </div>
+
+      <section class="notes">
+        <h2>この表の見かた</h2>
+        <ul>
+          <li>買取金額は、竜のしっぽ宅配買取店の公開買取表の<strong>基準価格から5%OFF（1円未満切り捨て）</strong>で計算した目安です（例: 40,000円 → 38,000円）。</li>
+          <li>実際の買取額は<strong>カードの状態（キズ・欠品・反り）やキャンペーン</strong>で変わります。この表と一致しないことがあります。</li>
+          <li>カードの絵柄は、このページで描いた<strong>オリジナルのイメージ</strong>です。元サイトのカード画像は使っていません。</li>
+          <li>当ページは<strong>非公式</strong>のまとめです。基準データ: <a id="srcLink" href="https://www.ryuunoshippo-buy.com/product-group/297" target="_blank" rel="noopener">竜のしっぽ宅配買取「アイカツ!」</a></li>
+          <li>毎日13時ごろ、基準価格を取得して自動更新します（価格に動きがあった日だけデータが入れ替わります）。</li>
+        </ul>
+      </section>
+
+      <p class="copy">© ねだん部 / <a href="../" style="color:inherit">nedanbu</a></p>
+    </div>
+
+    <div class="cartbar" id="cartbar" hidden>
+      <div class="cinfo">
+        <div class="cl">査定シミュレーション</div>
+        <div class="cv"><strong id="cartCount">0</strong>枚<span class="sep">/</span>合計 <strong id="cartTotal">0</strong>円</div>
+      </div>
+      <button type="button" class="btn-gold" id="openModal">内訳を見る</button>
+    </div>
+
+    <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="modal">
+        <div class="mhead">
+          <h2 id="mTitle">査定の内訳</h2>
+          <button type="button" class="x" id="closeModal" aria-label="閉じる">×</button>
+        </div>
+        <div class="msum">選択 <strong id="mCount">0</strong>枚 / 合計 <strong id="mTotal">0</strong>円</div>
+        <ul class="mlist" id="mList"></ul>
+        <div class="macts">
+          <button type="button" class="btn" id="copyBtn">内訳をコピー</button>
+          <button type="button" class="btn ghost" id="clearBtn">すべて外す</button>
+        </div>
+        <p class="mnote">※5%OFF（1円未満切り捨て）で計算した目安です。実際の査定額はカードの状態で変わります。申し込みは<a href="https://www.ryuunoshippo-buy.com/" target="_blank" rel="noopener" style="color:inherit">竜のしっぽ宅配買取</a>へ直接どうぞ。</p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <button type="button" class="totop" id="toTop" aria-label="ページの先頭へ">↑</button>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var PAGE_URL = "https://tjatmbtm-rgb.github.io/nedanbu/tools/aikatsu-kaitori.html";
+        var DATA_URL = "./aikatsu-kaitori-data.json";
+        var K_CART = "aikatsuKaitori.cart.v1";
+        var K_PREF = "aikatsuKaitori.pref.v1";
+        var RAR_ORDER = ["ER★", "PR★", "PR", "ER", "R", "N"];
+
+        var RAR = {
+          "ER★": { bg1: "#fff8e2", bg2: "#ffd6e7", accent: "#d99a12", badge: "b-er1", dot: "#e0a92a", label: "ER★" },
+          "PR★": { bg1: "#f7efff", bg2: "#ffd9ee", accent: "#8b5cf6", badge: "b-pr1", dot: "#8b5cf6", label: "PR★" },
+          "PR":  { bg1: "#fff0f6", bg2: "#ffd2e4", accent: "#e5447e", badge: "b-pr",  dot: "#e5447e", label: "PR" },
+          "ER":  { bg1: "#eef7ff", bg2: "#d5e9ff", accent: "#3b7fd4", badge: "b-er",  dot: "#3b7fd4", label: "ER" },
+          "R":   { bg1: "#eefaf4", bg2: "#cdeee0", accent: "#12a08f", badge: "b-r",   dot: "#12a08f", label: "R" },
+          "N":   { bg1: "#f7f5fa", bg2: "#e9e5ef", accent: "#9b93a8", badge: "b-n",   dot: "#9b93a8", label: "N" }
+        };
+
+        var COORDE_NAMES = { "オデットスワン": 1, "リルリボンストーリー": 1, "ドリームエミネンス": 1, "オーロラペガサス": 1 };
+
+        var SHAPES = {
+          "ワンピ": function (a) {
+            return '<path d="M80,68 L100,80 L120,68 L131,94 L122,104 L129,120 L152,196 Q100,206 48,196 L71,120 L78,104 L69,94 Z" fill="#fff" stroke="' + a + '" stroke-width="3.6" stroke-linejoin="round"/>' +
+              '<path d="M100,84 L100,120" fill="none" stroke="' + a + '" stroke-width="2.4" stroke-opacity=".45"/>' +
+              '<path d="M84,124 Q100,136 116,124" fill="none" stroke="' + a + '" stroke-width="2.4" stroke-opacity=".45"/>' +
+              '<path d="M74,160 Q100,170 126,160" fill="none" stroke="' + a + '" stroke-width="2.4" stroke-opacity=".3"/>';
+          },
+          "トップス": function (a) {
+            return '<path d="M74,76 L92,66 L100,76 L108,66 L126,76 L139,98 L126,106 L124,168 Q100,176 76,168 L74,106 L61,98 Z" fill="#fff" stroke="' + a + '" stroke-width="3.6" stroke-linejoin="round"/>' +
+              '<path d="M92,66 Q100,80 108,66" fill="none" stroke="' + a + '" stroke-width="2.4" stroke-opacity=".5"/>' +
+              '<path d="M75,112 L125,112" fill="none" stroke="' + a + '" stroke-width="2.2" stroke-opacity=".28"/>';
+          },
+          "ボトムス": function (a) {
+            return '<path d="M74,88 L126,88 L137,126 L150,186 Q100,196 50,186 L63,126 Z" fill="#fff" stroke="' + a + '" stroke-width="3.6" stroke-linejoin="round"/>' +
+              '<path d="M86,92 L80,184" fill="none" stroke="' + a + '" stroke-width="2.2" stroke-opacity=".35"/>' +
+              '<path d="M114,92 L120,184" fill="none" stroke="' + a + '" stroke-width="2.2" stroke-opacity=".35"/>' +
+              '<path d="M74,106 L126,106" fill="none" stroke="' + a + '" stroke-width="2.2" stroke-opacity=".25"/>';
+          },
+          "シューズ": function (a) {
+            return '<path d="M80,68 L113,68 L113,146 L146,162 Q155,168 146,177 L80,177 Q73,177 73,170 Z" fill="#fff" stroke="' + a + '" stroke-width="3.6" stroke-linejoin="round"/>' +
+              '<path d="M80,140 L113,140" fill="none" stroke="' + a + '" stroke-width="2.2" stroke-opacity=".35"/>' +
+              '<path d="M113,68 L113,146" fill="none" stroke="' + a + '" stroke-width="2.2" stroke-opacity=".3"/>' +
+              '<path d="M80,166 L146,166" fill="none" stroke="' + a + '" stroke-width="2.2" stroke-opacity=".3"/>';
+          },
+          "アクセ": function (a) {
+            return '<path d="M54,162 Q100,104 146,162" fill="none" stroke="' + a + '" stroke-width="10" stroke-linecap="round" stroke-opacity=".85"/>' +
+              '<path d="M54,162 Q100,104 146,162" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-opacity=".55"/>' +
+              '<path d="M100,112 C90,100 74,102 75,116 C76,130 92,130 100,119 C108,130 124,130 125,116 C126,102 110,100 100,112 Z" fill="#fff" stroke="' + a + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+              '<circle cx="100" cy="116" r="5" fill="' + a + '"/>';
+          },
+          "コーデ": function (a) {
+            return '<path d="M78,60 L93,53 L100,61 L107,53 L122,60 L129,78 L119,84 L118,102 L82,102 L81,84 L71,78 Z" fill="#fff" stroke="' + a + '" stroke-width="3.4" stroke-linejoin="round"/>' +
+              '<path d="M80,114 L120,114 L129,144 L138,190 Q100,199 62,190 L71,144 Z" fill="#fff" stroke="' + a + '" stroke-width="3.4" stroke-linejoin="round"/>' +
+              '<path d="M93,118 L90,188" fill="none" stroke="' + a + '" stroke-width="2.2" stroke-opacity=".32"/>' +
+              '<path d="M107,118 L110,188" fill="none" stroke="' + a + '" stroke-width="2.2" stroke-opacity=".32"/>';
+          }
+        };
+
+        function $(sel) { return document.querySelector(sel); }
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function fmt(n) { return Number(n || 0).toLocaleString("ja-JP"); }
+        function norm(s) {
+          return String(s == null ? "" : s)
+            .toLowerCase()
+            .replace(/[\u3041-\u3096]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) + 0x60); })
+            .replace(/[\s\u3000]+/g, "");
+        }
+        function hashStr(s) {
+          var h = 2166136261;
+          for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+          return h >>> 0;
+        }
+        function fmtDateTime(s) {
+          if (!s) return "—";
+          var t = String(s);
+          if (/^\d{4}\/\d{1,2}\/\d{1,2}/.test(t)) return t;
+          var d = new Date(t);
+          if (isNaN(d.getTime())) return t;
+          var p = function (n) { return (n < 10 ? "0" : "") + n; };
+          return d.getFullYear() + "/" + p(d.getMonth() + 1) + "/" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+        }
+
+        function typeOf(name) {
+          var n = String(name || "");
+          if (COORDE_NAMES[n]) return "コーデ";
+          if (/[&＆]/.test(n) || /コーデ/.test(n) || /制服/.test(n)) return "コーデ";
+          if (/ワン+ピ|ドレス|コクーン/.test(n)) return "ワンピ";
+          if (/シューズ|ブーツ|パンプス|サンダル|ミュール|スニーカー|ローファー|グラディエーター/.test(n)) return "シューズ";
+          if (/スカート|パンツ|パニエ|ボトム|デニムミニ/.test(n)) return "ボトムス";
+          if (/トップス|ブラウス|ベスト|ボレロ|ジャケット|パーカー|キャミソール|チューブトップ|ワンショルダー|ジャージ|シャツ|カーデ/.test(n)) return "トップス";
+          if (/カチューシャ|リボン|アクセ|ティアラ/.test(n)) return "アクセ";
+          return "コーデ";
+        }
+
+        /* ---------- 状態 ---------- */
+        var S = { q: "", series: "all", rarity: "all", sort: "rec", view: "card", cols: 0, cart: [] };
+        var items = [], DATA = null, SERIES = [];
+        var qn = "";
+
+        try {
+          var pref = JSON.parse(localStorage.getItem(K_PREF) || "{}") || {};
+          if (pref.view === "list" || pref.view === "card") S.view = pref.view;
+          if (typeof pref.cols === "number" && pref.cols >= 2 && pref.cols <= 6) S.cols = pref.cols;
+          var saved = JSON.parse(localStorage.getItem(K_CART) || "[]");
+          if (Array.isArray(saved)) S.cart = saved.filter(function (x) { return typeof x === "string"; });
+        } catch (e) { /* localStorage が使えない環境でも動く */ }
+
+        if (!S.cols) {
+          var w0 = window.innerWidth;
+          S.cols = w0 < 640 ? 2 : w0 < 960 ? 3 : w0 < 1200 ? 4 : 5;
+        }
+        function savePref() {
+          try { localStorage.setItem(K_PREF, JSON.stringify({ view: S.view, cols: S.cols })); } catch (e) {}
+        }
+        function saveCart() {
+          try { localStorage.setItem(K_CART, JSON.stringify(S.cart)); } catch (e) {}
+        }
+
+        /* ---------- カードの絵（オリジナルSVG） ---------- */
+        var PATTERNS = [
+          function (c) { return '<circle cx="6" cy="6" r="2.4" fill="' + c + '" opacity=".38"/>'; },
+          function (c) { return '<path d="M0,10 L20,10" stroke="' + c + '" stroke-width="2" opacity=".22"/>'; },
+          function (c) { return '<path d="M10,2 L14,8 L10,14 L6,8 Z" fill="' + c + '" opacity=".2"/>'; },
+          function (c) { return '<path d="M10,3 L11.6,7.4 L16,9 L11.6,10.6 L10,15 L8.4,10.6 L4,9 L8.4,7.4 Z" fill="' + c + '" opacity=".22"/>'; }
+        ];
+
+        function starSvg(cx, cy, r, fill, op) {
+          var k = r * 0.18;
+          return '<path d="M' + cx + ',' + (cy - r) +
+            ' C' + (cx + k) + ',' + (cy - k) + ' ' + (cx + k) + ',' + (cy - k) + ' ' + (cx + r) + ',' + cy +
+            ' C' + (cx + k) + ',' + (cy + k) + ' ' + (cx + k) + ',' + (cy + k) + ' ' + cx + ',' + (cy + r) +
+            ' C' + (cx - k) + ',' + (cy + k) + ' ' + (cx - k) + ',' + (cy + k) + ' ' + (cx - r) + ',' + cy +
+            ' C' + (cx - k) + ',' + (cy - k) + ' ' + (cx - k) + ',' + (cy - k) + ' ' + cx + ',' + (cy - r) +
+            ' Z" fill="' + fill + '" opacity="' + op + '"/>';
+        }
+
+        function sparkles(h, R) {
+          var out = "";
+          var slots = [[30, 40], [168, 52], [40, 214], [164, 206], [26, 130], [176, 148]];
+          for (var k = 0; k < slots.length; k++) {
+            if (((h >> (k * 2)) & 3) === 0) continue;
+            var x = slots[k][0] + (((h >> (k * 3 + 1)) & 7) - 3);
+            var y = slots[k][1] + (((h >> (k * 4 + 2)) & 7) - 3);
+            var r = 3.6 + ((h >> (k * 5 + 3)) & 3);
+            out += starSvg(x, y, r, k % 3 === 0 ? "#ffffff" : R.accent, k % 2 ? 0.92 : 0.6);
+          }
+          return out;
+        }
+
+        function svgFor(it, seq) {
+          var R = RAR[it.rarity] || RAR["N"];
+          var par = /パラレル/.test(it.variant || "");
+          var h = hashStr(it.name + it.code + it.rarity);
+          var motif = h % 4;
+          var gid = "g" + seq, pid = "p" + seq, sid = "s" + seq;
+          var shape = (SHAPES[it.type] || SHAPES["コーデ"])(R.accent);
+          var txt = par ? '<g><rect x="136" y="9" width="55" height="21" rx="10.5" fill="' + R.accent + '" opacity=".92"/>' +
+            '<text x="163.5" y="24" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">★P</text></g>' : "";
+          return '<svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" shape-rendering="geometricPrecision">' +
+            '<defs>' +
+              '<linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0" stop-color="' + R.bg1 + '"/><stop offset="1" stop-color="' + R.bg2 + '"/>' +
+              '</linearGradient>' +
+              '<pattern id="' + pid + '" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(' + (motif * 30) + ')">' + (PATTERNS[motif])(R.accent) + '</pattern>' +
+              (par ? '<linearGradient id="' + sid + '" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".62"/>' +
+                '<stop offset=".58" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>' +
+              '</linearGradient>' : '') +
+            '</defs>' +
+            '<rect width="200" height="260" rx="16" fill="url(#' + gid + ')"/>' +
+            '<rect width="200" height="260" rx="16" fill="url(#' + pid + ')"/>' +
+            '<rect x="5" y="5" width="190" height="250" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="3"/>' +
+            '<ellipse cx="100" cy="130" rx="65" ry="73" fill="#ffffff" opacity=".6"/>' +
+            shape +
+            (par ? sparkles(h, R) : '') +
+            (par ? '<rect width="200" height="260" rx="16" fill="url(#' + sid + ')" opacity=".55"/>' : '') +
+            txt +
+            '</svg>';
+        }
+
+        /* ---------- データ読み込み ---------- */
+        function load() {
+          fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            })
+            .then(function (d) {
+              if (!d || !Array.isArray(d.items)) throw new Error("データの形式が想定と違います");
+              DATA = d;
+              items = d.items.map(function (it, i) {
+                var src = Number(it.sourcePrice);
+                var price = isFinite(src) && it.sourcePrice != null ? Math.floor(src * 0.95) : Number(it.price || 0);
+                var uid = it.code + "|" + it.rarity + "|" + (it.variant || "") + "|" + it.name;
+                var o = {
+                  uid: uid, idx: i,
+                  code: String(it.code || ""), name: String(it.name || ""),
+                  rarity: String(it.rarity || ""), series: String(it.series || ""),
+                  variant: String(it.variant || ""),
+                  sourcePrice: isFinite(src) ? src : null,
+                  price: price,
+                  type: it.type || typeOf(it.name)
+                };
+                o.hay = norm(o.name + " " + o.code + " " + o.rarity + " " + o.series + " " + o.variant + " " + o.type + " パラレル");
+                return o;
+              });
+
+              SERIES = [];
+              items.forEach(function (it) { if (SERIES.indexOf(it.series) < 0) SERIES.push(it.series); });
+
+              var ids = {};
+              items.forEach(function (it) { ids[it.uid] = 1; });
+              S.cart = S.cart.filter(function (id) { return ids[id] === 1; });
+
+              $("#skeleton").hidden = true;
+              renderMeta();
+              renderAll();
+              updateCartUI();
+            })
+            .catch(function (e) {
+              $("#skeleton").hidden = true;
+              $("#err").hidden = false;
+              $("#errMsg").textContent = (e && e.message ? e.message : "通信エラー") + "（時間をおいて再読み込みしてください）";
+            });
+        }
+
+        function renderMeta() {
+          $("#updAt").textContent = fmtDateTime(DATA.updatedAt);
+          $("#srcAt").textContent = fmtDateTime(DATA.sourceUpdatedAt);
+          $("#totalAll").textContent = items.length;
+          var max = items.reduce(function (a, b) { return Math.max(a, b.price); }, 0);
+          $("#maxPrice").textContent = fmt(max);
+          if (DATA.sourceUrl) $("#srcLink").href = DATA.sourceUrl;
+        }
+
+        /* ---------- 絞り込み・並べ替え ---------- */
+        function cmpCode(a, b) {
+          function key(c) {
+            var m = /^([A-Za-z]+)(\d*)-(\d+)$/.exec(c || "");
+            if (!m) { var n = /(\d+)/.exec(c || ""); return [(c || ""), 0, n ? Number(n[1]) : 0, c || ""]; }
+            return [m[1].toUpperCase(), Number(m[2] || 0), Number(m[3]), c || ""];
+          }
+          var ka = key(a), kb = key(b);
+          if (ka[0] !== kb[0]) return ka[0] < kb[0] ? -1 : 1;
+          if (ka[1] !== kb[1]) return ka[1] - kb[1];
+          if (ka[2] !== kb[2]) return ka[2] - kb[2];
+          return ka[3] < kb[3] ? -1 : ka[3] > kb[3] ? 1 : 0;
+        }
+
+        function matches(it, q) {
+          if (S.series !== "all" && it.series !== S.series) return false;
+          if (S.rarity !== "all" && it.rarity !== S.rarity) return false;
+          if (q && it.hay.indexOf(q) < 0) return false;
+          return true;
+        }
+
+        function filtered() {
+          var q = norm(S.q);
+          var out = items.filter(function (it) { return matches(it, q); });
+          if (S.sort === "high") out.sort(function (a, b) { return b.price - a.price || a.idx - b.idx; });
+          else if (S.sort === "low") out.sort(function (a, b) { return a.price - b.price || a.idx - b.idx; });
+          else if (S.sort === "code") out.sort(function (a, b) { return cmpCode(a.code, b.code) || a.idx - b.idx; });
+          else out.sort(function (a, b) { return a.idx - b.idx; });
+          return out;
+        }
+
+        /* ---------- 描画 ---------- */
+        function renderAll() {
+          var q = norm(S.q);
+          var rarC = {}, serC = {}, rarAll = 0, serAll = 0;
+          items.forEach(function (it) {
+            if (q && it.hay.indexOf(q) < 0) return;
+            if (S.series === "all" || it.series === S.series) { rarC[it.rarity] = (rarC[it.rarity] || 0) + 1; rarAll++; }
+            if (S.rarity === "all" || it.rarity === S.rarity) { serC[it.series] = (serC[it.series] || 0) + 1; serAll++; }
+          });
+          renderRarButtons(rarC, rarAll);
+          renderSeriesOptions(serC, serAll);
+          $("#sort").value = S.sort;
+          $("#clearQ").hidden = S.q.length === 0;
+          Array.prototype.forEach.call(document.querySelectorAll(".vsw button"), function (b) {
+            b.setAttribute("aria-pressed", b.dataset.view === S.view ? "true" : "false");
+          });
+          renderGrid(filtered());
+        }
+
+        function renderRarButtons(counts, total) {
+          var html = '<button type="button" class="rbtn" data-rar="all" aria-pressed="' + (S.rarity === "all") + '">すべて<span class="cnt">' + total + '</span></button>';
+          RAR_ORDER.forEach(function (r) {
+            var c = counts[r] || 0;
+            html += '<button type="button" class="rbtn' + (c ? "" : " is-zero") + '" data-rar="' + esc(r) + '" aria-pressed="' + (S.rarity === r) + '">' +
+              '<span class="dot" style="background:' + RAR[r].dot + '"></span>' + esc(r) +
+              '<span class="cnt">' + c + '</span></button>';
+          });
+          $("#rarRow").innerHTML = html;
+        }
+
+        function renderSeriesOptions(counts, total) {
+          var sel = $("#series");
+          var html = '<option value="all">すべて（' + total + '）</option>';
+          SERIES.forEach(function (s) {
+            html += '<option value="' + esc(s) + '">' + esc(s) + '（' + (counts[s] || 0) + '）</option>';
+          });
+          sel.innerHTML = html;
+          if (S.series !== "all" && SERIES.indexOf(S.series) < 0) S.series = "all";
+          sel.value = S.series;
+        }
+
+        function cardHtml(it, seq) {
+          var R = RAR[it.rarity] || RAR["N"];
+          var on = S.cart.indexOf(it.uid) >= 0;
+          return '<article class="card" data-uid="' + esc(it.uid) + '">' +
+            '<div class="thumb">' + svgFor(it, seq) + '</div>' +
+            '<div class="body">' +
+              '<div class="row1">' +
+                '<span class="badge ' + R.badge + '">' + esc(it.rarity) + '</span>' +
+                '<span class="code">' + esc(it.code) + '</span>' +
+                '<span class="series">' + esc(it.series) + '</span>' +
+              '</div>' +
+              '<h3 class="name" title="' + esc(it.name) + '">' + esc(it.name) + '</h3>' +
+              (it.variant ? '<div class="par">★ ' + esc(it.variant) + '</div>' : '<div class="par spacer">-</div>') +
+              '<div class="foot">' +
+                '<div class="price">' + fmt(it.price) + '<small>円</small></div>' +
+                '<button type="button" class="add" data-act="add" data-uid="' + esc(it.uid) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(it.name) + 'を査定に追加">' +
+                  (on ? '✓<span class="lbl"> 追加済み</span>' : '＋<span class="lbl"> 査定に追加</span>') +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }
+
+        function renderGrid(list) {
+          var seq = 0;
+          var html = "";
+          for (var i = 0; i < list.length; i++) { seq++; html += cardHtml(list[i], seq); }
+          $("#grid").innerHTML = html;
+          $("#grid").className = "grid" + (S.view === "list" ? " list" : "");
+          $("#hitCount").textContent = list.length;
+          if (list.length) {
+            var sum = 0;
+            for (var j = 0; j < list.length; j++) sum += list[j].price;
+            $("#hitSum").innerHTML = '買取合計 <strong>' + fmt(sum) + '</strong>円・1枚平均 <strong>' + fmt(Math.round(sum / list.length)) + '</strong>円';
+          } else {
+            $("#hitSum").textContent = "";
+          }
+          $("#empty").hidden = list.length > 0;
+          applyCols();
+        }
+
+        function applyCols() {
+          var w = window.innerWidth;
+          var max = w < 640 ? 2 : w < 960 ? 3 : 6;
+          var eff = Math.max(2, Math.min(S.cols, max));
+          $("#grid").style.setProperty("--cols", eff);
+          $("#colNum").textContent = eff + "列";
+          $("#colMinus").disabled = eff <= 2;
+          $("#colPlus").disabled = eff >= max;
+        }
+
+        /* ---------- 査定カート ---------- */
+        function itemByUid(uid) {
+          for (var i = 0; i < items.length; i++) if (items[i].uid === uid) return items[i];
+          return null;
+        }
+        function cartItems() {
+          var out = [];
+          for (var i = 0; i < S.cart.length; i++) {
+            var it = itemByUid(S.cart[i]);
+            if (it) out.push(it);
+          }
+          return out;
+        }
+        function cartTotal() {
+          var t = 0;
+          for (var i = 0; i < S.cart.length; i++) {
+            var it = itemByUid(S.cart[i]);
+            if (it) t += it.price;
+          }
+          return t;
+        }
+
+        function toggleCart(uid) {
+          var i = S.cart.indexOf(uid);
+          if (i >= 0) {
+            S.cart.splice(i, 1);
+            toast("査定から外しました");
+          } else {
+            S.cart.push(uid);
+            toast("査定に追加しました");
+          }
+          saveCart();
+          syncAddButtons(uid);
+          updateCartUI();
+          if ($("#modalBack").classList.contains("show")) renderModal();
+        }
+
+        function syncAddButtons(uid) {
+          var nodes = document.querySelectorAll('.add[data-uid="' + uid.replace(/"/g, '\\"') + '"]');
+          Array.prototype.forEach.call(nodes, function (b) {
+            var on = S.cart.indexOf(b.dataset.uid) >= 0;
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+            b.innerHTML = on ? '✓<span class="lbl"> 追加済み</span>' : '＋<span class="lbl"> 査定に追加</span>';
+          });
+        }
+
+        function updateCartUI() {
+          var n = S.cart.length, total = cartTotal();
+          $("#cartCount").textContent = n;
+          $("#cartTotal").textContent = fmt(total);
+          $("#cartbar").hidden = n === 0;
+          document.body.classList.toggle("has-cart", n > 0);
+        }
+
+        function renderModal() {
+          var list = cartItems();
+          $("#mCount").textContent = list.length;
+          $("#mTotal").textContent = fmt(cartTotal());
+          if (!list.length) {
+            $("#mList").innerHTML = '<li class="mrow" style="border:0"><div class="mi" style="color:var(--ink-soft)">まだカードを選んでいません。</div></li>';
+            return;
+          }
+          var html = "";
+          for (var i = 0; i < list.length; i++) {
+            var it = list[i], R = RAR[it.rarity] || RAR["N"];
+            html += '<li class="mrow">' +
+              '<div class="mi"><span class="badge ' + R.badge + '">' + esc(it.rarity) + '</span> ' +
+                '<span class="code">' + esc(it.code) + '</span> ' +
+                '<span class="mname">' + esc(it.name) + '</span>' +
+                (it.variant ? ' <span class="par">★' + esc(it.variant) + '</span>' : '') +
+              '</div>' +
+              '<div class="mp">' + fmt(it.price) + '円</div>' +
+              '<button type="button" class="mrm" data-rm="' + esc(it.uid) + '" aria-label="' + esc(it.name) + 'を外す">×</button>' +
+            '</li>';
+          }
+          $("#mList").innerHTML = html;
+        }
+
+        function cartText() {
+          var list = cartItems();
+          var out = ["アイカツ! 買取表 査定シミュレーション", "（基準価格の5%OFF・1円未満切り捨て）", ""];
+          for (var i = 0; i < list.length; i++) {
+            var it = list[i];
+            out.push((i + 1) + ". " + it.name + (it.variant ? "（" + it.variant + "）" : "") + " " + it.code + " " + it.rarity + " … " + fmt(it.price) + "円");
+          }
+          out.push("");
+          out.push("合計 " + list.length + "枚 / " + fmt(cartTotal()) + "円");
+          out.push(PAGE_URL);
+          return out.join("\n");
+        }
+
+        /* ---------- モーダル・トースト ---------- */
+        function openModal() {
+          renderModal();
+          $("#modalBack").classList.add("show");
+          document.documentElement.style.overflow = "hidden";
+          setTimeout(function () { $("#closeModal").focus(); }, 30);
+        }
+        function closeModal() {
+          $("#modalBack").classList.remove("show");
+          document.documentElement.style.overflow = "";
+          if (!$("#cartbar").hidden) $("#openModal").focus();
+        }
+
+        var toastTimer = null;
+        function toast(msg) {
+          var el = $("#toast");
+          el.textContent = msg;
+          el.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1900);
+        }
+
+        function copyText(t) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(t).then(function () { toast("コピーしました"); },
+              function () { legacyCopy(t); });
+          }
+          legacyCopy(t);
+        }
+        function legacyCopy(t) {
+          var ta = document.createElement("textarea");
+          ta.value = t;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          toast(ok ? "コピーしました" : "コピーできませんでした。内訳を長押しで選択してください");
+        }
+
+        /* ---------- イベント ---------- */
+        $("#q").addEventListener("input", function () {
+          S.q = this.value;
+          renderAll();
+        });
+        $("#clearQ").addEventListener("click", function () {
+          S.q = "";
+          $("#q").value = "";
+          $("#q").focus();
+          renderAll();
+        });
+        $("#series").addEventListener("change", function () {
+          S.series = this.value;
+          renderAll();
+        });
+        $("#sort").addEventListener("change", function () {
+          S.sort = this.value;
+          renderGrid(filtered());
+        });
+        $("#rarRow").addEventListener("click", function (e) {
+          var b = e.target.closest("button[data-rar]");
+          if (!b) return;
+          S.rarity = b.dataset.rar;
+          renderAll();
+        });
+        Array.prototype.forEach.call(document.querySelectorAll(".vsw button"), function (b) {
+          b.addEventListener("click", function () {
+            S.view = b.dataset.view;
+            savePref();
+            renderAll();
+          });
+        });
+        $("#colMinus").addEventListener("click", function () {
+          if (S.cols > 2) { S.cols--; savePref(); applyCols(); }
+        });
+        $("#colPlus").addEventListener("click", function () {
+          if (S.cols < 6) { S.cols++; savePref(); applyCols(); }
+        });
+        $("#grid").addEventListener("click", function (e) {
+          var b = e.target.closest("button[data-act='add']");
+          if (!b) return;
+          toggleCart(b.dataset.uid);
+        });
+        $("#openModal").addEventListener("click", openModal);
+        $("#closeModal").addEventListener("click", closeModal);
+        $("#modalBack").addEventListener("click", function (e) {
+          if (e.target === this) closeModal();
+        });
+        $("#mList").addEventListener("click", function (e) {
+          var b = e.target.closest("button[data-rm]");
+          if (!b) return;
+          toggleCart(b.dataset.rm);
+        });
+        $("#copyBtn").addEventListener("click", function () {
+          if (!S.cart.length) { toast("カードを選んでください"); return; }
+          copyText(cartText());
+        });
+
+        var clearArmed = false, clearTimer = null;
+        $("#clearBtn").addEventListener("click", function () {
+          if (!S.cart.length) { closeModal(); return; }
+          if (!clearArmed) {
+            clearArmed = true;
+            this.textContent = "もう1回タップで全消去";
+            clearTimer = setTimeout(function () {
+              clearArmed = false;
+              $("#clearBtn").textContent = "すべて外す";
+            }, 5000);
+            return;
+          }
+          clearTimeout(clearTimer);
+          clearArmed = false;
+          this.textContent = "すべて外す";
+          var ids = S.cart.slice();
+          S.cart = [];
+          saveCart();
+          ids.forEach(function (id) { syncAddButtons(id); });
+          ids = null;
+          renderGrid(filtered());
+          updateCartUI();
+          renderModal();
+          toast("すべて外しました");
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && $("#modalBack").classList.contains("show")) closeModal();
+          if (e.key === "/" && document.activeElement !== $("#q")) {
+            e.preventDefault();
+            $("#q").focus();
+          }
+        });
+
+        var rTimer = null;
+        window.addEventListener("resize", function () {
+          clearTimeout(rTimer);
+          rTimer = setTimeout(applyCols, 120);
+        });
+
+        var toTop = $("#toTop");
+        toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+        window.addEventListener("scroll", function () {
+          toTop.classList.toggle("show", window.scrollY > 600);
+        }, { passive: true });
+
+        load();
+      })();
+    </script>
+  </body>
+</html>
