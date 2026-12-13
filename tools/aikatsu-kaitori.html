@@ -263,6 +263,7 @@
       .grid.list { display: flex; flex-direction: column; gap: 6px; }
       .grid.list .card { flex-direction: row; align-items: center; gap: 10px; padding: 6px 8px; }
       .grid.list .thumb { flex: 0 0 46px; width: 46px; border-radius: 8px; }
+      .grid.list .thumb .pbadge { font-size: .48rem; padding: 0 4px; top: 3px; right: 3px; }
       .grid.list .body { flex: 1; flex-direction: row; align-items: center; gap: 9px; flex-wrap: wrap; }
       .grid.list .row1 { margin: 0; flex: 0 0 auto; }
       .grid.list .name { flex: 1 1 150px; min-height: 0; margin: 0; -webkit-line-clamp: 1; }
@@ -385,6 +386,7 @@
       .btn.ghost { background: transparent; color: var(--ink-soft); border-color: var(--line); flex: 0 0 auto; }
       .mprof { font-size: .68rem; color: var(--ink-soft); line-height: 1.55; margin: 0; }
       .mprof a { color: var(--pink-deep); font-weight: 800; }
+      @media (max-width: 430px) { .macts .btn.gold { flex: 1 1 100%; } }
 
       /* ---------- トースト・トップへ ---------- */
       .toast {
