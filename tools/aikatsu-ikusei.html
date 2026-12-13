@@ -937,7 +937,7 @@ function applyActivity(id) {
   } else if (id === 'live') {
     const oldFans = s.fans;
     const score = avg(s) + s.stamina / 10 + rnd(-12, 12);
-    const grade = score >= 85 ? 'S' : score >= 70 ? 'A' : score >= 55 ? 'B' : score >= 40 ? 'C' : 'D';
+    const grade = score >= 84 ? 'S' : score >= 68 ? 'A' : score >= 54 ? 'B' : score >= 40 ? 'C' : 'D';
     s.lives++;
     const add = Math.round(800 + oldFans * fanRate(s) * 2.8);
     s.fans += add;
