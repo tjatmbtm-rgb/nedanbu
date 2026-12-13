@@ -392,6 +392,7 @@
                 <button type="button" class="btn plain small" id="shareUrlBtn">🔗 共有URLをコピー</button>
                 <button type="button" class="btn plain small" id="xBtn">𝕏 でシェア</button>
               </div>
+              <p class="hint" style="margin:6px 0 0;">記念カードを保存してから𝕏をひらくと、画像も添付できます。</p>
               <div class="share-url" id="shareUrlRow" hidden>
                 <input type="text" id="shareUrlInput" readonly aria-label="共有URL" />
               </div>
@@ -476,7 +477,11 @@ function fmtYen(n) {
 }
 function fmtFans(n) {
   n = Math.round(n);
-  if (n >= 10000) return fmtNum(n / 10000) + '万人';
+  if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, '') + '億人';
+  if (n >= 10000) {
+    const v = n / 10000;
+    return (v >= 100 ? Math.round(v) : v.toFixed(1).replace(/\.0$/, '')) + '万人';
+  }
   return fmtNum(n) + '人';
 }
 function shade(hex, p) {
@@ -854,6 +859,7 @@ function refreshResume() {
 }
 function startGame() {
   const name = (($('nameInput').value || '').trim() || 'ひかり').slice(0, 12);
+  if (location.search.indexOf('r=') >= 0) history.replaceState(null, '', location.pathname);
   const talent = pick(TALENTS);
   state = {
     name, personality: selected.personality, type: selected.type, brand: selected.brand, dream: selected.dream,
@@ -996,7 +1002,7 @@ function advanceYear(silent) {
     } else if (state.age > 22) { finishRun('デビューに届かず、夢を追い続けた'); return; }
   } else {
     const limit = state.dual ? 65 : 40;
-    if (state.age > limit) { finishRun(state.dual ? '65歳。兼任ルートの最後の日を迎えた' : '40歳。アイドル生活の幕を閉じた'); return; }
+    if (state.age >= limit) { finishRun(state.dual ? '65歳。兼任ルートの最後の日を迎えた' : '40歳。アイドル生活の幕を閉じた'); return; }
   }
   if (silent) return;
   busy = false;
@@ -1175,9 +1181,9 @@ function finishRun(reason) {
   const payload = {
     v: 1, n: state.name, ty: state.type, pe: state.personality, br: state.brand, dr: state.dream, ta: state.talent,
     age: state.age, st: st.id, fa: Math.round(state.fans), tr: state.trophies, mo: Math.round(state.money), cr: crown ? 1 : 0,
-    ti: state.titles.slice(), sk: state.skills.slice(), ev: state.events.slice(), db: state.debuted ? 1 : 0, dbage: state.debutAge || 0,
+    ti: state.titles.slice(), sk: state.skills.slice(), db: state.debuted ? 1 : 0, dbage: state.debutAge || 0,
     rs: reason || '', da: new Date().toISOString().slice(0, 10),
-    tl: state.timeline.slice(-26).map((x) => [x.age, x.t.length > 80 ? x.t.slice(0, 80) + '…' : x.t, x.i || ''])
+    tl: state.timeline.slice(-22).map((x) => [x.age, x.t.length > 60 ? x.t.slice(0, 60) + '…' : x.t, x.i || ''])
   };
   const rec = { id: Date.now() + '-' + rnd(100, 999), date: payload.da, payload, crown, stage: st.id, name: state.name, fans: payload.fa, trophies: payload.tr, money: payload.mo, age: state.age };
   hist.unshift(rec);
@@ -1354,7 +1360,8 @@ function showResult(p, opts) {
     <div class="chips">${titleNames.length ? titleNames.map((t) => `<span class="chip ${t.id === 'hall' ? 'gold' : ''}">${t.icon} ${esc(t.name)}</span>`).join('') : '<span class="chip">まだなし</span>'}</div>
     <h3>✨ 開花したスキル</h3>
     <div class="chips">${skillNames.length ? skillNames.map((t) => `<span class="chip">${t.icon} ${esc(t.name)}</span>`).join('') : '<span class="chip">まだなし</span>'}</div>
-    <p style="font-size:.66rem;color:var(--ink-soft);margin:12px 0 0;text-align:center;">性格：${esc(pers.name)} ／ ブランド：${esc(brand.name)} ／ 夢：${esc(dream.name)}<br />© ねだん部 / nedanbu</p>`;
+    <p style="font-size:.66rem;color:var(--ink-soft);margin:12px 0 0;text-align:center;">性格：${esc(pers.name)} ／ ブランド：${esc(brand.name)} ／ 夢：${esc(dream.name)}</p>
+    <p style="font-size:.66rem;color:var(--ink-soft);margin:2px 0 0;text-align:center;">© ねだん部 / nedanbu</p>`;
   const banner = $('sharedBanner');
   if (mode === 'shared') {
     banner.hidden = false;
@@ -1578,7 +1585,7 @@ function shareX() {
   const stage = byId(STAGES, p.st) || STAGES[0];
   const text = `${p.n}の一生\n${stage.name}到達｜トロフィー${p.tr}個｜ファン${fmtFans(p.fa)}｜生涯で稼いだ額${fmtYen(p.mo)}${p.cr ? '｜殿堂入り' : ''}\n#ねだん部マイキャラ育成記`;
   const url = payloadToUrl(p);
-  const includeUrl = url.length < 1700;
+  const includeUrl = url.length < 4500;
   let t = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
   if (includeUrl) t += '&url=' + encodeURIComponent(url);
   window.open(t, '_blank', 'noopener');
