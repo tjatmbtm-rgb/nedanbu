@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>詐欺メッセージ判定｜ねだん部</title>
+<meta name="description" content="怪しいSMS・メール・DM・Xの投稿・メアド・電話番号を貼るだけで、詐欺の危険サインと「結局いくら損するか」をチェック。入力内容は送信されず、ブラウザの中だけで判定します。">
+<meta name="theme-color" content="#0c2340">
+<meta property="og:title" content="詐欺メッセージ判定｜ねだん部">
+<meta property="og:description" content="貼るだけで、危険サインと想定被害がわかる。入力は送信されません。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c2340'/%3E%3Cpath d='M16 6.5 8.8 9v6.2c0 4.5 3 8 7.2 9.8 4.2-1.8 7.2-5.3 7.2-9.8V9L16 6.5Z' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Cpath d='m12.8 15.6 2.2 2.2 4.3-4.5' fill='none' stroke='%236ee0c0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --bg:#eef3f9;--surface:#ffffff;--surface-2:#f7fafd;--surface-3:#edf3fa;
+  --ink:#0e1b2c;--ink-2:#41546b;--muted:#6a7a90;
+  --line:#dce5f0;--line-2:#c9d6e6;
+  --accent:#1668c1;--accent-2:#0d4f9a;--accent-soft:#e9f1fb;
+  --good:#0f7a5c;--good-soft:#e6f6f0;--good-line:#b8e6d5;
+  --warn:#985a06;--warn-soft:#fff4e2;--warn-line:#f0d6a4;
+  --bad:#bd2727;--bad-soft:#fdecec;--bad-line:#f6c6c6;
+  --shadow:0 1px 2px rgba(14,27,44,.05),0 10px 26px -18px rgba(14,27,44,.45);
+  --radius:16px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#080f1b;--surface:#111c2c;--surface-2:#0d1725;--surface-3:#16243a;
+    --ink:#e7eef8;--ink-2:#a8b8cd;--muted:#8394aa;
+    --line:#22314a;--line-2:#2c3d59;
+    --accent:#5aa2f0;--accent-2:#8dc0f7;--accent-soft:#132741;
+    --good:#3fc9a0;--good-soft:#0e2a26;--good-line:#1d4a41;
+    --warn:#e9a93d;--warn-soft:#2b2112;--warn-line:#4a3819;
+    --bad:#f57b7b;--bad-soft:#2d1618;--bad-line:#4d2427;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -20px rgba(0,0,0,.9);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#080f1b;--surface:#111c2c;--surface-2:#0d1725;--surface-3:#16243a;
+  --ink:#e7eef8;--ink-2:#a8b8cd;--muted:#8394aa;
+  --line:#22314a;--line-2:#2c3d59;
+  --accent:#5aa2f0;--accent-2:#8dc0f7;--accent-soft:#132741;
+  --good:#3fc9a0;--good-soft:#0e2a26;--good-line:#1d4a41;
+  --warn:#e9a93d;--warn-soft:#2b2112;--warn-line:#4a3819;
+  --bad:#f57b7b;--bad-soft:#2d1618;--bad-line:#4d2427;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -20px rgba(0,0,0,.9);
+  color-scheme:dark;
+}
+/* ---------- base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;
+  padding:0 12px 48px;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(80% 40% at 50% -10%,rgba(22,104,193,.10),transparent 70%);
+  background-repeat:no-repeat;
+}
+.wrap{max-width:680px;margin:0 auto}
+.hidden{display:none !important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:var(--accent-2)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;margin-top:14px;border-radius:20px;padding:24px 20px 20px;color:#fff;
+  background:linear-gradient(152deg,#0b1f38 0%,#103654 52%,#0d4a68 100%);
+  box-shadow:0 22px 44px -32px rgba(5,18,34,.95)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 88% -20%,rgba(94,214,230,.30),transparent 62%)}
+.hero > *{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.78}
+.brand i{width:4px;height:4px;border-radius:50%;background:#7fe3cd}
+.theme-btn{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.24);
+  border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;backdrop-filter:blur(4px)}
+.theme-btn:active{transform:scale(.97)}
+.hero-mark{margin:16px 0 12px;display:flex;align-items:center;gap:12px}
+.hero-mark svg{width:46px;height:46px;flex:0 0 46px}
+.h1{font-size:25px;font-weight:800;letter-spacing:.02em;line-height:1.35}
+.h1 small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;opacity:.72;margin-bottom:3px}
+.hero p{margin-top:10px;font-size:13.5px;line-height:1.75;opacity:.9;max-width:30em}
+.trust{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.trust span{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;white-space:nowrap;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 7px;opacity:.95}
+.trust svg{width:11px;height:11px}
+/* ---------- cards ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 16px;margin-top:14px;box-shadow:var(--shadow)}
+@media(min-width:560px){.card{padding:22px 20px}}
+.card-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.step{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--accent);background:var(--accent-soft);
+  border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:999px;padding:2px 8px;white-space:nowrap}
+h2{font-size:16px;font-weight:800;letter-spacing:.01em;line-height:1.5}
+.card-head h2{font-size:15.5px}
+.lead{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7}
+.ghost{margin-left:auto;flex:0 0 auto;background:transparent;color:var(--muted);border:1px solid var(--line-2);
+  border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ghost:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.ghost:active{transform:scale(.97)}
+textarea{width:100%;min-height:134px;margin-top:12px;font-size:15px;line-height:1.75;padding:14px;
+  border:1.5px solid var(--line-2);border-radius:12px;background:var(--surface-2);color:var(--ink);
+  resize:vertical;font-family:inherit;transition:border-color .15s,box-shadow .15s}
+textarea::placeholder{color:var(--muted);opacity:.85}
+textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+/* ---------- samples ---------- */
+.chips-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 8px}
+.chips-head b{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.chips-head span{font-size:10.5px;color:var(--muted);opacity:.85}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:520px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chip{display:flex;align-items:center;gap:8px;text-align:left;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:11px;padding:9px 10px;font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;line-height:1.35;
+  transition:border-color .15s,background .15s,transform .1s}
+.chip i{font-style:normal;font-size:14px;line-height:1;flex:0 0 auto;width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+  background:var(--surface-3);border-radius:7px}
+.chip:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-2)}
+.chip:active{transform:scale(.98)}
+.chip.xchip i{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+/* ---------- ocr + main ---------- */
+.imgbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--surface-2);
+  color:var(--accent-2);border:1.5px dashed color-mix(in srgb,var(--accent) 45%,transparent);font-weight:700;font-size:13.5px;
+  padding:12px;border-radius:12px;margin-top:14px;cursor:pointer;transition:background .15s}
+.imgbtn:hover{background:var(--accent-soft)}
+.imgbtn svg{width:16px;height:16px}
+.ocrstatus{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;min-height:1em;line-height:1.6}
+button.main{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;color:#fff;border:none;font-weight:800;font-size:16.5px;
+  padding:15px;border-radius:14px;margin-top:16px;cursor:pointer;letter-spacing:.04em;
+  background:linear-gradient(140deg,var(--accent) 0%,var(--accent-2) 100%);
+  box-shadow:0 10px 22px -12px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.22)}
+button.main:active{transform:translateY(1px)}
+.priv{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6}
+.priv svg{width:12px;height:12px;flex:0 0 12px}
+/* ---------- verdict ---------- */
+.verdict{position:relative;overflow:hidden;border:none;color:#fff;padding:18px 18px 16px;text-align:left;
+  box-shadow:0 18px 34px -26px rgba(6,20,36,.9)}
+.verdict::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(100% 70% at 90% -10%,rgba(255,255,255,.20),transparent 60%)}
+.verdict > *{position:relative;z-index:1}
+.lv-good{background:linear-gradient(150deg,#075e4a 0%,#0d8a68 100%)}
+.lv-warn{background:linear-gradient(150deg,#8a4c05 0%,#cf8519 100%)}
+.lv-bad{background:linear-gradient(150deg,#7d1a1d 0%,#c92c2c 100%)}
+.v-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.v-tag{font-size:10.5px;font-weight:800;letter-spacing:.16em;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:3px 9px}
+.v-score{font-size:11.5px;font-weight:700;opacity:.9}
+.v-score b{font-size:19px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.v-main{display:flex;align-items:center;gap:12px;margin:12px 0 2px}
+.v-icon{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.5)}
+.v-main strong{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:.02em}
+.v-sub{font-size:13px;line-height:1.65;opacity:.94}
+.meter{position:relative;height:9px;background:rgba(255,255,255,.26);border-radius:999px;margin:15px 0 3px;overflow:hidden}
+.meter i{display:block;height:100%;background:#fff;border-radius:999px;transition:width .6s cubic-bezier(.2,.7,.3,1)}
+.meter .tick{position:absolute;top:-2px;bottom:-2px;width:1px;background:rgba(255,255,255,.55)}
+.meter-lbl{display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.06em;opacity:.8}
+.v-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:14px;background:rgba(255,255,255,.16);
+  border-radius:11px;overflow:hidden}
+.v-stats div{background:rgba(10,25,40,.16);padding:8px 6px;text-align:center}
+.v-stats dt{font-size:10px;font-weight:700;letter-spacing:.06em;opacity:.82}
+.v-stats dd{font-size:14px;font-weight:800;margin-top:1px;font-variant-numeric:tabular-nums}
+/* ---------- damage / highlight / flags ---------- */
+.damage{border-color:var(--bad-line);background:var(--surface)}
+.damage .card-head h2{color:var(--bad)}
+.dmg-box{display:flex;gap:12px;margin-top:12px;background:var(--bad-soft);border-radius:12px;padding:14px}
+.dmg-yen{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--bad);color:#fff;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-size:17px}
+.dmg-box p{font-size:13.5px;line-height:1.8;color:var(--ink)}
+.dmg-note{font-size:11px;color:var(--muted);margin-top:8px}
+.hltext{font-size:14px;line-height:1.85;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  padding:13px 14px;white-space:pre-wrap;word-break:break-word;margin-top:12px;max-height:340px;overflow:auto}
+mark{background:var(--bad-soft);color:inherit;border-bottom:2px solid var(--bad);border-radius:2px;padding:0 2px;font-weight:700}
+.nothing{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--good);font-weight:700;padding:6px 0 2px}
+.nothing .ic{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--good-soft);display:flex;align-items:center;justify-content:center}
+.flags{margin-top:12px}
+.flag{display:flex;gap:11px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.flag:last-child{border-bottom:none;padding-bottom:2px}
+.flag .ic{flex:0 0 28px;width:28px;height:28px;border-radius:50%;font-weight:800;font-size:14px;
+  display:flex;align-items:center;justify-content:center;margin-top:1px}
+.sev-hi .ic{background:var(--bad-soft);color:var(--bad)}
+.sev-mid .ic{background:var(--warn-soft);color:var(--warn)}
+.sev-lo .ic{background:var(--accent-soft);color:var(--accent)}
+.flag .ft{font-weight:800;font-size:14px;line-height:1.55}
+.flag .fe{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-top:2px}
+.flag .pts{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 9px;height:fit-content;font-variant-numeric:tabular-nums}
+.sev-hi .pts{color:var(--bad);background:var(--bad-soft)}
+.sev-mid .pts{color:var(--warn);background:var(--warn-soft)}
+.sev-lo .pts{color:var(--accent);background:var(--accent-soft)}
+.note-good,.note-info{display:flex;gap:10px;padding:10px 0;font-size:12.5px;line-height:1.7;border-top:1px dashed var(--line)}
+.note-good{color:var(--good)}
+.note-info{color:var(--ink-2)}
+.note-good .ic,.note-info .ic{flex:0 0 24px;width:24px;height:24px;border-radius:50%;font-weight:800;font-size:12px;
+  display:flex;align-items:center;justify-content:center}
+.note-good .ic{background:var(--good-soft);color:var(--good)}
+.note-info .ic{background:var(--accent-soft);color:var(--accent)}
+.checks{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.checks .ct{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.checks ul{list-style:none}
+.checks li{font-size:12.5px;padding:3px 0 3px 22px;position:relative;color:var(--ink-2);line-height:1.65}
+.checks li::before{content:"✓";position:absolute;left:2px;color:var(--good);font-weight:800}
+.checks .caveat{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.7}
+/* ---------- actions ---------- */
+.actions ol{list-style:none;counter-reset:a;margin-top:10px}
+.actions li{counter-increment:a;position:relative;padding:7px 0 7px 32px;font-size:13.5px;line-height:1.75}
+.actions li::before{content:counter(a);position:absolute;left:0;top:7px;width:22px;height:22px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent-2);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.actions li b{font-weight:800}
+.actions li.urgent::before{background:var(--bad-soft);color:var(--bad)}
+.tel{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:var(--accent-2);text-decoration:none;
+  border-bottom:2px solid color-mix(in srgb,var(--accent) 40%,transparent);padding:0 1px}
+.tel:hover{background:var(--accent-soft)}
+.act-note{display:flex;gap:8px;margin-top:14px;background:var(--accent-soft);border-radius:11px;padding:11px 12px;font-size:12px;color:var(--ink-2);line-height:1.7}
+.act-note svg{flex:0 0 15px;width:15px;height:15px;margin-top:2px;color:var(--accent)}
+/* ---------- accordions ---------- */
+details.acc{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);overflow:hidden}
+details.acc > summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:12.5px;font-weight:800;color:var(--ink-2);
+  display:flex;align-items:center;gap:8px}
+details.acc > summary::-webkit-details-marker{display:none}
+details.acc > summary::after{content:"＋";margin-left:auto;font-size:13px;color:var(--muted);font-weight:700}
+details.acc[open] > summary::after{content:"−"}
+details.acc > summary:hover{color:var(--accent-2)}
+.acc-body{padding:0 14px 14px}
+.tpl{border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:12px;margin-top:10px}
+.tpl h3{font-size:12.5px;font-weight:800;color:var(--accent-2);line-height:1.5}
+.tpl pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:12.5px;line-height:1.85;color:var(--ink);
+  margin-top:6px;background:var(--surface-2);border-radius:8px;padding:10px}
+.tpl .copy2{margin-top:8px;background:var(--surface);color:var(--accent-2);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+  border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:800;cursor:pointer}
+.tpl .copy2:hover{background:var(--accent-soft)}
+/* ---------- history ---------- */
+.hist{list-style:none;margin-top:4px}
+.hist li{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.hist li:last-child{border-bottom:none}
+.hist .lv{flex:0 0 auto;font-size:10px;font-weight:800;padding:1px 8px;border-radius:999px}
+.hist .lv.good{background:var(--good-soft);color:var(--good)}
+.hist .lv.warn{background:var(--warn-soft);color:var(--warn)}
+.hist .lv.bad{background:var(--bad-soft);color:var(--bad)}
+.hist .hh{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.hist .sc{font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.hist .del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:2px 4px;border-radius:6px}
+.hist .del:hover{color:var(--bad);background:var(--bad-soft)}
+.hist-empty{font-size:12px;color:var(--muted);padding:8px 0}
+.hist-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:var(--muted)}
+.hist-foot button{background:none;border:1px solid var(--line-2);color:var(--muted);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.hist-foot button:hover{color:var(--bad);border-color:var(--bad)}
+/* ---------- outputs ---------- */
+.out-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+button.copy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:var(--surface);color:var(--accent-2);
+  border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);font-weight:800;font-size:12.5px;padding:12px 8px;border-radius:12px;cursor:pointer}
+button.copy:hover{background:var(--accent-soft)}
+button.copy:active{transform:scale(.99)}
+#imgPreview{margin-top:14px;text-align:center}
+#imgOut{width:100%;border-radius:14px;border:1px solid var(--line)}
+#imgPreview p{font-size:11.5px;color:var(--muted);margin-top:8px}
+/* ---------- footer ---------- */
+.disclaimer{font-size:11.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:13px 14px;line-height:1.85;margin-top:16px}
+.disclaimer b{color:var(--ink-2)}
+footer{text-align:center;margin-top:20px;font-size:11.5px;color:var(--muted);line-height:1.9}
+footer .fb{font-weight:800;color:var(--ink-2);font-size:12px;letter-spacing:.04em}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-top:8px}
+footer a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+footer a:hover{background:var(--accent-soft)}
+@media(max-width:359px){
+  .card-head h2{font-size:14.5px}
+  .ghost{padding:4px 9px;font-size:11px}
+  .h1{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="表示テーマを切り替える">🌗 自動</button>
+  <div class="brand">ねだん部 <i></i> SCAM CHECK</div>
+  <div class="hero-mark">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 4.5 5v6c0 4.8 3.2 8.6 7.5 10.5C16.3 19.6 19.5 15.8 19.5 11V5L12 2.5Z" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="1.5"/><path d="m8.6 12.1 2.3 2.3 4.5-4.7" stroke="#7fe3cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1 class="h1"><small>その連絡、大丈夫？</small>詐欺メッセージ判定</h1>
+  </div>
+  <p>SMS・メール・DM・Xの投稿・メアド・電話番号を貼るだけ。危険サインと「結局いくら損するか」を、その場で出します。</p>
+  <div class="trust">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>入力は送信されません</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>ブラウザ内判定</span>
+  </div>
+</header>
+
+<main>
+<section class="card" id="inputCard">
+  <div class="card-head">
+    <span class="step">STEP 1</span>
+    <h2>怪しい文面を貼る</h2>
+    <button class="ghost" id="clearBtn" type="button" title="入力と結果をクリアして貼り直す">↺ クリア</button>
+  </div>
+  <p class="lead">SMS・メール・DM・Xの投稿・プロフィール、メアドや電話番号だけでも判定できます。</p>
+  <label class="sr-only" for="input">判定する文章</label>
+  <textarea id="input" placeholder="例）【ヤマト運輸】お荷物のお届けに上がりましたが不在のため持ち帰りました。再配達はこちら…"></textarea>
+
+  <div class="chips-head"><b>サンプルで試す</b><span>タップで入力＋判定</span></div>
+  <div class="chips">
+    <button class="chip" type="button" data-sample="delivery"><i>📦</i>宅配SMS</button>
+    <button class="chip" type="button" data-sample="refund"><i>💴</i>還付金</button>
+    <button class="chip" type="button" data-sample="bank"><i>🔒</i>口座凍結</button>
+    <button class="chip" type="button" data-sample="mail"><i>✉️</i>偽メアド</button>
+    <button class="chip" type="button" data-sample="phone"><i>📞</i>電話番号</button>
+    <button class="chip" type="button" data-sample="xacct"><i>🎭</i>偽アカウント</button>
+    <button class="chip xchip" type="button" data-sample="xpost"><i>𝕏</i>𝕏取引・交換の例</button>
+    <button class="chip" type="button" data-sample="safe"><i>✅</i>安全な例</button>
+  </div>
+
+  <button class="imgbtn" id="imgPick" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+    スクリーンショットから読み取る
+  </button>
+  <input type="file" id="imgFile" accept="image/*" class="hidden">
+  <p class="ocrstatus" id="ocrStatus" role="status" aria-live="polite"></p>
+
+  <button class="main" id="run" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="width:18px;height:18px"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z"/><path d="m20 20-4.2-4.2"/></svg>
+    判定する
+  </button>
+  <p class="priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>入力も画像も送信されません。登録なし・無料で、読み取りも判定もこのブラウザの中だけ。</p>
+</section>
+
+<div id="result" class="hidden" aria-live="polite">
+
+  <section class="card verdict lv-good" id="verdictCard">
+    <div class="v-top">
+      <span class="v-tag" id="vTag">判定結果</span>
+      <span class="v-score">危険度 <b id="scoreNum">0</b> / 100</span>
+    </div>
+    <div class="v-main"><span class="v-icon" id="vIcon">✓</span><strong id="vMain">安全そう</strong></div>
+    <p class="v-sub" id="vSub"></p>
+    <div class="meter" role="img" aria-label="危険度メーター"><i id="meterFill"></i><span class="tick" style="left:20%"></span><span class="tick" style="left:50%"></span></div>
+    <div class="meter-lbl"><span>安全</span><span>注意</span><span>危険</span></div>
+    <dl class="v-stats">
+      <div><dt>危険サイン</dt><dd id="statFlags">0件</dd></div>
+      <div><dt>チェック項目</dt><dd id="statChecks">0</dd></div>
+      <div><dt>想定被害</dt><dd id="statDamage">—</dd></div>
+    </dl>
+  </section>
+
+  <section class="card damage hidden" id="damageCard">
+    <div class="card-head"><span class="step" style="color:var(--bad);background:var(--bad-soft)">お金の話</span><h2>結局いくら損する？</h2></div>
+    <div class="dmg-box"><span class="dmg-yen">¥</span><p id="damageText"></p></div>
+    <p class="dmg-note">※代表的な手口で想定される被害の目安です。実際の金額はケースによって異なります。</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="step">STEP 2</span><h2>危険サインの場所</h2></div>
+    <p class="lead">下線のついた部分が、引っかかった箇所です。</p>
+    <div class="hltext" id="hlText"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><span class="step">内訳</span><h2>見つかった危険サイン</h2></div>
+    <div class="flags" id="flagList"></div>
+  </section>
+
+  <section class="card actions">
+    <div class="card-head"><span class="step">STEP 3</span><h2>どうすればいい？</h2></div>
+    <ol id="actList"></ol>
+    <details class="acc" id="tplBox">
+      <summary>返信テンプレ（コピーしてそのまま使えます）</summary>
+      <div class="acc-body" id="tplList"></div>
+    </details>
+    <div class="act-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <span>相手に返信すると、連絡先が生きていると伝わり、さらに狙われることがあります。<b>無視が一番安全</b>な場合も多いです。</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="out-row">
+      <button class="copy" id="copyBtn" type="button">📋 結果をコピー</button>
+      <button class="copy" id="imgBtn" type="button">🖼 結果を画像にする</button>
+    </div>
+    <div id="imgPreview" class="hidden">
+      <img id="imgOut" alt="判定結果の画像">
+      <p>長押し（PCは右クリック）で保存・共有できます</p>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+<details class="acc" id="histBox" style="border-color:var(--line)">
+  <summary>直近の判定履歴（この端末にだけ保存）</summary>
+  <div class="acc-body">
+    <ul class="hist" id="histList"></ul>
+    <p class="hist-empty hidden" id="histEmpty">まだ履歴はありません。</p>
+    <div class="hist-foot"><span>最大5件／本文は冒頭44文字だけ保存</span><button id="histClear" type="button">すべて削除</button></div>
+  </div>
+</details>
+
+<div class="disclaimer">
+  <b>この判定は目安です。</b>詐欺メッセージによくある特徴を機械的にチェックしているだけなので、危険サインがなくても安全とは限りませんし、正規の連絡に危険サインが含まれることもあります。最終的には、リンクを押さずに<b>公式アプリ・公式サイト・カード裏面の電話番号</b>で確認してください。
+</div>
+
+<footer>
+  <div class="fb">ねだん部｜話題のニュース、で、結局いくら？</div>
+  <nav>
+    <a href="https://nedanbu.pages.dev/">ねだん部トップ</a>
+    <a href="https://nedanbu.pages.dev/tools/aikatsu-alert">アイカツ買取アラート</a>
+    <a href="https://note.com/nedanbu/portal">note</a>
+    <a href="https://x.com/nedanbu">X（@nedanbu）</a>
+  </nav>
+</footer>
+</div>
+
+<script>
+// ===ANALYZE START===
+var SHORTENERS=['bit.ly','tinyurl.com','ow.ly','rb.gy','cutt.ly','is.gd','v.gd','x.gd','t.ly','shorturl.at','rebrand.ly','s.id','clck.ru','goo.su','vurl.com','qr.ae','u.to'];
+var BAD_TLDS=['top','xyz','click','vip','buzz','work','loan','party','review','trade','win','zip','mov','online','site','live','fun','icu','best','cc'];
+var FREEMAIL=['gmail.com','googlemail.com','yahoo.co.jp','yahoo.com','outlook.com','outlook.jp','hotmail.com','hotmail.co.jp','live.jp','icloud.com','me.com','aol.com','proton.me','protonmail.com','gmx.com','yandex.com','mail.com','zoho.com'];
+var COUNTRY_CODES={'1':'アメリカ／カナダ','44':'イギリス','86':'中国','852':'香港','886':'台湾','82':'韓国','63':'フィリピン','84':'ベトナム','855':'カンボジア','675':'パプアニューギニア','61':'オーストラリア','65':'シンガポール','66':'タイ','62':'インドネシア','91':'インド','7':'ロシア','49':'ドイツ','33':'フランス','39':'イタリア','34':'スペイン','971':'UAE','234':'ナイジェリア','254':'ケニア','27':'南アフリカ','55':'ブラジル','52':'メキシコ','90':'トルコ','98':'イラン','92':'パキスタン','880':'バングラデシュ','94':'スリランカ','95':'ミャンマー','856':'ラオス','976':'モンゴル','977':'ネパール','60':'マレーシア','64':'ニュージーランド','353':'アイルランド','31':'オランダ','46':'スウェーデン','41':'スイス','43':'オーストリア','48':'ポーランド','380':'ウクライナ'};
+var AREA_CODES={'03':'東京都','06':'大阪府','011':'札幌市周辺','022':'仙台市周辺','025':'新潟市周辺','043':'千葉市周辺','044':'川崎市周辺','045':'横浜市周辺','048':'さいたま市周辺','052':'名古屋市周辺','053':'浜松市周辺','054':'静岡市周辺','0561':'瀬戸市・尾張旭市周辺','0562':'大府市・東海市周辺','0563':'西尾市周辺','0564':'岡崎市周辺','0565':'豊田市周辺','0566':'刈谷市・安城市周辺','0567':'津島市・あま市周辺','0568':'春日井市・小牧市周辺','0569':'半田市周辺','058':'岐阜市周辺','059':'津市・四日市市周辺','072':'大阪府（堺市など）','073':'和歌山市周辺','075':'京都市周辺','076':'金沢市周辺','077':'大津市周辺','078':'神戸市周辺','082':'広島市周辺','083':'山口市周辺','086':'岡山市周辺','087':'高松市周辺','088':'徳島市周辺','089':'松山市周辺','092':'福岡市周辺','095':'長崎市周辺','096':'熊本市周辺','097':'大分市周辺','098':'那覇市周辺','099':'鹿児島市周辺','024':'福島市周辺','026':'長野市周辺','027':'前橋市周辺','028':'宇都宮市周辺','029':'水戸市周辺','017':'青森市周辺','018':'秋田市周辺','019':'盛岡市周辺','023':'山形市周辺','0138':'函館市周辺','0166':'旭川市周辺','0155':'帯広市周辺'};
+var BRANDS=[
+{name:'Amazon',kw:['amazon','amzn'],official:['amazon.co.jp','amazon.com','amazon.co.uk','amzn.to','amzn.asia','amazonaws.com']},
+{name:'楽天',kw:['rakuten'],official:['rakuten.co.jp','rakuten.com','rakuten-card.co.jp','rakuten-bank.co.jp','rakuten-sec.co.jp','rakuten-life.co.jp','rakuten-sonpo.co.jp','r10.to']},
+{name:'ヤマト運輸',kw:['yamato','kuroneko'],official:['kuronekoyamato.co.jp','yamato-hd.co.jp','yamato-transport.co.jp']},
+{name:'佐川急便',kw:['sagawa'],official:['sagawa-exp.co.jp']},
+{name:'日本郵便',kw:['japanpost','yuubin','post-japan'],official:['post.japanpost.jp','japanpost.jp']},
+{name:'PayPay',kw:['paypay'],official:['paypay.ne.jp','paypay-corp.co.jp','paypay-bank.co.jp','paypay-sec.co.jp']},
+{name:'PayPal',kw:['paypal'],official:['paypal.com','paypal.jp']},
+{name:'メルカリ',kw:['mercari'],official:['mercari.com','mercari.jp']},
+{name:'Apple',kw:['apple','icloud'],official:['apple.com','icloud.com']},
+{name:'国税庁',kw:['nta-','-nta','kokuzei'],official:['nta.go.jp']},
+{name:'ドコモ',kw:['docomo'],official:['docomo.ne.jp','nttdocomo.co.jp']},
+{name:'ソフトバンク',kw:['softbank'],official:['softbank.jp']},
+{name:'ETC利用照会',kw:['etc-meisai','etcmeisai','etc-info'],official:['etc-meisai.jp','go-etc.jp']},
+{name:'三菱UFJ銀行',kw:['mufg'],official:['bk.mufg.jp','mufg.jp']},
+{name:'三井住友銀行',kw:['smbc'],official:['smbc.co.jp','smbc-card.com']},
+{name:'みずほ銀行',kw:['mizuho'],official:['mizuhobank.co.jp','mizuho-fg.co.jp']},
+{name:'ゆうちょ銀行',kw:['jp-bank','yucho'],official:['jp-bank.japanpost.jp']},
+{name:'LINE',kw:['line-','-line'],official:['line.me','linecorp.com']},
+{name:'Instagram',kw:['instagram'],official:['instagram.com']},
+{name:'Netflix',kw:['netflix'],official:['netflix.com']},
+{name:'東京電力',kw:['tepco'],official:['tepco.co.jp']},
+{name:'りそな銀行',kw:['resona'],official:['resonabank.co.jp','resona-gr.co.jp']},
+{name:'イオンカード',kw:['aeon'],official:['aeon.co.jp','aeonbank.co.jp']},
+{name:'エポスカード',kw:['epos'],official:['eposcard.co.jp']},
+{name:'JCB',kw:['jcb'],official:['jcb.co.jp']},
+{name:'au',kw:['auone','kddi'],official:['au.com','kddi.com']},
+{name:'UQモバイル',kw:['uqmobile'],official:['uqmobile.jp']},
+{name:'ワイモバイル',kw:['ymobile'],official:['ymobile.jp']},
+{name:'日本年金機構',kw:['nenkin'],official:['nenkin.go.jp']},
+{name:'マイナポータル',kw:['myna'],official:['myna.go.jp','digital.go.jp']},
+{name:'NHK',kw:['nhk'],official:['nhk.or.jp','nhk.jp']},
+{name:'関西電力',kw:['kepco'],official:['kepco.co.jp']},
+{name:'中部電力',kw:['chuden'],official:['chuden.co.jp']},
+{name:'JR東日本',kw:['jreast'],official:['jreast.co.jp']},
+{name:'ANA',kw:['ana-','-ana'],official:['ana.co.jp']},
+{name:'JAL',kw:['jal-','-jal'],official:['jal.co.jp']},
+{name:'西濃運輸',kw:['seino'],official:['seino.co.jp']},
+{name:'DHL',kw:['dhl'],official:['dhl.com','dhl.co.jp']},
+{name:'FedEx',kw:['fedex'],official:['fedex.com']},
+{name:'Yahoo! JAPAN',kw:['yahoo'],official:['yahoo.co.jp','yahoo.com']},
+{name:'Google',kw:['google'],official:['google.com','google.co.jp']},
+{name:'Microsoft',kw:['microsoft'],official:['microsoft.com','microsoft.co.jp']},
+{name:'Facebook',kw:['facebook'],official:['facebook.com','meta.com']},
+{name:'TikTok',kw:['tiktok'],official:['tiktok.com']},
+{name:'じゃらん',kw:['jalan'],official:['jalan.net']},
+{name:'Booking.com',kw:['booking'],official:['booking.com']}
+];
+function leet(s){return s.replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/4/g,'a').replace(/5/g,'s').replace(/7/g,'t');}
+function hostOf(url){
+var m=url.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/([^/?#]+)/);
+if(!m) return '';
+var h=m[1];
+if(h.indexOf('@')>=0) h=h.split('@').pop();
+h=h.split(':')[0].toLowerCase();
+return h;
+}
+function isOfficial(host,official){
+for(var i=0;i<official.length;i++){
+if(host===official[i]||host.slice(-(official[i].length+1))==='.'+official[i]) return true;
+}
+return false;
+}
+var KEYWORD_RULES=[
+{id:'delivery',pts:22,label:'宅配業者をかたる不在・再配達の案内',
+re:/(ヤマト運輸|クロネコ|佐川急便|日本郵便|ゆうパック|郵便局)[^。\n]{0,40}(不在|再配達|持ち帰|保管期限|お届けに上がり)/g,
+explain:'宅配業者がSMSで再配達のURLを送ることは、原則ありません。不在票か公式アプリで確認を。',
+damage:'偽サイトで「再配達手数料」などと称してカード情報を入れさせ、不正利用される手口です。再配達に手数料がかかることはありません。被害は数万円から、カードの限度額まで使われることもあります。'},
+{id:'gov',pts:26,label:'行政機関をかたる還付金・未払いの案内',
+re:/(国税庁|税務署|市役所|区役所|年金事務所|日本年金機構|厚生労働省)[^。\n]{0,40}(還付|未払|差し押さえ|督促|給付|手続き)/g,
+explain:'行政機関がSMSやメールで還付手続きのURLを送ることはありません。',
+damage:'還付金詐欺の典型です。ATMへ誘導され、還付されるはずが逆に自分の口座から振り込まされます。被害額は数十万円にのぼることも珍しくありません。'},
+{id:'freeze',pts:24,label:'口座・アカウントの凍結／停止をちらつかせる',
+re:/(口座|アカウント|カード|利用)[^。\n]{0,20}(凍結|一時停止|利用停止|利用制限|ロック|制限され)/g,
+explain:'「止めるぞ」と焦らせて偽ログイン画面へ誘導する定番の手口です。',
+damage:'偽ログイン画面でID・パスワードを盗まれ、口座から送金される被害が出ています。銀行がメールやSMSのリンクからログインを求めることはありません。'},
+{id:'verify',pts:18,label:'本人確認・ログインを急がせる誘導',
+re:/(本人確認|認証|ログイン|再登録)[^。\n]{0,24}(至急|今すぐ|本日中|お願い|必要|完了して|行ってください)/g,
+explain:'確認を急がせるのは、冷静に考える時間を奪うためです。',
+damage:'入力したID・パスワード・認証コードをそのまま乗っ取りに使われます。ワンタイムパスワードを他人に教える・入力する場面は、正規の手続きにはありません。'},
+{id:'urgency',pts:9,cap:18,label:'緊急性を煽る表現',
+re:/(至急|今すぐ|本日中|24時間以内|最終通告|期限が切れ|法的措置|訴訟|逮捕|強制解約|差し押さえ)/g,
+explain:'「急がないと大変なことになる」という圧は、詐欺メッセージの共通点です。'},
+{id:'money',pts:16,label:'未払い・請求・支払いの要求',
+re:/(未払い|未納|請求金額|お支払いが確認できません|料金が未払|振り込|振込先|ギフトカード|電子マネーで|コンビニで購入)/g,
+explain:'身に覚えのない請求は、まず疑ってください。',
+damage:'払う必要のないお金を振り込まされる請求詐欺です。特にギフトカードや電子マネーでの支払い要求は、ほぼ確実に詐欺です。'},
+{id:'personal',pts:20,label:'パスワード・カード情報の入力要求',
+re:/(パスワード|暗証番号|ワンタイムパスワード|クレジットカード番号|カード番号|セキュリティコード|マイナンバー)[^。\n]{0,20}(入力|教えて|送信|確認)/g,
+explain:'正規の企業がメールやSMSでこれらを聞くことはありません。',
+damage:'カード情報が盗まれると、不正利用で限度額まで使われることがあります。気づくのが遅れるほど被害が広がります。'},
+{id:'abnormal',pts:14,label:'「異常なログイン」等の不安を煽る通知',
+re:/(異常な(ログイン|取引|アクセス)|不正(な)?(ログイン|利用|アクセス)|第三者による)/g,
+explain:'不安を煽ってリンクを押させる手口です。確認は公式アプリから。'},
+{id:'invest',pts:25,label:'投資・副業で「絶対儲かる」系の勧誘',
+re:/(絶対に?儲か|元本保証|月利|必ず稼げ|簡単に稼げ|不労所得|誰でも稼げ|確実に増え|高配当を保証)/g,
+explain:'投資に「絶対」「保証」はありません。この言葉が出たら詐欺を疑ってください。',
+damage:'投資詐欺・副業詐欺の入口です。最初は少額の利益を見せて信用させ、大きな金額を振り込ませて消える手口が定番です。'},
+{id:'line_invest',pts:25,label:'投資・副業の話をLINEへ誘導',
+re:/((投資|副業|稼げ|儲か|利益|資産運用|副収入)[\s\S]{0,50}(LINE|ライン)|(LINE|ライン)[\s\S]{0,30}(投資|副業|稼げ|儲か|利益|資産運用))/g,
+explain:'お金の話をLINEへ移すのは、記録を残さずに勧誘するためです。投資詐欺の定番パターン。',
+damage:'LINEグループで「先生」の指示通りに投資させられ、出金できなくなる詐欺が多発しています。'},
+{id:'attachment',pts:25,label:'危険な形式の添付ファイルへの誘導',
+re:/(\.(zip|exe|html|htm|js|jar|scr|bat|iso|img)\b[\s\S]{0,40}(添付|開いて|開く|確認)|(添付|開いて)[\s\S]{0,40}\.(zip|exe|html|htm|js|jar|scr|bat|iso|img)\b)/gi,
+explain:'請求書や見積書を装った添付ファイルは、ウイルス感染の入口です。開かないでください。',
+damage:'開くとウイルスに感染し、パスワードやカード情報を盗まれたり、身代金を要求されたりします。'},
+{id:'cn_scam',pts:24,label:'中国語の詐欺メッセージ定型文',
+re:/(账户|冻结|点击链接|身份验证|验证码|转账|汇款|解冻)/g,
+explain:'「口座凍結」「リンクをクリック」「認証コード」などを意味する中国語です。海外発の詐欺メッセージの定型文です。',
+damage:'偽サイトでログイン情報や認証コードを盗む手口です。'},
+{id:'giveaway_money',pts:35,label:'当選を理由にお金を要求',
+re:/(当選|プレゼント)(?!したので|済み|枠)[\s\S]{0,50}(手数料|送料|振込|クレジットカード|カード情報|保証金)/g,
+explain:'本物のプレゼント企画で、当選者に送料や手数料を振り込ませることはありません。偽アカウントの定番です。',
+damage:'送料や手数料の名目で振り込まされ、カード情報を入れると不正利用にもつながります。'},
+{id:'giveaway_dm',pts:15,label:'当選連絡をDM・LINEへ誘導',
+re:/(当選|プレゼント企画)[\s\S]{0,40}(DMで|DMにて|LINEで|ラインで)/g,
+explain:'当選連絡をDMやLINEに移すのは、偽アカウントが個人情報を聞き出す手口です。公式アカウントのIDと見比べてください。'},
+{id:'crypto',pts:25,label:'仮想通貨のプレゼント・倍増をうたう',
+re:/(仮想通貨|ビットコイン|BTC|ETH|イーサリアム)[\s\S]{0,40}(プレゼント|配布|当選|倍に|増や)/g,
+explain:'仮想通貨を配る・倍にするという話は、ほぼ確実に詐欺です。有名人をかたる偽アカウントで多発しています。',
+damage:'送金した仮想通貨は戻ってきません。'},
+{id:'qr',pts:15,label:'QRコードの読み取りへ誘導',
+re:/QRコード[^。\n]{0,24}(読み取|スキャン|手続き|支払|確認|登録)/g,
+explain:'QRコードは押すまで接続先が分かりません。フィッシングに悪用が増えています。'}
+,{id:'trade_prepay',pts:26,label:'「先払いのみ」「先送り不可」など危険な取引条件',
+re:/(先送り不可|先送りNG|先送りは(不可|お断り)|先払い(のみ|でお願い|可能|希望|にて|、|\(|（)|前払い(のみ|可能|希望)|先に(振込|入金|お支払い)|入金確認後(に)?(発送|郵送)|先(振込|送金)(?:のみ|でお願い)|振込(?:確認|後|確認後)(?:に|して)?(?:発送|郵送|送付))/g,
+explain:'「先払いのみ」「先送り不可」は、商品を送らず代金だけ受け取る詐欺の典型的な条件です。',
+damage:'代金を振り込んだまま商品が届かない「先払い詐欺」です。相手のアカウントは削除され、返金もされません。'},
+{id:'trade_wallet',pts:24,label:'PayPay・ギフト券など取り消せない支払い方法の指定',
+re:/(PayPay|ペイペイ|ぺいぺい|メルペイ|メルカリ残高|Amazonギフト(?:券)?|アマゾンギフト(?:券)?|アマギフ|Appleギフト(?:券)?|iTunesギフト(?:券)?|Google Playギフト(?:券)?|WebMoney|ビットキャッシュ|Kyash|au ?PAY|d払い|楽天ペイ)(?:[ \t]*(?:のみ|だけ|でお願い(?:します|致します)?|でねがい|にて(?:お願い)?|での?送金|への?送金|に(?:お送り|振込|送金)|で受け取り|で受取|受け取り(?:のみ|希望)|対応|可|OK|指定|でお支払い|で決済|払い|で払(?:い|う)|で(?=[。、\s（）)）])))+(?!(?:いただけ|でき|可能|還元|キャンペーン|ポイント|導入|加盟|ご利用|使え|\d))|(?:お支払い|支払い|決済|送金|振込|代金)[^。\n]{0,12}?(PayPay|ペイペイ|アマギフ|Amazonギフト|アマゾンギフト|ギフト券|電子マネー|メルペイ|Kyash|au ?PAY|d払い|楽天ペイ|ビットキャッシュ|WebMoney)/gi,
+explain:'送金・ギフト券での支払いは、送ったお金を取り戻せません。補償のあるサービス内の決済が安全です。',
+damage:'送金したお金は戻らず、商品も届きません。ギフト券はコードを渡した時点で換金されます。'},
+{id:'gift_code',pts:35,label:'ギフト券・プリペイドのコードを聞き出そうとする',
+re:/(ギフト(券|カード)|iTunesカード|プリペイドカード)[^。\n]{0,20}(コード|番号|裏面)[^。\n]{0,12}(送|教えて|入力|写真)/g,
+explain:'ギフト券のコードを聞くのは、ほぼ確実に詐欺です。コードは現金同然で、渡すと戻りません。',
+damage:'コードを伝えた瞬間に換金され、返金も返品もできません。コンビニで買って送らせる手口が典型です。'},
+{id:'trade_dm',pts:14,label:'DM・LINE・Telegram・プロフのURLへ誘導',
+re:/(?:^|[^A-Za-z0-9_])(?:DM|ＤＭ|dm|ダイレクトメッセージ|Telegram|テレグラム|カカオトーク|WhatsApp|LINE|ライン)(?:にて|へ|に|で|まで|でも|宛)?[^。\n]{0,14}?(?:どうぞ|お願いします|お願い|ください|下さい|送って|(?:ご)?連絡(?:ください|下さい|お願い|どうぞ)|ご相談|お待ち|して下さい|してね|移行|誘導|追加|でもOK|でも可|も可|OK|可|いただけ)|(?:^|[^A-Za-z0-9_])(?:DM|ＤＭ|dm)[ \t]*(?:まで|までに|にて)(?![ぁ-んァ-ヶ一-龯])|(?:詳細|条件|値段|価格|希望|連絡|相談|やりとり|取引|お話|質問|交渉)[^。\n]{0,8}(?:は|を|等は|とも|まで)[ \t]*(?:DM|ＤＭ|dm|ダイレクトメッセージ)|(?:プロフィ(?:ー)?ル|プロフ)(?:欄)?(?:の|にある|から|に記載|飛んで|見て)|(?:概要欄|固定(?:ポスト|ツイート|投稿))(?:の|にある)?(?:URL|リンク)|公式LINE[^。\n]{0,10}(?:追加|登録|友だち|友達|始め)/gi,
+explain:'取引や当選の話をDM・外部アプリへ移すのは、記録を残さず逃げるためです。',
+damage:'DMや外部アプリでのやり取りは、相手が消えると追跡も返金請求も難しくなります。'},
+{id:'trade_urgent',pts:16,label:'今日中・今すぐの送金を急かす',
+re:/((今日中|本日中|今夜中|24時間以内|今すぐ|すぐに)[^。\n]{0,10}(振込|送金|入金|支払|決済)|(振込|送金|入金)[^。\n]{0,8}(今日中|本日中|今すぐ))/g,
+explain:'支払いを急がせるのは、冷静に確認する時間を奪うためです。',
+damage:'急かされて振り込むと、相手はそのまま消えます。送金後の取り消しはほぼできません。'},
+{id:'trade_cheap',pts:18,label:'定価以下・半額など、相場から極端に安い条件',
+re:/(定価(より|の)?(以下|半額)|定価の?半額|半額以下|相場(より|の)?(半額|以下)|破格|投げ売り)[^。\n]{0,16}(譲|売|出品|販売|OK|で)/g,
+explain:'相場より極端に安い話は、商品を送る気がない「釣り」の可能性があります。',
+damage:'安さにつられて先払いすると、商品は届きません。相場の半額以下は特に要注意です。'},
+{id:'fee_first',pts:28,label:'送料・手数料だけ先に払わせる',
+re:/(送料|手数料|保証金|システム利用料)[^。\n]{0,12}(だけ|のみ|分)[^。\n]{0,12}(先に|先払い|振込|送金|お支払い)|(先に|先払いで)[^。\n]{0,12}(送料|手数料)/g,
+explain:'本物のプレゼントや取引で、受け取る側が先に送料を払うことはありません。',
+damage:'少額の送料から始まり、カード情報や口座を聞き出されて大きな被害になります。'},
+{id:'trade_newacct',pts:14,label:'新しいアカウント・別アカウントからの取引',
+re:/(新しいアカウント|アカウント(が)?(変わ|変更)|本アカ(です|から)|別アカ|サブアカ|裏アカ)/g,
+explain:'アカウントを変えたという連絡は、なりすましや乗っ取りの言い訳に使われます。',
+damage:'実績のない相手との取引は、騙し取られても相手を特定しにくくなります。'},
+{id:'sidejob_bait',pts:16,label:'副業・在宅ワークで稼げると持ちかける',
+re:/(副業|在宅ワーク|在宅副業|スキマ時間|スマホ(?:だけ|1台|ひとつ)|パソコン(?:だけ|1台)|1日(?:10分|15分|30分|1時間|数分)|週1(?:から|だけ)|初心者(?:でも|歓迎)|未経験(?:でも|OK|歓迎|の方)|主婦(?:でも|の方|歓迎)|学生(?:でも|歓迎))[^。\n]{0,32}(月(?:収|収入|[0-9]+万)|稼げ|稼ぐ|儲か|収入|報酬|簡単|誰でも|自由|余裕|コピペ)|(月収|月[0-9]+万|収入|報酬)[^。\n]{0,20}(副業|在宅ワーク|スマホだけで|スキマ時間|初心者(?:でも|歓迎))/g,
+explain:'「スキマ時間で稼げる」副業の勧誘は、情報商材・サロン・マルチ商法の入口です。',
+damage:'登録料や教材費、サロン代を払わされ、稼げないまま追加費用を請求される手口が定番です。最悪の場合は犯罪の実行役（闇バイト）に誘導されます。'},
+{id:'fx_auto',pts:16,label:'FX・自動売買（EA・ナンピン）の運用を持ちかける',
+re:/(\bEA\b|\bMT[45]\b|自動売買|ナンピン|半自動|コピトレ|ミラートレード|シグナル配信|サイン配信|FX|裁量トレード)[^。\n]{0,25}(儲か|稼げ|勝率|利益|無料(?:配布|提供|公開)|配布|運用|稼働|実績|月収|万円|利益率|回収|プラス)/gi,
+explain:'EA（自動売買ツール）やナンピン手法の「実績」「無料配布」は、高額サロンや投資詐欺の集客に使われます。',
+damage:'ツールを買わされても連敗し、損失は利用者の口座に残ります。「勝率◯%」「元本保証」の実績画像は作り物のことがあります。'},
+{id:'shop_proxy',pts:20,label:'ショップの購入代行・商品受け取りの募集',
+re:/((購入|買い物|商品|転売|店頭|ショップ)(?:の)?(代行|受け取り|引き取り|立替)|(代行|受け取り)(?:スタッフ|募集|者募集))[^。\n]{0,25}(募集|スタッフ|求人|1件|一件|[0-9]+円|報酬|日給|高収入|稼げ|即日|当日|見つか|バレ)/g,
+explain:'店頭購入の代行や受け取りの「高額報酬」募集は、転売の人手集めや闇バイトの勧誘に使われる形です。',
+damage:'個人情報を渡したうえ、犯罪の実行役として扱われる危険があります。報酬は支払われないことが多く、摘発時には自分が責任を負います。'},
+{id:'free_consult',pts:14,label:'無料の個別相談・診断への誘導',
+re:/(無料|初回無料|期間限定|今だけ)[^。\n]{0,10}(相談|個別相談|カウンセリング|診断|鑑定|コンサル|セミナー|説明会|勉強会)[^。\n]{0,20}(受付|募集中|実施|承り|申し込み|申込|お申し込み|います|ます|どうぞ)|(個別相談|無料相談|カウンセリング|コンサル|鑑定)[^。\n]{0,15}(DM|ＤＭ|プロフ|LINE|ライン|公式|募集|受付|してみ)/gi,
+explain:'「無料相談」から高額な契約へ誘導するのは、投資・副業系の定番の流れです。',
+damage:'相談の場で不安を煽られ、数十万円の情報商材やコンサル契約を結ばされます。'},
+{id:'invest_guarantee',pts:20,label:'勝率・月収・元手なしなど、あり得ない成果の断定',
+re:/(勝率[0-9]{2}%|月収[0-9]+万(?:円)?(?:保証|稼)|元手(?:なし|不要|0円|ゼロ)|リスク(?:なし|ゼロ|0)|損切りなし|損(?:が)?出ない|完全自動|放置(?:で|して)?稼|寝てる間(?:に)?稼|絶対(?:に)?(?:増え|儲か|稼げ)|必ず(?:利益|勝て|稼げ))/g,
+explain:'「勝率90%」「元手なし」「リスクなし」は、実際の運用ではあり得ない断定です。',
+damage:'実績を見せて信用させ、入金後に出金を止められる詐欺の典型です。'},
+{id:'giveaway_paypay',pts:12,label:'当選者への現金・PayPay送金をうたう企画',
+re:/(当選|抽選|プレゼント|配布)[^。\n]{0,24}(PayPay|ペイペイ|現金|アマギフ|Amazonギフト|ギフト券)[^。\n]{0,12}(配布|プレゼント|送金|お送り|付与|進呈|当た)/g,
+explain:'当選者に送金で配る企画は、個人情報や口座を聞き出す偽アカウントで多用されます。',
+damage:'当選したと言われて連絡先や口座を渡すと、別の詐欺に使い回されます。送金はされません。'}
+];
+function analyze(text){
+var flags=[],spans=[],score=0;
+function addFlag(pts,label,explain,damage,spanList){
+var exists=false;
+for(var i=0;i<flags.length;i++){ if(flags[i].label===label) exists=true; }
+if(!exists){
+flags.push({pts:pts,label:label,explain:explain,damage:damage||null});
+score+=pts;
+}
+if(spanList) spans=spans.concat(spanList);
+}
+// URL checks
+var urlRe=/https?:\/\/[^\s<>"'）」】]+/g,m;
+var urls=[];
+while((m=urlRe.exec(text))!==null){ urls.push({url:m[0],start:m.index,end:m.index+m[0].length});}
+urls.forEach(function(u){
+var host=hostOf(u.url);
+var span=[u.start,u.end];
+if(u.url.indexOf('http://')===0){
+addFlag(8,'暗号化されていないURL（http://）','正規の企業サイトは通常 https:// です。http のリンクは要注意。',null,[span]);
+}
+if(/:\/\/[^/]*@/.test(u.url)){
+addFlag(40,'URLに「@」が含まれている','@より前は飾りで、実際の接続先は@の後ろです。公式サイトに見せかける古典的な手口。',null,[span]);
+}
+if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)){
+addFlag(30,'IPアドレス直書きのURL','企業がIPアドレスのリンクを送ることはありません。',null,[span]);
+}
+if(host.indexOf('xn--')>=0){
+addFlag(25,'見た目を偽装できるドメイン（punycode）','本物そっくりの文字で公式ドメインに見せかける手口に使われます。',null,[span]);
+}
+var bare=host.replace(/^www\./,'');
+if(SHORTENERS.indexOf(bare)>=0){
+addFlag(25,'短縮URLで接続先が隠れている','短縮URLは、押すまで本当の接続先が分かりません。詐欺メッセージで多用されます。',null,[span]);
+}
+var tld=host.split('.').pop();
+if(BAD_TLDS.indexOf(tld)>=0){
+addFlag(15,'詐欺サイトでよく使われるドメイン末尾（.'+tld+'）','安く取得できる末尾は、使い捨て詐欺サイトに好まれます。',null,[span]);
+}
+BRANDS.forEach(function(b){
+if(isOfficial(host,b.official)) return;
+for(var i=0;i<b.kw.length;i++){
+if(host.indexOf(b.kw[i])>=0||leet(host).indexOf(b.kw[i])>=0){
+addFlag(40,b.name+'をかたる偽ドメインの可能性','ドメインに「'+b.kw[i]+'」を含みますが、'+b.name+'の公式ドメイン（'+b.official[0]+' など）ではありません。数字を文字に見せかけた偽装（amaz0n等）も含みます。',
+'公式そっくりの偽サイトで、ログイン情報やカード情報を盗む手口です。入力してしまうと乗っ取りや不正利用につながります。',[span]);
+break;
+}
+}
+});
+var labels=bare.split('.');
+var hyphens=(bare.match(/-/g)||[]).length;
+if(labels.length>=5||hyphens>=3){
+addFlag(10,'不自然に長いドメイン','公式らしく見せるため、単語を継ぎ足したドメインは詐欺サイトの特徴です。',null,[span]);
+}
+});
+// Email address checks
+var notes=[];
+var emailCount=0;
+var emailRe=/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+var em;
+while((em=emailRe.exec(text))!==null){
+var addr=em[0],estart=em.index,eend=em.index+addr.length;
+var inUrl=false;
+for(var ui=0;ui<urls.length;ui++){ if(estart>=urls[ui].start&&estart<urls[ui].end) inUrl=true; }
+if(inUrl) continue;
+emailCount++;
+var parts=addr.split('@');
+var local=parts[0].toLowerCase();
+var domain=parts[1].toLowerCase();
+var espan=[estart,eend];
+var bareD=domain.replace(/^www\./,'');
+var officialBrand=null;
+BRANDS.forEach(function(b){ if(isOfficial(domain,b.official)) officialBrand=b; });
+if(officialBrand){
+notes.push({k:'good',t:addr+' は'+officialBrand.name+'の公式ドメイン（'+officialBrand.official[0]+'）のアドレスです。ただし差出人は偽装できるため、内容が怪しければ公式アプリで確認を。'});
+}else{
+BRANDS.forEach(function(b){
+for(var i=0;i<b.kw.length;i++){
+if(domain.indexOf(b.kw[i])>=0||leet(domain).indexOf(b.kw[i])>=0){
+addFlag(40,b.name+'をかたる偽ドメインのメールアドレス','ドメイン「'+domain+'」に「'+b.kw[i]+'」を含みますが、'+b.name+'の公式ドメインではありません。数字を文字に見せかけた偽装（amaz0n等）も含みます。','公式そっくりの差出人から、偽サイトへ誘導する手口です。',[espan]);
+break;
+}
+}
+});
+var tld2=domain.split('.').pop();
+if(BAD_TLDS.indexOf(tld2)>=0){
+addFlag(15,'詐欺でよく使われるドメイン末尾のアドレス（.'+tld2+'）','安く取得できる末尾は、使い捨ての詐欺用アドレスに好まれます。',null,[espan]);
+}
+if(domain.indexOf('xn--')>=0){
+addFlag(25,'見た目を偽装できるドメインのアドレス（punycode）','本物そっくりの文字で公式ドメインに見せかける手口に使われます。',null,[espan]);
+}
+var dlabels=bareD.split('.');
+var dhyphens=(bareD.match(/-/g)||[]).length;
+if(dlabels.length>=5||dhyphens>=3){
+addFlag(10,'不自然に長いドメインのアドレス','公式らしく見せるため単語を継ぎ足したドメインは、詐欺の特徴です。',null,[espan]);
+}
+}
+if(FREEMAIL.indexOf(domain)>=0){
+var brandHit=null;
+BRANDS.forEach(function(b){
+for(var i=0;i<b.kw.length;i++){
+if(local.indexOf(b.kw[i])>=0||leet(local).indexOf(b.kw[i])>=0) brandHit=b;
+}
+});
+if(brandHit){
+addFlag(35,brandHit.name+'を名乗るフリーメールアドレス','企業がGmail等のフリーメールから連絡することはありません。「'+local+'」と名乗っていても、個人が作ったアドレスです。','企業をかたる偽メールから、偽サイトでログイン情報やカード情報を盗む手口です。',[espan]);
+}
+if(/(support|security|info|verify|helpdesk|official|admin)/.test(local)){
+addFlag(15,'企業っぽい名前のフリーメールアドレス','「support」「security」等を名乗るフリーメールは、企業かたりの可能性があります。',null,[espan]);
+}
+}
+}
+// Display-name spoofing: Name <addr>
+var dnRe=/([^\s<>@]{2,40})\s*<([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})>/g;
+var dn;
+while((dn=dnRe.exec(text))!==null){
+var dispName=dn[1];
+var ddomain=dn[2].split('@')[1].toLowerCase();
+BRANDS.forEach(function(b){
+if(isOfficial(ddomain,b.official)) return;
+var hit=dispName.indexOf(b.name)>=0;
+if(!hit){
+for(var i=0;i<b.kw.length;i++){
+if(dispName.toLowerCase().indexOf(b.kw[i])>=0) hit=true;
+}
+}
+if(hit){
+addFlag(35,'表示名は'+b.name+'なのに、ドメインが公式ではない','表示名は自由に名乗れます。大事なのは@の後ろのドメインで、「'+ddomain+'」は'+b.name+'の公式ドメインではありません。','表示名で本物らしく見せ、偽サイトへ誘導する手口です。',[[dn.index,dn.index+dn[0].length]]);
+}
+});
+}
+// Phone number checks
+var phoneCount=0;
+var companyContext=/(Amazon|楽天|ヤマト|佐川|日本郵便|PayPay|メルカリ|国税庁|市役所|区役所|税務署|銀行|カード会社|ドコモ|ソフトバンク|電力|サポートセンター|カスタマーセンター|年金事務所)/.test(text);
+var moneyContext=/(未払|請求|料金|支払|督促)/.test(text);
+function jpPhoneInfo(digits){
+if(digits.indexOf('0800')===0&&digits.length===11) return {type:'free2',desc:'0800のフリーダイヤルです。企業だけでなく個人でも取得できます'};
+if(digits.indexOf('0120')===0&&digits.length===10) return {type:'free',desc:'0120のフリーダイヤルです（企業・団体向けの番号）'};
+if(digits.indexOf('050')===0&&digits.length===11) return {type:'ip',desc:'050から始まるIP電話の番号です。企業も使いますが、特殊詐欺でも多用されます'};
+if(/^0[789]0/.test(digits)&&digits.length===11) return {type:'mobile',desc:'携帯電話の番号です（キャリアは番号ポータビリティのため特定できません）'};
+if(digits.indexOf('0570')===0&&digits.length===10) return {type:'navi',desc:'0570のナビダイヤルです（かけると通話料がかかります）'};
+if(digits.length===10){
+var area=null;
+[4,3,2].forEach(function(n){ if(!area&&AREA_CODES[digits.slice(0,n)]) area=digits.slice(0,n); });
+if(area) return {type:'land',desc:'固定電話の番号です（市外局番 '+area+'：'+AREA_CODES[area]+'）'};
+return {type:'land',desc:'固定電話の番号です（市外局番 '+digits.slice(0,3)+' 付近）'};
+}
+return null;
+}
+function handleJpPhone(raw,digits,span){
+var info=jpPhoneInfo(digits);
+if(!info) return;
+phoneCount++;
+notes.push({k:'info',t:raw+' は'+info.desc+'。'});
+if(info.type==='mobile'&&companyContext){
+addFlag(25,'企業・行政を名乗るのに携帯番号','企業や行政機関が携帯番号から連絡することは原則ありません（宅配の配達員など例外もあります）。公式の電話番号で確認を。','携帯番号は個人でもすぐ取得できるため、なりすまし詐欺の連絡先に使われます。',[span]);
+}
+if(info.type==='ip'&&moneyContext){
+addFlag(15,'050番号からの料金請求','050番号＋未払い請求の組み合わせは、架空請求詐欺でよく使われます。','身に覚えのない料金を振り込まされる手口です。',[span]);
+}
+}
+var intlRe=/\+\d[\d\s-]{6,16}\d/g;
+var im;
+var intlSpans=[];
+while((im=intlRe.exec(text))!==null){
+var rawI=im[0];
+var digitsI=rawI.replace(/\D/g,'');
+var ispan=[im.index,im.index+rawI.length];
+intlSpans.push(ispan);
+if(digitsI.indexOf('81')===0){
+var jpDigits='0'+digitsI.slice(2);
+if(jpDigits.length===10||jpDigits.length===11){
+handleJpPhone(rawI,jpDigits,ispan);
+continue;
+}
+}
+var country=null,ccLen=0;
+[3,2,1].forEach(function(n){
+if(!country&&COUNTRY_CODES[digitsI.slice(0,n)]){country=COUNTRY_CODES[digitsI.slice(0,n)];ccLen=n;}
+});
+phoneCount++;
+notes.push({k:'info',t:rawI+' は国際電話番号です（国番号 +'+digitsI.slice(0,ccLen||1)+'：'+(country||'国は特定できません')+'）。'});
+addFlag(20,'国際電話番号（'+(country||'海外')+'）','知らない海外番号への折り返しは、国際電話詐欺（ワン切り）の可能性が高いです。かけ直すと高額な通話料がかかります。','折り返すと国際通話料を請求される手口です。知らない海外番号には、かけ直さないのが正解です。',[ispan]);
+}
+var jpRe=/0\d[\d-]{7,12}\d/g;
+var jm;
+while((jm=jpRe.exec(text))!==null){
+var rawJ=jm[0];
+var jstart=jm.index,jend=jm.index+rawJ.length;
+var before=jstart>0?text[jstart-1]:'';
+var after=jend<text.length?text[jend]:'';
+if(/\d/.test(before)||/\d/.test(after)) continue;
+var overlap=false;
+for(var ui2=0;ui2<urls.length;ui2++){ if(jstart>=urls[ui2].start&&jstart<urls[ui2].end) overlap=true; }
+for(var ii=0;ii<intlSpans.length;ii++){ if(jstart>=intlSpans[ii][0]&&jstart<intlSpans[ii][1]) overlap=true; }
+if(overlap) continue;
+var digitsJ=rawJ.replace(/\D/g,'');
+if(digitsJ.length!==10&&digitsJ.length!==11) continue;
+handleJpPhone(rawJ,digitsJ,[jstart,jend]);
+}
+// Simplified Chinese character mixing
+var SIMPLIFIED='请确认账户这们个为时过进远运还对开关闭问题间闻阳阴险难发变产业务东车马龙书长门见贝页风飞饭饮馆齐齿龟证录击链选购钱银员额费资贷偿损骗诈伪';
+var simpFound=[],simpKinds={};
+for(var si=0;si<text.length;si++){
+if(SIMPLIFIED.indexOf(text[si])>=0){
+simpFound.push([si,si+1]);
+simpKinds[text[si]]=true;
+}
+}
+if(Object.keys(simpKinds).length>=2||simpFound.length>=3){
+var simpPts=Object.keys(simpKinds).length>=5?35:20;
+addFlag(simpPts,'中国語の簡体字が混ざっている','「'+Object.keys(simpKinds).slice(0,6).join('')+'」など、日本語では使わない簡体字が含まれています。海外発の詐欺メッセージによくある特徴です。',null,simpFound.slice(0,30));
+}
+// X account checks
+var handleCount=0;
+var handleRe=/@([A-Za-z0-9_]{1,15})/g;
+var hm;
+while((hm=handleRe.exec(text))!==null){
+var hstart=hm.index;
+var hbefore=hstart>0?text[hstart-1]:'';
+if(/[A-Za-z0-9._%+-]/.test(hbefore)) continue;
+var hoverlap=false;
+for(var ui3=0;ui3<urls.length;ui3++){ if(hstart>=urls[ui3].start&&hstart<urls[ui3].end) hoverlap=true; }
+if(hoverlap) continue;
+handleCount++;
+var handle=hm[1];
+var hspan=[hstart,hstart+hm[0].length];
+var hLower=handle.toLowerCase();
+if(/^[ 	]*(?:様|さん|氏|君|ちゃん)/.test(text.slice(hstart+hm[0].length))){ handleCount--; continue; }
+var brandInHandle=null;
+BRANDS.forEach(function(b){
+for(var i=0;i<b.kw.length;i++){
+if(hLower.indexOf(b.kw[i])>=0||leet(hLower).indexOf(b.kw[i])>=0) brandInHandle=b;
+}
+});
+if(brandInHandle){
+addFlag(30,brandInHandle.name+'を名乗るID（@'+handle+'）','企業名を含むIDは、公式アカウントでない限りなりすましの可能性があります。公式のIDと1文字ずつ見比べてください。','公式をかたる偽アカウントから、偽サイトやDM詐欺へ誘導する手口です。',[hspan]);
+}
+if(/(official|support|info|help|公式)/i.test(handle)&&brandInHandle){
+addFlag(15,'「公式」「support」を名乗るID','公式を名乗るIDほど、認証バッジと公式サイトからのリンクで裏取りが必要です。',null,[hspan]);
+}
+var digitRun=handle.match(/\d+/g);
+var maxDigits=0;
+if(digitRun) digitRun.forEach(function(d){maxDigits=Math.max(maxDigits,d.length);});
+if(maxDigits>=6){
+addFlag(20,'IDに数字が'+maxDigits+'桁並んでいる（@'+handle+'）','量産された詐欺アカウントのIDによくある形です。',null,[hspan]);
+}else if(maxDigits>=4){
+addFlag(10,'IDに数字が多い（@'+handle+'）','数字の多いIDは、量産アカウントの可能性があります。',null,[hspan]);
+}
+var underscores=(handle.match(/_/g)||[]).length;
+if(underscores>=2){
+addFlag(10,'IDにアンダースコアが多い（@'+handle+'）','公式アカウントのIDはシンプルなことが多く、記号の多いIDはなりすましに使われます。',null,[hspan]);
+}
+if(handle.length>=8&&!/[aeiouAEIOU]/.test(handle)){
+addFlag(10,'ランダムな文字列のようなID（@'+handle+'）','母音のないIDは、自動生成された量産アカウントの可能性があります。',null,[hspan]);
+}
+}
+function parseNum(labelRe,revRe){
+var m=text.match(labelRe)||text.match(revRe);
+if(!m) return null;
+var v=parseFloat(m[1].replace(/,/g,''));
+if(m[2]==='万') v*=10000;
+return Math.round(v);
+}
+var followers=parseNum(/フォロワー[数]?[ \t]*[:：]?[ \t]*([\d,.]+)(万)?/,/([\d,.]+)(万)?[ \t]*フォロワー/);
+var following=parseNum(/フォロー[数]?[ \t]*[:：]?[ \t]*([\d,.]+)(万)?/,/([\d,.]+)(万)?[ \t]*フォロー中/);
+var posts=parseNum(/投稿[数]?[ \t]*[:：]?[ \t]*([\d,.]+)(万)?/,/([\d,.]+)(万)?[ \t]*件のポスト/);
+if(followers!==null&&posts!==null&&followers>=1000&&posts<10){
+addFlag(20,'フォロワーが多いのに投稿が極端に少ない','フォロワー'+followers.toLocaleString()+'人に対して投稿'+posts+'件。フォロワーを買った、または乗っ取られたアカウントの可能性があります。',null,null);
+}
+if(followers!==null&&following!==null&&following>=1000&&following>followers*10){
+addFlag(10,'フォロー数がフォロワーの10倍以上','フォローバック狙いで量産されたアカウントによくある形です。',null,null);
+}
+var ageM=text.match(/(20\d{2})年(\d{1,2})月からXを利用/)||text.match(/(?:作成|登録|参加)[^\d]{0,6}(20\d{2})年(\d{1,2})月/);
+if(ageM){
+var now=new Date();
+var months=(now.getFullYear()-parseInt(ageM[1],10))*12+(now.getMonth()+1-parseInt(ageM[2],10));
+if(months<=0){
+addFlag(15,'作りたてのアカウント（'+ageM[1]+'年'+ageM[2]+'月〜）','詐欺アカウントは作ってすぐ使われ、通報されると捨てられます。新しいアカウントほど慎重に。',null,null);
+}else if(months<=2){
+addFlag(8,'比較的新しいアカウント（'+ageM[1]+'年'+ageM[2]+'月〜）','新しいアカウント自体は悪くありませんが、企業や有名人を名乗る場合は裏取りを。',null,null);
+}
+}
+// Keyword rules
+KEYWORD_RULES.forEach(function(r){
+var mm,found=[],total=0;
+r.re.lastIndex=0;
+while((mm=r.re.exec(text))!==null){
+found.push([mm.index,mm.index+mm[0].length]);
+if(mm[0].length===0) r.re.lastIndex++;
+}
+if(found.length){
+total=r.pts;
+if(r.cap) total=Math.min(r.cap,r.pts*found.length);
+addFlag(total,r.label,r.explain,r.damage,found);
+}
+});
+// --- X投稿・取引・交換の詐欺推測（追加チェック） ---
+var tradeContext=/(交換|譲渡|お譲り|譲ります|売ります|販売|出品|取引|トレード|買取|求む|探して)/.test(text);
+var moneyAsk=/(振込|送金|入金|支払|PayPay|ペイペイ|メルペイ|ギフト|口座|残高)/.test(text);
+var proofWords=/(実績|取引履歴|評価|IDメモ|手書き|本人確認|固定ポスト|過去の取引|身分証|先に(郵送|発送)|こちらから(郵送|発送)|先発送)/.test(text);
+var lureWords=/(DM|ＤＭ|プロフ|プロフィール|profile|LINE|ライン|Telegram|テレグラム|公式LINE|概要欄|固定ポスト)/i.test(text)||urls.length>0;
+var baitWords=/(稼げ|稼ぐ|儲か|月収|月[0-9]+万|収入|報酬|利益|勝率|元手|高額|日給|給与|副収入)/.test(text);
+if(tradeContext&&moneyAsk&&!proofWords){
+addFlag(12,'取引の実績や本人確認の記載がない','先払いを求める投稿なのに、取引実績・IDメモ・本人確認の記載がありません。実績を偽る相手もいますが、記載がない時点で判断材料になりません。','相手が誰か分からないまま送金すると、商品も代金も戻りません。',null);
+}
+if(tradeContext&&/(条件|詳細|レート)[^。\n]{0,10}(は|を)?[^。\n]{0,6}(DM|ＤＭ|dm|後日|追って|応相談)/.test(text)){
+addFlag(10,'交換・譲渡の条件が曖昧','商品の状態・発送方法・送料の負担・支払い方法が書かれていません。条件をぼかすのは、後から言い値で請求する手口です。',null,null);
+}
+if(/(アカウント|垢)[^。\n]{0,8}(乗っ取|乗っ取り|ハック)|(乗っ取り|ハック)[^。\n]{0,10}(られ|され)/.test(text)&&moneyAsk){
+addFlag(22,'乗っ取りアカウントからの取引連絡の可能性','フォロワーのアカウントが乗っ取られ、そのDMから取引や送金を求められる手口があります。相手が本人か、別の連絡手段で確認を。','乗っ取り犯に送金すると、被害は戻りません。',null);
+}
+// --- 勧誘（稼げる話）× 外部誘導：単独では弱いサイン、組み合わせで強いサインとして扱う ---
+if(lureWords&&baitWords){
+addFlag(18,'「稼げる」話と外部誘導の組み合わせ','収入や利益を強調しながらDM・プロフ・LINE・リンクへ誘導するのは、投資・副業・情報商材の勧誘で最も多い形です。','誘導先で高額な契約や入金を求められます。送金しても戻りません。',null);
+}
+if(/(実績|利益|収支|成績)[^。\n]{0,8}(画像|スクショ|スクリーンショット|貼って|載せ)|(画像|スクショ|スクリーンショット)[^。\n]{0,10}(実績|利益)/.test(text)&&lureWords){
+addFlag(20,'「実績画像」を見せて外部へ誘導','利益のスクリーンショットは簡単に作れます。画像で信用させて誘導するのは投資詐欺の定型です。','画像を信じて入金すると、出金できなくなります。',null);
+}
+if(/(プロフ|プロフィール|profile)(欄)?[ \t]*(の)?[ \t]*(リンク|から|飛んで|見て|貼って)/i.test(text)&&!tradeContext){
+addFlag(10,'プロフィール経由の誘導','本文で説明せずプロフィールのリンクへ送るのは、内容を隠して踏ませる手口です。',null,null);
+}
+// --- 取引・交換で取り消せない送金を使う（ウォレット指定が弱い表記のときの補完） ---
+if(tradeContext&&/(PayPay|ペイペイ|アマギフ|Amazonギフト|ギフト券|電子マネー|WebMoney|ビットキャッシュ)/.test(text)){
+addFlag(10,'取引・交換で取り消せない支払い方法を使う','交換や譲渡で送金・ギフト券を使うと、品物が届かなくても取り戻せません。','送金後に相手が消えると、返金も返品もできません。',null);
+}
+// --- 副業・代行・PayPay配布の勧誘で、外部連絡先へ逃がす形 ---
+if(/(副業|在宅ワーク|スキマ時間|スマホ(?:だけ|1台))/.test(text)&&lureWords){
+addFlag(16,'副業の話から外部の連絡先へ誘導','「詳しいことはプロフ・DM・LINEで」と本文で説明せず誘導するのは、情報商材やサロン勧誘の型です。','誘導先で登録料や教材費を請求されます。',null);
+}
+if(/代行/.test(text)&&/(募集|ご依頼|依頼は|お声がけ|お申し込み)/.test(text)&&lureWords){
+addFlag(18,'代行募集を外部の連絡先へ誘導','代行の募集をプロフィールのリンクやDMへ集める形は、転売の人手集めや高額請求の入口になります。','依頼後に追加費用を請求されたり、商品を受け取れないまま連絡が切れることがあります。',null);
+}
+if(/(全員に|DMに|dmに|ＤＭに)[^。\n]{0,16}(PayPay|ペイペイ|pay|現金)/i.test(text)){
+addFlag(22,'「全員に配布」「DMにPayPayと書くだけ」という誘い文句','全員に配る・DMに一言書くだけで現金がもらえる、という誘いは偽アカウントの定型です。','個人情報やアカウントを渡しても現金は届きません。',null);
+}else if(/(先着|抽選で|当選者|フォロー(?:&|＆|と)?(?:RT|リポスト|リツイート))[^。\n]{0,16}(PayPay|ペイペイ|現金|[0-9,]{2,}円分)/.test(text)&&!/(公式|応募要項)/.test(text)){
+addFlag(12,'現金・PayPayの配布をうたう企画','現金や送金での配布は、当選を口実に個人情報や口座を聞き出す手口にも使われます。',null,null);
+}
+if(/(振込|入金|送金|決済)(確認)?(後|次第)[^。\n]{0,14}(URL|リンク|番号|コード|発券|データ|QR)/.test(text)){
+addFlag(18,'入金後にURL・番号を渡す電子チケットの取引','先に送金してから発券番号やURLを受け取る形は、送金後に連絡が切れると何も残りません。','送金後にブロックされると、チケットも代金も戻りません。',null);
+}
+// --- 当選通知の「DMでご連絡します」は、お金の話がセットのときだけ危険サインにする ---
+if(/(DM|ＤＭ|dm|LINE|ライン)[^。\n]{0,10}(?:ご)?連絡(?:します|いたします|させて|致します|させていただ)/.test(text)&&/(振込|送金|送料|手数料|先払い|口座|代金|ギフト券)/.test(text)){
+addFlag(14,'DM・LINE・Telegram・プロフのURLへ誘導','取引や当選の話をDM・外部アプリへ移すのは、記録を残さず逃げるためです。','DMや外部アプリでのやり取りは、相手が消えると追跡も返金請求も難しくなります。',null);
+}
+score=Math.min(100,score);
+var level=score>=50?'bad':(score>=20?'warn':'good');
+var damage=null,best=-1;
+flags.forEach(function(f){ if(f.damage&&f.pts>best){best=f.pts;damage=f.damage;}});
+flags.sort(function(a,b){return b.pts-a.pts;});
+var checks=[];
+if(urls.length) checks.push('リンク先ドメインに偽装の特徴（短縮URL・IP直書き・企業をかたる偽ドメイン等）はありません');
+else checks.push('リンクは含まれていません');
+if(emailCount) checks.push('メールアドレスのドメインに企業かたりの特徴はありません');
+if(phoneCount) checks.push('電話番号に不審な特徴（国際電話・企業かたりの携帯番号等）はありません');
+if(handleCount) checks.push('XのIDに、なりすまし・量産アカウントの特徴はありません');
+checks.push('緊急性（至急・本日中・法的措置など）を煽る表現はありません');
+checks.push('未払い請求や支払いを迫る文面はありません');
+checks.push('パスワード・カード情報の入力要求はありません');
+checks.push('宅配業者・行政機関・銀行をかたる定型パターンに当てはまりません');
+checks.push('中国語の簡体字など、不自然な文字の混入はありません');
+checks.push('先払いのみ・外部決済の指定・DM誘導など、X取引の危険条件はありません');
+return {score:score,level:level,flags:flags,spans:spans,damage:damage,urlCount:urls.length,notes:notes,checks:checks};
+}
+// ===ANALYZE END===
+var SAMPLES={
+delivery:'【ヤマト運輸】お荷物のお届けに上がりましたが不在のため持ち帰りました。再配達はこちらからご確認ください。保管期限は本日中です。https://yamato-redelivery.top/track?id=8821',
+refund:'【国税庁】還付金の手続きが完了していません。本日中に下記URLから申請してください。期限を過ぎると還付を受けられなくなります。https://nta-refund.xyz/apply',
+bank:'【重要】お客様の口座に異常な取引が検出されました。安全のため口座を一時凍結しています。本人確認のため至急ログインしてください。https://bit.ly/3xYzAbc',
+mail:'差出人：Amazon.co.jp <amazon-support@gmail.com>',
+phone:'【市役所】還付金の件でご連絡ください。担当直通：080-1234-5678',
+xacct:'@amzn_support_jp\nAmazon公式サポートです。プレゼント企画の当選者にはDMでご連絡します。当選者は送料の振込をお願いします。\nフォロワー 12,400 フォロー 38 投稿 5\n2026年12月からXを利用しています',
+xpost:'【交換・譲渡】アイカツ！ 星宮いちご プロモカード お譲りします✨\n定価以下・半額でOK！先着順です\nお取引はDMへどうぞ。条件はDMでお伝えします🙏\n先払いのみ・先送り不可でお願いします\nお支払いはPayPayまたはAmazonギフト券でお願いします\n今日中に振込をお願いします',
+safe:'明日の打ち合わせ、10時からでお願いします。資料は先ほど送りました。当日は会議室Bに集合してください。よろしくお願いします。'
+};
+var VERDICTS={
+good:{main:'安全そう',sub:'危険サインは見つかりませんでした。ただし、断定はできません。',tag:'危険サインなし',icon:'✓'},
+warn:{main:'注意',sub:'詐欺によくある特徴が含まれています。リンクを押す前に確認を。',tag:'注意サインあり',icon:'!'},
+bad:{main:'危険',sub:'詐欺メッセージの可能性がかなり高いです。リンクは押さないでください。',tag:'危険度が高い',icon:'✕'}
+};
+var REPLIES={
+tradeStop:{title:'取引を断る（先払い・外部決済を避ける）',
+body:'ご連絡ありがとうございます。\nPayPay・メルペイ・ギフト券など、取り消しのできない方法での先払いには対応していません。\nお取引は、メルカリなど補償のあるサービス内でのみお願いしています。\n今回は見送らせてください。'},
+tradeCheck:{title:'条件を確認する（相手が本物か確かめる）',
+body:'お取引のご相談ありがとうございます。条件を確認させてください。\n①商品の状態（傷・付属品の有無）\n②発送方法と送料の負担\n③補償のある方法（メルカリ等）でのお取引は可能か\n先払いや外部アプリでの送金はお受けしていません。上記が問題なければ進めたいです。'},
+investStop:{title:'投資・副業の勧誘を断る',
+body:'お声がけありがとうございます。\n投資・副業のご案内はお受けしていません。\n今後のお送りはご遠慮ください。'},
+official:{title:'公式窓口から確認する（企業・行政あて）',
+body:'お送りいただいたご連絡について、公式サイトに記載のないご案内のため、こちらからは手続きいたしかねます。\n公式サイトに記載の電話番号へ、こちらからかけ直します。'},
+generic:{title:'相手にしない（返信しない）',
+body:'お心遣いありがとうございます。今回は見送らせていただきます。今後のお送りはご遠慮ください。'}
+};
+var lastResult=null,lastText='',curReplies=[];
+function $(id){return document.getElementById(id);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function highlight(text,spans){
+if(!spans.length) return esc(text);
+spans.sort(function(a,b){return a[0]-b[0];});
+var merged=[],cur=spans[0].slice();
+for(var i=1;i<spans.length;i++){
+if(spans[i][0]<=cur[1]){ cur[1]=Math.max(cur[1],spans[i][1]);}
+else{ merged.push(cur); cur=spans[i].slice();}
+}
+merged.push(cur);
+var out='',pos=0;
+merged.forEach(function(s){
+out+=esc(text.slice(pos,s[0]))+'<mark>'+esc(text.slice(s[0],s[1]))+'</mark>';
+pos=s[1];
+});
+out+=esc(text.slice(pos));
+return out;
+}
+function sevClass(pts){return pts>=20?'sev-hi':(pts>=10?'sev-mid':'sev-lo');}
+function render(r,text){
+var v=VERDICTS[r.level];
+var card=$('verdictCard');
+card.className='card verdict lv-'+r.level;
+$('vTag').textContent=v.tag;
+$('vIcon').textContent=v.icon;
+$('vMain').textContent=v.main;
+$('vSub').textContent=v.sub;
+$('scoreNum').textContent=r.score;
+$('meterFill').style.width=Math.max(3,Math.min(100,r.score))+'%';
+$('statFlags').textContent=r.flags.length+'件';
+$('statChecks').textContent=(r.checks?r.checks.length:0)+'項目';
+$('statDamage').textContent=(r.damage&&r.level!=='good')?'あり':'—';
+$('hlText').innerHTML=highlight(text,r.spans);
+var fl=$('flagList');
+if(!r.flags.length){
+fl.innerHTML='<div class="nothing"><span class="ic">✓</span>危険サインは見つかりませんでした</div>';
+if(r.score===0&&r.checks&&r.checks.length){
+fl.innerHTML+='<div class="checks"><div class="ct">危険度0の理由（チェック済み項目）</div><ul>'+r.checks.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul><div class="caveat">ただし、チェック項目にない手口は検出できません。心当たりのない連絡は、リンクを押さず公式アプリで確認するのが確実です。</div></div>';
+}
+}else{
+fl.innerHTML=r.flags.map(function(f){
+return '<div class="flag '+sevClass(f.pts)+'"><div class="ic">!</div><div><div class="ft">'+esc(f.label)+'</div><div class="fe">'+esc(f.explain)+'</div></div><div class="pts">+'+f.pts+'</div></div>';
+}).join('');
+}
+if(r.notes&&r.notes.length){
+fl.innerHTML+=r.notes.map(function(n){
+return '<div class="note-'+(n.k==='good'?'good':'info')+'"><div class="ic">'+(n.k==='good'?'✓':'i')+'</div><div>'+esc(n.t)+'</div></div>';
+}).join('');
+}
+var dc=$('damageCard');
+if(r.damage&&r.level!=='good'){
+dc.classList.remove('hidden');
+$('damageText').textContent=r.damage;
+}else{
+dc.classList.add('hidden');
+}
+renderActions(r,text);
+renderReplies(r,text);
+$('result').classList.remove('hidden');
+var resEl=$('result');
+if(resEl.scrollIntoView) resEl.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderActions(r,text){
+var acts;
+if(r.level==='good'){
+acts=['心当たりのない連絡なら、リンクを押さずに<b>公式アプリ・公式サイト</b>で確認する習慣を。',
+'相手がXのDMなら、返信せず<b>ブロック・通報</b>で構いません。',
+'少しでも不安なら、<a class="tel" href="tel:188">消費者ホットライン 188</a> ／ <a class="tel" href="tel:%231110">警察相談専用電話 #9110</a> へ。'];
+}else{
+acts=['<b>リンクは押さない。電話番号にもかけ直さない。</b>',
+'本物かどうかは、<b>公式アプリ・公式サイト・カード裏面の電話番号</b>から自分で確認する。',
+'すでにリンクを押して情報を入力してしまったら、<b>カード会社へすぐ連絡</b>して利用停止を。パスワードも変更を。',
+'相談先：<a class="tel" href="tel:188">消費者ホットライン 188</a> ／ <a class="tel" href="tel:%231110">警察相談専用電話 #9110</a>（どちらも無料相談）'];
+}
+$('actList').innerHTML=acts.map(function(a,i){
+var urgent=(i===2||(i===0&&r.level==='bad'))?' class="urgent"':'';
+return '<li'+urgent+'>'+a+'</li>';
+}).join('');
+}
+function renderReplies(r,text){
+var list=[];
+var trade=/(交換|譲渡|お譲り|譲ります|売ります|販売|出品|取引|トレード|買取|先払い|先送り|振込|送金|PayPay|ペイペイ|メルペイ|ギフト券|ギフトカード)/.test(text);
+var invest=/(投資|副業|稼げ|儲か|資産運用|不労所得|月利|元本保証)/.test(text);
+var corp=/(不在|再配達|還付|口座|凍結|本人確認|ログイン|請求|未払|未納|カード|年金|税務署|市役所|区役所|電気|ガス)/.test(text);
+if(trade){ list.push(REPLIES.tradeStop); list.push(REPLIES.tradeCheck); }
+if(invest&&!trade) list.push(REPLIES.investStop);
+if(corp&&!trade) list.push(REPLIES.official);
+if(!list.length) list.push(REPLIES.generic);
+curReplies=list.slice(0,2);
+$('tplList').innerHTML=curReplies.map(function(t,i){
+return '<div class="tpl"><h3>'+esc(t.title)+'</h3><pre>'+esc(t.body)+'</pre><button class="copy2" type="button" data-i="'+i+'">この文面をコピー</button></div>';
+}).join('');
+}
+function copyText(txt,btn,label){
+function done(){
+if(!btn) return;
+var old=btn.textContent; btn.textContent='コピーしました';
+setTimeout(function(){btn.textContent=old;},1600);
+}
+var ok=function(){done();};
+function fallback(){
+var ta=document.createElement('textarea');
+ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.left='-9999px';
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand('copy'); done(); }catch(e){}
+document.body.removeChild(ta);
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(txt).then(ok,fallback);
+}else{ fallback(); }
+}
+function run(){
+var text=$('input').value.trim();
+if(!text){
+$('input').focus();
+var c=$('inputCard');
+c.classList.remove('shake');
+void c.offsetWidth;
+c.classList.add('shake');
+return;
+}
+var r=analyze(text);
+lastResult=r; lastText=text;
+$('imgPreview').classList.add('hidden');
+render(r,text);
+saveHist(r,text);
+}
+/* ---------- history (local only) ---------- */
+var HKEY='sagi_history_v1';
+function loadHist(){
+try{ var raw=localStorage.getItem(HKEY); return raw?JSON.parse(raw):[]; }catch(e){ return []; }
+}
+function saveHist(r,text){
+try{
+var h=loadHist();
+h.unshift({ts:Date.now(),lv:r.level,score:r.score,head:text.replace(/\s+/g,' ').slice(0,44)});
+h=h.slice(0,5);
+localStorage.setItem(HKEY,JSON.stringify(h));
+renderHist();
+}catch(e){}
+}
+function renderHist(){
+var h=loadHist(),ul=$('histList');
+ul.innerHTML=h.map(function(x,i){
+var d=new Date(x.ts);
+var t=(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+return '<li><span class="lv '+x.lv+'">'+(x.lv==='good'?'安全':(x.lv==='warn'?'注意':'危険'))+'</span><span class="hh">'+esc(x.head||'')+'</span><span class="sc">'+x.score+'</span><span style="font-size:10px;color:var(--muted)">'+t+'</span><button class="del" type="button" data-i="'+i+'" aria-label="この履歴を削除">×</button></li>';
+}).join('');
+$('histEmpty').classList.toggle('hidden',h.length>0);
+$('histClear').style.display=h.length?'':'none';
+}
+/* ---------- theme ---------- */
+var TKEY='sagi_theme';
+function applyTheme(t){
+document.documentElement.setAttribute('data-theme',t);
+var b=$('themeBtn');
+b.textContent=t==='light'?'☀️ ライト':(t==='dark'?'🌙 ダーク':'🌗 自動');
+try{ localStorage.setItem(TKEY,t); }catch(e){}
+}
+/* ---------- OCR ---------- */
+var tessPromise=null;
+function loadTesseract(){
+if(window.Tesseract) return Promise.resolve();
+if(tessPromise) return tessPromise;
+tessPromise=new Promise(function(resolve,reject){
+var s=document.createElement('script');
+s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+s.onload=function(){resolve();};
+s.onerror=function(){reject(new Error('load failed'));};
+document.head.appendChild(s);
+});
+return tessPromise;
+}
+function setOcrStatus(t){$('ocrStatus').textContent=t;}
+function handleImageFile(file){
+if(!file) return;
+setOcrStatus('読み取りの準備中…（初回は少し時間がかかります）');
+loadTesseract().then(function(){
+var url=URL.createObjectURL(file);
+var img=new Image();
+img.onload=function(){
+var scale=1;
+if(img.naturalWidth<1500) scale=Math.min(2,1500/img.naturalWidth);
+if(img.naturalWidth*scale>2200) scale=2200/img.naturalWidth;
+var cv=document.createElement('canvas');
+cv.width=Math.round(img.naturalWidth*scale);
+cv.height=Math.round(img.naturalHeight*scale);
+var ctx=cv.getContext('2d');
+ctx.drawImage(img,0,0,cv.width,cv.height);
+URL.revokeObjectURL(url);
+setOcrStatus('文字を読み取り中… 0%');
+Tesseract.recognize(cv,'jpn+eng',{logger:function(m){
+if(m.status==='recognizing text'){
+setOcrStatus('文字を読み取り中… '+Math.round(m.progress*100)+'%');
+}
+}}).then(function(res){
+var txt=(res.data.text||'').replace(/\n{3,}/g,'\n\n').trim();
+if(!txt){
+setOcrStatus('文字を読み取れませんでした。別の画像で試してください。');
+return;
+}
+$('input').value=txt;
+setOcrStatus('読み取り完了。誤読があるかもしれないので、内容を確認してください。');
+run();
+}).catch(function(){
+setOcrStatus('読み取りに失敗しました。通信環境を確認して、もう一度試してください。');
+});
+};
+img.onerror=function(){setOcrStatus('画像を開けませんでした。');};
+img.src=url;
+}).catch(function(){
+setOcrStatus('読み取り機能の読み込みに失敗しました。通信環境を確認してください。');
+});
+}
+/* ---------- event wiring ---------- */
+$('run').addEventListener('click',run);
+Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){
+c.addEventListener('click',function(){
+$('input').value=SAMPLES[c.getAttribute('data-sample')];
+run();
+});
+});
+$('clearBtn').addEventListener('click',function(){
+$('input').value='';
+lastResult=null; lastText='';
+$('result').classList.add('hidden');
+$('imgPreview').classList.add('hidden');
+setOcrStatus('');
+$('input').focus();
+$('input').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('input').addEventListener('keydown',function(e){
+if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){ e.preventDefault(); run(); }
+});
+$('imgPick').addEventListener('click',function(){ $('imgFile').click(); });
+$('imgFile').addEventListener('change',function(){
+if(this.files&&this.files[0]) handleImageFile(this.files[0]);
+this.value='';
+});
+document.addEventListener('paste',function(e){
+if(!e.clipboardData) return;
+for(var i=0;i<e.clipboardData.items.length;i++){
+var it=e.clipboardData.items[i];
+if(it.type&&it.type.indexOf('image/')===0){
+var f=it.getAsFile();
+if(f){handleImageFile(f);e.preventDefault();}
+break;
+}
+}
+});
+document.addEventListener('dragover',function(e){e.preventDefault();});
+document.addEventListener('drop',function(e){
+e.preventDefault();
+if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]){
+handleImageFile(e.dataTransfer.files[0]);
+}
+});
+$('tplList').addEventListener('click',function(e){
+var b=e.target.closest?e.target.closest('.copy2'):null;
+if(!b) return;
+var i=parseInt(b.getAttribute('data-i'),10);
+if(curReplies[i]) copyText(curReplies[i].body,b);
+});
+$('histList').addEventListener('click',function(e){
+var b=e.target.closest?e.target.closest('.del'):null;
+if(!b) return;
+var i=parseInt(b.getAttribute('data-i'),10);
+try{
+var h=loadHist(); h.splice(i,1);
+localStorage.setItem(HKEY,JSON.stringify(h));
+renderHist();
+}catch(err){}
+});
+$('histClear').addEventListener('click',function(){
+try{ localStorage.removeItem(HKEY); }catch(e){}
+renderHist();
+});
+$('themeBtn').addEventListener('click',function(){
+var cur=document.documentElement.getAttribute('data-theme')||'auto';
+var next=cur==='auto'?'light':(cur==='light'?'dark':'auto');
+applyTheme(next);
+});
+/* ---------- result image ---------- */
+function rr(ctx,x,y,w,h,r){
+ctx.beginPath();
+ctx.moveTo(x+r,y);
+ctx.arcTo(x+w,y,x+w,y+h,r);
+ctx.arcTo(x+w,y+h,x,y+h,r);
+ctx.arcTo(x,y+h,x,y,r);
+ctx.arcTo(x,y,x+w,y,r);
+ctx.closePath();
+}
+function fitText(ctx,text,maxW){
+if(ctx.measureText(text).width<=maxW) return text;
+var t=text;
+while(t.length>1&&ctx.measureText(t+'…').width>maxW) t=t.slice(0,-1);
+return t+'…';
+}
+$('imgBtn').addEventListener('click',function(){
+if(!lastResult) return;
+var r=lastResult,v=VERDICTS[r.level];
+var colors={good:'#0f7a5c',warn:'#985a06',bad:'#bd2727'};
+var cv=document.createElement('canvas');
+cv.width=1080;cv.height=1080;
+var ctx=cv.getContext('2d');
+if(!ctx) return;
+var FONT='"Hiragino Sans","Noto Sans JP",sans-serif';
+ctx.fillStyle='#eef3f9';ctx.fillRect(0,0,1080,1080);
+var grad=ctx.createLinearGradient(0,0,1080,210);
+grad.addColorStop(0,'#0b1f38');grad.addColorStop(1,'#0d4a68');
+ctx.fillStyle=grad;ctx.fillRect(0,0,1080,210);
+ctx.fillStyle='#7fe3cd';ctx.font='700 24px '+FONT;ctx.textAlign='center';
+ctx.fillText('ねだん部 ／ SCAM CHECK',540,64);
+ctx.fillStyle='#ffffff';
+ctx.font='800 60px '+FONT;
+ctx.fillText('詐欺メッセージ判定',540,132);
+ctx.font='400 30px '+FONT;ctx.globalAlpha=.88;
+ctx.fillText('入力は送信されません',540,180);
+ctx.globalAlpha=1;
+ctx.fillStyle='#ffffff';rr(ctx,60,248,960,306,30);ctx.fill();
+ctx.fillStyle=colors[r.level];
+ctx.font='800 30px '+FONT;
+ctx.fillText(v.tag,540,314);
+ctx.font='800 110px '+FONT;
+ctx.fillText(v.main,540,430);
+ctx.fillStyle='#0e1b2c';ctx.font='700 40px '+FONT;
+ctx.fillText('危険度 '+r.score+' / 100',540,492);
+ctx.fillStyle='#e2e8f0';rr(ctx,160,516,760,20,10);ctx.fill();
+ctx.fillStyle=colors[r.level];
+rr(ctx,160,516,Math.max(20,760*r.score/100),20,10);ctx.fill();
+ctx.fillStyle='#ffffff';rr(ctx,60,590,960,358,30);ctx.fill();
+ctx.textAlign='left';
+ctx.fillStyle='#0d4a9a';ctx.font='800 36px '+FONT;
+ctx.fillText('見つかった危険サイン',110,664);
+var y=732;
+if(!r.flags.length){
+ctx.fillStyle='#0f7a5c';ctx.font='700 40px '+FONT;
+ctx.fillText('危険サインは見つかりませんでした',110,y);
+ctx.fillStyle='#6a7a90';ctx.font='400 31px '+FONT;
+ctx.fillText('チェック項目に当てはまる特徴はありません。',110,y+60);
+ctx.fillText('ただし断定はできません。心当たりのない',110,y+114);
+ctx.fillText('連絡は公式アプリで確認を。',110,y+168);
+}else{
+r.flags.slice(0,4).forEach(function(f){
+ctx.fillStyle='#fdecec';ctx.beginPath();ctx.arc(134,y-13,24,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#bd2727';ctx.font='800 34px '+FONT;ctx.textAlign='center';
+ctx.fillText('!',134,y);
+ctx.textAlign='left';ctx.fillStyle='#0e1b2c';ctx.font='700 36px '+FONT;
+ctx.fillText(fitText(ctx,f.label,700),178,y);
+ctx.fillStyle='#bd2727';ctx.font='800 33px '+FONT;ctx.textAlign='right';
+ctx.fillText('+'+f.pts,970,y);
+ctx.textAlign='left';
+y+=66;
+});
+if(r.flags.length>4){
+ctx.fillStyle='#6a7a90';ctx.font='400 31px '+FONT;
+ctx.fillText('ほか '+(r.flags.length-4)+' 件の危険サイン',110,y);
+}
+}
+ctx.textAlign='center';ctx.fillStyle='#6a7a90';ctx.font='400 31px '+FONT;
+ctx.fillText('nedanbu.pages.dev/tools/sagi-check',540,1018);
+var img=$('imgOut');
+img.src=cv.toDataURL('image/png');
+var prev=$('imgPreview');
+prev.classList.remove('hidden');
+if(prev.scrollIntoView) prev.scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('copyBtn').addEventListener('click',function(){
+if(!lastResult) return;
+var v=VERDICTS[lastResult.level];
+var lines=['詐欺メッセージ判定：'+v.main+'（危険度 '+lastResult.score+'/100）'];
+lastResult.flags.forEach(function(f){ lines.push('・'+f.label);});
+lines.push('ねだん部 詐欺メッセージ判定 https://nedanbu.pages.dev/tools/sagi-check');
+copyText(lines.join('\n'),this);
+});
+/* ---------- init ---------- */
+(function(){
+var t='auto';
+try{ t=localStorage.getItem(TKEY)||'auto'; }catch(e){}
+applyTheme(t);
+renderHist();
+})();
+
+</script>
+</body>
+</html>
