@@ -1348,8 +1348,9 @@ ctx.textAlign='left';
 y+=66;
 });
 if(r.flags.length>4){
-ctx.fillStyle='#6a7a90';ctx.font='400 31px '+FONT;
-ctx.fillText('ほか '+(r.flags.length-4)+' 件の危険サイン',110,y);
+ctx.textAlign='right';ctx.fillStyle='#6a7a90';ctx.font='400 30px '+FONT;
+ctx.fillText('ほか '+(r.flags.length-4)+' 件',970,664);
+ctx.textAlign='left';
 }
 }
 ctx.textAlign='center';ctx.fillStyle='#6a7a90';ctx.font='400 31px '+FONT;
