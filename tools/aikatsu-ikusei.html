@@ -980,12 +980,12 @@ function doActivity(id) {
 function autoActivity() {
   const s = state;
   if (s.mustRest) return 'rest';
-  if (s.stamina < 34) return 'rest';
+  if (s.stamina < 30) return 'rest';
   if (!s.debuted) return 'lesson';
   const r = Math.random();
-  if (avg(s) < 75 && r < 0.42) return 'lesson';
-  if (s.stamina >= 55) return r < 0.78 ? 'live' : 'meet';
-  return r < 0.5 ? 'work' : 'meet';
+  if (avg(s) < 70 && s.stamina > 60 && r < 0.4) return 'lesson';
+  if (s.stamina >= 35) return r < 0.8 ? 'live' : 'meet';
+  return 'meet';
 }
 function advanceYear(silent) {
   if (!state || state.retired) return;
@@ -1183,7 +1183,7 @@ function finishRun(reason) {
     age: state.age, st: st.id, fa: Math.round(state.fans), tr: state.trophies, mo: Math.round(state.money), cr: crown ? 1 : 0,
     ti: state.titles.slice(), sk: state.skills.slice(), db: state.debuted ? 1 : 0, dbage: state.debutAge || 0,
     rs: reason || '', da: new Date().toISOString().slice(0, 10),
-    tl: state.timeline.slice(-22).map((x) => [x.age, x.t.length > 60 ? x.t.slice(0, 60) + '…' : x.t, x.i || ''])
+    tl: (state.timeline.length <= 26 ? state.timeline : state.timeline.slice(0, 6).concat(state.timeline.slice(-20))).map((x) => [x.age, x.t.length > 60 ? x.t.slice(0, 60) + '…' : x.t, x.i || ''])
   };
   const rec = { id: Date.now() + '-' + rnd(100, 999), date: payload.da, payload, crown, stage: st.id, name: state.name, fans: payload.fa, trophies: payload.tr, money: payload.mo, age: state.age };
   hist.unshift(rec);
@@ -1271,9 +1271,10 @@ function renderQuest() {
   const val = q.kind === 'abs' ? s[q.key] : s[q.key] - s.quest.base[q.key];
   const pct = clamp((val / q.need) * 100, 0, 100);
   const left = s.quest.endAge - s.age;
+  const leftTxt = left <= 0 ? '今年まで' : `あと${left}年`;
   $('questPanel').innerHTML = `<h2>🎯 今週のお題</h2>
     <p class="qtext">${q.icon} ${esc(q.text)}</p>
-    <p class="qmeta">期限：あと${Math.max(0, left)}年 ／ 報酬：${q.reward.money ? fmtYen(q.reward.money) : ''}${q.reward.money && q.reward.fans ? '・' : ''}${q.reward.fans ? 'ファン+' + fmtFans(q.reward.fans) : ''}</p>
+    <p class="qmeta">期限：${leftTxt} ／ 報酬：${q.reward.money ? fmtYen(q.reward.money) : ''}${q.reward.money && q.reward.fans ? '・' : ''}${q.reward.fans ? 'ファン+' + fmtFans(q.reward.fans) : ''}</p>
     <div class="row" style="display:flex;justify-content:space-between;font-size:.7rem;font-weight:800;"><span>進捗 ${q.kind === 'abs' ? fmtNum(val) : Math.floor(val)} / ${fmtNum(q.need)}</span><span>${Math.round(pct)}%</span></div>
     <div class="bar"><i style="width:${pct}%"></i></div>`;
 }
