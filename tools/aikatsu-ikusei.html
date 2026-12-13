@@ -983,8 +983,8 @@ function autoActivity() {
   if (s.stamina < 30) return 'rest';
   if (!s.debuted) return 'lesson';
   const r1 = Math.random(), r2 = Math.random();
-  if (avg(s) < 78 && s.stamina > 45 && r1 < 0.38) return 'lesson';
-  if (s.stamina >= 35) return r2 < 0.8 ? 'live' : 'meet';
+  if (avg(s) < 72 && s.stamina > 26 && r1 < 0.5) return 'lesson';
+  if (s.stamina >= 40) return r2 < 0.82 ? 'live' : 'meet';
   return 'meet';
 }
 function advanceYear(silent) {
