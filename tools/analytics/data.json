@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15 06:23 JST",
+  "updatedAt": "2026-12-15 08:23 JST",
   "x": {
     "current": {
       "followers": 1011,
       "following": 21,
       "posts": 243,
       "deltaFollowers": 0,
-      "note": "早朝・フォロワー1,011人(+0)・投稿243。第2回プレキャン終了報告857imp・保存版ツールまとめ1,411imp・稼働店舗ガイド6.80万imp・note4,128imp"
+      "note": "朝・フォロワー1,011人(+0)・投稿243。第2回プレキャン終了報告35いいね(+3)・note4,132imp"
     },
     "followerHistory": [
       {
@@ -386,6 +386,12 @@
         "followers": 1011,
         "posts": 243,
         "memo": "+0人（早朝・第2回プレキャン終了報告857imp・保存版ツールまとめ1,411imp・稼働店舗ガイド6.80万imp）"
+      },
+      {
+        "date": "12/15 08:23",
+        "followers": 1011,
+        "posts": 243,
+        "memo": "+0人（朝・第2回プレキャン終了報告35いいね・note4,132imp）"
       }
     ],
     "postsLatest": [
@@ -398,7 +404,7 @@
         "prevImpressions": 839,
         "replies": 0,
         "reposts": 0,
-        "likes": 32,
+        "likes": 35,
         "bookmarks": 2
       },
       {
@@ -586,10 +592,10 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/15 05:39 集計",
+    "updatedAt": "2026/12/15 07:42 集計",
     "period": "2026/11/18〜2026/12/15",
     "summary": {
-      "impressions": 4128,
+      "impressions": 4132,
       "pv": 1199,
       "likes": 38,
       "comments": 1,
@@ -955,6 +961,12 @@
         "impressions": 4128,
         "pv": 1199,
         "likes": 38
+      },
+      {
+        "date": "12/15 07:42",
+        "impressions": 4132,
+        "pv": 1199,
+        "likes": 38
       }
     ],
     "dailyImpressions": [
@@ -1016,14 +1028,14 @@
       },
       {
         "date": "12/15",
-        "impressions": 43
+        "impressions": 47
       }
     ],
     "articles": [
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 70,
+        "views": 71,
         "pv": 58,
         "likes": 3,
         "comments": 0
@@ -1047,7 +1059,7 @@
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 188,
+        "views": 189,
         "pv": 77,
         "likes": 2,
         "comments": 0
@@ -1055,7 +1067,7 @@
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1067,
+        "views": 1069,
         "pv": 48,
         "likes": 5,
         "comments": 0
