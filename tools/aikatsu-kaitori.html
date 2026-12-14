@@ -777,7 +777,9 @@
                   img: String(it.img || ""),
                   type: it.type || typeOf(it.name)
                 };
-                o.hay = norm(o.name + " " + o.code + " " + o.rarity + " " + o.series + " " + o.variant + " " + o.type + " パラレル");
+                o.hay = norm(o.name + " " + o.code + " " + o.rarity + " " + o.series + " " + o.variant + " " + o.type +
+                  (/パラレル/.test(o.variant) ? " パラレル" : "") +
+                  (COORDE_NAMES[o.name] ? " フルコーデ" : ""));
                 return o;
               });
 
