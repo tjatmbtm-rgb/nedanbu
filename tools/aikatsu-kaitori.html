@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#e5447e" />
-    <meta name="description" content="ねだん部のアイカツ! 買取金額リスト（全131枚）。カード名・番号・レアリティで検索し、手持ちのカードを選ぶと合計の査定額がその場でわかります。選んだ内容はコピーして、そのままX（@nedanbu）のDMへ送れます。登録不要・無料・ブラウザだけで動きます。" />
+    <meta name="description" content="ねだん部のアイカツ! 買取金額リスト（第1弾・第2弾・プロモ 全217枚）。カード名・番号・レアリティで検索し、手持ちのカードを選ぶと合計の査定額がその場でわかります。第2弾は発売日まで0円で掲載中。選んだ内容はコピーして、そのままX（@nedanbu）のDMへ送れます。登録不要・無料・ブラウザだけで動きます。" />
     <link rel="icon" href="data:," />
     <title>ねだん部｜アイカツ! 買取表</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -131,9 +131,39 @@
       }
       .qclear[hidden] { display: none; }
 
-      .selrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
-      @media (max-width: 520px) { .selrow { grid-template-columns: 1fr; } }
-      .sel { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+      /* ---------- 弾の切り替え（ピルタブ） ---------- */
+      .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+      .pill {
+        font: inherit; font-size: .78rem; font-weight: 900; display: inline-flex; align-items: center; gap: 5px;
+        padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line);
+        background: var(--bg); color: var(--ink-soft); cursor: pointer; min-height: 38px; white-space: nowrap;
+        transition: .12s;
+      }
+      .pill:hover { border-color: var(--pink); color: var(--pink-deep); }
+      .pill[aria-pressed="true"] {
+        background: linear-gradient(135deg, var(--pink), var(--pink-deep)); border-color: var(--pink);
+        color: #fff; box-shadow: 0 2px 8px rgba(194, 42, 99, .22);
+      }
+      .pill .cnt {
+        font-size: .66rem; font-weight: 900; padding: 0 6px; border-radius: 999px;
+        background: rgba(90, 50, 70, .08); min-width: 20px; text-align: center; font-variant-numeric: tabular-nums;
+      }
+      .pill[aria-pressed="true"] .cnt { background: rgba(255, 255, 255, .3); }
+      .pill.is-zero { opacity: .45; }
+      .pill .newt {
+        font-size: .54rem; font-weight: 900; letter-spacing: .04em; padding: 0 5px; border-radius: 999px;
+        background: linear-gradient(135deg, #f9d24d, #f2a81f); color: #4a2c00;
+      }
+      .pill[aria-pressed="true"] .newt { background: #fff; color: var(--pink-deep); }
+      .tnote {
+        margin-top: 8px; border: 1px solid #f0a7c6; background: var(--pink-soft);
+        color: var(--pink-deep); border-radius: 11px; padding: 7px 11px;
+        font-size: .72rem; font-weight: 800; line-height: 1.55;
+      }
+      .tnote[hidden] { display: none; }
+
+      .selrow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-top: 9px; }
+      .sel { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 0 1 240px; }
       .sel > span { font-size: .64rem; font-weight: 900; color: var(--ink-soft); letter-spacing: .05em; }
       select {
         font: inherit; font-size: .82rem; font-weight: 700; color: var(--ink);
@@ -245,6 +275,7 @@
       .par.spacer { visibility: hidden; }
       .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; margin-top: 5px; }
       .price { font-size: 1.06rem; font-weight: 900; color: var(--pink-deep); line-height: 1.05; font-variant-numeric: tabular-nums; }
+      .price.zero { color: var(--ink-soft); }
       .price small { font-size: .62rem; font-weight: 900; margin-left: 1px; }
       .add {
         font: inherit; font-size: .7rem; font-weight: 900; white-space: nowrap;
@@ -417,7 +448,7 @@
       <header class="hero">
         <h1><span class="star">★</span> <span class="brandtag">ねだん部</span> アイカツ! 買取表</h1>
         <p class="lead">
-          ねだん部のアイカツ! 買取金額リストです。カード名・番号・レアリティで検索でき、手持ちのカードを選ぶと<strong>合計の査定額</strong>がその場でわかります。
+          ねだん部のアイカツ! 買取金額リストです。<strong>第1弾・第2弾・プロモ</strong>のカードをカード名・番号・レアリティで検索でき、手持ちのカードを選ぶと<strong>合計の査定額</strong>がその場でわかります。第2弾は発売日まで<strong>0円</strong>で掲載中（発売後に相場を反映）。
           選んだ内容はコピーして、そのまま<strong>X（@nedanbu）のDM</strong>へ送れます。登録不要・無料。
         </p>
         <div class="chips">
@@ -435,8 +466,10 @@
           <button type="button" class="qclear" id="clearQ" aria-label="検索をクリア" hidden>×</button>
         </div>
 
+        <div class="pills" id="serRow" role="group" aria-label="弾で絞り込む"></div>
+        <div class="tnote" id="serNote" hidden>第2弾は発売日まで買取価格0円で掲載中です。発売後、相場がついたカードから順次価格を反映します。</div>
+
         <div class="selrow">
-          <label class="sel"><span>弾・商品</span><select id="series" aria-label="弾・商品で絞り込む"></select></label>
           <label class="sel"><span>並べ替え</span>
             <select id="sort" aria-label="並べ替え">
               <option value="rec">おすすめ順</option>
@@ -541,7 +574,14 @@
           "N":   { bg1: "#f7f5fa", bg2: "#e9e5ef", accent: "#9b93a8", badge: "b-n",   dot: "#9b93a8", label: "N" }
         };
 
-        var COORDE_NAMES = { "オデットスワン": 1, "リルリボンストーリー": 1, "ドリームエミネンス": 1, "オーロラペガサス": 1 };
+        var COORDE_NAMES = {
+          "オデットスワン": 1, "リルリボンストーリー": 1, "ドリームエミネンス": 1, "オーロラペガサス": 1,
+          "エンジェルアリス": 1, "スノープリンセス": 1, "ソウルマリオネット": 1,
+          "ローズガラスプリンセス": 1, "羽衣プリンセス": 1, "クララキャロル": 1
+        };
+
+        var SERIES_LABEL = { "第1弾": "第1弾", "第2弾": "第2弾", "プロモーションカード": "プロモ" };
+        var SERIES_ORDER = ["第1弾", "第2弾", "プロモーションカード"];
 
         var SHAPES = {
           "ワンピ": function (a) {
@@ -802,7 +842,7 @@
             if (S.rarity === "all" || it.rarity === S.rarity) { serC[it.series] = (serC[it.series] || 0) + 1; serAll++; }
           });
           renderRarButtons(rarC, rarAll);
-          renderSeriesOptions(serC, serAll);
+          renderSeriesPills(serC, serAll);
           $("#sort").value = S.sort;
           $("#clearQ").hidden = S.q.length === 0;
           Array.prototype.forEach.call(document.querySelectorAll(".vsw button"), function (b) {
@@ -822,15 +862,23 @@
           $("#rarRow").innerHTML = html;
         }
 
-        function renderSeriesOptions(counts, total) {
-          var sel = $("#series");
-          var html = '<option value="all">すべて（' + total + '）</option>';
-          SERIES.forEach(function (s) {
-            html += '<option value="' + esc(s) + '">' + esc(s) + '（' + (counts[s] || 0) + '）</option>';
-          });
-          sel.innerHTML = html;
+        function renderSeriesPills(counts, total) {
           if (S.series !== "all" && SERIES.indexOf(S.series) < 0) S.series = "all";
-          sel.value = S.series;
+          var list = SERIES.slice().sort(function (a, b) {
+            var ia = SERIES_ORDER.indexOf(a), ib = SERIES_ORDER.indexOf(b);
+            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+          });
+          var html = '<button type="button" class="pill" data-ser="all" aria-pressed="' + (S.series === "all") + '">' +
+            'すべて<span class="cnt">' + total + '</span></button>';
+          list.forEach(function (s) {
+            var c = counts[s] || 0;
+            html += '<button type="button" class="pill' + (c ? "" : " is-zero") + '" data-ser="' + esc(s) + '" aria-pressed="' + (S.series === s) + '">' +
+              esc(SERIES_LABEL[s] || s) + '<span class="cnt">' + c + '</span>' +
+              (s === "第2弾" ? '<span class="newt">NEW</span>' : '') + '</button>';
+          });
+          $("#serRow").innerHTML = html;
+          var note = $("#serNote");
+          if (note) note.hidden = S.series !== "第2弾";
         }
 
         function cardHtml(it, seq) {
@@ -852,7 +900,7 @@
               '<h3 class="name" title="' + esc(it.name) + '">' + esc(it.name) + '</h3>' +
               (it.variant ? '<div class="par">★ ' + esc(it.variant) + '</div>' : '<div class="par spacer">-</div>') +
               '<div class="foot">' +
-                '<div class="price">' + fmt(it.price) + '<small>円</small></div>' +
+                '<div class="price' + (it.price === 0 ? ' zero' : '') + '"' + (it.price === 0 ? ' title="発売日前のため0円"' : '') + '>' + fmt(it.price) + '<small>円</small></div>' +
                 '<button type="button" class="add" data-act="add" data-uid="' + esc(it.uid) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(it.name) + 'を査定に追加">' +
                   (on ? '✓<span class="lbl"> 追加済み</span>' : '＋<span class="lbl"> 査定に追加</span>') +
                 '</button>' +
@@ -1079,8 +1127,10 @@
           $("#q").focus();
           renderAll();
         });
-        $("#series").addEventListener("change", function () {
-          S.series = this.value;
+        $("#serRow").addEventListener("click", function (e) {
+          var b = e.target.closest("button[data-ser]");
+          if (!b) return;
+          S.series = b.dataset.ser;
           renderAll();
         });
         $("#sort").addEventListener("change", function () {
