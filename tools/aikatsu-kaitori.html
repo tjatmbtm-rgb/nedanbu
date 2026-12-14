@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#e5447e" />
-    <meta name="description" content="ねだん部のアイカツ! 買取金額リスト（第1弾・第2弾・プロモ 全217枚）。カード名・番号・レアリティで検索し、手持ちのカードを選ぶと合計の査定額がその場でわかります。第2弾は発売日まで0円で掲載中。選んだ内容はコピーして、そのままX（@nedanbu）のDMへ送れます。登録不要・無料・ブラウザだけで動きます。" />
+    <meta name="description" content="ねだん部のアイカツ! 買取金額リスト（第1弾・第2弾・プロモ 全217枚）。カード名・番号・レアリティで検索し、手持ちのカードを選ぶと合計の査定額がその場でわかります。第2弾は相場がついたカードから順次更新中（価格未定のカードは査定に追加できません）。選んだ内容はコピーして、そのままX（@nedanbu）のDMへ送れます。登録不要・無料・ブラウザだけで動きます。" />
     <link rel="icon" href="data:," />
     <title>ねだん部｜アイカツ! 買取表</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -280,8 +280,11 @@
       .par { font-size: .61rem; font-weight: 900; color: var(--gold); line-height: 1.4; }
       .par.spacer { visibility: hidden; }
       .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; margin-top: 5px; }
-      .price { font-size: 1.06rem; font-weight: 900; color: var(--pink-deep); line-height: 1.05; font-variant-numeric: tabular-nums; }
-      .price.zero { color: var(--ink-soft); }
+      .price { font-size: 1.06rem; font-weight: 900; color: var(--pink-deep); line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .price.soon {
+        font-size: .74rem; font-weight: 800; color: var(--ink-soft);
+        letter-spacing: .02em; line-height: 1.25; white-space: nowrap;
+      }
       .price small { font-size: .62rem; font-weight: 900; margin-left: 1px; }
       .add {
         font: inherit; font-size: .7rem; font-weight: 900; white-space: nowrap;
@@ -290,13 +293,42 @@
       }
       .add:hover { background: var(--pink-soft); }
       .add[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+      .add:disabled {
+        border-style: dashed; border-color: var(--line); background: var(--bg); color: var(--ink-soft);
+        cursor: default; font-size: .66rem; letter-spacing: .02em;
+      }
+      .add:disabled:hover { background: var(--bg); }
+      .step {
+        display: inline-flex; align-items: center; border: 1.5px solid var(--pink);
+        border-radius: 9px; background: var(--panel); overflow: hidden; min-height: 33px;
+      }
+      .stepb {
+        font: inherit; font-size: .92rem; font-weight: 900; line-height: 1; border: 0; cursor: pointer;
+        background: transparent; color: var(--pink-deep); width: 28px; min-height: 31px; padding: 0;
+      }
+      .stepb:hover { background: var(--pink-soft); }
+      .step .qty {
+        min-width: 22px; text-align: center; font-size: .8rem; font-weight: 900;
+        color: var(--pink-deep); font-variant-numeric: tabular-nums; padding: 0 1px;
+      }
       @media (max-width: 480px) {
         .grid { gap: 8px; }
         .card { padding: 6px; border-radius: 12px; }
         .add .lbl { display: none; }
         .add { padding: 5px 8px; font-size: .82rem; min-width: 36px; min-height: 36px; }
+        .step { min-height: 36px; }
+        .stepb { width: 30px; min-height: 34px; }
         .name { font-size: .76rem; }
         .price { font-size: .98rem; }
+        .price.soon { font-size: .7rem; }
+      }
+      @media (max-width: 380px) {
+        .step { min-height: 32px; }
+        .stepb { width: 24px; min-height: 30px; font-size: .86rem; }
+        .step .qty { min-width: 16px; font-size: .76rem; }
+        .price { font-size: .9rem; }
+        .price small { font-size: .56rem; }
+        .price.soon { font-size: .66rem; }
       }
 
       /* リスト表示 */
@@ -427,6 +459,23 @@
       .btn.ghost { background: transparent; color: var(--ink-soft); border-color: var(--line); flex: 0 0 auto; }
       .mprof { font-size: .68rem; color: var(--ink-soft); line-height: 1.55; margin: 0; }
       .mprof a { color: var(--pink-deep); font-weight: 800; }
+      .mnote {
+        border: 1px solid var(--line); background: var(--panel-2); border-radius: 12px;
+        padding: 8px 11px; font-size: .69rem; line-height: 1.55; color: var(--ink-soft);
+      }
+      .mnote b { display: block; font-size: .7rem; color: var(--ink); margin-bottom: 3px; letter-spacing: .03em; }
+      .mnote ul { margin: 0; padding-left: 1.05em; }
+      .mnote li { margin: 1px 0; }
+      .mnote li::marker { color: var(--pink); }
+      .mctl { display: flex; align-items: center; gap: 8px; margin-top: 3px; flex-wrap: wrap; }
+      .munit { font-size: .66rem; font-weight: 700; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      .mstep { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg); overflow: hidden; }
+      .mstep button {
+        width: 26px; height: 26px; min-height: 26px; border: 0; background: transparent; color: var(--ink);
+        font: inherit; font-size: .85rem; font-weight: 900; line-height: 1; cursor: pointer; padding: 0;
+      }
+      .mstep button:hover { background: var(--pink-soft); color: var(--pink-deep); }
+      .mstep .qty { min-width: 20px; text-align: center; font-size: .74rem; font-weight: 900; font-variant-numeric: tabular-nums; }
       @media (max-width: 430px) { .macts .btn.gold { flex: 1 1 100%; } }
 
       /* ---------- トースト・トップへ ---------- */
@@ -447,6 +496,8 @@
       .totop.show { opacity: 1; pointer-events: auto; }
       body:not(.has-cart) .totop { bottom: 16px; }
       body:not(.has-cart) .toast { bottom: 16px; }
+      /* モーダル表示中は、送信ボタンを隠さないようトーストを上に出す */
+      body.has-modal .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); }
     </style>
   </head>
   <body>
@@ -454,13 +505,14 @@
       <header class="hero">
         <h1><span class="star">★</span> <span class="brandtag">ねだん部</span> アイカツ! 買取表</h1>
         <p class="lead">
-          ねだん部のアイカツ! 買取金額リストです。<strong>第1弾・第2弾・プロモ</strong>のカードをカード名・番号・レアリティで検索でき、手持ちのカードを選ぶと<strong>合計の査定額</strong>がその場でわかります。第2弾は発売日まで<strong>0円</strong>で掲載中（発売後に相場を反映）。
+          ねだん部のアイカツ! 買取金額リストです。<strong>第1弾・第2弾・プロモ</strong>のカードをカード名・番号・レアリティで検索でき、手持ちのカードを選ぶと<strong>合計の査定額</strong>がその場でわかります。第2弾は相場がついたカードから<strong>順次更新</strong>中です（価格がついてから査定に追加できます）。
           選んだ内容はコピーして、そのまま<strong>X（@nedanbu）のDM</strong>へ送れます。登録不要・無料。
         </p>
         <div class="chips">
           <span class="chip">更新 <b id="updAt">—</b></span>
           <span class="chip">全 <b id="totalAll">—</b> 枚</span>
           <span class="chip">最高 <b id="maxPrice">—</b> 円</span>
+          <span class="chip accent">年内送料無料</span>
           <span class="chip accent">タップでコピー → X（@nedanbu）のDMへ</span>
         </div>
       </header>
@@ -473,7 +525,7 @@
         </div>
 
         <div class="pills" id="serRow" role="group" aria-label="弾で絞り込む"></div>
-        <div class="tnote" id="serNote" hidden>第2弾は発売日まで買取価格0円で掲載中です。発売後、相場がついたカードから順次価格を反映します。</div>
+        <div class="tnote" id="serNote" hidden>第2弾は発売前のため価格未定です。発売後、相場がついたカードから順次価格を更新します（「順次更新」のカードは査定に追加できません）。</div>
 
         <div class="selrow">
           <label class="sel"><span>並べ替え</span>
@@ -520,6 +572,10 @@
         <button type="button" class="btn plain" style="margin-top:10px;max-width:220px" onclick="location.reload()">再読み込みする</button>
       </div>
 
+      <footer style="margin:24px 0 8px;padding-top:14px;border-top:1px solid var(--line,rgba(0,0,0,.08));text-align:center;font-size:.78rem;color:var(--ink-soft,#6b7280)">
+        運営：ねだん部（<a href="https://x.com/nedanbu" target="_blank" rel="noopener" style="color:inherit">@nedanbu</a>）／古物商許可 愛知県公安委員会 第542651905300号
+      </footer>
+
     </div>
 
     <div class="cartbar" id="cartbar" hidden>
@@ -547,6 +603,14 @@
         </div>
         <div class="msum">選択 <strong id="mCount">0</strong>枚 / 合計 <strong id="mTotal">0</strong>円</div>
         <ul class="mlist" id="mList"></ul>
+        <div class="mnote">
+          <b>買取条件・注意点</b>
+          <ul>
+            <li>表示価格は美品基準の目安です。傷・折れ・白かけなどがある場合は減額となることがあります。</li>
+            <li><strong>年内送料無料</strong>です（買取方法・送料・振込手数料と最終査定額は、X（@nedanbu）のDMにてご案内します）。</li>
+            <li>「順次更新」のカードは、価格が確定してからご依頼ください。</li>
+          </ul>
+        </div>
         <div class="macts">
           <a class="btn gold" id="dmModal" href="https://x.com/messages/compose?recipient_id=2125240699826388992" target="_blank" rel="noopener">コピーしてDMへ送る</a>
           <button type="button" class="btn plain" id="copyBtn">コピーだけ</button>
@@ -569,6 +633,7 @@
         var DATA_URL = "./aikatsu-kaitori-data.json";
         var K_CART = "aikatsuKaitori.cart.v1";
         var K_PREF = "aikatsuKaitori.pref.v1";
+        var MAX_QTY = 99;
         var RAR_ORDER = ["ER★", "PR★", "PR", "ER", "R", "N"];
 
         var RAR = {
@@ -668,16 +733,34 @@
         }
 
         /* ---------- 状態 ---------- */
-        var S = { q: "", series: "all", rarity: "all", sort: "rec", view: "card", cols: 0, cart: [] };
+        var S = { q: "", series: "all", rarity: "all", sort: "rec", view: "card", cols: 0, cart: {} };
         var items = [], DATA = null, SERIES = [];
         var qn = "";
+
+        /* カートは { uid: 枚数 } のマップ。旧バージョンの配列（各1枚）も読んで移行する */
+        function parseCart(raw) {
+          var out = {};
+          var data = null;
+          try { data = JSON.parse(raw || "null"); } catch (e) { return out; }
+          if (Array.isArray(data)) {
+            data.forEach(function (x) {
+              if (typeof x !== "string" || !x) return;
+              out[x] = (out[x] || 0) + 1;
+            });
+          } else if (data && typeof data === "object") {
+            Object.keys(data).forEach(function (k) {
+              var q = Math.floor(Number(data[k]));
+              if (k && q > 0) out[k] = Math.min(q, MAX_QTY);
+            });
+          }
+          return out;
+        }
 
         try {
           var pref = JSON.parse(localStorage.getItem(K_PREF) || "{}") || {};
           if (pref.view === "list" || pref.view === "card") S.view = pref.view;
           if (typeof pref.cols === "number" && pref.cols >= 2 && pref.cols <= 6) S.cols = pref.cols;
-          var saved = JSON.parse(localStorage.getItem(K_CART) || "[]");
-          if (Array.isArray(saved)) S.cart = saved.filter(function (x) { return typeof x === "string"; });
+          S.cart = parseCart(localStorage.getItem(K_CART));
         } catch (e) { /* localStorage が使えない環境でも動く */ }
 
         if (!S.cols) {
@@ -754,11 +837,26 @@
         }
 
         /* ---------- データ読み込み ---------- */
+        /* 単体ファイル（downloads に保存した版）では、埋め込んだデータから読む */
+        function inlineData() {
+          var el = document.getElementById("kData");
+          if (!el) return null;
+          try {
+            var d = JSON.parse(el.textContent || "");
+            return d && Array.isArray(d.items) ? d : null;
+          } catch (e) { return null; }
+        }
+
         function load() {
           fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
             .then(function (r) {
               if (!r.ok) throw new Error("HTTP " + r.status);
               return r.json();
+            })
+            .catch(function (e) {
+              var local = inlineData();
+              if (local) return local;
+              throw e;
             })
             .then(function (d) {
               if (!d || !Array.isArray(d.items)) throw new Error("データの形式が想定と違います");
@@ -786,9 +884,13 @@
               SERIES = [];
               items.forEach(function (it) { if (SERIES.indexOf(it.series) < 0) SERIES.push(it.series); });
 
-              var ids = {};
-              items.forEach(function (it) { ids[it.uid] = 1; });
-              S.cart = S.cart.filter(function (id) { return ids[id] === 1; });
+              // 消えたカードと、価格未定（price 0）のカードはカートから自動で外す
+              var ok = {};
+              items.forEach(function (it) { if (it.price > 0) ok[it.uid] = 1; });
+              Object.keys(S.cart).forEach(function (uid) {
+                if (ok[uid] !== 1) delete S.cart[uid];
+              });
+              saveCart();
 
               $("#skeleton").hidden = true;
               renderMeta();
@@ -891,7 +993,6 @@
 
         function cardHtml(it, seq) {
           var R = RAR[it.rarity] || RAR["N"];
-          var on = S.cart.indexOf(it.uid) >= 0;
           var par = /パラレル/.test(it.variant || "");
           var img = it.img
             ? '<img class="cimg" src="' + esc(it.img) + '" alt="' + esc(it.name + " " + it.code + " " + it.rarity) + '" loading="lazy" decoding="async">'
@@ -908,10 +1009,8 @@
               '<h3 class="name" title="' + esc(it.name) + '">' + esc(it.name) + '</h3>' +
               (it.variant ? '<div class="par">★ ' + esc(it.variant) + '</div>' : '<div class="par spacer">-</div>') +
               '<div class="foot">' +
-                '<div class="price' + (it.price === 0 ? ' zero' : '') + '"' + (it.price === 0 ? ' title="発売日前のため0円"' : '') + '>' + fmt(it.price) + '<small>円</small></div>' +
-                '<button type="button" class="add" data-act="add" data-uid="' + esc(it.uid) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(it.name) + 'を査定に追加">' +
-                  (on ? '✓<span class="lbl"> 追加済み</span>' : '＋<span class="lbl"> 査定に追加</span>') +
-                '</button>' +
+                priceHtml(it) +
+                '<div class="act" data-uid="' + esc(it.uid) + '">' + actHtml(it, qtyOf(it.uid)) + '</div>' +
               '</div>' +
             '</div>' +
           '</article>';
@@ -925,9 +1024,17 @@
           $("#grid").className = "grid" + (S.view === "list" ? " list" : "");
           $("#hitCount").textContent = list.length;
           if (list.length) {
-            var sum = 0;
-            for (var j = 0; j < list.length; j++) sum += list[j].price;
-            $("#hitSum").innerHTML = '買取合計 <strong>' + fmt(sum) + '</strong>円・1枚平均 <strong>' + fmt(Math.round(sum / list.length)) + '</strong>円';
+            var sum = 0, priced = 0;
+            for (var j = 0; j < list.length; j++) {
+              if (list[j].price > 0) { sum += list[j].price; priced++; }
+            }
+            if (priced) {
+              var rest = list.length - priced;
+              $("#hitSum").innerHTML = '買取合計 <strong>' + fmt(sum) + '</strong>円・1枚平均 <strong>' + fmt(Math.round(sum / priced)) + '</strong>円' +
+                (rest ? '（価格未定 ' + rest + '枚は除く）' : '');
+            } else {
+              $("#hitSum").textContent = "価格未定（順次更新）";
+            }
           } else {
             $("#hitSum").textContent = "";
           }
@@ -945,59 +1052,104 @@
           $("#colPlus").disabled = eff >= max;
         }
 
-        /* ---------- 査定カート ---------- */
+        /* ---------- 査定カート（同じカードの枚数つき） ---------- */
         function itemByUid(uid) {
           for (var i = 0; i < items.length; i++) if (items[i].uid === uid) return items[i];
           return null;
         }
-        function cartItems() {
+        function qtyOf(uid) {
+          if (!uid) return 0;
+          var q = Math.floor(Number(S.cart[uid]));
+          return q > 0 ? Math.min(q, MAX_QTY) : 0;
+        }
+        function setQty(uid, q) {
+          if (!uid) return;
+          q = Math.floor(Number(q) || 0);
+          if (q <= 0) delete S.cart[uid];
+          else S.cart[uid] = Math.min(q, MAX_QTY);
+        }
+        function cartEntries() {
           var out = [];
-          for (var i = 0; i < S.cart.length; i++) {
-            var it = itemByUid(S.cart[i]);
-            if (it) out.push(it);
-          }
+          Object.keys(S.cart).forEach(function (uid) {
+            var it = itemByUid(uid), q = qtyOf(uid);
+            if (it && q > 0 && it.price > 0) out.push({ it: it, qty: q });
+          });
           return out;
+        }
+        function cartCount() {
+          var n = 0;
+          cartEntries().forEach(function (e) { n += e.qty; });
+          return n;
         }
         function cartTotal() {
           var t = 0;
-          for (var i = 0; i < S.cart.length; i++) {
-            var it = itemByUid(S.cart[i]);
-            if (it) t += it.price;
-          }
+          cartEntries().forEach(function (e) { t += e.it.price * e.qty; });
           return t;
         }
 
-        function toggleCart(uid) {
-          var i = S.cart.indexOf(uid);
-          var added = i < 0;
-          if (added) {
-            S.cart.push(uid);
-          } else {
-            S.cart.splice(i, 1);
+        function priceHtml(it) {
+          if (!(it.price > 0)) {
+            return '<div class="price soon" title="価格未定のため順次更新">順次更新</div>';
           }
-          saveCart();
-          syncAddButtons(uid);
-          updateCartUI();
-          if ($("#modalBack").classList.contains("show")) renderModal();
-          if (added) {
-            copyCartAndPrompt();
-          } else {
-            hideCopied();
-            toast("査定から外しました");
+          return '<div class="price">' + fmt(it.price) + '<small>円</small></div>';
+        }
+        function actHtml(it, qty) {
+          if (!(it.price > 0)) {
+            return '<button type="button" class="add" disabled title="価格未定のため順次更新（準備中）" aria-label="' + esc(it.name) + 'は価格未定のため準備中です">準備中</button>';
+          }
+          if (qty > 0) {
+            return '<div class="step" role="group" aria-label="' + esc(it.name) + 'の枚数">' +
+              '<button type="button" class="stepb" data-act="dec" data-uid="' + esc(it.uid) + '" aria-label="' + esc(it.name) + 'を1枚減らす">−</button>' +
+              '<span class="qty" aria-live="polite">' + qty + '</span>' +
+              '<button type="button" class="stepb" data-act="inc" data-uid="' + esc(it.uid) + '" aria-label="' + esc(it.name) + 'を1枚増やす">＋</button>' +
+            '</div>';
+          }
+          return '<button type="button" class="add" data-act="add" data-uid="' + esc(it.uid) + '" aria-label="' + esc(it.name) + 'を査定に追加">＋<span class="lbl"> 査定に追加</span></button>';
+        }
+
+        function syncAct(uid) {
+          var nodes = document.querySelectorAll(".act");
+          for (var i = 0; i < nodes.length; i++) {
+            if (nodes[i].dataset.uid !== uid) continue;
+            var it = itemByUid(uid);
+            if (it) nodes[i].innerHTML = actHtml(it, qtyOf(uid));
           }
         }
 
-        function syncAddButtons(uid) {
-          var nodes = document.querySelectorAll('.add[data-uid="' + uid.replace(/"/g, '\\"') + '"]');
-          Array.prototype.forEach.call(nodes, function (b) {
-            var on = S.cart.indexOf(b.dataset.uid) >= 0;
-            b.setAttribute("aria-pressed", on ? "true" : "false");
-            b.innerHTML = on ? '✓<span class="lbl"> 追加済み</span>' : '＋<span class="lbl"> 査定に追加</span>';
-          });
+        function addToCart(uid) {
+          var it = itemByUid(uid);
+          if (!it) return;
+          if (!(it.price > 0)) { toast("「順次更新」のカードは、価格がついてから追加できます"); return; }
+          var q = qtyOf(uid);
+          if (q >= MAX_QTY) { toast("1種類あたり" + MAX_QTY + "枚までです"); return; }
+          setQty(uid, q + 1);
+          afterCartChange(uid, "add");
+        }
+        function decFromCart(uid) {
+          var q = qtyOf(uid);
+          if (q <= 0) return;
+          setQty(uid, q - 1);
+          afterCartChange(uid, q - 1 === 0 ? "remove" : "dec");
+        }
+        function removeFromCart(uid) {
+          if (qtyOf(uid) <= 0) return;
+          setQty(uid, 0);
+          afterCartChange(uid, "remove");
+        }
+        function afterCartChange(uid, kind) {
+          saveCart();
+          syncAct(uid);
+          updateCartUI();
+          if ($("#modalBack").classList.contains("show")) renderModal();
+          var n = cartCount();
+          if (kind === "add") toast("査定に追加しました（合計 " + n + "枚）");
+          else if (kind === "dec") toast("1枚減らしました（合計 " + n + "枚）");
+          else toast("査定から外しました");
+          if (n === 0) hideCopied();
         }
 
         function updateCartUI() {
-          var n = S.cart.length, total = cartTotal();
+          var n = cartCount(), total = cartTotal();
           $("#cartCount").textContent = n;
           $("#cartTotal").textContent = fmt(total);
           $("#cartbar").hidden = n === 0;
@@ -1005,23 +1157,33 @@
         }
 
         function renderModal() {
-          var list = cartItems();
-          $("#mCount").textContent = list.length;
+          var entries = cartEntries();
+          $("#mCount").textContent = cartCount();
           $("#mTotal").textContent = fmt(cartTotal());
-          if (!list.length) {
+          if (!entries.length) {
             $("#mList").innerHTML = '<li class="mrow" style="border:0"><div class="mi" style="color:var(--ink-soft)">まだカードを選んでいません。</div></li>';
             return;
           }
           var html = "";
-          for (var i = 0; i < list.length; i++) {
-            var it = list[i], R = RAR[it.rarity] || RAR["N"];
+          for (var i = 0; i < entries.length; i++) {
+            var it = entries[i].it, q = entries[i].qty, R = RAR[it.rarity] || RAR["N"];
             html += '<li class="mrow">' +
-              '<div class="mi"><span class="badge ' + R.badge + '">' + esc(it.rarity) + '</span> ' +
-                '<span class="code">' + esc(it.code) + '</span> ' +
-                '<span class="mname">' + esc(it.name) + '</span>' +
-                (it.variant ? ' <span class="par">★' + esc(it.variant) + '</span>' : '') +
+              '<div class="mi">' +
+                '<div><span class="badge ' + R.badge + '">' + esc(it.rarity) + '</span> ' +
+                  '<span class="code">' + esc(it.code) + '</span> ' +
+                  '<span class="mname">' + esc(it.name) + '</span>' +
+                  (it.variant ? ' <span class="par">★' + esc(it.variant) + '</span>' : '') +
+                '</div>' +
+                '<div class="mctl">' +
+                  '<div class="mstep" role="group" aria-label="' + esc(it.name) + 'の枚数">' +
+                    '<button type="button" data-act="dec" data-uid="' + esc(it.uid) + '" aria-label="' + esc(it.name) + 'を1枚減らす">−</button>' +
+                    '<span class="qty" aria-live="polite">' + q + '</span>' +
+                    '<button type="button" data-act="inc" data-uid="' + esc(it.uid) + '" aria-label="' + esc(it.name) + 'を1枚増やす">＋</button>' +
+                  '</div>' +
+                  '<span class="munit">' + fmt(it.price) + '円 × ' + q + '枚</span>' +
+                '</div>' +
               '</div>' +
-              '<div class="mp">' + fmt(it.price) + '円</div>' +
+              '<div class="mp">' + fmt(it.price * q) + '円</div>' +
               '<button type="button" class="mrm" data-rm="' + esc(it.uid) + '" aria-label="' + esc(it.name) + 'を外す">×</button>' +
             '</li>';
           }
@@ -1029,13 +1191,13 @@
         }
 
         function cartText() {
-          var list = cartItems();
+          var entries = cartEntries();
           var out = ["【ねだん部 買取査定依頼】"];
-          for (var i = 0; i < list.length; i++) {
-            var it = list[i];
-            out.push("・" + it.rarity + " " + it.code + " " + it.name + (it.variant ? "（" + it.variant + "）" : "") + " ×1：" + fmt(it.price) + "円");
+          for (var i = 0; i < entries.length; i++) {
+            var it = entries[i].it, q = entries[i].qty;
+            out.push("・" + it.rarity + " " + it.code + " " + it.name + (it.variant ? "（" + it.variant + "）" : "") + " ×" + q + "：" + fmt(it.price * q) + "円");
           }
-          out.push("合計：" + list.length + "枚 / " + fmt(cartTotal()) + "円");
+          out.push("合計：" + cartCount() + "枚 / " + fmt(cartTotal()) + "円");
           return out.join("\n");
         }
 
@@ -1043,11 +1205,13 @@
         function openModal() {
           renderModal();
           $("#modalBack").classList.add("show");
+          document.body.classList.add("has-modal");
           document.documentElement.style.overflow = "hidden";
           setTimeout(function () { $("#closeModal").focus(); }, 30);
         }
         function closeModal() {
           $("#modalBack").classList.remove("show");
+          document.body.classList.remove("has-modal");
           document.documentElement.style.overflow = "";
           if (!$("#cartbar").hidden) $("#openModal").focus();
         }
@@ -1061,11 +1225,6 @@
           toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1900);
         }
 
-        function copyText(t) {
-          copyPlain(t).then(function (ok) {
-            toast(ok ? "コピーしました" : "コピーできませんでした。内訳を長押しで選択してください");
-          });
-        }
         function copyPlain(t) {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             return navigator.clipboard.writeText(t).then(
@@ -1114,16 +1273,6 @@
           if (el) el.hidden = true;
           clearTimeout(copiedTimer);
         }
-        function copyCartAndPrompt() {
-          if (!S.cart.length) return;
-          var t = cartText();
-          copyPlain(t).then(function (ok) {
-            showCopied(ok
-              ? "コピーしました！そのままXのねだん部（@nedanbu）へDMで貼り付けて送ってください"
-              : "下の「DMで送る」を押すと、内訳がコピーされてDM画面が開きます");
-          });
-        }
-
         /* ---------- イベント ---------- */
         $("#q").addEventListener("input", function () {
           S.q = this.value;
@@ -1165,10 +1314,17 @@
           if (S.cols < 6) { S.cols++; savePref(); applyCols(); }
         });
         $("#grid").addEventListener("click", function (e) {
-          var b = e.target.closest("button[data-act='add']");
-          if (b) { toggleCart(b.dataset.uid); return; }
+          var b = e.target.closest("button[data-act]");
+          if (b) {
+            var act = b.dataset.act, id = b.dataset.uid;
+            if (act === "inc" || act === "add") addToCart(id);
+            else if (act === "dec") decFromCart(id);
+            return;
+          }
           var card = e.target.closest(".card[data-uid]");
-          if (card) toggleCart(card.dataset.uid);
+          if (!card) return;
+          if (qtyOf(card.dataset.uid) > 0) return;   // 追加済みは「＋」で枚数を増やす（カードタップでの誤追加を防ぐ）
+          addToCart(card.dataset.uid);
         });
 
         /* 画像が読み込めないときは、元からあるカード絵（SVG）に戻す */
@@ -1193,9 +1349,15 @@
         $("#copiedClose").addEventListener("click", hideCopied);
         Array.prototype.forEach.call(document.querySelectorAll("#dmBar, #dmModal, #copiedDm"), function (a) {
           a.addEventListener("click", function () {
-            if (!S.cart.length) { toast("カードを選んでください"); return; }
-            copyPlain(cartText());
-            toast("コピーしました。DM画面に貼り付けて送信してください");
+            if (!cartCount()) { toast("カードを選んでください"); return; }
+            copyPlain(cartText()).then(function (ok) {
+              if (ok) {
+                showCopied("コピーしました！そのままXのねだん部（@nedanbu）へDMで貼り付けて送ってください");
+                toast("コピーしました。DM画面に貼り付けて送信してください");
+              } else {
+                toast("コピーできませんでした。内訳を長押しで選択してください");
+              }
+            });
           });
         });
         $("#openModal").addEventListener("click", openModal);
@@ -1204,18 +1366,31 @@
           if (e.target === this) closeModal();
         });
         $("#mList").addEventListener("click", function (e) {
-          var b = e.target.closest("button[data-rm]");
-          if (!b) return;
-          toggleCart(b.dataset.rm);
+          var b = e.target.closest("button[data-act]");
+          if (b) {
+            var act = b.dataset.act, id = b.dataset.uid;
+            if (act === "inc") addToCart(id);
+            else if (act === "dec") decFromCart(id);
+            return;
+          }
+          var r = e.target.closest("button[data-rm]");
+          if (r) removeFromCart(r.dataset.rm);
         });
         $("#copyBtn").addEventListener("click", function () {
-          if (!S.cart.length) { toast("カードを選んでください"); return; }
-          copyText(cartText());
+          if (!cartCount()) { toast("カードを選んでください"); return; }
+          copyPlain(cartText()).then(function (ok) {
+            if (ok) {
+              showCopied("コピーしました！そのままXのねだん部（@nedanbu）へDMで貼り付けて送ってください");
+              toast("コピーしました");
+            } else {
+              toast("コピーできませんでした。内訳を長押しで選択してください");
+            }
+          });
         });
 
         var clearArmed = false, clearTimer = null;
         $("#clearBtn").addEventListener("click", function () {
-          if (!S.cart.length) { closeModal(); return; }
+          if (!cartCount()) { closeModal(); return; }
           if (!clearArmed) {
             clearArmed = true;
             this.textContent = "もう1回タップで全消去";
@@ -1228,14 +1403,12 @@
           clearTimeout(clearTimer);
           clearArmed = false;
           this.textContent = "すべて外す";
-          var ids = S.cart.slice();
-          S.cart = [];
+          S.cart = {};
           saveCart();
-          ids.forEach(function (id) { syncAddButtons(id); });
-          ids = null;
           renderGrid(filtered());
           updateCartUI();
           renderModal();
+          hideCopied();
           toast("すべて外しました");
         });
 
