@@ -150,6 +150,12 @@
       }
       .pill[aria-pressed="true"] .cnt { background: rgba(255, 255, 255, .3); }
       .pill.is-zero { opacity: .45; }
+      @media (max-width: 430px) {
+        .pills { gap: 5px; }
+        .pill { font-size: .72rem; padding: 4px 9px; min-height: 36px; gap: 4px; }
+        .pill .cnt { font-size: .62rem; padding: 0 5px; min-width: 18px; }
+        .pill .newt { font-size: .5rem; padding: 0 4px; }
+      }
       .pill .newt {
         font-size: .54rem; font-weight: 900; letter-spacing: .04em; padding: 0 5px; border-radius: 999px;
         background: linear-gradient(135deg, #f9d24d, #f2a81f); color: #4a2c00;
