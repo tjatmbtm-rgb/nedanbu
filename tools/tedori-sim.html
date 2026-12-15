@@ -157,8 +157,8 @@ footer{font-size:11.5px;color:var(--muted);text-align:center;margin-top:18px;lin
 <div class="note" id="diffNote"></div>
 </div>
 <div class="note" id="compareHint" style="margin-top:8px">販売価格を入れると、買取額とくらべた差が出ます。</div>
-<a class="btn" href="https://tjatmbtm-rgb.github.io/nedanbu/tools/aikatsu-kaitori.html">ねだん部のカード買取を見てみる（試験運用）</a>
-<div class="linknote">アイカツカードの買取を試験運用中です。査定は無料です。</div>
+<a class="btn" href="https://tjatmbtm-rgb.github.io/nedanbu/tools/aikatsu-kaitori.html">アイカツ! 買取表（全217枚）を見てみる</a>
+<div class="linknote">アイカツ! カードの買取価格を全217枚ぶん掲載中。査定は無料です。</div>
 </div>
 
 <div class="card">
@@ -462,5 +462,32 @@ window.TEDORI={getState:function(){return state;},calc:calc,feeField:feeField,sh
   tedoriOf:tedoriOf,solvePrice:solvePrice,parseYen:parseYen,parseRate:parseRate,reset:resetAll};
 })();
 </script>
-</body>
+<script>
+/* 内部計測: 表示数と滞在時間（画面には出さない・失敗しても動作に影響しない） */
+(function(t){
+  try{
+    var u='https://aikatsu-shopguide.pages.dev/api/ping';
+    var send=function(p){
+      var b=JSON.stringify(p);
+      if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:'text/plain'}));}
+      else{fetch(u,{method:'POST',body:b,keepalive:true,mode:'cors'}).catch(function(){});}
+    };
+    send({tool:t,event:'view'});
+    var acc=0, st=document.visibilityState==='visible'?Date.now():0, sent=false;
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='hidden'){
+        if(st){acc+=Date.now()-st;st=0;}
+      }else if(!st){st=Date.now();}
+    });
+    var flush=function(){
+      if(sent)return; sent=true;
+      if(st){acc+=Date.now()-st;st=0;}
+      var sec=Math.round(acc/1000);
+      if(sec>=1)send({tool:t,event:'dwell',sec:sec});
+    };
+    window.addEventListener('pagehide',flush);
+  }catch(_){}
+})('tedori-sim');
+</script>
+  </body>
 </html>
