@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://dcd.aikatsu.com blob: data:; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://dcd.aikatsu.com blob: data:; connect-src 'self' https://aikatsu-shopguide.pages.dev; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
 <meta name="referrer" content="same-origin">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
@@ -880,32 +880,6 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
 <script src="./cards.js"></script>
 <script src="./photos.js"></script>
 <script src="./app.js"></script>
-<script>
-/* 内部計測: 表示数と滞在時間（画面には出さない・失敗しても動作に影響しない） */
-(function(t){
-  try{
-    var u='https://aikatsu-shopguide.pages.dev/api/ping';
-    var send=function(p){
-      var b=JSON.stringify(p);
-      if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:'text/plain'}));}
-      else{fetch(u,{method:'POST',body:b,keepalive:true,mode:'cors'}).catch(function(){});}
-    };
-    send({tool:t,event:'view'});
-    var acc=0, st=document.visibilityState==='visible'?Date.now():0, sent=false;
-    document.addEventListener('visibilitychange',function(){
-      if(document.visibilityState==='hidden'){
-        if(st){acc+=Date.now()-st;st=0;}
-      }else if(!st){st=Date.now();}
-    });
-    var flush=function(){
-      if(sent)return; sent=true;
-      if(st){acc+=Date.now()-st;st=0;}
-      var sec=Math.round(acc/1000);
-      if(sec>=1)send({tool:t,event:'dwell',sec:sec});
-    };
-    window.addEventListener('pagehide',flush);
-  }catch(_){}
-})('oshikatsu-cards');
-</script>
+<script src="./track.js" defer></script>
   </body>
 </html>
