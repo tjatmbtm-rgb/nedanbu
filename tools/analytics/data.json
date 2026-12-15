@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15 10:23 JST",
+  "updatedAt": "2026-12-15 12:23 JST",
   "x": {
     "current": {
-      "followers": 1011,
+      "followers": 1009,
       "following": 21,
       "posts": 243,
-      "deltaFollowers": 0,
-      "note": "午前・フォロワー1,011人(+0)・投稿243。第2回プレキャン終了報告1RP・35いいね・note4,158imp"
+      "deltaFollowers": -2,
+      "note": "昼・フォロワー1,009人(-2)・投稿243。第2回プレキャン終了報告2RP・36いいね・note4,170imp"
     },
     "followerHistory": [
       {
@@ -398,6 +398,12 @@
         "followers": 1011,
         "posts": 243,
         "memo": "+0人（午前・第2回プレキャン終了報告1RP・note4,158imp・PV1,202）"
+      },
+      {
+        "date": "12/15 12:23",
+        "followers": 1009,
+        "posts": 243,
+        "memo": "-2人（昼・第2回プレキャン終了報告2RP/36いいね・note4,170imp/PV1,205）"
       }
     ],
     "postsLatest": [
@@ -409,9 +415,9 @@
         "impressions": 857,
         "prevImpressions": 839,
         "replies": 0,
-        "reposts": 1,
-        "likes": 35,
-        "bookmarks": 2
+        "reposts": 2,
+        "likes": 36,
+        "bookmarks": 3
       },
       {
         "id": "tools_summary_1213",
@@ -457,7 +463,7 @@
         "impressions": 1211,
         "prevImpressions": 1209,
         "replies": 0,
-        "reposts": 5,
+        "reposts": 6,
         "likes": 32,
         "bookmarks": 1
       },
@@ -598,11 +604,11 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/15 09:44 集計",
+    "updatedAt": "2026/12/15 11:47 集計",
     "period": "2026/11/18〜2026/12/15",
     "summary": {
-      "impressions": 4158,
-      "pv": 1202,
+      "impressions": 4170,
+      "pv": 1205,
       "likes": 38,
       "comments": 1,
       "followerDelta": 1
@@ -979,6 +985,12 @@
         "impressions": 4158,
         "pv": 1202,
         "likes": 38
+      },
+      {
+        "date": "12/15 11:47",
+        "impressions": 4170,
+        "pv": 1205,
+        "likes": 38
       }
     ],
     "dailyImpressions": [
@@ -1040,14 +1052,14 @@
       },
       {
         "date": "12/15",
-        "impressions": 73
+        "impressions": 85
       }
     ],
     "articles": [
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 77,
+        "views": 80,
         "pv": 61,
         "likes": 3,
         "comments": 0
@@ -1055,7 +1067,7 @@
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 631,
+        "views": 633,
         "pv": 930,
         "likes": 8,
         "comments": 1
@@ -1063,7 +1075,7 @@
       {
         "date": "12/06",
         "title": "アイカツツール3つまとめ",
-        "views": 336,
+        "views": 337,
         "pv": 45,
         "likes": 3,
         "comments": 0
@@ -1071,15 +1083,15 @@
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 192,
-        "pv": 77,
+        "views": 193,
+        "pv": 80,
         "likes": 2,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1071,
+        "views": 1072,
         "pv": 48,
         "likes": 5,
         "comments": 0
@@ -1087,7 +1099,7 @@
       {
         "date": "12/01",
         "title": "送料無料あと500円",
-        "views": 416,
+        "views": 418,
         "pv": 15,
         "likes": 8,
         "comments": 0
@@ -1095,7 +1107,7 @@
       {
         "date": "12/07",
         "title": "C109 ツールまとめ",
-        "views": 951,
+        "views": 952,
         "pv": 15,
         "likes": 4,
         "comments": 0
@@ -1103,7 +1115,7 @@
       {
         "date": "12/03",
         "title": "送料無料25パターン",
-        "views": 484,
+        "views": 485,
         "pv": 11,
         "likes": 5,
         "comments": 0
