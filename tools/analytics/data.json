@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16 04:25 JST",
+  "updatedAt": "2026-12-16 06:23 JST",
   "x": {
     "current": {
       "followers": 1008,
       "following": 22,
       "posts": 246,
-      "deltaFollowers": 1,
-      "note": "未明・フォロワー1,008人(+1)・投稿246(+1)。第2弾買い時ポストが10RP/87いいね/71BMと好調、noteも4,552imp/PV1,280(+59)へ伸長"
+      "deltaFollowers": 0,
+      "note": "早朝・フォロワー1,008人(+0)・投稿246(+0)。第2弾買い時ポストが88いいね(+1)/71BM、noteも4,608imp(+56)/PV1,316(+36)へ伸長"
     },
     "followerHistory": [
       {
@@ -428,6 +428,12 @@
         "followers": 1008,
         "posts": 246,
         "memo": "+1人（未明・第2弾買い時ポスト10RP/87いいね/71BM・note4,552imp/PV1,280・記事公開9件）"
+      },
+      {
+        "date": "12/16 06:23",
+        "followers": 1008,
+        "posts": 246,
+        "memo": "+0人（早朝・第2弾買い時ポスト88いいね・note PV1,316）"
       }
     ],
     "postsLatest": [
@@ -440,7 +446,7 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 10,
-        "likes": 87,
+        "likes": 88,
         "bookmarks": 71
       },
       {
@@ -464,7 +470,7 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 2,
-        "likes": 14,
+        "likes": 15,
         "bookmarks": 5
       },
       {
@@ -664,11 +670,11 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/16 04:12",
+    "updatedAt": "2026/12/16 05:39",
     "period": "2026/11/19〜2026/12/16",
     "summary": {
-      "impressions": 4552,
-      "pv": 1280,
+      "impressions": 4608,
+      "pv": 1316,
       "likes": 46,
       "comments": 2,
       "followerDelta": 2,
@@ -1071,6 +1077,12 @@
         "impressions": 4295,
         "pv": 1221,
         "likes": 38
+      },
+      {
+        "date": "12/16 05:39",
+        "impressions": 4608,
+        "pv": 1316,
+        "likes": 46
       }
     ],
     "dailyImpressions": [
@@ -1132,34 +1144,34 @@
       },
       {
         "date": "12/15",
-        "impressions": 460
+        "impressions": 504
       },
       {
         "date": "12/16",
-        "impressions": 7
+        "impressions": 19
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 12,
-        "pv": 25,
+        "views": 32,
+        "pv": 55,
         "likes": 4,
         "comments": 0
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 145,
-        "pv": 90,
+        "views": 163,
+        "pv": 95,
         "likes": 4,
         "comments": 1
       },
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 254,
+        "views": 255,
         "pv": 98,
         "likes": 3,
         "comments": 0
@@ -1183,7 +1195,7 @@
       {
         "date": "12/06",
         "title": "アイカツツール3つまとめ",
-        "views": 387,
+        "views": 391,
         "pv": 45,
         "likes": 3,
         "comments": 0
@@ -1191,8 +1203,8 @@
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 673,
-        "pv": 930,
+        "views": 686,
+        "pv": 931,
         "likes": 8,
         "comments": 1
       },
