@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15 14:23 JST",
+  "updatedAt": "2026-12-15 16:23 JST",
   "x": {
     "current": {
       "followers": 1009,
       "following": 21,
       "posts": 243,
       "deltaFollowers": 0,
-      "note": "午後・フォロワー1,009人(+0)・投稿243。第2回プレキャン終了報告2RP/38いいね・note4,227imp/PV1,211"
+      "note": "午後・フォロワー1,009人(+0)・投稿243。第2回プレキャン終了報告2RP/38いいね・note4,235imp/PV1,215"
     },
     "followerHistory": [
       {
@@ -410,6 +410,12 @@
         "followers": 1009,
         "posts": 243,
         "memo": "+0人（午後・第2回プレキャン終了報告38いいね・note4,227imp/PV1,211）"
+      },
+      {
+        "date": "12/15 16:23",
+        "followers": 1009,
+        "posts": 243,
+        "memo": "+0人（午後・第2回プレキャン終了報告2RP/38いいね・note4,235imp/PV1,215）"
       }
     ],
     "postsLatest": [
@@ -610,11 +616,11 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/15 13:42 集計",
+    "updatedAt": "2026/12/15 15:44 集計",
     "period": "2026/11/18〜2026/12/15",
     "summary": {
-      "impressions": 4227,
-      "pv": 1211,
+      "impressions": 4235,
+      "pv": 1215,
       "likes": 38,
       "comments": 1,
       "followerDelta": 1
@@ -1003,6 +1009,12 @@
         "impressions": 4227,
         "pv": 1211,
         "likes": 38
+      },
+      {
+        "date": "12/15 15:44",
+        "impressions": 4235,
+        "pv": 1215,
+        "likes": 38
       }
     ],
     "dailyImpressions": [
@@ -1064,15 +1076,15 @@
       },
       {
         "date": "12/15",
-        "impressions": 142
+        "impressions": 150
       }
     ],
     "articles": [
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 88,
-        "pv": 64,
+        "views": 89,
+        "pv": 66,
         "likes": 3,
         "comments": 0
       },
@@ -1087,7 +1099,7 @@
       {
         "date": "12/06",
         "title": "アイカツツール3つまとめ",
-        "views": 345,
+        "views": 346,
         "pv": 45,
         "likes": 3,
         "comments": 0
@@ -1095,15 +1107,15 @@
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 203,
-        "pv": 82,
+        "views": 207,
+        "pv": 84,
         "likes": 2,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1081,
+        "views": 1082,
         "pv": 49,
         "likes": 5,
         "comments": 0
@@ -1119,7 +1131,7 @@
       {
         "date": "12/07",
         "title": "C109 ツールまとめ",
-        "views": 959,
+        "views": 960,
         "pv": 15,
         "likes": 4,
         "comments": 0
