@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15 16:23 JST",
+  "updatedAt": "2026-12-15 18:23 JST",
   "x": {
     "current": {
-      "followers": 1009,
+      "followers": 1007,
       "following": 21,
-      "posts": 243,
-      "deltaFollowers": 0,
-      "note": "午後・フォロワー1,009人(+0)・投稿243。第2回プレキャン終了報告2RP/38いいね・note4,235imp/PV1,215"
+      "posts": 245,
+      "deltaFollowers": -2,
+      "note": "夕方・フォロワー1,007人(-2)・投稿245(+2)。第2回DM送信完了報告＆2弾引用ポスト投稿、note4,295imp/PV1,221"
     },
     "followerHistory": [
       {
@@ -416,9 +416,39 @@
         "followers": 1009,
         "posts": 243,
         "memo": "+0人（午後・第2回プレキャン終了報告2RP/38いいね・note4,235imp/PV1,215）"
+      },
+      {
+        "date": "12/15 18:23",
+        "followers": 1007,
+        "posts": 245,
+        "memo": "-2人（夕方・第2回DM送信完了＆2弾パラレル引用を新規投稿・note4,295imp/PV1,221）"
       }
     ],
     "postsLatest": [
+      {
+        "id": "aikatsu_2nd_quote_1215",
+        "label": "2弾パラレルカード公開引用",
+        "posted": "12/15 18:20",
+        "snippet": "😍😍😍初日絶対行きます（公式2弾サンプル画像公開を引用）",
+        "impressions": 0,
+        "prevImpressions": 0,
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "giveaway2_dm_sent_1215",
+        "label": "第2回プレキャンDM送信完了報告",
+        "posted": "12/15 17:58",
+        "snippet": "第2回プレゼント企画、当選者6名様へのDM送信が完了しました📩 今回外れてしまった方も無料ツールをぜひ使ってみてください🎀",
+        "impressions": 0,
+        "prevImpressions": 0,
+        "replies": 0,
+        "reposts": 0,
+        "likes": 1,
+        "bookmarks": 0
+      },
       {
         "id": "giveaway2_closed_1214",
         "label": "第2回プレキャン応募終了報告",
@@ -616,14 +646,16 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/15 15:44 集計",
+    "updatedAt": "2026/12/15 17:46 集計",
     "period": "2026/11/18〜2026/12/15",
     "summary": {
-      "impressions": 4235,
-      "pv": 1215,
+      "impressions": 4295,
+      "pv": 1221,
       "likes": 38,
       "comments": 1,
-      "followerDelta": 1
+      "followerDelta": 1,
+      "followersGain": 1,
+      "articlesCount": 8
     },
     "history": [
       {
@@ -1015,6 +1047,12 @@
         "impressions": 4235,
         "pv": 1215,
         "likes": 38
+      },
+      {
+        "date": "12/15 17:46",
+        "impressions": 4295,
+        "pv": 1221,
+        "likes": 38
       }
     ],
     "dailyImpressions": [
@@ -1076,22 +1114,22 @@
       },
       {
         "date": "12/15",
-        "impressions": 150
+        "impressions": 210
       }
     ],
     "articles": [
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 89,
-        "pv": 66,
+        "views": 110,
+        "pv": 69,
         "likes": 3,
         "comments": 0
       },
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 640,
+        "views": 648,
         "pv": 930,
         "likes": 8,
         "comments": 1
@@ -1099,7 +1137,7 @@
       {
         "date": "12/06",
         "title": "アイカツツール3つまとめ",
-        "views": 346,
+        "views": 351,
         "pv": 45,
         "likes": 3,
         "comments": 0
@@ -1107,15 +1145,15 @@
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 207,
-        "pv": 84,
+        "views": 212,
+        "pv": 87,
         "likes": 2,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1082,
+        "views": 1089,
         "pv": 49,
         "likes": 5,
         "comments": 0
@@ -1123,7 +1161,7 @@
       {
         "date": "12/01",
         "title": "送料無料あと500円",
-        "views": 422,
+        "views": 427,
         "pv": 15,
         "likes": 8,
         "comments": 0
@@ -1139,7 +1177,7 @@
       {
         "date": "12/03",
         "title": "送料無料25パターン",
-        "views": 489,
+        "views": 491,
         "pv": 11,
         "likes": 5,
         "comments": 0
