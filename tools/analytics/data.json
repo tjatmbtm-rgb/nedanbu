@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16 06:23 JST",
+  "updatedAt": "2026-12-16 08:23 JST",
   "x": {
     "current": {
       "followers": 1008,
       "following": 22,
       "posts": 246,
       "deltaFollowers": 0,
-      "note": "早朝・フォロワー1,008人(+0)・投稿246(+0)。第2弾買い時ポストが88いいね(+1)/71BM、noteも4,608imp(+56)/PV1,316(+36)へ伸長"
+      "note": "朝8時・フォロワー1,008人(+0)・投稿246(+0)。第2弾買い時ポストが93いいね(+5)/74BM(+3)、noteも4,611imp(+3)/PV1,317(+1)へ推移"
     },
     "followerHistory": [
       {
@@ -434,6 +434,12 @@
         "followers": 1008,
         "posts": 246,
         "memo": "+0人（早朝・第2弾買い時ポスト88いいね・note PV1,316）"
+      },
+      {
+        "date": "12/16 08:23",
+        "followers": 1008,
+        "posts": 246,
+        "memo": "+0人（朝・第2弾買い時ポスト93いいね/74BM・note PV1,317）"
       }
     ],
     "postsLatest": [
@@ -446,8 +452,8 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 10,
-        "likes": 88,
-        "bookmarks": 71
+        "likes": 93,
+        "bookmarks": 74
       },
       {
         "id": "aikatsu_2nd_quote_1215",
@@ -670,11 +676,11 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/16 05:39",
+    "updatedAt": "2026/12/16 07:40",
     "period": "2026/11/19〜2026/12/16",
     "summary": {
-      "impressions": 4608,
-      "pv": 1316,
+      "impressions": 4611,
+      "pv": 1317,
       "likes": 46,
       "comments": 2,
       "followerDelta": 2,
@@ -1083,6 +1089,12 @@
         "impressions": 4608,
         "pv": 1316,
         "likes": 46
+      },
+      {
+        "date": "12/16 07:40",
+        "impressions": 4611,
+        "pv": 1317,
+        "likes": 46
       }
     ],
     "dailyImpressions": [
@@ -1148,7 +1160,7 @@
       },
       {
         "date": "12/16",
-        "impressions": 19
+        "impressions": 22
       }
     ],
     "articles": [
@@ -1156,7 +1168,7 @@
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
         "views": 32,
-        "pv": 55,
+        "pv": 56,
         "likes": 4,
         "comments": 0
       },
