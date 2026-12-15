@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15 18:23 JST",
+  "updatedAt": "2026-12-16 04:25 JST",
   "x": {
     "current": {
-      "followers": 1007,
-      "following": 21,
-      "posts": 245,
-      "deltaFollowers": -2,
-      "note": "夕方・フォロワー1,007人(-2)・投稿245(+2)。第2回DM送信完了報告＆2弾引用ポスト投稿、note4,295imp/PV1,221"
+      "followers": 1008,
+      "following": 22,
+      "posts": 246,
+      "deltaFollowers": 1,
+      "note": "未明・フォロワー1,008人(+1)・投稿246(+1)。第2弾買い時ポストが10RP/87いいね/71BMと好調、noteも4,552imp/PV1,280(+59)へ伸長"
     },
     "followerHistory": [
       {
@@ -422,9 +422,27 @@
         "followers": 1007,
         "posts": 245,
         "memo": "-2人（夕方・第2回DM送信完了＆2弾パラレル引用を新規投稿・note4,295imp/PV1,221）"
+      },
+      {
+        "date": "12/16 04:25",
+        "followers": 1008,
+        "posts": 246,
+        "memo": "+1人（未明・第2弾買い時ポスト10RP/87いいね/71BM・note4,552imp/PV1,280・記事公開9件）"
       }
     ],
     "postsLatest": [
+      {
+        "id": "aikatsu_2nd_buy_timing_1215",
+        "label": "第2弾買い時は1月だった（note告知）",
+        "posted": "12/15 20:50",
+        "snippet": "12/17からアイカツ第2弾。「初日にフリマで買う」は待った方がいいかもしれません。第1弾パラレル12種を調べたら…",
+        "impressions": 0,
+        "prevImpressions": 0,
+        "replies": 0,
+        "reposts": 10,
+        "likes": 87,
+        "bookmarks": 71
+      },
       {
         "id": "aikatsu_2nd_quote_1215",
         "label": "2弾パラレルカード公開引用",
@@ -434,8 +452,8 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 0,
-        "likes": 0,
-        "bookmarks": 0
+        "likes": 4,
+        "bookmarks": 1
       },
       {
         "id": "giveaway2_dm_sent_1215",
@@ -445,9 +463,9 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 0,
-        "likes": 1,
-        "bookmarks": 0
+        "reposts": 2,
+        "likes": 14,
+        "bookmarks": 5
       },
       {
         "id": "giveaway2_closed_1214",
@@ -646,16 +664,16 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/15 17:46 集計",
-    "period": "2026/11/18〜2026/12/15",
+    "updatedAt": "2026/12/16 04:12",
+    "period": "2026/11/19〜2026/12/16",
     "summary": {
-      "impressions": 4295,
-      "pv": 1221,
-      "likes": 38,
-      "comments": 1,
-      "followerDelta": 1,
-      "followersGain": 1,
-      "articlesCount": 8
+      "impressions": 4552,
+      "pv": 1280,
+      "likes": 46,
+      "comments": 2,
+      "followerDelta": 2,
+      "followersGain": 2,
+      "articlesCount": 9
     },
     "history": [
       {
@@ -1114,72 +1132,84 @@
       },
       {
         "date": "12/15",
-        "impressions": 210
+        "impressions": 460
+      },
+      {
+        "date": "12/16",
+        "impressions": 7
       }
     ],
     "articles": [
       {
+        "date": "12/15",
+        "title": "アイカツ第2弾、買い時は1月だった",
+        "views": 12,
+        "pv": 25,
+        "likes": 4,
+        "comments": 0
+      },
+      {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 110,
-        "pv": 69,
+        "views": 145,
+        "pv": 90,
+        "likes": 4,
+        "comments": 1
+      },
+      {
+        "date": "12/09",
+        "title": "第1弾カード1,795件データ分析",
+        "views": 254,
+        "pv": 98,
+        "likes": 3,
+        "comments": 0
+      },
+      {
+        "date": "12/07",
+        "title": "C109 午後入場記事",
+        "views": 1135,
+        "pv": 49,
+        "likes": 5,
+        "comments": 0
+      },
+      {
+        "date": "12/07",
+        "title": "C109 ツールまとめ",
+        "views": 1003,
+        "pv": 15,
+        "likes": 4,
+        "comments": 0
+      },
+      {
+        "date": "12/06",
+        "title": "アイカツツール3つまとめ",
+        "views": 387,
+        "pv": 45,
         "likes": 3,
         "comments": 0
       },
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 648,
+        "views": 673,
         "pv": 930,
         "likes": 8,
         "comments": 1
       },
       {
-        "date": "12/06",
-        "title": "アイカツツール3つまとめ",
-        "views": 351,
-        "pv": 45,
-        "likes": 3,
-        "comments": 0
-      },
-      {
-        "date": "12/09",
-        "title": "第1弾カード1,795件データ分析",
-        "views": 212,
-        "pv": 87,
-        "likes": 2,
-        "comments": 0
-      },
-      {
-        "date": "12/07",
-        "title": "C109 午後入場記事",
-        "views": 1089,
-        "pv": 49,
-        "likes": 5,
+        "date": "12/03",
+        "title": "送料無料25パターン",
+        "views": 503,
+        "pv": 12,
+        "likes": 6,
         "comments": 0
       },
       {
         "date": "12/01",
         "title": "送料無料あと500円",
-        "views": 427,
-        "pv": 15,
-        "likes": 8,
-        "comments": 0
-      },
-      {
-        "date": "12/07",
-        "title": "C109 ツールまとめ",
-        "views": 960,
-        "pv": 15,
-        "likes": 4,
-        "comments": 0
-      },
-      {
-        "date": "12/03",
-        "title": "送料無料25パターン",
-        "views": 491,
-        "pv": 11,
-        "likes": 5,
+        "views": 440,
+        "pv": 16,
+        "likes": 9,
         "comments": 0
       }
     ]
