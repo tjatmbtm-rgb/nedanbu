@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#e5447e" />
-    <meta name="description" content="集めたバッジを透明バッグの窓に並べて、SNSにそのまま貼れる1枚のPNG画像をつくれる無料ツール。登録不要・広告なし・ブラウザだけで完結。オリジナルバッジ48種と自分の写真バッジに対応。" />
+    <meta name="description" content="集めたバッジを透明バッグの窓に並べて、SNSにそのまま貼れる1枚のPNG画像をつくれる無料ツール。登録不要・ブラウザだけで完結（ページ下部に広告1件）。オリジナルバッジ48種と自分の写真バッジに対応。" />
     <link rel="icon" href="data:," />
     <title>デジタル痛バッグメーカー｜ねだん部</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -179,6 +179,22 @@
       .modal { background: var(--panel); border-radius: 16px; padding: 14px; max-width: 520px; width: 100%; max-height: 92vh; overflow: auto; text-align: center; }
       .modal img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 8px auto; }
       .modal p { font-size: .8rem; color: var(--ink-soft); margin: 4px 0 10px; }
+
+      /* --- A8広告（PR） 2026-12-15 --- */
+      .prad { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 11px 14px 12px; margin-top: 12px; }
+      .prad-head { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+      .prad-badge { background: var(--pink-deep); color: #fff; font-size: .66rem; font-weight: 900; letter-spacing: .1em; padding: 1px 8px; border-radius: 6px; line-height: 1.5; }
+      .prad-kicker { font-size: .66rem; font-weight: 700; letter-spacing: .1em; color: var(--ink-soft); }
+      .prad-title { font-size: .9rem; font-weight: 900; margin: 0 0 4px; line-height: 1.5; color: var(--ink); }
+      .prad-copy { font-size: .78rem; color: var(--ink-soft); line-height: 1.7; margin: 0 0 10px; }
+      .prad-cta { margin: 0; }
+      .prad-cta a {
+        display: block; text-align: center; text-decoration: none; line-height: 1.5;
+        min-height: 44px; padding: 11px 14px; border-radius: 999px;
+        background: var(--pink-deep); color: #fff; font-weight: 800; font-size: .84rem; word-break: break-word;
+      }
+      .prad-note { font-size: .68rem; color: var(--ink-soft); line-height: 1.6; margin: 8px 0 0; }
+      @media (prefers-color-scheme: dark) { .prad-badge, .prad-cta a { background: var(--pink); color: #2a0014; } }
     </style>
   </head>
   <body>
@@ -191,7 +207,7 @@
           バッグの色・窓の模様・リボンやキラキラの飾り・タイトルを選んだら、そのままSNSに貼れる画像で保存できます。
         </p>
         <div class="save-note" role="note">
-          <strong>登録不要・完全無料・広告なし。</strong>このページはブラウザの中だけで動きます。作ったデザインは自動でこの端末のブラウザに保存され（他の人には見えません）、保存したPNGも端末の中だけに残ります。画像がどこかのサーバーに送られることはありません。
+          <strong>登録不要・完全無料。</strong>バッジづくりはこのページ（ブラウザ）の中だけで動きます。作ったデザインは自動でこの端末のブラウザに保存され（他の人には見えません）、保存したPNGも端末の中だけに残ります。作った画像や選んだ写真がどこかのサーバーに送られることはありません。ページ下部の広告（PR）は外部の配信元から画像を読み込みますが、こちらで作った内容は送られません。
         </div>
       </header>
 
@@ -285,6 +301,14 @@
           <li>iPhoneで保存できないときは「画像を開く（長押しで保存）」→画像を長押し→写真に追加。</li>
         </ol>
         <p>バッジの絵はすべて、このページの中で図形を描いて作ったオリジナルです。公式画像・他サイトの画像は一切使っていません。作った画像は自由にSNSへ投稿OKです（＃デジタル痛バッグ を付けてくれると嬉しいです）。</p>
+      </section>
+
+      <section class="prad" aria-label="広告（PR）">
+        <div class="prad-head"><span class="prad-badge">PR</span><span class="prad-kicker">広告</span></div>
+        <h2 class="prad-title">作り直して余ったバッジや、しまい込んだグッズの整理に</h2>
+        <p class="prad-copy">痛バッグを作り直すと、使わなくなったバッジや、一番くじの景品・プライズフィギュアが余りがちです。まとめて送って買取に出すと、収納もすっきりします。</p>
+        <p class="prad-cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIRAE+G4HNLE+2P0S+BYLJM" rel="nofollow">アニメグッズやコスプレ衣装、DVD、漫画もまとめて売れる！フィギュア買取ネット</a> <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BIRAE+G4HNLE+2P0S+BYLJM" alt=""></p>
+        <p class="prad-note">※本ページにはアフィリエイト広告（PR）が含まれます。買取の対象・金額はリンク先でご確認ください。</p>
       </section>
 
       <footer>
