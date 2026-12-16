@@ -658,7 +658,7 @@
       <span class="tool-body">
         <span class="tool-tag">あそべるツール</span>
         <span class="tool-name">アイカツ！スターライトガチャ</span>
-        <span class="tool-desc">全183枚の仮想ガチャ。1回100円・10連1,000円、買取参考額と図鑑コンプ率つき（課金なし）。</span>
+        <span class="tool-desc"><span id="gachaCount">全183枚</span>のシミュレーションガチャ。1回100円・10連1,000円、買取参考額と図鑑コンプ率つき（課金なし）。</span>
       </span>
       <span class="tool-go">あそぶ ›</span>
     </a>
@@ -2903,6 +2903,29 @@
     var hid = location.hash.replace("#", "");
     if (ITEMS.some(function(i){ return i.id === hid; })) openModal(hid);
   }
+})();
+</script>
+<script>
+/* スターライトガチャのカード枚数は買取表データから自動表示（取得できなければ上の仮の値のまま） */
+(function () {
+  try {
+    var el = document.getElementById("gachaCount");
+    if (!el || typeof window.fetch !== "function") return;
+    window.fetch("tools/aikatsu-kaitori-data.json").then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var items = data && (data.items || data.cards);
+      if (!items || typeof items.length !== "number") return;
+      var n = 0;
+      for (var i = 0; i < items.length; i++) {
+        var s = items[i] && items[i].series;
+        if (s === "第1弾" || s === "第2弾") n++;
+      }
+      if (n < 150) return;
+      el.textContent = "全" + n.toLocaleString("ja-JP") + "枚";
+    }).catch(function () {});
+  } catch (e) {}
 })();
 </script>
 </body>
