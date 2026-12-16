@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16 20:23 JST",
+  "updatedAt": "2026-12-16 22:23 JST",
   "x": {
     "current": {
-      "followers": 1014,
+      "followers": 1024,
       "following": 22,
-      "posts": 250,
-      "deltaFollowers": 3,
-      "note": "夜20時・フォロワー1,014人(+3)・投稿250(+2：パラレル14種まとめ＆冬コミC109第2弾X記事)。スターライトガチャ公開20RP/155いいね/197BM、ガチャ予告動画12RP/155いいね/89BM、note 4,831imp(+51)/PV1,384(+24)"
+      "posts": 256,
+      "deltaFollowers": 10,
+      "note": "夜22時・フォロワー1,024人(+10)・投稿256(+6：引用・リプ返信)。スターライトガチャ公開74RP(+54)/489いいね(+334)/714BM(+517)・22:19時点で58,716imp/リンククリック6,358件、パラレル14種40いいね/5BM、note 4,906imp(+75)/PV1,403(+19)"
     },
     "followerHistory": [
       {
@@ -476,6 +476,12 @@
         "followers": 1014,
         "posts": 250,
         "memo": "+3人（夜・パラレル14種＆C109第2弾X記事投稿・ガチャ公開20RP/155いいね/197BM・ガチャ予告155いいね/89BM・note 4,831imp/PV1,384）"
+      },
+      {
+        "date": "12/16 22:23",
+        "followers": 1024,
+        "posts": 256,
+        "memo": "+10人（夜・スターライトガチャ公開74RP/489いいね/714BM・22:19時点58,716imp/クリック6,358件、パラレル14種40いいね、リプ返信6件、note 4,906imp/PV1,403）"
       }
     ],
     "postsLatest": [
@@ -499,33 +505,33 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 0,
-        "likes": 21,
-        "bookmarks": 3
+        "reposts": 1,
+        "likes": 40,
+        "bookmarks": 5
       },
       {
         "id": "starlight_gacha_release_1216",
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 0,
+        "impressions": 58716,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 20,
-        "likes": 155,
-        "bookmarks": 197
+        "reposts": 74,
+        "likes": 489,
+        "bookmarks": 714
       },
       {
         "id": "starlight_gacha_teaser_1216",
         "label": "スターライトガチャ夕方公開予告（動画）",
         "posted": "12/16 10:18",
         "snippet": "⚠️音量注意 本日夕方頃公開！ 2弾前のシミュレーションガチャ",
-        "impressions": 0,
+        "impressions": 10405,
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 12,
-        "likes": 155,
-        "bookmarks": 89
+        "likes": 167,
+        "bookmarks": 99
       },
       {
         "id": "aikatsu_2nd_buy_timing_1215",
@@ -535,9 +541,9 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 12,
-        "likes": 111,
-        "bookmarks": 77
+        "reposts": 13,
+        "likes": 113,
+        "bookmarks": 79
       },
       {
         "id": "aikatsu_2nd_quote_1215",
@@ -760,11 +766,11 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/16 19:55 集計",
+    "updatedAt": "2026/12/16 21:52 集計",
     "period": "2026/11/19〜2026/12/16",
     "summary": {
-      "impressions": 4831,
-      "pv": 1384,
+      "impressions": 4906,
+      "pv": 1403,
       "likes": 47,
       "comments": 2,
       "followerDelta": 2,
@@ -1220,6 +1226,13 @@
         "pv": 1384,
         "likes": 47,
         "memo": "夜20時定期監視（第2弾買い時記事 91imp/82PV/5スキ、便利ツールまとめ 196imp/125PV/4スキ）"
+      },
+      {
+        "date": "12/16 21:52",
+        "impressions": 4906,
+        "pv": 1403,
+        "likes": 47,
+        "comments": 2
       }
     ],
     "dailyImpressions": [
@@ -1285,30 +1298,30 @@
       },
       {
         "date": "12/16",
-        "impressions": 242
+        "impressions": 317
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 91,
-        "pv": 82,
+        "views": 105,
+        "pv": 92,
         "likes": 5,
         "comments": 0
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 196,
-        "pv": 125,
+        "views": 206,
+        "pv": 131,
         "likes": 4,
         "comments": 1
       },
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 289,
+        "views": 303,
         "pv": 102,
         "likes": 3,
         "comments": 0
@@ -1340,8 +1353,8 @@
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 693,
-        "pv": 937,
+        "views": 702,
+        "pv": 940,
         "likes": 8,
         "comments": 1
       },
@@ -1356,7 +1369,7 @@
       {
         "date": "12/01",
         "title": "送料無料あと500円",
-        "views": 448,
+        "views": 452,
         "pv": 16,
         "likes": 9,
         "comments": 0
