@@ -3,10 +3,10 @@
  "sourceUrl": "https://www.ryuunoshippo-buy.com/product-group/297",
  "sourceName": "竜のしっぽ宅配買取店",
  "sourceUpdatedAt": "2026/12/13 14:22",
- "updatedAt": "2026-12-16T17:09:56+09:00",
+ "updatedAt": "2026-12-16T18:51:44+09:00",
  "discountRate": 0.05,
  "discountNote": "基準価格の5%OFF・1円未満切り捨て",
- "totalCount": 227,
+ "totalCount": 230,
  "items": [
   {
    "id": "E1-30|ER★|パラレル|0",
@@ -1648,6 +1648,17 @@
    "img": "img/aikatsu-kaitori/E2-18_ER.webp"
   },
   {
+   "id": "E2-18|ER★|パラレル|e2",
+   "rarity": "ER★",
+   "code": "E2-18",
+   "series": "第2弾",
+   "name": "エンジェルアリス",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-18_ER_p1.webp"
+  },
+  {
    "id": "E2-19|PR||e2",
    "rarity": "PR",
    "code": "E2-19",
@@ -1910,6 +1921,17 @@
    "sourcePrice": null,
    "price": 0,
    "img": "img/aikatsu-kaitori/E2-41_ER.webp"
+  },
+  {
+   "id": "E2-41|ER★|パラレル|e2",
+   "rarity": "ER★",
+   "code": "E2-41",
+   "series": "第2弾",
+   "name": "ソウルマリオネット",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-41_ER_p1.webp"
   },
   {
    "id": "E2-42|PR||e2",
@@ -2229,6 +2251,17 @@
    "sourcePrice": null,
    "price": 0,
    "img": "img/aikatsu-kaitori/E2-65_ER.webp"
+  },
+  {
+   "id": "E2-65|ER★|パラレル|e2",
+   "rarity": "ER★",
+   "code": "E2-65",
+   "series": "第2弾",
+   "name": "羽衣プリンセス",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-65_ER_p1.webp"
   },
   {
    "id": "E2-66|PR||e2",
