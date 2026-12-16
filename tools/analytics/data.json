@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16 10:23 JST",
+  "updatedAt": "2026-12-16 12:23 JST",
   "x": {
     "current": {
-      "followers": 1010,
+      "followers": 1012,
       "following": 22,
       "posts": 247,
       "deltaFollowers": 2,
-      "note": "午前10時・フォロワー1,010人(+2)・投稿247(+1：スターライトガチャ動画予告)。第2弾買い時ポスト95いいね(+2)/75BM(+1)、note 4,627imp(+16)/PV1,319(+2)"
+      "note": "昼12時・フォロワー1,012人(+2)・投稿247(+0)。スターライトガチャ動画予告4RP/48いいね(+47)/29BM(+28)、第2弾買い時ポスト10RP/98いいね(+3)/74BM(-1)、note 4,677imp(+50)/PV1,326(+7)"
     },
     "followerHistory": [
       {
@@ -446,6 +446,12 @@
         "followers": 1010,
         "posts": 247,
         "memo": "+2人（午前・スターライトガチャ動画予告投稿・第2弾買い時ポスト95いいね/75BM・note 4,627imp/PV1,319）"
+      },
+      {
+        "date": "12/16 12:23",
+        "followers": 1012,
+        "posts": 247,
+        "memo": "+2人（昼・スターライトガチャ動画予告48いいね/29BM・第2弾買い時ポスト98いいね/74BM・note 4,677imp/PV1,326）"
       }
     ],
     "postsLatest": [
@@ -457,9 +463,9 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 0,
-        "likes": 1,
-        "bookmarks": 1
+        "reposts": 4,
+        "likes": 48,
+        "bookmarks": 29
       },
       {
         "id": "aikatsu_2nd_buy_timing_1215",
@@ -470,8 +476,8 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 10,
-        "likes": 95,
-        "bookmarks": 75
+        "likes": 98,
+        "bookmarks": 74
       },
       {
         "id": "aikatsu_2nd_quote_1215",
@@ -494,7 +500,7 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 2,
-        "likes": 15,
+        "likes": 16,
         "bookmarks": 5
       },
       {
@@ -506,7 +512,7 @@
         "prevImpressions": 857,
         "replies": 0,
         "reposts": 2,
-        "likes": 38,
+        "likes": 42,
         "bookmarks": 3
       },
       {
@@ -694,11 +700,11 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/16 09:43",
+    "updatedAt": "2026/12/16 11:47",
     "period": "2026/11/19〜2026/12/16",
     "summary": {
-      "impressions": 4627,
-      "pv": 1319,
+      "impressions": 4677,
+      "pv": 1326,
       "likes": 47,
       "comments": 2,
       "followerDelta": 2,
@@ -1119,6 +1125,12 @@
         "impressions": 4627,
         "pv": 1319,
         "likes": 47
+      },
+      {
+        "date": "12/16 11:47",
+        "impressions": 4677,
+        "pv": 1326,
+        "likes": 47
       }
     ],
     "dailyImpressions": [
@@ -1184,22 +1196,22 @@
       },
       {
         "date": "12/16",
-        "impressions": 38
+        "impressions": 88
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 41,
-        "pv": 58,
+        "views": 54,
+        "pv": 61,
         "likes": 5,
         "comments": 0
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 165,
+        "views": 174,
         "pv": 95,
         "likes": 4,
         "comments": 1
@@ -1207,23 +1219,23 @@
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 258,
-        "pv": 98,
+        "views": 267,
+        "pv": 101,
         "likes": 3,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1136,
-        "pv": 49,
+        "views": 1142,
+        "pv": 50,
         "likes": 5,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 ツールまとめ",
-        "views": 1004,
+        "views": 1010,
         "pv": 15,
         "likes": 4,
         "comments": 0
@@ -1231,7 +1243,7 @@
       {
         "date": "12/06",
         "title": "アイカツツール3つまとめ",
-        "views": 392,
+        "views": 395,
         "pv": 45,
         "likes": 3,
         "comments": 0
@@ -1239,7 +1251,7 @@
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 687,
+        "views": 688,
         "pv": 931,
         "likes": 8,
         "comments": 1
@@ -1247,7 +1259,7 @@
       {
         "date": "12/03",
         "title": "送料無料25パターン",
-        "views": 503,
+        "views": 504,
         "pv": 12,
         "likes": 6,
         "comments": 0
@@ -1255,7 +1267,7 @@
       {
         "date": "12/01",
         "title": "送料無料あと500円",
-        "views": 441,
+        "views": 443,
         "pv": 16,
         "likes": 9,
         "comments": 0
