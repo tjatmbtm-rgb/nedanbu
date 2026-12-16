@@ -174,13 +174,6 @@
         font-size: 0.66rem; font-weight: 900; color: var(--ink2); white-space: nowrap;
         display: inline-flex; align-items: center; gap: 4px;
       }
-      .sb-se {
-        margin-left: auto; display: inline-flex; align-items: center; gap: 4px;
-        border: 1.5px solid var(--pink); background: var(--pink-s); color: var(--pink-d);
-        border-radius: 999px; padding: 5px 11px; min-height: 32px;
-        font-size: 0.68rem; font-weight: 900; line-height: 1.2; white-space: nowrap;
-      }
-      .sb-se[aria-pressed="false"] { border-color: var(--line); background: var(--panel2); color: var(--gray); }
       .sb-bgm { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; width: 100%; }
       @media (max-width: 359px) { .sb-bgm { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       .sb-opt {
@@ -505,27 +498,7 @@
         background: linear-gradient(135deg, #f2903a, #e5447e 70%); box-shadow: 0 3px 12px rgba(194, 42, 99, 0.28);
       }
       .btn-save[disabled] { opacity: 0.6; }
-      .res-img { margin: 0; border-radius: 11px; overflow: hidden; border: 1px solid var(--line); background: var(--panel2); }
-      .res-img[hidden] { display: none; }
-      .res-img img { display: block; width: 100%; height: auto; max-height: 380px; object-fit: contain; }
-      .res-img-act { display: flex; gap: 6px; }
-      .res-img-act[hidden] { display: none; }
-      .res-img-act a, .res-img-act button {
-        flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px;
-        border-radius: 11px; font-size: 0.76rem; font-weight: 900; text-decoration: none;
-      }
-      .res-img-act a { background: var(--pink); border: 1.5px solid var(--pink); color: #fff; }
-      .res-img-act button { background: var(--panel2); border: 1.5px solid var(--line); color: var(--ink2); }
       .res-hint { font-size: 0.62rem; color: var(--ink2); line-height: 1.5; margin: 0; }
-      .tool-links { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 10px; }
-      .tool-links a {
-        display: flex; align-items: center; justify-content: center; gap: 3px; text-align: center;
-        min-height: 42px; padding: 7px 6px; border-radius: 12px; line-height: 1.3;
-        font-size: 0.72rem; font-weight: 900; text-decoration: none;
-        background: var(--panel2); border: 1.5px solid var(--line); color: var(--ink2);
-      }
-      .tool-links a.money { color: #8a5a00; background: linear-gradient(135deg, #fff6ea, #ffe9c9); border-color: #f0c987; }
-      @media (prefers-color-scheme: dark) { .tool-links a.money { color: #ffd58a; background: linear-gradient(135deg, #3a2a10, #4a3512); border-color: #6b4d1b; } }
 
       /* ---------- inline reset confirm ---------- */
       .reset-confirm {
@@ -540,6 +513,44 @@
         border: 1.5px solid var(--line); background: var(--panel); color: var(--ink2);
       }
       .reset-confirm button.yes { background: var(--pink); border-color: var(--pink); color: #fff; }
+
+      /* ---------- image preview（結果画像のプレビュー） ---------- */
+      .pv-modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; }
+      .pv-modal[hidden] { display: none; }
+      .pv-backdrop { position: absolute; inset: 0; background: rgba(30, 10, 20, 0.64); }
+      .pv-sheet {
+        position: relative; width: 100%; max-height: 94vh; display: flex; flex-direction: column;
+        background: var(--panel); border-radius: 20px 20px 0 0;
+        padding: 10px 12px calc(13px + env(safe-area-inset-bottom));
+        box-shadow: 0 -8px 30px rgba(60, 10, 35, 0.34); animation: sheetup 0.22s ease-out;
+      }
+      @media (min-width: 640px) {
+        .pv-modal { align-items: center; padding: 24px; }
+        .pv-sheet { width: min(600px, 100%); max-height: 90vh; border-radius: 20px; }
+      }
+      .pv-head { display: flex; align-items: center; gap: 8px; }
+      .pv-head h2 { font-size: 0.95rem; font-weight: 900; }
+      .pv-close {
+        margin-left: auto; width: 38px; height: 38px; border-radius: 999px; flex: 0 0 auto;
+        border: 1.5px solid var(--line); background: var(--panel2); color: var(--ink); font-size: 1rem; font-weight: 900;
+      }
+      .pv-img {
+        margin: 8px 0 0; padding: 6px; border-radius: 12px; background: #140b11;
+        border: 1px solid var(--line); flex: 1 1 auto; min-height: 0; overflow: auto;
+        -webkit-overflow-scrolling: touch; display: flex; align-items: center; justify-content: center;
+      }
+      .pv-img img { display: block; width: auto; max-width: 100%; max-height: 54vh; height: auto; }
+      @media (max-height: 700px) { .pv-img img { max-height: 46vh; } }
+      .pv-hint { font-size: 0.62rem; color: var(--ink2); line-height: 1.5; margin: 7px 0 0; }
+      .pv-actions { display: flex; gap: 7px; margin-top: 9px; }
+      .pv-actions a, .pv-actions button {
+        flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        min-height: 48px; border-radius: 13px; font-size: 0.86rem; font-weight: 900; text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pv-actions a { background: linear-gradient(135deg, #f2903a, #e5447e 70%); color: #fff; border: 1.5px solid transparent; box-shadow: 0 3px 12px rgba(194, 42, 99, 0.28); }
+      .pv-actions button { background: var(--panel2); border: 1.5px solid var(--line); color: var(--ink2); }
+      body.pv-open { overflow: hidden; }
 
       /* ---------- zukan modal ---------- */
       .zx-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
@@ -621,8 +632,34 @@
         min-height: 48px; box-shadow: var(--shadow);
       }
       .cta a.line { background: linear-gradient(135deg, #4fd06b, #06c755); color: #fff; }
-      .cta a.kaitori { background: linear-gradient(135deg, #fff6ea, #ffe6c2); color: #8a5a00; border: 2px solid #f0c987; }
-      @media (prefers-color-scheme: dark) { .cta a.kaitori { background: linear-gradient(135deg, #3a2a10, #4a3512); color: #ffd58a; border-color: #6b4d1b; } }
+
+      /* ---------- 広告（PR） ---------- */
+      .adbox { margin-top: 12px; }
+      .adbox-in {
+        position: relative; overflow: hidden; padding: 11px 13px 12px 16px;
+        background: linear-gradient(160deg, var(--pink-s) 0%, var(--panel) 66%);
+        border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+      }
+      .adbox-in::before {
+        content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+        background: linear-gradient(180deg, var(--pink), var(--gold));
+      }
+      .adbox-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .adbox-pr {
+        flex: none; background: var(--pink-d); color: #fff; font-size: 9px; font-weight: 900;
+        letter-spacing: 0.1em; line-height: 1.7; border-radius: 4px; padding: 0 5px;
+      }
+      .adbox-kick { font-size: 0.6rem; font-weight: 900; color: var(--ink2); line-height: 1.5; }
+      .adbox-title { margin: 5px 0 0; font-size: 0.82rem; font-weight: 900; line-height: 1.5; color: var(--ink); }
+      .adbox-copy { margin: 4px 0 0; font-size: 0.7rem; line-height: 1.7; color: var(--ink2); }
+      .adbox-cta { margin: 9px 0 0; }
+      .adbox-cta a {
+        display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 12px;
+        background: linear-gradient(135deg, #f2903a, #e5447e 80%); color: #fff; text-decoration: none;
+        border-radius: 12px; font-size: 0.8rem; font-weight: 900; line-height: 1.5; text-align: center;
+        word-break: break-word;
+      }
+      .adbox-note { margin: 8px 0 0; font-size: 0.58rem; line-height: 1.65; color: var(--ink2); }
       .foot { margin-top: 14px; font-size: 0.62rem; color: var(--ink2); line-height: 1.7; text-align: center; }
       .foot a { color: var(--pink-d); }
 
@@ -664,14 +701,13 @@
 
       <section class="soundbar" id="soundBar" aria-label="サウンド設定">
         <span class="sb-title">🎧 サウンド</span>
-        <button class="sb-se" id="btnSe" type="button" aria-pressed="true">🔊 効果音 ON</button>
-        <div class="sb-bgm" role="group" aria-label="BGMを選ぶ">
-          <button class="sb-opt" type="button" data-bgm="off" aria-pressed="true" aria-label="BGM OFF" title="BGM OFF">OFF</button>
+        <div class="sb-bgm" role="group" aria-label="サウンド（OFFは無音）">
+          <button class="sb-opt" type="button" data-bgm="off" aria-pressed="true" aria-label="サウンド OFF（無音）" title="サウンド OFF（無音）">🔇 OFF</button>
           <button class="sb-opt" type="button" data-bgm="pop" aria-pressed="false" aria-label="スターライトポップ" title="スターライトポップ">✨ ポップ</button>
           <button class="sb-opt" type="button" data-bgm="dreamy" aria-pressed="false" aria-label="ドリーミー" title="ドリーミー">🌙 ドリーミー</button>
           <button class="sb-opt" type="button" data-bgm="cool" aria-pressed="false" aria-label="クールビート" title="クールビート">⚡ クールビート</button>
         </div>
-        <p class="sb-hint" id="sbHint">BGMはOFFでスタート（電車でも安心）。選ぶとループで流れます。</p>
+        <p class="sb-hint" id="sbHint">OFFは完全に無音（BGMも効果音も鳴りません）。曲を選ぶとBGMと効果音が鳴ります。</p>
         <audio id="bgmAudio" loop preload="none" playsinline aria-hidden="true"></audio>
       </section>
 
@@ -766,10 +802,6 @@
         </div>
       </section>
 
-      <nav class="tool-links" aria-label="ねだん部のツール">
-        <a class="money" id="lnkKaitori" href="https://nedanbu.pages.dev/tools/aikatsu-kaitori" target="_blank" rel="noopener">💰 買取表で相場を見る</a>
-      </nav>
-
       <section class="panel" id="statsPanel">
         <div class="phead">
           <h2>📊 累計・収支</h2>
@@ -796,9 +828,19 @@
       </section>
 
       <nav class="cta">
-        <a class="line" href="https://line.me/ti/g2/Ey5GIqdRx4IdjAmuQbyVXHcnWGVGLrJ3MwDk6g" target="_blank" rel="noopener">💬 LINEオプチャで交換を探す</a>
-        <a class="kaitori" href="https://tjatmbtm-rgb.github.io/nedanbu/tools/aikatsu-kaitori.html" target="_blank" rel="noopener">💰 ダブりはアイカツ買取表へ</a>
+        <a class="line" href="https://line.me/ti/g2/Ey5GIqdRx4IdjAmuQbyVXHcnWGVGLrJ3MwDk6g" target="_blank" rel="noopener">💬 オプチャで引き結果の報告・雑談</a>
       </nav>
+
+      <!-- A8広告（PR）: eeo store ／ 素材ID 001（テキスト）／ 提携完了 2026-12-15 -->
+      <section class="adbox" id="a8-eeo" aria-label="広告（PR）: eeo store">
+        <div class="adbox-in">
+          <div class="adbox-head"><span class="adbox-pr">PR</span><span class="adbox-kick">広告｜アイカツ！グッズの通販</span></div>
+          <p class="adbox-title">ガチャのあとに見たい、描き下ろしグッズ</p>
+          <p class="adbox-copy">アイカツ！シリーズの描き下ろしグッズを扱う通販サイトです。缶バッジ、アクリルキーホルダー、ミニ色紙、アクリルスタンドなどをまとめて見られます。</p>
+          <p class="adbox-cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIRAH+555TWY+4XOE+5YJRM" rel="nofollow">eeo store</a> <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIRAH+555TWY+4XOE+5YJRM" alt=""></p>
+          <p class="adbox-note">※本ページにはアフィリエイト広告（PR）が含まれます。価格・在庫・販売状況はリンク先の表示が優先です。</p>
+        </div>
+      </section>
 
       <footer class="foot">
         <p>本ツールは「ねだん部」の非公式ファンメイドです。実際のガチャ商品・発売元・カード画像の権利者とは関係ありません。</p>
@@ -839,6 +881,22 @@
             </div>
           </div>
           <p class="zc-note" id="zcNote"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pv-modal" id="imgPreview" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+      <div class="pv-backdrop" id="pvBackdrop"></div>
+      <div class="pv-sheet" role="document">
+        <div class="pv-head">
+          <h2 id="pvTitle">🖼️ 結果画像のプレビュー</h2>
+          <button class="pv-close" id="pvClose" type="button" aria-label="プレビューを閉じる">✕</button>
+        </div>
+        <figure class="pv-img"><img id="pvImg" alt="ガチャ結果画像のプレビュー" /></figure>
+        <p class="pv-hint">1080×1350のPNGです。Xに貼るときはこの画像を保存してね。スマホは画像を長押しでも保存できます。</p>
+        <div class="pv-actions">
+          <a id="pvSave" href="#" download="aikatsu-gacha-result.png">📥 画像を保存</a>
+          <button id="pvBack" type="button">← 結果に戻る</button>
         </div>
       </div>
     </div>
@@ -1201,9 +1259,11 @@
 
         /* ---------- sound ---------- */
         /* 効果音(SE)は Web Audio API の合成音、BGMは同梱のMP3を <audio loop> で再生。
+           ・音のスイッチは「OFF / ポップ / ドリーミー / クールビート」の4つだけ。
+             ・OFF = 完全に無音（BGMも効果音も鳴らさない。鳴っている音も即止める）。
+             ・曲を選ぶ = BGM（ループ）＋効果音の両方が鳴る。
            ・AudioContext が無い環境（一部のiPhone画面など）では SE を黙って諦め、エラーは出さない。
-           ・BGMは初期OFF。選んだ曲だけが鳴り、localStorage に選択を覚える。
-           ・自動再生ブロック対策で、保存した曲は最初のタップから鳴らす。 */
+           ・選んだ曲は localStorage に覚え、自動再生ブロック対策で最初のタップから鳴らす。 */
         var SND_KEY = "nedanbu.aikatsu.sound.v1";
         var BGM_TRACKS = {
           pop: { name: "スターライトポップ", src: "./bgm-pop.mp3" },
@@ -1218,19 +1278,25 @@
         var bgmPlaying = false;
         var bgmFailed = false;
 
+        /* 音が出てよい状態か（OFFなら一切鳴らさない） */
+        function soundOn() {
+          return Sound.bgm !== "off";
+        }
+
         function loadSound() {
-          var d = { se: true, bgm: "off" };
+          var d = { bgm: "off" };
           try {
             var raw = window.localStorage.getItem(SND_KEY);
             if (!raw) return d;
             var o = JSON.parse(raw) || {};
-            if (o.se === false) d.se = false;
             if (typeof o.bgm === "string" && BGM_TRACKS[o.bgm]) d.bgm = o.bgm;
           } catch (e) {}
           return d;
         }
         function saveSound() {
-          try { window.localStorage.setItem(SND_KEY, JSON.stringify({ se: Sound.se, bgm: Sound.bgm })); } catch (e) {}
+          try {
+            window.localStorage.setItem(SND_KEY, JSON.stringify({ bgm: Sound.bgm, se: soundOn() }));
+          } catch (e) {}
         }
 
         function audioReady() {
@@ -1263,7 +1329,7 @@
           } catch (e) {}
         }
         function playSE(build) {
-          if (!Sound.se) return;
+          if (!soundOn()) return;
           if (!audioReady()) return;
           try { build(audioCtx.currentTime + 0.02); } catch (e) {}
         }
@@ -1310,7 +1376,7 @@
           return r === "ER★" || r === "PR★" ? "parallel" : r === "ER" ? "er" : r === "PR" ? "pr" : "";
         }
         function playDrawSE(cards, mode) {
-          if (!Sound.se) return;
+          if (!soundOn()) return;
           if (mode === "ten") seSparkle(); else seTap();
           var lv = rarityLevel(bestRarity(cards || []));
           if (lv) setTimeout(function () { seRare(lv); }, mode === "ten" ? 420 : 170);
@@ -1346,6 +1412,11 @@
             updateSoundUI();
           }
         }
+        function stopSe() {
+          /* すでに予約された音も確実に止める（AudioContext ごと止める） */
+          try { if (audioCtx && audioCtx.state === "running" && audioCtx.suspend) audioCtx.suspend(); } catch (e) {}
+        }
+
         function setBgm(key, fromUser) {
           if (!BGM_TRACKS[key]) key = "off";
           var el = getBgmEl();
@@ -1362,9 +1433,11 @@
                 el.load();
               } catch (e) {}
             }
+            stopSe();
           } else {
             Sound.bgm = key;
             bgmWant = true;
+            audioReady(); /* OFFで止めていた音を再び鳴らせるようにする */
             if (el) {
               if (el.getAttribute("data-track") !== key) {
                 el.setAttribute("data-track", key);
@@ -1379,11 +1452,6 @@
           updateSoundUI();
         }
         function updateSoundUI() {
-          var b = $("btnSe");
-          if (b) {
-            b.setAttribute("aria-pressed", Sound.se ? "true" : "false");
-            b.textContent = Sound.se ? "🔊 効果音 ON" : "🔇 効果音 OFF";
-          }
           Array.prototype.forEach.call(document.querySelectorAll(".sb-opt"), function (o) {
             o.setAttribute("aria-pressed", o.getAttribute("data-bgm") === Sound.bgm ? "true" : "false");
           });
@@ -1396,7 +1464,7 @@
           }
           if (Sound.bgm === "off") {
             h.setAttribute("data-state", "off");
-            h.textContent = "BGMはOFFでスタート（電車でも安心）。選ぶとループで流れます。";
+            h.textContent = "OFFは完全に無音（BGMも効果音も鳴りません）。曲を選ぶとBGMと効果音が鳴ります。";
             return;
           }
           var name = BGM_TRACKS[Sound.bgm] ? BGM_TRACKS[Sound.bgm].name : "";
@@ -1406,19 +1474,10 @@
             : "♪ <b>" + esc(name) + "</b> は画面をタップすると再生します";
         }
         function bindSound() {
-          var se = $("btnSe");
-          if (se) {
-            se.addEventListener("click", function () {
-              Sound.se = !Sound.se;
-              saveSound();
-              updateSoundUI();
-              if (Sound.se) seTap();
-            });
-          }
           Array.prototype.forEach.call(document.querySelectorAll(".sb-opt"), function (o) {
             o.addEventListener("click", function () {
               setBgm(o.getAttribute("data-bgm"), true);
-              if (Sound.se) seTap();
+              if (soundOn()) seTap();
             });
           });
           // 自動再生はブロックされるので、最初の操作でBGMを始める（保存していた曲だけ）。
@@ -1929,13 +1988,8 @@
             (kicker ? '<p class="kicker">' + kicker + "</p>" : "") +
             bodyHTML +
             '<div class="res-actions">' +
-            '<button class="btn-save" id="btnSaveImage" type="button">🖼️ 結果画像を保存</button>' +
-            '<figure class="res-img" id="resImg" hidden><img id="resImgTag" alt="ガチャ結果画像のプレビュー" /></figure>' +
-            '<div class="res-img-act" id="resImgAct" hidden>' +
-            '<a id="resImgSave" href="#" download="aikatsu-gacha-result.png">📥 この画像を保存</a>' +
-            '<button id="btnSaveAgain" type="button">🎨 作り直す</button>' +
-            "</div>" +
-            '<p class="res-hint" id="resHint" hidden>1080×1350のPNGです。Xに貼るときはこの画像を保存してね。</p>' +
+            '<button class="btn-save" id="btnSaveImage" type="button">🖼️ 結果画像を作る</button>' +
+            '<p class="res-hint">押すとプレビュー画面が開きます（1080×1350のPNG）。保存はプレビューから。</p>' +
             "</div>" +
             "</div>";
         }
@@ -2019,8 +2073,32 @@
         function bindResultActions() {
           var b = $("btnSaveImage");
           if (b) b.addEventListener("click", generateResultImage);
-          var again = $("btnSaveAgain");
-          if (again) again.addEventListener("click", generateResultImage);
+        }
+
+        /* 結果画像のプレビュー（ダウンロードはせず、まずモーダルで見せる） */
+        function openImagePreview(url) {
+          var m = $("imgPreview"), img = $("pvImg"), save = $("pvSave");
+          if (!m || !img) return;
+          img.src = url;
+          if (save) { save.href = url; save.setAttribute("download", IMG_NAME); }
+          m.removeAttribute("hidden");
+          document.body.classList.add("pv-open");
+          var c = $("pvClose");
+          if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); } }
+        }
+
+        function closeImagePreview() {
+          var m = $("imgPreview");
+          if (!m) return;
+          m.setAttribute("hidden", "");
+          document.body.classList.remove("pv-open");
+          var b = $("btnSaveImage");
+          if (b) b.textContent = "🖼️ 結果画像を作る";
+        }
+
+        function isImagePreviewOpen() {
+          var m = $("imgPreview");
+          return !!(m && !m.hasAttribute("hidden"));
         }
 
         function shareText() {
@@ -2596,23 +2674,7 @@
           if (!url) { toast("画像を表示できませんでした"); return; }
           if (imgObjectURL) { try { URL.revokeObjectURL(imgObjectURL); } catch (e) {} }
           imgObjectURL = url;
-          var fig = $("resImg"), tag = $("resImgTag"), act = $("resImgAct"), save = $("resImgSave"), hint = $("resHint");
-          if (tag) tag.src = url;
-          if (fig) fig.removeAttribute("hidden");
-          if (act) act.removeAttribute("hidden");
-          if (hint) hint.removeAttribute("hidden");
-          if (save) { save.href = url; save.setAttribute("download", IMG_NAME); }
-          // タップの流れの中で保存（共有シート）を試す。だめでも下のボタンから保存できる。
-          try {
-            var a = document.createElement("a");
-            a.href = url;
-            a.download = IMG_NAME;
-            a.rel = "noopener";
-            a.style.display = "none";
-            document.body.appendChild(a);
-            a.click();
-            setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 2000);
-          } catch (e) {}
+          openImagePreview(url);
         }
 
         function generateResultImage() {
@@ -2624,7 +2686,7 @@
           if (btn) { btn.disabled = true; btn.textContent = "🖼️ 画像を作成中…"; }
           function finish(msg) {
             var b = $("btnSaveImage");
-            if (b) { b.disabled = false; b.textContent = "🖼️ 結果画像を保存"; }
+            if (b) { b.disabled = false; b.textContent = "🖼️ 結果画像を作る"; }
             if (msg) toast(msg);
           }
           loadManyImages(cards).then(function (map) {
@@ -2638,9 +2700,6 @@
             showResultImage(blob);
             finish("");
             seFanfare();
-            // プレビュー下に「保存 / 作り直す」が出るので、上の大きなボタンは退ける
-            var big = $("btnSaveImage");
-            if (big) big.style.display = "none";
           }, function () { finish("画像を作れませんでした…"); });
         }
 
@@ -2738,6 +2797,7 @@
         function resetAll() {
           var box = $("resetConfirm");
           if (box) box.setAttribute("hidden", "");
+          if (isImagePreviewOpen()) closeImagePreview();
           State = C.emptyState();
           save();
           updateStats();
@@ -2799,11 +2859,18 @@
           });
           document.addEventListener("keydown", function (e) {
             if (e.key === "Escape" || e.keyCode === 27) {
+              if (isImagePreviewOpen()) { closeImagePreview(); return; }
               var d = $("zukanDetail");
               if (d && !d.hasAttribute("hidden")) { closeCardDetail(); return; }
               if (ZukanOpen) closeZukan();
             }
           });
+          var pvClose = $("pvClose");
+          if (pvClose) pvClose.addEventListener("click", closeImagePreview);
+          var pvBack = $("pvBack");
+          if (pvBack) pvBack.addEventListener("click", closeImagePreview);
+          var pvBackdrop = $("pvBackdrop");
+          if (pvBackdrop) pvBackdrop.addEventListener("click", closeImagePreview);
           setupToolLinks();
           bindSound();
           setBgm(Sound.bgm, false);
@@ -2826,27 +2893,48 @@
       })();
     </script>
   <script>
-/* 内部計測: 表示数と滞在時間（画面には出さない・失敗しても動作に影響しない） */
+/* 内部計測: 表示数と滞在時間、重複を除いた人数（UU）。画面には出さない・失敗しても動作に影響しない */
 (function(t){
   try{
     var u='https://aikatsu-shopguide.pages.dev/api/ping';
-    var send=function(p){
+    /* 匿名の来訪者ID。個人情報は含まず、この端末の中だけに保存する。
+       localStorage → cookie → この画面の中だけのID、の順で使う。 */
+    var CK='ndb_uid', uid='';
+    function makeId(){
+      try{
+        var c=self.crypto||self.msCrypto;
+        if(c&&c.getRandomValues){
+          var a=new Uint8Array(12);c.getRandomValues(a);
+          var s='';for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);
+          return s;
+        }
+      }catch(_){}
+      return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+    }
+    try{var v=localStorage.getItem(CK);if(v&&/^[A-Za-z0-9_-]{8,64}$/.test(v))uid=v;}catch(_){}
+    if(!uid){try{var m=document.cookie.match(/(?:^|;\s*)ndb_uid=([A-Za-z0-9_-]{8,64})/);if(m)uid=m[1];}catch(_){}}
+    if(!uid)uid=makeId();
+    try{localStorage.setItem(CK,uid);}catch(_){
+      try{document.cookie=CK+'='+uid+'; max-age=34560000; path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');}catch(__){}
+    }
+    var send=function(ev,p){
+      p.tool=t;p.event=ev;p.uid=uid;
       var b=JSON.stringify(p);
       if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:'text/plain'}));}
       else{fetch(u,{method:'POST',body:b,keepalive:true,mode:'cors'}).catch(function(){});}
     };
-    send({tool:t,event:'view'});
+    send('view',{});
     var acc=0, st=document.visibilityState==='visible'?Date.now():0, sent=false;
     function flush(){
       if(sent)return; sent=true;
       if(st){acc+=Date.now()-st;st=0;}
       var sec=Math.round(acc/1000);
-      if(sec>=1)send({tool:t,event:'dwell',sec:sec});
+      if(sec>=1)send('dwell',{sec:sec});
     }
     document.addEventListener('visibilitychange',function(){
       if(document.visibilityState==='hidden'){
         if(st){acc+=Date.now()-st;st=0;}
-        flush(); /* アプリ切替・タブ移動の時点でも滞在秒数を送る（1訪問1回、pagehide と重複しない） */
+        flush(); /* アプリ切替・ブラウザ移動の時点でも滞在秒数を送る（1訪問1回、pagehide と重複しない） */
       }else if(!st){st=Date.now();}
     });
     window.addEventListener('pagehide',flush);
