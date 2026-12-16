@@ -580,6 +580,33 @@
   @media (prefers-reduced-motion:reduce){
     *{animation:none !important;transition:none !important}
   }
+
+  /* ---------- ツール導線（2026-12-16） ---------- */
+  .tool-links{max-width:1180px;margin:0 auto;padding:0 24px 4px}
+  .tool-card{
+    display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px;text-decoration:none;color:inherit;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .tool-card:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 2px 4px rgba(15,23,42,.06),0 14px 30px -14px rgba(15,23,42,.28)}
+  .tool-ico{
+    flex:0 0 auto;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-size:24px;background:linear-gradient(135deg,#fde68a,#fca5a5);
+  }
+  .tool-body{min-width:0;flex:1}
+  .tool-tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#b45309;background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:999px;padding:1px 9px;margin-bottom:5px}
+  .tool-name{display:block;font-size:16px;font-weight:800;color:var(--ink);line-height:1.45}
+  .tool-desc{display:block;font-size:12px;color:var(--ink-3);line-height:1.65;margin-top:3px}
+  .tool-go{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--green);white-space:nowrap}
+  @media (max-width:700px){
+    .tool-links{padding:0 16px 4px}
+    .tool-card{padding:13px 14px;gap:11px}
+    .tool-ico{width:44px;height:44px;font-size:20px;border-radius:12px}
+    .tool-name{font-size:14.5px}
+    .tool-desc{font-size:11.5px}
+    .tool-go{display:none}
+  }
+  @media (prefers-color-scheme:dark){}
 </style>
 </head>
 <body>
@@ -623,6 +650,18 @@
       <p class="section-note">まずはこの3件だけ押さえればOK</p>
     </div>
     <div class="picks" id="picks"></div>
+  </div>
+
+  <div class="tool-links">
+    <a class="tool-card" href="./tools/starlight-gacha/">
+      <span class="tool-ico" aria-hidden="true">🎴</span>
+      <span class="tool-body">
+        <span class="tool-tag">あそべるツール</span>
+        <span class="tool-name">アイカツ！スターライトガチャ</span>
+        <span class="tool-desc">全183枚の仮想ガチャ。1回100円・10連1,000円、買取参考額と図鑑コンプ率つき（課金なし）。</span>
+      </span>
+      <span class="tool-go">あそぶ ›</span>
+    </a>
   </div>
 
   <div class="toolbar">
