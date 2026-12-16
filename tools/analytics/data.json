@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16 14:23 JST",
+  "updatedAt": "2026-12-16 16:23 JST",
   "x": {
     "current": {
-      "followers": 1012,
+      "followers": 1011,
       "following": 22,
       "posts": 247,
-      "deltaFollowers": 0,
-      "note": "午後14時・フォロワー1,012人(+0)・投稿247(+0)。スターライトガチャ動画予告6RP/68いいね(+20)/39BM(+10)、第2弾買い時ポスト12RP/102いいね(+4)/74BM、note 4,713imp(+36)/PV1,347(+21)"
+      "deltaFollowers": -1,
+      "note": "夕方16時・フォロワー1,011人(-1)・投稿247(+0)。スターライトガチャ動画予告9RP/85いいね(+17)/41BM(+2)、第2弾買い時ポスト12RP/104いいね(+2)/74BM、note 4,749imp(+36)/PV1,348(+1)"
     },
     "followerHistory": [
       {
@@ -458,6 +458,12 @@
         "followers": 1012,
         "posts": 247,
         "memo": "+0人（午後・スターライトガチャ動画予告68いいね/39BM・第2弾買い時ポスト102いいね/74BM・note 4,713imp/PV1,347）"
+      },
+      {
+        "date": "12/16 16:23",
+        "followers": 1011,
+        "posts": 247,
+        "memo": "-1人（夕方・スターライトガチャ動画予告9RP/85いいね/41BM・第2弾買い時ポスト12RP/104いいね/74BM・note 4,749imp/PV1,348）"
       }
     ],
     "postsLatest": [
@@ -469,9 +475,9 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 6,
-        "likes": 68,
-        "bookmarks": 39
+        "reposts": 9,
+        "likes": 85,
+        "bookmarks": 41
       },
       {
         "id": "aikatsu_2nd_buy_timing_1215",
@@ -482,7 +488,7 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 12,
-        "likes": 102,
+        "likes": 104,
         "bookmarks": 74
       },
       {
@@ -531,7 +537,7 @@
         "replies": 0,
         "reposts": 1,
         "likes": 6,
-        "bookmarks": 7
+        "bookmarks": 8
       },
       {
         "id": "opchat_tools_1213",
@@ -706,11 +712,11 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/16 13:47",
+    "updatedAt": "2026-12-16 15:48",
     "period": "2026/11/19〜2026/12/16",
     "summary": {
-      "impressions": 4713,
-      "pv": 1347,
+      "impressions": 4749,
+      "pv": 1348,
       "likes": 47,
       "comments": 2,
       "followerDelta": 2,
@@ -1143,6 +1149,13 @@
         "impressions": 4713,
         "pv": 1347,
         "likes": 47
+      },
+      {
+        "date": "12/16 15:48",
+        "impressions": 4749,
+        "pv": 1348,
+        "likes": 47,
+        "memo": "夕方16時定期監視（最新第2弾買い時記事 75imp/77PV/5スキ）"
       }
     ],
     "dailyImpressions": [
@@ -1208,22 +1221,22 @@
       },
       {
         "date": "12/16",
-        "impressions": 124
+        "impressions": 160
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 60,
-        "pv": 76,
+        "views": 75,
+        "pv": 77,
         "likes": 5,
         "comments": 0
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 180,
+        "views": 184,
         "pv": 97,
         "likes": 4,
         "comments": 1
@@ -1231,7 +1244,7 @@
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 272,
+        "views": 277,
         "pv": 101,
         "likes": 3,
         "comments": 0
@@ -1239,7 +1252,7 @@
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1150,
+        "views": 1157,
         "pv": 50,
         "likes": 5,
         "comments": 0
@@ -1247,7 +1260,7 @@
       {
         "date": "12/07",
         "title": "C109 ツールまとめ",
-        "views": 1016,
+        "views": 1019,
         "pv": 15,
         "likes": 4,
         "comments": 0
@@ -1255,7 +1268,7 @@
       {
         "date": "12/06",
         "title": "アイカツツール3つまとめ",
-        "views": 399,
+        "views": 401,
         "pv": 45,
         "likes": 3,
         "comments": 0
