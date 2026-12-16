@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17 00:23 JST",
+  "updatedAt": "2026-12-17 02:23 JST",
   "x": {
     "current": {
-      "followers": 1028,
+      "followers": 1031,
       "following": 22,
-      "posts": 264,
-      "deltaFollowers": 4,
-      "note": "深夜0時・フォロワー1,028人(+4)・投稿264(+8：リプ・引用返信)。スターライトガチャ公開115RP(+41)/667いいね(+178)/1,071BM(+357)、パラレル14種2RP/46いいね/5BM、note 4,987imp(+81)/PV1,417(+14)"
+      "posts": 265,
+      "deltaFollowers": 3,
+      "note": "深夜2時・フォロワー1,031人(+3)・投稿265(+1：リプ返信)。スターライトガチャ公開123RP(+8)/690いいね(+23)/1,098BM(+27)・02:07時点で10.3万imp/クリック10,135件、パラレル14種4RP/50いいね/6BM、note 4,987imp(+0)/PV1,417(+0)"
     },
     "followerHistory": [
       {
@@ -488,6 +488,12 @@
         "followers": 1028,
         "posts": 264,
         "memo": "+4人（深夜・スターライトガチャ公開115RP/667いいね/1,071BM、パラレル14種46いいね、リプ返信8件、note 4,987imp/PV1,417）"
+      },
+      {
+        "date": "12/17 02:23",
+        "followers": 1031,
+        "posts": 265,
+        "memo": "+3人（深夜・スターライトガチャ公開123RP/690いいね/1,098BM・02:07時点10.3万imp/クリック10,135件、パラレル14種50いいね、note 4,987imp/PV1,417）"
       }
     ],
     "postsLatest": [
@@ -511,21 +517,21 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 2,
-        "likes": 46,
-        "bookmarks": 5
+        "reposts": 4,
+        "likes": 50,
+        "bookmarks": 6
       },
       {
         "id": "starlight_gacha_release_1216",
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 58716,
-        "prevImpressions": 0,
+        "impressions": 103000,
+        "prevImpressions": 58716,
         "replies": 0,
-        "reposts": 115,
-        "likes": 667,
-        "bookmarks": 1071
+        "reposts": 123,
+        "likes": 690,
+        "bookmarks": 1098
       },
       {
         "id": "starlight_gacha_teaser_1216",
@@ -537,7 +543,7 @@
         "replies": 0,
         "reposts": 12,
         "likes": 167,
-        "bookmarks": 100
+        "bookmarks": 99
       },
       {
         "id": "aikatsu_2nd_buy_timing_1215",
@@ -559,7 +565,7 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 0,
+        "reposts": 1,
         "likes": 4,
         "bookmarks": 1
       },
@@ -1242,6 +1248,13 @@
       },
       {
         "date": "12/16 23:49",
+        "impressions": 4987,
+        "pv": 1417,
+        "likes": 47,
+        "comments": 2
+      },
+      {
+        "date": "12/17 01:34",
         "impressions": 4987,
         "pv": 1417,
         "likes": 47,
