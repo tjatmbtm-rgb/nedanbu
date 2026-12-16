@@ -52,6 +52,11 @@ textarea{min-height:64px;resize:vertical}
 .msg{font-size:13px;margin-top:8px;min-height:1.4em}
 footer{text-align:center;color:#64748b;font-size:12px;padding:8px 0 32px}
 footer a{color:#0f766e}
+/* ねだん部X導線 */
+.nb-x-wrap{margin-top:12px}
+.nb-x-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;max-width:100%;border-radius:999px;background:#fff;color:#0f766e;font-weight:800;font-size:13.5px;line-height:1.35;text-decoration:none;box-shadow:0 6px 14px -6px rgba(0,0,0,.28)}
+.nb-x-link svg{width:15px;height:15px;flex:none;display:block}
+.nb-x-link:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -63,6 +68,7 @@ footer a{color:#0f766e}
 <p class="sub">Xでのカード交換・売買の「送ったのに届かない」「お金だけ取られた」を減らすための仲介サービスです。運営は ねだん部（@nedanbu）。</p>
 <p class="sub"><b>モノだけ預かります。代金は預かりません（先払いするのは運営からの送料だけです）。</b></p>
 <p class="sub">※試験運用中の対象は<b>アイカツカードのみ</b>、<b>合計5万円以下</b>です。その他のカードと5万円を超える取引は受付できません。都合により予告なく受付を停止する場合があります。</p>
+<div class="nb-x-wrap"><a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a></div>
 </header>
 
 <div class="card">
@@ -182,7 +188,7 @@ footer a{color:#0f766e}
 <textarea id="appText" readonly></textarea>
 <button class="btn btn-main" id="copyBtn" type="button">申請内容をコピーして @nedanbu を開く</button>
 <p class="msg" id="copyMsg"></p>
-<a class="btn btn-sub" id="openX" href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu を開く（DMへ）</a>
+<a class="btn btn-sub" id="openX" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">@nedanbu を開く（DMへ）</a>
 <p class="hint">コピーだけしたいとき、ボタンで@nedanbuが開かないときは、このリンクから開いてDMに貼り付けてください。</p>
 <button class="btn btn-sub" id="backBtn" type="button">入力に戻る（内容を編集）</button>
 <button class="btn btn-del" id="delBtn" type="button">下書きを削除して新しく入力する</button>
@@ -190,7 +196,7 @@ footer a{color:#0f766e}
 </div>
 
 <footer>
-運営：ねだん部（<a href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu</a>）
+運営：ねだん部（<a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">@nedanbu</a>）
 <br>
 古物商許可：愛知県公安委員会 第542651905300号（ねだん部）
 <br>

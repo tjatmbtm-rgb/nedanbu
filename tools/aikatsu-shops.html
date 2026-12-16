@@ -74,6 +74,11 @@ a{color:var(--mag)}
 .countline{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:14px;margin:14px 0 2px}
 .countline .n{font-size:19px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .note{font-size:11.5px;color:var(--sub);line-height:1.7}
+/* ねだん部X導線 */
+.nb-x-wrap{position:relative;z-index:1;margin-top:12px}
+.nb-x-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;max-width:100%;border-radius:999px;background:rgba(255,255,255,.96);color:var(--mag);font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:12.5px;line-height:1.35;text-decoration:none;box-shadow:0 8px 18px -8px rgba(60,10,50,.45)}
+.nb-x-link svg{width:15px;height:15px;flex:none;display:block}
+.nb-x-link:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -82,6 +87,7 @@ a{color:var(--mag)}
 <div class="brand"><i></i>ねだん部</div>
 <h1><span class="star">✦</span> アイカツ！アンコール<br>稼働店舗ガイド <span class="star">✦</span></h1>
 <p class="lead">アイカツ！アンコールの設置店舗を、都道府県・店名・住所から探せます。各店舗の<b>設置台数と台ごとの弾名・稼働状況</b>（公式店舗検索の表示）もまとめました。<br>よく行くお店は ☆ で「いつもの」に登録しておけます（この端末に保存されます）。</p>
+<div class="nb-x-wrap"><a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a></div>
 <div class="hero-stats">
 <div class="hstat"><span class="hstat-num" id="statStores">-</span><span class="hstat-label">掲載店舗（全国）</span></div>
 <div class="hstat"><span class="hstat-num" id="statUnits">-</span><span class="hstat-label">設置台数（合計）</span></div>
@@ -102,7 +108,7 @@ a{color:var(--mag)}
 
 <div class="foot">
 <p>出典：データカードダス アイカツ！公式サイト「取扱店舗検索」（dcd.aikatsu.com）の公開データをもとに、2026年12月9日に取得して掲載しています。設置店舗・稼働状況は公式側で一定時間ごとに更新されるため、実際の状況と異なる場合があります。最新情報は公式店舗検索でご確認ください。稼働状況についての店舗様へのお問い合わせはお控えください。</p>
-<p>このページはねだん部（@nedanbu）が作った非公式のファンツールです。「アイカツ！」はバンダイの商標です。</p>
+<p>このページはねだん部（<a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">@nedanbu</a>）が作った非公式のファンツールです。「アイカツ！」はバンダイの商標です。</p>
 </div>
 </div>
 <script>

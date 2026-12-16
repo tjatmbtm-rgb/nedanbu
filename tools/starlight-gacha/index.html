@@ -674,6 +674,17 @@
       @media (prefers-reduced-motion: reduce) {
         * { animation: none !important; transition: none !important; }
       }
+      /* ねだん部X導線 */
+      .nb-x-wrap { position: relative; z-index: 1; margin: 10px 0 0; }
+      .nb-x-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+        padding: 9px 18px; max-width: 100%; border-radius: 999px; background: var(--pink); color: #fff;
+        font-weight: 900; font-size: 0.82rem; line-height: 1.35; text-decoration: none;
+        box-shadow: 0 4px 12px rgba(194, 42, 99, 0.22); }
+      .nb-x-link svg { width: 15px; height: 15px; flex: none; display: block; }
+      .nb-x-link:active { transform: translateY(1px); }
+      .nb-x-foot { margin-top: 8px; }
+      .nb-x-foot a { color: var(--pink-d); font-weight: 800; }
+      @media (prefers-color-scheme: dark) { .nb-x-link { color: #2a0e1a; } }
     </style>
   </head>
   <body>
@@ -696,6 +707,9 @@
           <span class="chip">1回 ¥100</span>
           <span class="chip">10連 ¥1,000</span>
           <span class="chip">🎯 出るまで引く</span>
+        </div>
+        <div class="nb-x-wrap">
+          <a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a>
         </div>
       </header>
 
@@ -845,6 +859,7 @@
       <footer class="foot">
         <p>本ツールは「ねだん部」の非公式ファンメイドです。実際のガチャ商品・発売元・カード画像の権利者とは関係ありません。</p>
         <p>すべて画面上のシミュレーションで、実際の購入や課金は発生しません。排出率は公式未公表のため、本ツール独自の設定です。</p>
+        <p class="nb-x-foot">ねだん部のX：<a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">ねだん部 X（@nedanbu）</a></p>
       </footer>
     </div>
 

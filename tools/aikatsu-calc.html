@@ -253,6 +253,21 @@
       .note-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
       @media (prefers-color-scheme: dark) { .note-btn { color: #2a0e1a; } }
       .note-btn .arrow { font-weight: 900; }
+      /* ねだん部X導線 */
+      .nb-x-wrap { margin: 0 0 22px; }
+      .nb-x-link {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 46px; padding: 10px 20px; max-width: 100%; box-sizing: border-box;
+        font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 0.94rem; line-height: 1.35;
+        text-decoration: none; border-radius: 999px; border: 2.5px solid var(--line);
+        background: var(--pink); color: #fff; box-shadow: 3px 3px 0 var(--line);
+      }
+      .nb-x-link svg { width: 16px; height: 16px; flex: none; display: block; }
+      .nb-x-link .nb-x-ar { font-weight: 900; }
+      .nb-x-link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+      @media (prefers-color-scheme: dark) { .nb-x-link { color: #2a0e1a; } }
+      .nb-x-foot { text-align: center; font-size: 0.8rem; margin: 18px 0 0; }
+      .nb-x-foot a { color: var(--pink); font-weight: 800; }
     </style>
   </head>
   <body>
@@ -264,6 +279,10 @@
         対象カードは<strong>第1弾パラレル全12種</strong>から選べて、価格は1枚ごとに書き換えられます。
         <strong>第2弾パラレルも追加予定</strong>です（発売・相場が分かり次第、このページに載せます）。
       </p>
+
+      <div class="nb-x-wrap">
+        <a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a>
+      </div>
 
       <!-- ============ 計算機 ============ -->
       <section class="card" aria-labelledby="calcTitle">
@@ -460,6 +479,7 @@
         <p>計算すると、人気のパラレルは「買った方が得」になることが多いです。でも、筐体の前に並んで、自分の手で引いた1枚の重さは、この計算には入っていません。何にも変えられないプライスレスな気持ち、というのも正直よく分かります。</p>
         <p>ただ「知らずに損する」のと「分かった上で並ぶ」のは違う。並ぶなら、数字を知った上で並んでほしい——その判断材料として使ってください。</p>
       </div>
+      <p class="nb-x-foot"><a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">ねだん部 X（@nedanbu）</a></p>
     </div>
 
     <script>

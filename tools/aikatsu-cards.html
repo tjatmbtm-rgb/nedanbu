@@ -320,9 +320,20 @@
       footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 14px; font-size: .8rem; color: var(--ink-soft); }
       footer p { margin: 4px 0; }
       @media print {
-        .filters, .card-actions, .tool-row, .save-note, .add-sec, .backup-sec, .share-sec, .note-cta { display: none !important; }
+        .filters, .card-actions, .tool-row, .save-note, .add-sec, .backup-sec, .share-sec, .note-cta, .nb-x-wrap { display: none !important; }
         body { background: #fff; }
       }
+      /* ねだん部X導線 */
+      .nb-x-wrap { margin: 10px 0 0; }
+      .nb-x-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
+        padding: 10px 20px; max-width: 100%; border-radius: 999px; background: var(--pink); color: #fff;
+        font-weight: 900; font-size: .92rem; line-height: 1.35; text-decoration: none;
+        box-shadow: 0 4px 12px rgba(194, 42, 99, .22); }
+      .nb-x-link svg { width: 16px; height: 16px; flex: none; display: block; }
+      .nb-x-link:active { transform: translateY(1px); }
+      .nb-x-foot { margin: 8px 0 0; }
+      .nb-x-foot a { color: var(--pink-deep); font-weight: 800; }
+      @media (prefers-color-scheme: dark) { .nb-x-link { color: #2a0e1a; } }
     </style>
   </head>
   <body>
@@ -331,6 +342,10 @@
         <h1><span class="star">★</span> アイカツ！アンコール<br />カード管理ツール <span class="star">★</span></h1>
         <p class="lead">データカードダス「アイカツ！アンコール」第1弾の全カード（通常85種＋パラレル12種＝全97種）が対象の所持チェックリストです。各カードには<strong>公式カード画像</strong>付き（E1-27のみイラスト表示）。タイル下のボタンで所持チェック、<strong>画像タップで拡大表示</strong>（枚数の増減や名前の編集も拡大画面からできます）。収集状況とコンプ率がその場で分かり、下のボタンから<strong>X投稿用のシェア画像</strong>も作れます。<strong>第2弾のカードも追加予定</strong>です。</p>
       </header>
+
+      <div class="nb-x-wrap">
+        <a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a>
+      </div>
 
       <div class="save-note" role="note">
         <strong>保存について：</strong>チェックは、開いた人それぞれの端末のブラウザの中に自動で保存されます。他の人の画面と混ざることはなく、誰かに見られることもありません。ただし端末やブラウザを変えると引き継がれないので、ときどき下の「バックアップをダウンロード」で記録を残してください。
@@ -489,6 +504,7 @@
         <p>第2弾のカードも追加予定です。</p>
         <p>あわせてどうぞ：<a href="./aikatsu-itabag.html">デジタル痛バッグメーカー</a>（集めたバッジを透明バッグの窓に並べて、SNSに貼れる画像にするツール）</p>
         <p>このツールはファンが個人で楽しむための非公式ツールです。バンダイおよび公式とは関係ありません。「アイカツ！」はバンダイの登録商標です。</p>
+        <p class="nb-x-foot">ねだん部のX：<a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">ねだん部 X（@nedanbu）</a></p>
       </footer>
     </div>
 

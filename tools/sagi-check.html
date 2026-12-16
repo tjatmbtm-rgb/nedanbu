@@ -280,6 +280,11 @@ footer a:hover{background:var(--accent-soft)}
 .prad-cta{margin:0}
 .prad-cta a{display:block;text-align:center;background:var(--accent);color:#fff;font-weight:800;text-decoration:none;padding:13px 12px;border-radius:12px;font-size:14.5px;line-height:1.5;word-break:break-word}
 .prad-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:9px 0 0}
+/* ねだん部X導線 */
+.nb-x-wrap{margin-top:14px}
+.nb-x-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;max-width:100%;border-radius:999px;background:#fff;color:#0b2a40;font-weight:800;font-size:12.5px;line-height:1.35;text-decoration:none;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.nb-x-link svg{width:15px;height:15px;flex:none;display:block}
+.nb-x-link:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -297,6 +302,7 @@ footer a:hover{background:var(--accent-soft)}
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>入力は送信されません</span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>ブラウザ内判定</span>
   </div>
+  <div class="nb-x-wrap"><a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a></div>
 </header>
 
 <main>
@@ -426,7 +432,7 @@ footer a:hover{background:var(--accent-soft)}
     <a href="https://nedanbu.pages.dev/">ねだん部トップ</a>
     <a href="https://nedanbu.pages.dev/tools/aikatsu-kaitori">アイカツ! 買取表</a>
     <a href="https://note.com/nedanbu/portal">note</a>
-    <a href="https://x.com/nedanbu">X（@nedanbu）</a>
+    <a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">X（@nedanbu）</a>
   </nav>
 </footer>
 </div>
@@ -1079,12 +1085,12 @@ var acts;
 if(r.level==='good'){
 acts=['心当たりのない連絡なら、リンクを押さずに<b>公式アプリ・公式サイト</b>で確認する習慣を。',
 '相手がXのDMなら、返信せず<b>ブロック・通報</b>で構いません。',
-'少しでも不安なら、<a class="tel" href="tel:188">消費者ホットライン 188</a> ／ <a class="tel" href="tel:%239110">警察相談専用電話 #9110</a> へ。ねだん部（X <a class="tel" href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu</a> のDMでも相談可）。'];
+'少しでも不安なら、<a class="tel" href="tel:188">消費者ホットライン 188</a> ／ <a class="tel" href="tel:%239110">警察相談専用電話 #9110</a> へ。ねだん部（X <a class="tel" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">@nedanbu</a> のDMでも相談可）。'];
 }else{
 acts=['<b>リンクは押さない。電話番号にもかけ直さない。</b>',
 '本物かどうかは、<b>公式アプリ・公式サイト・カード裏面の電話番号</b>から自分で確認する。',
 'すでにリンクを押して情報を入力してしまったら、<b>カード会社へすぐ連絡</b>して利用停止を。パスワードも変更を。',
-'相談先：<a class="tel" href="tel:188">消費者ホットライン 188</a> ／ <a class="tel" href="tel:%239110">警察相談専用電話 #9110</a>（どちらも無料相談）。ねだん部（X <a class="tel" href="https://x.com/nedanbu" target="_blank" rel="noopener">@nedanbu</a> のDMでも相談可）'];
+'相談先：<a class="tel" href="tel:188">消費者ホットライン 188</a> ／ <a class="tel" href="tel:%239110">警察相談専用電話 #9110</a>（どちらも無料相談）。ねだん部（X <a class="tel" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">@nedanbu</a> のDMでも相談可）'];
 }
 $('actList').innerHTML=acts.map(function(a,i){
 var urgent=(i===2||(i===0&&r.level==='bad'))?' class="urgent"':'';

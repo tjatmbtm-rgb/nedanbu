@@ -166,6 +166,13 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
 .sheet .row .no{background:#fff;border:1px solid var(--line);color:var(--ink-2)}
 .sheet .row .yes{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ねだん部X導線 */
+.nb-x-wrap{display:flex;justify-content:center;margin:0 0 12px}
+.nb-x-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;max-width:100%;border-radius:999px;background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff;font-weight:800;font-size:12.5px;line-height:1.35;text-decoration:none;box-shadow:0 5px 14px rgba(0,0,0,.14)}
+.nb-x-link svg{width:15px;height:15px;flex:none;display:block}
+.nb-x-link:active{transform:translateY(1px)}
+.nb-x-foot{margin-top:6px}
+.nb-x-foot a{font-weight:800}
 </style>
 </head>
 <body data-theme="pink">
@@ -181,6 +188,8 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
     <div class="price">500円 買い切り予定 ・ 試作版</div>
     <p style="margin-top:8px;font-size:10.5px;color:var(--ink-3)">無料版と同じ端末の記録を読み込みます。決済・購入認証はまだ実装していません。<br><b>参考相場の自動取得・手入力・推移グラフ・推察コメントは、この Premium 試作版だけの機能</b>です（無料版には価格の表示はありません）。</p>
   </section>
+
+  <div class="nb-x-wrap"><a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a></div>
 
   <section class="panel" aria-labelledby="themeTitle">
     <h2 id="themeTitle"><span class="dot"></span>アルバムの着せ替え</h2>
@@ -280,7 +289,8 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
   <p class="foot">
     このページはPremium版の試作です。決済・購入認証はまだありません。<br>
     無料版の記録（所持・ダブり）と写真をそのまま読み込みます。お気に入り・テーマ・参考価格はこの端末の中だけに保存され、送信しません。<br>
-    本サイトは個人が運営する非公式のファンサイトです。株式会社バンダイ・BNP 等の権利者とは関係ありません。カード画像は<a href="https://dcd.aikatsu.com/encore/cardlist/" target="_blank" rel="noopener noreferrer">公式カードリスト</a>の公開画像を、カードを見分けるために表示しています。
+    本サイトは個人が運営する非公式のファンサイトです。株式会社バンダイ・BNP 等の権利者とは関係ありません。カード画像は<a href="https://dcd.aikatsu.com/encore/cardlist/" target="_blank" rel="noopener noreferrer">公式カードリスト</a>の公開画像を、カードを見分けるために表示しています。<br>
+    ねだん部 X：<a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer" class="nb-x-foot">ねだん部 X（@nedanbu）</a>
   </p>
 </main>
 

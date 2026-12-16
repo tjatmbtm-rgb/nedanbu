@@ -598,6 +598,13 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* ねだん部X導線 */
+.nb-x-wrap{position:relative;z-index:1;margin-top:10px}
+.nb-x-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;max-width:100%;border-radius:999px;background:linear-gradient(135deg,#e2608f,#c13c72);color:#fff;font-weight:800;font-size:12.5px;line-height:1.35;text-decoration:none;box-shadow:0 5px 14px rgba(193,60,114,.28)}
+.nb-x-link svg{width:15px;height:15px;flex:none;display:block}
+.nb-x-link:active{transform:translateY(1px)}
+.nb-x-foot{display:flex;justify-content:center;margin:12px 4px 0}
+.nb-x-foot a{color:var(--pink-deep);font-weight:800;font-size:11px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -641,6 +648,7 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
   <p class="kicker">DATA CARDDASS アイカツ！アンコール</p>
   <h1>推し活カード帳<span class="ver">無料版</span></h1>
   <p class="lead">全<b>190</b>枚。タップして、わたしのカード帳に。</p>
+  <div class="nb-x-wrap"><a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a></div>
 </header>
 
 <main id="main">
@@ -743,6 +751,7 @@ dialog::backdrop{background:rgba(74,32,55,.34);backdrop-filter:blur(3px)}
     <span class="logo" style="font-size:10px;padding:3px 8px">ねだん部</span>
     <span>推し活カード帳 無料版</span>
   </div>
+  <p class="nb-x-foot"><a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">ねだん部 X（@nedanbu）</a></p>
 </footer>
 
 <!-- ===== カード詳細 ===== -->

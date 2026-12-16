@@ -266,6 +266,15 @@
       .share-url { display: flex; gap: 6px; margin-top: 6px; min-width: 0; }
       .share-url input { font-size: .68rem; min-width: 0; }
       [hidden] { display: none !important; }
+      /* ねだん部X導線 */
+      .nb-x-wrap { margin: 10px 0 2px; }
+      .nb-x-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px;
+        padding: 10px 20px; max-width: 100%; border-radius: 999px; background: var(--pink); color: #fff;
+        font-weight: 900; font-size: .92rem; line-height: 1.35; text-decoration: none;
+        box-shadow: 0 3px 10px rgba(194, 42, 99, .22); }
+      .nb-x-link svg { width: 16px; height: 16px; flex: none; display: block; }
+      .nb-x-link:active { transform: translateY(1px); }
+      @media (prefers-color-scheme: dark) { .nb-x-link { color: #2a0e1a; } }
     </style>
   </head>
   <body>
@@ -280,6 +289,10 @@
           <strong>登録不要・完全無料・広告なし。</strong>ゲームはこのページの中だけで動きます。育成の記録と図鑑はこの端末のブラウザに保存され（ほかの人には見えません）、共有URLに入れたぶんだけが相手に読まれます。
         </div>
       </header>
+
+      <div class="nb-x-wrap">
+        <a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a>
+      </div>
 
       <nav class="tabs" role="tablist" aria-label="画面">
         <button type="button" class="tab" id="tabPlay" data-view="create" role="tab" aria-selected="true">🎀 育成</button>
@@ -447,7 +460,7 @@
       <footer>
         <p>このツールはファンが個人で楽しむための非公式ツールです。バンダイおよび公式とは関係ありません。「アイカツ！」はバンダイの登録商標です。登場するキャラクター・ブランド・店名はすべてこのページのオリジナルで、公式の絵柄・名称ではありません。</p>
         <p>あわせてどうぞ：<a href="./aikatsu-cards.html">アイカツ！アンコール カード管理ツール</a>／<a href="./aikatsu-calc.html">並ぶ？買う？損得計算機</a>／<a href="./aikatsu-shops.html">アイカツ！アンコール 買える店まとめ</a>／<a href="./aikatsu-itabag.html">デジタル痛バッグメーカー</a></p>
-        <p>© ねだん部 / nedanbu</p>
+        <p>© ねだん部 / nedanbu ／ <a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">X（@nedanbu）</a></p>
       </footer>
     </div>
 

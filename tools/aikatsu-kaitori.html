@@ -498,6 +498,15 @@
       body:not(.has-cart) .toast { bottom: 16px; }
       /* モーダル表示中は、送信ボタンを隠さないようトーストを上に出す */
       body.has-modal .toast { bottom: auto; top: calc(14px + env(safe-area-inset-top)); }
+      /* ねだん部X導線 */
+      .nb-x-wrap { margin: 9px 0 0; position: relative; z-index: 1; }
+      .nb-x-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px;
+        padding: 8px 18px; max-width: 100%; border-radius: 999px; background: var(--pink); color: #fff;
+        font-weight: 900; font-size: .82rem; line-height: 1.35; text-decoration: none;
+        box-shadow: 0 4px 12px rgba(194, 42, 99, .22); }
+      .nb-x-link svg { width: 15px; height: 15px; flex: none; display: block; }
+      .nb-x-link:active { transform: translateY(1px); }
+      @media (prefers-color-scheme: dark) { .nb-x-link { color: #2a0e1a; } }
     </style>
   </head>
   <body>
@@ -514,6 +523,9 @@
           <span class="chip">最高 <b id="maxPrice">—</b> 円</span>
           <span class="chip accent">年内送料無料</span>
           <span class="chip accent">タップでコピー → X（@nedanbu）のDMへ</span>
+        </div>
+        <div class="nb-x-wrap">
+          <a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a>
         </div>
       </header>
 
@@ -573,7 +585,7 @@
       </div>
 
       <footer style="margin:24px 0 8px;padding-top:14px;border-top:1px solid var(--line,rgba(0,0,0,.08));text-align:center;font-size:.78rem;color:var(--ink-soft,#6b7280)">
-        運営：ねだん部（<a href="https://x.com/nedanbu" target="_blank" rel="noopener" style="color:inherit">@nedanbu</a>）／古物商許可 愛知県公安委員会 第542651905300号
+        運営：ねだん部（<a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer" style="color:inherit">@nedanbu</a>）／古物商許可 愛知県公安委員会 第542651905300号
       </footer>
 
     </div>
@@ -616,7 +628,7 @@
           <button type="button" class="btn plain" id="copyBtn">コピーだけ</button>
           <button type="button" class="btn ghost" id="clearBtn">すべて外す</button>
         </div>
-        <p class="mprof">送り先：<a href="https://x.com/nedanbu" target="_blank" rel="noopener">ねだん部（@nedanbu）</a>。DM画面が開かないときは、@nedanbu のDMに貼り付けて送ってください。</p>
+        <p class="mprof">送り先：<a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">ねだん部（@nedanbu）</a>。DM画面が開かないときは、@nedanbu のDMに貼り付けて送ってください。</p>
       </div>
     </div>
 
