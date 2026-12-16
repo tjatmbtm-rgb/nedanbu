@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17 02:23 JST",
+  "updatedAt": "2026-12-17 04:23 JST",
   "x": {
     "current": {
-      "followers": 1031,
-      "following": 22,
+      "followers": 1032,
+      "following": 24,
       "posts": 265,
-      "deltaFollowers": 3,
-      "note": "深夜2時・フォロワー1,031人(+3)・投稿265(+1：リプ返信)。スターライトガチャ公開123RP(+8)/690いいね(+23)/1,098BM(+27)・02:07時点で10.3万imp/クリック10,135件、パラレル14種4RP/50いいね/6BM、note 4,987imp(+0)/PV1,417(+0)"
+      "deltaFollowers": 1,
+      "note": "早朝4時・フォロワー1,032人(+1)・投稿265(+0)。スターライトガチャ公開124RP(+1)/697いいね(+7)/1,111BM(+13)/106,464imp(+3,464)、パラレル14種4RP/53いいね(+3)/6BM、note 5,052imp(+65)/PV1,433(+16)"
     },
     "followerHistory": [
       {
@@ -494,6 +494,12 @@
         "followers": 1031,
         "posts": 265,
         "memo": "+3人（深夜・スターライトガチャ公開123RP/690いいね/1,098BM・02:07時点10.3万imp/クリック10,135件、パラレル14種50いいね、note 4,987imp/PV1,417）"
+      },
+      {
+        "date": "12/17 04:23",
+        "followers": 1032,
+        "posts": 265,
+        "memo": "+1人（早朝・スターライトガチャ公開106,464imp/124RP/697いいね/1,111BM、パラレル14種53いいね、note 5,052imp/PV1,433）"
       }
     ],
     "postsLatest": [
@@ -518,7 +524,7 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 4,
-        "likes": 50,
+        "likes": 53,
         "bookmarks": 6
       },
       {
@@ -526,12 +532,12 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 103000,
-        "prevImpressions": 58716,
+        "impressions": 106464,
+        "prevImpressions": 103000,
         "replies": 0,
-        "reposts": 123,
-        "likes": 690,
-        "bookmarks": 1098
+        "reposts": 124,
+        "likes": 697,
+        "bookmarks": 1111
       },
       {
         "id": "starlight_gacha_teaser_1216",
@@ -543,7 +549,7 @@
         "replies": 0,
         "reposts": 12,
         "likes": 167,
-        "bookmarks": 99
+        "bookmarks": 97
       },
       {
         "id": "aikatsu_2nd_buy_timing_1215",
@@ -1259,6 +1265,13 @@
         "pv": 1417,
         "likes": 47,
         "comments": 2
+      },
+      {
+        "date": "12/17 04:13",
+        "impressions": 5052,
+        "pv": 1433,
+        "likes": 47,
+        "comments": 2
       }
     ],
     "dailyImpressions": [
@@ -1324,43 +1337,43 @@
       },
       {
         "date": "12/16",
-        "impressions": 398
+        "impressions": 434
       },
       {
         "date": "12/17",
-        "impressions": 0
+        "impressions": 29
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 122,
-        "pv": 93,
+        "views": 129,
+        "pv": 101,
         "likes": 5,
         "comments": 0
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 219,
-        "pv": 142,
+        "views": 231,
+        "pv": 145,
         "likes": 4,
         "comments": 1
       },
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 319,
-        "pv": 104,
+        "views": 332,
+        "pv": 105,
         "likes": 3,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1186,
-        "pv": 50,
+        "views": 1195,
+        "pv": 51,
         "likes": 5,
         "comments": 0
       },
@@ -1383,15 +1396,15 @@
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 705,
-        "pv": 940,
+        "views": 708,
+        "pv": 942,
         "likes": 8,
         "comments": 1
       },
       {
         "date": "12/03",
         "title": "送料無料25パターン",
-        "views": 515,
+        "views": 518,
         "pv": 12,
         "likes": 6,
         "comments": 0
@@ -1404,6 +1417,16 @@
         "likes": 9,
         "comments": 0
       }
-    ]
+    ],
+    "current": {
+      "asOf": "2026/12/17 04:13 集計",
+      "period": "2026/11/20〜2026/12/17",
+      "impressions": 5052,
+      "pv": 1433,
+      "likes": 47,
+      "comments": 2,
+      "publishedArticles": 9,
+      "followerGain": 2
+    }
   }
 }
