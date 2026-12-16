@@ -3,10 +3,10 @@
  "sourceUrl": "https://www.ryuunoshippo-buy.com/product-group/297",
  "sourceName": "竜のしっぽ宅配買取店",
  "sourceUpdatedAt": "2026/12/13 14:22",
- "updatedAt": "2026-12-14T15:38:59+09:00",
+ "updatedAt": "2026-12-16T14:58:00+09:00",
  "discountRate": 0.05,
  "discountNote": "基準価格の5%OFF・1円未満切り捨て",
- "totalCount": 217,
+ "totalCount": 219,
  "items": [
   {
    "id": "E1-30|ER★|パラレル|0",
@@ -2165,6 +2165,17 @@
    "img": "img/aikatsu-kaitori/E2-64_ER.webp"
   },
   {
+   "id": "E2-64|ER★|パラレル|e2",
+   "rarity": "ER★",
+   "code": "E2-64",
+   "series": "第2弾",
+   "name": "ローズガラスプリンセス",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-64_ER_p1.webp"
+  },
+  {
    "id": "E2-65|ER||e2",
    "rarity": "ER",
    "code": "E2-65",
@@ -2394,6 +2405,17 @@
    "sourcePrice": null,
    "price": 0,
    "img": "img/aikatsu-kaitori/E2-85_ER.webp"
+  },
+  {
+   "id": "E2-85|ER★|パラレル|e2",
+   "rarity": "ER★",
+   "code": "E2-85",
+   "series": "第2弾",
+   "name": "クララキャロル",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-85_ER_p1.webp"
   }
  ],
  "imageCredit": "画像: アイカツ！アンコール 公式カードリスト https://dcd.aikatsu.com/encore/cardlist/"
