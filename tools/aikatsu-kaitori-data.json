@@ -3,10 +3,10 @@
  "sourceUrl": "https://www.ryuunoshippo-buy.com/product-group/297",
  "sourceName": "竜のしっぽ宅配買取店",
  "sourceUpdatedAt": "2026/12/13 14:22",
- "updatedAt": "2026-12-16T14:58:00+09:00",
+ "updatedAt": "2026-12-16T17:09:56+09:00",
  "discountRate": 0.05,
  "discountNote": "基準価格の5%OFF・1円未満切り捨て",
- "totalCount": 219,
+ "totalCount": 227,
  "items": [
   {
    "id": "E1-30|ER★|パラレル|0",
@@ -1923,6 +1923,17 @@
    "img": "img/aikatsu-kaitori/E2-42_PR.webp"
   },
   {
+   "id": "E2-42|PR★|パラレル|e2",
+   "rarity": "PR★",
+   "code": "E2-42",
+   "series": "第2弾",
+   "name": "ローズボンボントップス",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-42_PR_p1.webp"
+  },
+  {
    "id": "E2-43|PR||e2",
    "rarity": "PR",
    "code": "E2-43",
@@ -1932,6 +1943,17 @@
    "sourcePrice": null,
    "price": 0,
    "img": "img/aikatsu-kaitori/E2-43_PR.webp"
+  },
+  {
+   "id": "E2-43|PR★|パラレル|e2",
+   "rarity": "PR★",
+   "code": "E2-43",
+   "series": "第2弾",
+   "name": "ローズボンボンスカート",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-43_PR_p1.webp"
   },
   {
    "id": "E2-44|PR||e2",
@@ -1945,6 +1967,17 @@
    "img": "img/aikatsu-kaitori/E2-44_PR.webp"
   },
   {
+   "id": "E2-44|PR★|パラレル|e2",
+   "rarity": "PR★",
+   "code": "E2-44",
+   "series": "第2弾",
+   "name": "ローズボンボンブーツ",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-44_PR_p1.webp"
+  },
+  {
    "id": "E2-45|PR||e2",
    "rarity": "PR",
    "code": "E2-45",
@@ -1954,6 +1987,17 @@
    "sourcePrice": null,
    "price": 0,
    "img": "img/aikatsu-kaitori/E2-45_PR.webp"
+  },
+  {
+   "id": "E2-45|PR★|パラレル|e2",
+   "rarity": "PR★",
+   "code": "E2-45",
+   "series": "第2弾",
+   "name": "ローズボンボンヘアコサージュ",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-45_PR_p1.webp"
   },
   {
    "id": "E2-46|PR||e2",
@@ -2198,6 +2242,17 @@
    "img": "img/aikatsu-kaitori/E2-66_PR.webp"
   },
   {
+   "id": "E2-66|PR★|パラレル|e2",
+   "rarity": "PR★",
+   "code": "E2-66",
+   "series": "第2弾",
+   "name": "トロピカルバスケットワンショルダー",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-66_PR_p1.webp"
+  },
+  {
    "id": "E2-67|PR||e2",
    "rarity": "PR",
    "code": "E2-67",
@@ -2207,6 +2262,17 @@
    "sourcePrice": null,
    "price": 0,
    "img": "img/aikatsu-kaitori/E2-67_PR.webp"
+  },
+  {
+   "id": "E2-67|PR★|パラレル|e2",
+   "rarity": "PR★",
+   "code": "E2-67",
+   "series": "第2弾",
+   "name": "トロピカルバスケットスカート",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-67_PR_p1.webp"
   },
   {
    "id": "E2-68|PR||e2",
@@ -2220,6 +2286,17 @@
    "img": "img/aikatsu-kaitori/E2-68_PR.webp"
   },
   {
+   "id": "E2-68|PR★|パラレル|e2",
+   "rarity": "PR★",
+   "code": "E2-68",
+   "series": "第2弾",
+   "name": "トロピカルバスケットシューズ",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-68_PR_p1.webp"
+  },
+  {
    "id": "E2-69|PR||e2",
    "rarity": "PR",
    "code": "E2-69",
@@ -2229,6 +2306,17 @@
    "sourcePrice": null,
    "price": 0,
    "img": "img/aikatsu-kaitori/E2-69_PR.webp"
+  },
+  {
+   "id": "E2-69|PR★|パラレル|e2",
+   "rarity": "PR★",
+   "code": "E2-69",
+   "series": "第2弾",
+   "name": "トロピカルバスケットカチューシャ",
+   "variant": "パラレル",
+   "sourcePrice": null,
+   "price": 0,
+   "img": "img/aikatsu-kaitori/E2-69_PR_p1.webp"
   },
   {
    "id": "E2-70|PR||e2",
