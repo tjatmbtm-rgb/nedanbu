@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-16 18:23 JST",
+  "updatedAt": "2026-12-16 20:23 JST",
   "x": {
     "current": {
-      "followers": 1011,
+      "followers": 1014,
       "following": 22,
-      "posts": 248,
-      "deltaFollowers": 0,
-      "note": "夜18時・フォロワー1,011人(+0)・投稿248(+1：スターライトガチャ公開・固定)。ガチャ公開ポスト5RP/30いいね/37BM、ガチャ予告動画11RP(+2)/124いいね(+39)/64BM(+23)、note 4,780imp(+31)/PV1,360(+12)"
+      "posts": 250,
+      "deltaFollowers": 3,
+      "note": "夜20時・フォロワー1,014人(+3)・投稿250(+2：パラレル14種まとめ＆冬コミC109第2弾X記事)。スターライトガチャ公開20RP/155いいね/197BM、ガチャ予告動画12RP/155いいね/89BM、note 4,831imp(+51)/PV1,384(+24)"
     },
     "followerHistory": [
       {
@@ -470,9 +470,39 @@
         "followers": 1011,
         "posts": 248,
         "memo": "+0人（夜・スターライトガチャ公開を固定5RP/30いいね/37BM・ガチャ予告動画11RP/124いいね/64BM・note 4,780imp/PV1,360）"
+      },
+      {
+        "date": "12/16 20:23",
+        "followers": 1014,
+        "posts": 250,
+        "memo": "+3人（夜・パラレル14種＆C109第2弾X記事投稿・ガチャ公開20RP/155いいね/197BM・ガチャ予告155いいね/89BM・note 4,831imp/PV1,384）"
       }
     ],
     "postsLatest": [
+      {
+        "id": "c109_4buildings_xarticle_1216",
+        "label": "冬コミC109 4棟攻略＆お金の使い方（X記事）",
+        "posted": "12/16 19:45頃",
+        "snippet": "【冬コミC109】東4〜6ホール封鎖の今回、知らないと移動だけで2時間溶かす「4棟攻略＆お金の使い方」",
+        "impressions": 0,
+        "prevImpressions": 0,
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "parallel_14_showcase_1216",
+        "label": "第2弾パラレル14種揃い報告（画像14枚）",
+        "posted": "12/16 19:15頃",
+        "snippet": "パラレル14種が揃いました！絶対みんな見て！みんなビジュつよつよ眼福です 明日みんな頑張りましょう🔥",
+        "impressions": 0,
+        "prevImpressions": 0,
+        "replies": 0,
+        "reposts": 0,
+        "likes": 21,
+        "bookmarks": 3
+      },
       {
         "id": "starlight_gacha_release_1216",
         "label": "スターライトガチャ公開（固定・動画）",
@@ -481,9 +511,9 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 5,
-        "likes": 30,
-        "bookmarks": 37
+        "reposts": 20,
+        "likes": 155,
+        "bookmarks": 197
       },
       {
         "id": "starlight_gacha_teaser_1216",
@@ -493,9 +523,9 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 11,
-        "likes": 124,
-        "bookmarks": 64
+        "reposts": 12,
+        "likes": 155,
+        "bookmarks": 89
       },
       {
         "id": "aikatsu_2nd_buy_timing_1215",
@@ -506,8 +536,8 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 12,
-        "likes": 104,
-        "bookmarks": 74
+        "likes": 111,
+        "bookmarks": 77
       },
       {
         "id": "aikatsu_2nd_quote_1215",
@@ -730,16 +760,18 @@
     ]
   },
   "note": {
-    "updatedAt": "2026-12-16 17:48",
+    "updatedAt": "2026/12/16 19:55 集計",
     "period": "2026/11/19〜2026/12/16",
     "summary": {
-      "impressions": 4780,
-      "pv": 1360,
+      "impressions": 4831,
+      "pv": 1384,
       "likes": 47,
       "comments": 2,
       "followerDelta": 2,
       "followersGain": 2,
-      "articlesCount": 9
+      "articlesCount": 9,
+      "articles": 9,
+      "followersDelta": 2
     },
     "history": [
       {
@@ -1181,6 +1213,13 @@
         "pv": 1360,
         "likes": 47,
         "memo": "夜18時定期監視（第2弾買い時記事 82imp/79PV/5スキ、便利ツールまとめ 192imp/107PV/4スキ）"
+      },
+      {
+        "date": "12/16 19:55",
+        "impressions": 4831,
+        "pv": 1384,
+        "likes": 47,
+        "memo": "夜20時定期監視（第2弾買い時記事 91imp/82PV/5スキ、便利ツールまとめ 196imp/125PV/4スキ）"
       }
     ],
     "dailyImpressions": [
@@ -1246,38 +1285,38 @@
       },
       {
         "date": "12/16",
-        "impressions": 191
+        "impressions": 242
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 82,
-        "pv": 79,
+        "views": 91,
+        "pv": 82,
         "likes": 5,
         "comments": 0
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 192,
-        "pv": 107,
+        "views": 196,
+        "pv": 125,
         "likes": 4,
         "comments": 1
       },
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 280,
-        "pv": 101,
+        "views": 289,
+        "pv": 102,
         "likes": 3,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1157,
+        "views": 1167,
         "pv": 50,
         "likes": 5,
         "comments": 0
@@ -1285,7 +1324,7 @@
       {
         "date": "12/07",
         "title": "C109 ツールまとめ",
-        "views": 1019,
+        "views": 1026,
         "pv": 15,
         "likes": 4,
         "comments": 0
@@ -1293,7 +1332,7 @@
       {
         "date": "12/06",
         "title": "アイカツツール3つまとめ",
-        "views": 401,
+        "views": 410,
         "pv": 45,
         "likes": 3,
         "comments": 0
@@ -1301,15 +1340,15 @@
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 688,
-        "pv": 935,
+        "views": 693,
+        "pv": 937,
         "likes": 8,
         "comments": 1
       },
       {
         "date": "12/03",
         "title": "送料無料25パターン",
-        "views": 505,
+        "views": 511,
         "pv": 12,
         "likes": 6,
         "comments": 0
@@ -1317,7 +1356,7 @@
       {
         "date": "12/01",
         "title": "送料無料あと500円",
-        "views": 443,
+        "views": 448,
         "pv": 16,
         "likes": 9,
         "comments": 0
