@@ -9,14 +9,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ねだん部" />
     <meta property="og:title" content="アイカツ！スターライトガチャ シミュレーションガチャ｜ねだん部" />
-    <meta property="og:description" content="アイカツ！アンコール 第1弾・第2弾の全カードで遊べるシミュレーションガチャ。1回100円・10連1,000円・狙いの1枚が出るまで連続で引ける。買取参考額・図鑑コンプ率・累計収支つき。" />
+    <meta property="og:description" content="アイカツ！アンコール 第1弾・第2弾の全カードで遊べるシミュレーションガチャ。1回100円・10連1,000円・100連10,000円・狙いの1枚が出るまで連続で引ける。買取参考額・図鑑コンプ率・累計収支つき。" />
     <meta property="og:url" content="https://nedanbu.pages.dev/tools/starlight-gacha/" />
     <meta property="og:image" content="https://nedanbu.pages.dev/tools/starlight-gacha/aikatsu-gacha-banner.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="アイカツ！スターライトガチャ シミュレーションガチャ｜ねだん部" />
-    <meta name="twitter:description" content="第1弾・第2弾の全カードで遊べるシミュレーションガチャ。1回100円・10連1,000円・狙いの1枚が出るまで。買取参考額と図鑑コンプ率つき。" />
+    <meta name="twitter:description" content="第1弾・第2弾の全カードで遊べるシミュレーションガチャ。1回100円・10連1,000円・100連10,000円・狙いの1枚が出るまで。買取参考額と図鑑コンプ率つき。" />
     <meta name="twitter:image" content="https://nedanbu.pages.dev/tools/starlight-gacha/aikatsu-gacha-banner.jpg" />
-    <meta name="description" content="アイカツ！アンコール 第1弾・第2弾の全カードで遊べるシミュレーションガチャ。1回100円・10連1,000円で、狙いの1枚が出るまで連続で引けます。買取参考額・図鑑コンプ率・累計収支をその場で表示。実際の課金は発生しません。" />
+    <meta name="description" content="アイカツ！アンコール 第1弾・第2弾の全カードで遊べるシミュレーションガチャ。1回100円・10連1,000円・100連10,000円で、狙いの1枚が出るまで連続で引けます。買取参考額・図鑑コンプ率・累計収支をその場で表示。実際の課金は発生しません。" />
     <link rel="icon" href="data:," />
     <title>ねだん部｜アイカツ！スターライトガチャ シミュレーションガチャ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -290,8 +290,13 @@
       .note.warn { background: var(--pink-s); border-radius: 9px; padding: 5px 8px; color: var(--pink-d); font-weight: 700; }
 
       /* ---------- modes ---------- */
-      .modes { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 10px; }
-      @media (min-width: 620px) { .modes { grid-template-columns: repeat(3, 1fr); } }
+      /* 1回／10連／100連を横に並べ、狙い撃ちは幅いっぱいの別行（PCは4列） */
+      .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+      .modes .mode-btn.chase { grid-column: 1 / -1; }
+      @media (min-width: 620px) {
+        .modes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .modes .mode-btn.chase { grid-column: auto; }
+      }
       .mode-btn {
         display: flex; align-items: center; gap: 9px; text-align: left;
         border: 2px solid transparent; border-radius: 15px; padding: 9px 11px; color: #fff;
@@ -304,8 +309,22 @@
       .mode-btn .tx span { font-size: 0.64rem; font-weight: 700; opacity: 0.92; }
       .mode-btn.single { background: linear-gradient(135deg, #ff8fb8, #e5447e); }
       .mode-btn.ten { background: linear-gradient(135deg, #f5b13c, #e5447e 85%); }
+      .mode-btn.hundred { background: linear-gradient(135deg, #e0276d 0%, #a0389b 52%, #6d3fd4 100%); box-shadow: 0 3px 12px rgba(109, 63, 212, 0.3), inset 0 0 0 2px rgba(255, 214, 102, 0.6); }
       .mode-btn.chase { background: linear-gradient(135deg, #a97bff, #7b4bd8); }
       .mode-btn[aria-pressed="true"] { outline: 3px solid var(--gold-s); outline-offset: 1px; }
+      /* スマホ幅は3つを縦積みのコンパクト表示にして、文字を折り返さない */
+      @media (max-width: 619px) {
+        .modes { gap: 6px; }
+        .mode-btn { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1px; padding: 7px 3px; min-height: 62px; }
+        .mode-btn .ic { font-size: 1.12rem; }
+        .mode-btn .tx { align-items: center; }
+        .mode-btn .tx b { font-size: 0.78rem; white-space: nowrap; }
+        .mode-btn .tx span { font-size: 0.58rem; white-space: nowrap; letter-spacing: -0.01em; }
+        .modes .mode-btn.chase { flex-direction: row; align-items: center; gap: 9px; padding: 9px 11px; min-height: 48px; }
+        .modes .mode-btn.chase .tx { align-items: flex-start; }
+        .modes .mode-btn.chase .tx b { font-size: 0.88rem; }
+        .modes .mode-btn.chase .tx span { font-size: 0.64rem; }
+      }
 
       /* ---------- chase setup ---------- */
       .chase-box { scroll-margin-top: 8px; margin-top: 8px; border: 2px dashed var(--purple); border-radius: 14px; padding: 9px; background: var(--purple-s); }
@@ -416,6 +435,61 @@
       .sumline b { color: var(--ink); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
       .sumline .y { color: var(--gold); }
       .rchip { font-size: 0.6rem; font-weight: 900; border-radius: 999px; padding: 1px 7px; color: #fff; }
+
+      /* ---------- 100連 ---------- */
+      .h-sum {
+        margin-top: 2px; border: 1.5px solid var(--line); border-radius: 15px;
+        background: linear-gradient(160deg, var(--pink-s) 0%, var(--panel2) 62%); padding: 10px;
+      }
+      .h-sum-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .h-sum-top .h-lbl { font-size: 0.66rem; font-weight: 900; color: var(--ink2); }
+      .h-sup { font-size: 0.95rem; font-weight: 900; background: linear-gradient(100deg,#f5a623,#e5447e 55%,#8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .h-cost { font-size: 0.66rem; font-weight: 800; color: var(--ink2); }
+      .h-cost b { font-size: 0.8rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+      .h-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+      .h-kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 5px 7px; min-width: 0; }
+      .h-kpi span { display: block; font-size: 0.56rem; font-weight: 800; color: var(--ink2); white-space: nowrap; }
+      .h-kpi b { display: block; font-size: 0.94rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.35; white-space: nowrap; }
+      .h-kpi b.y { color: var(--gold); }
+      .h-kpi b.pink { color: var(--pink-d); }
+      .h-kpi b.plus { color: #128a6a; }
+      .h-kpi b.minus { color: var(--pink-d); }
+      .h-kpi b.none { font-size: 0.74rem; color: var(--ink2); font-weight: 800; }
+      .h-break { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 7px; }
+      .h-bk { border-radius: 9px; padding: 3px 1px 4px; text-align: center; color: #fff; }
+      .h-bk em { display: block; font-style: normal; font-size: 0.52rem; font-weight: 900; line-height: 1.3; opacity: 0.95; }
+      .h-bk b { display: block; font-size: 0.88rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.2; }
+      .h-bk.zero { opacity: 0.34; }
+      .h-tools { margin-top: 9px; }
+      .h-filters { display: flex; gap: 4px; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+      .h-filters::-webkit-scrollbar { display: none; }
+      .h-f { flex: 0 0 auto; border: 1px solid var(--line); background: var(--panel); color: var(--ink2); border-radius: 999px; padding: 4px 9px; font-size: 0.66rem; font-weight: 900; min-height: 30px; white-space: nowrap; }
+      .h-f[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+      .h-bar { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+      .h-count { font-size: 0.64rem; font-weight: 800; color: var(--ink2); font-variant-numeric: tabular-nums; }
+      .h-sort { margin-left: auto; border: 1px solid var(--line); background: var(--panel2); color: var(--ink2); border-radius: 999px; padding: 4px 11px; font-size: 0.64rem; font-weight: 900; min-height: 30px; white-space: nowrap; }
+      .h-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+      @media (min-width: 480px) { .h-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; } }
+      @media (min-width: 720px) { .h-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+      .h-item { min-width: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .h-item:active { transform: scale(0.97); }
+      /* 画像の読み込み中も白い空白に見えないよう、淡い下地を敷く */
+      .h-grid .art { background: linear-gradient(150deg, #ffe6f2, #ffd0e6 55%, #ffeecb); }
+      .h-item .badge { font-size: 0.48rem; padding: 0 4px; top: 3px; left: 3px; }
+      .h-item .newtag { font-size: 0.44rem; padding: 0 4px; top: -5px; right: -4px; }
+      .h-item .code { display: block; font-size: 0.5rem; font-weight: 800; color: var(--ink2); text-align: center; margin-top: 1px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+      .h-item.pop { animation: hpop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+      @keyframes hpop { from { opacity: 0; transform: translateY(6px) scale(0.94); } to { opacity: 1; transform: none; } }
+      .h-item.glow .art-wrap { box-shadow: 0 0 14px rgba(255, 173, 74, 0.8), 0 0 26px rgba(255, 133, 190, 0.4); }
+      .h-grid.roomy { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      @media (min-width: 480px) { .h-grid.roomy { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+      @media (min-width: 720px) { .h-grid.roomy { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+      .h-grid.roomy .h-item figcaption { margin-top: 3px; font-size: 0.62rem; line-height: 1.35; font-weight: 700; }
+      .h-grid.roomy .h-item .nm { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .h-grid.roomy .h-item .pr { font-size: 0.62rem; color: var(--gold); font-weight: 900; font-variant-numeric: tabular-nums; }
+      .h-grid.roomy .h-item .pr.none { color: var(--ink2); font-weight: 700; }
+      .h-empty { font-size: 0.72rem; color: var(--ink2); font-weight: 700; padding: 12px 2px; text-align: center; }
+      .h-hint { font-size: 0.6rem; color: var(--ink2); line-height: 1.5; margin-top: 7px; }
 
       /* ---------- chase result ---------- */
       .chase-res { border-radius: 14px; padding: 10px; background: var(--panel2); border: 1px solid var(--line); }
@@ -706,6 +780,7 @@
           <span class="chip accent" id="chipTotal">全196枚</span>
           <span class="chip">1回 ¥100</span>
           <span class="chip">10連 ¥1,000</span>
+          <span class="chip">100連 ¥10,000</span>
           <span class="chip">🎯 出るまで引く</span>
         </div>
         <div class="nb-x-wrap">
@@ -793,6 +868,10 @@
           <span class="ic">✨</span>
           <span class="tx"><b>10連引く</b><span>¥1,000・10枚</span></span>
         </button>
+        <button class="mode-btn hundred" id="btnHundred" type="button">
+          <span class="ic">🌟</span>
+          <span class="tx"><b>100連引く</b><span>¥10,000・100枚</span></span>
+        </button>
         <button class="mode-btn chase" id="btnChase" type="button" aria-pressed="false">
           <span class="ic">🎯</span>
           <span class="tx"><b>狙いの1枚が出るまで</b><span>連続シミュレーション</span></span>
@@ -879,7 +958,10 @@
         <div class="zukan-grid" id="zukanGrid"></div>
         <p class="note" id="zukanNote" style="margin-top:9px"></p>
       </div>
-      <div class="zc-detail" id="zukanDetail" hidden>
+    </div>
+
+    <!-- カード詳細はガチャ結果からも開けるように、図鑑モーダルの外に置く -->
+    <div class="zc-detail" id="zukanDetail" hidden>
         <div class="zc-backdrop" id="zukanDetailBackdrop"></div>
         <div class="zc-sheet" role="dialog" aria-modal="true" aria-labelledby="zcName">
           <button class="zc-close" id="zukanDetailClose" type="button" aria-label="詳細を閉じる">✕</button>
@@ -898,7 +980,6 @@
           <p class="zc-note" id="zcNote"></p>
         </div>
       </div>
-    </div>
 
     <div class="pv-modal" id="imgPreview" hidden role="dialog" aria-modal="true" aria-labelledby="pvTitle">
       <div class="pv-backdrop" id="pvBackdrop"></div>
@@ -929,6 +1010,7 @@
         var RARITY_ORDER = ["ER★", "PR★", "ER", "PR", "R", "N"];
         var PRICE = 100;
         var TEN_COUNT = 10;
+        var HUNDRED_COUNT = 100;
         var CHASE_MAX = 5000;
 
         var PRESETS = [
@@ -1187,6 +1269,7 @@
           PRESETS: PRESETS,
           PRICE: PRICE,
           TEN_COUNT: TEN_COUNT,
+          HUNDRED_COUNT: HUNDRED_COUNT,
           CHASE_MAX: CHASE_MAX,
           bySeries: bySeries,
           setCards: setCards,
@@ -1235,6 +1318,8 @@
         var ChaseTarget = "";
         var ZukanOpen = false;
         var ZukanFilter = "all";
+        var HFilter = "all";
+        var HSort = "rare";
 
         function $(id) { return document.getElementById(id); }
         function esc(s) {
@@ -1392,9 +1477,9 @@
         }
         function playDrawSE(cards, mode) {
           if (!soundOn()) return;
-          if (mode === "ten") seSparkle(); else seTap();
+          if (mode === "ten" || mode === "hundred") seSparkle(); else seTap();
           var lv = rarityLevel(bestRarity(cards || []));
-          if (lv) setTimeout(function () { seRare(lv); }, mode === "ten" ? 420 : 170);
+          if (lv) setTimeout(function () { seRare(lv); }, mode === "hundred" ? 560 : mode === "ten" ? 420 : 170);
         }
 
         function getBgmEl() {
@@ -1955,6 +2040,26 @@
           playDrawSE(cards, "ten");
         }
 
+        /* 100連：10連と同じ抽選を100回。排他は他モードと同じで、図鑑・累計にはまとめて加算する */
+        function drawHundred() {
+          var owned = snapshotOwned();
+          var cards = C.drawMany(Series, PresetKey, C.HUNDRED_COUNT);
+          var news = cards.map(function (c) {
+            var isNew = !owned[c.id];
+            owned[c.id] = (owned[c.id] || 0) + 1;
+            return isNew;
+          });
+          C.applyDraws(State, cards);
+          save();
+          HFilter = "all";
+          HSort = "rare";
+          Last = { mode: "hundred", cards: cards, news: news, cost: C.HUNDRED_COUNT * C.PRICE, series: Series, para: paraRateLabel() };
+          renderHundred(cards, news);
+          afterDraw();
+          scrollTo($("result"));
+          playDrawSE(cards, "hundred");
+        }
+
         function runChase() {
           var sel = $("chaseSelect");
           var target = C.cardById(sel.value);
@@ -1989,6 +2094,9 @@
           } else if (Last.mode === "ten") {
             Last.cards = Last.cards.map(function (o) { return C.cardById(o.id) || o; });
             renderTen(Last.cards, Last.cards.map(function () { return false; }));
+          } else if (Last.mode === "hundred") {
+            Last.cards = Last.cards.map(function (o) { return C.cardById(o.id) || o; });
+            renderHundred(Last.cards, Last.news || Last.cards.map(function () { return false; }));
           } else if (Last.mode === "chase") {
             Last.res.target = C.cardById(Last.res.targetId) || Last.res.target;
             renderChase(Last.res, false);
@@ -2039,6 +2147,156 @@
             "</div>";
           $("result").innerHTML = resultShell("10連 ¥1,000 の結果", body);
           bindShare();
+        }
+
+        /* ---------- 100連の結果 ---------- */
+        var H_FILTERS = [
+          { key: "all", label: "すべて" },
+          { key: "para", label: "パラレル" },
+          { key: "er_up", label: "ER以上" },
+          { key: "pr_up", label: "PR以上" },
+          { key: "r_up", label: "R以上" },
+          { key: "new", label: "新規のみ" }
+        ];
+
+        function hRank(r) {
+          var i = C.RARITY_ORDER.indexOf(r);
+          return i < 0 ? 9 : i;
+        }
+
+        function hPass(c, isNew) {
+          if (HFilter === "all") return true;
+          if (HFilter === "new") return !!isNew;
+          if (HFilter === "para") return isParallel(c.rarity);
+          if (HFilter === "er_up") return hRank(c.rarity) <= 2;   /* ER★ / PR★ / ER */
+          if (HFilter === "pr_up") return hRank(c.rarity) <= 3;   /* ＋PR */
+          if (HFilter === "r_up") return hRank(c.rarity) <= 4;    /* ＋R */
+          return true;
+        }
+
+        function hundredStats(cards, news) {
+          var tally = {}, newCount = 0, total = 0;
+          cards.forEach(function (c, i) {
+            tally[c.rarity] = (tally[c.rarity] || 0) + 1;
+            if (news && news[i]) newCount += 1;
+            if (c.price > 0) total += c.price;
+          });
+          return { tally: tally, newCount: newCount, total: total, best: bestRarity(cards) };
+        }
+
+        function hShownList() {
+          var out = [];
+          (Last.cards || []).forEach(function (c, i) {
+            var nw = Last.news ? !!Last.news[i] : false;
+            if (hPass(c, nw)) out.push({ c: c, isNew: nw, i: i });
+          });
+          if (HSort === "rare") {
+            out.sort(function (a, b) {
+              var d = hRank(a.c.rarity) - hRank(b.c.rarity);
+              return d ? d : (b.c.price || 0) - (a.c.price || 0);
+            });
+          }
+          return out;
+        }
+
+        function hGridHTML(list) {
+          if (!list.length) return '<p class="h-empty">この条件のカードはありません</p>';
+          var roomy = list.length <= 15;
+          var html = list.map(function (o, i) {
+            var c = o.c;
+            var delay = Math.min(i * 6, 260);
+            var cls = "h-item pop" + (isParallel(c.rarity) ? " glow" : "");
+            var art = artHTML(c, { isNew: o.isNew, lazy: true });
+            var inner = roomy
+              ? art + '<figcaption><span class="nm">' + esc(c.name) + '</span><span class="pr' + (c.price > 0 ? "" : " none") + '">' + (c.price > 0 ? C.fmtYen(c.price) : "価格未定") + "</span></figcaption>"
+              : art + '<span class="code">' + esc(c.code) + "</span>";
+            return '<figure class="' + cls + '" data-id="' + esc(c.id) + '" style="animation-delay:' + delay + 'ms">' + inner + "</figure>";
+          }).join("");
+          return '<div class="h-grid' + (roomy ? " roomy" : "") + '">' + html + "</div>";
+        }
+
+        function renderHundredGrid() {
+          var box = $("hGridBox");
+          if (!box || !Last || Last.mode !== "hundred") return;
+          var list = hShownList();
+          box.innerHTML = hGridHTML(list);
+          var cnt = $("hCount");
+          if (cnt) cnt.textContent = "表示 " + C.fmtInt(list.length) + " / " + C.fmtInt((Last.cards || []).length) + "枚";
+          var s = $("hSort");
+          if (s) s.textContent = HSort === "rare" ? "レア順 ↓" : "排出順";
+          var grid = box.querySelector(".h-grid");
+          if (!grid) return;
+          grid.addEventListener("click", function (e) {
+            var it = e.target && e.target.closest ? e.target.closest(".h-item") : null;
+            if (!it) return;
+            var c = C.cardById(it.getAttribute("data-id"));
+            if (c) openCardDetail(c);
+          });
+          grid.addEventListener("keydown", function (e) {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            var it = e.target && e.target.closest ? e.target.closest(".h-item") : null;
+            if (!it) return;
+            e.preventDefault();
+            var c = C.cardById(it.getAttribute("data-id"));
+            if (c) openCardDetail(c);
+          });
+        }
+
+        function bindHundredTools() {
+          var box = $("hFilters");
+          if (box) {
+            box.innerHTML = H_FILTERS.map(function (f) {
+              return '<button type="button" class="h-f" data-f="' + f.key + '" aria-pressed="' + (HFilter === f.key) + '">' + f.label + "</button>";
+            }).join("");
+            Array.prototype.forEach.call(box.querySelectorAll(".h-f"), function (b) {
+              b.addEventListener("click", function () {
+                HFilter = b.getAttribute("data-f");
+                Array.prototype.forEach.call(box.querySelectorAll(".h-f"), function (x) {
+                  x.setAttribute("aria-pressed", String(x.getAttribute("data-f") === HFilter));
+                });
+                renderHundredGrid();
+              });
+            });
+          }
+          var s = $("hSort");
+          if (s) s.addEventListener("click", function () {
+            HSort = HSort === "rare" ? "draw" : "rare";
+            renderHundredGrid();
+          });
+          renderHundredGrid();
+        }
+
+        function renderHundred(cards, news) {
+          var st = hundredStats(cards, news);
+          var cost = C.HUNDRED_COUNT * C.PRICE;
+          var hasValue = Series === "第1弾";
+          var bal = hasValue ? st.total - cost : null;
+          var balCls = bal === null ? "none" : bal > 0 ? "plus" : bal < 0 ? "minus" : "";
+          var balTxt = bal === null ? "—" : (bal > 0 ? "+" : bal < 0 ? "-" : "±") + C.fmtYen(Math.abs(bal));
+          var bk = C.RARITY_ORDER.map(function (r) {
+            var n = st.tally[r] || 0;
+            return '<div class="h-bk' + (n ? "" : " zero") + '" style="background:' + rarColor(r) + '"><em>' + esc(r) + '</em><b>' + C.fmtInt(n) + "</b></div>";
+          }).join("");
+          var body =
+            '<div class="h-sum">' +
+            '<div class="h-sum-top"><span class="h-lbl">最高レア <b class="h-sup">' + esc(st.best || "-") + "</b></span>" +
+            '<span class="h-cost">使用 <b>' + C.fmtYen(cost) + "</b></span></div>" +
+            '<div class="h-kpis">' +
+            '<div class="h-kpi"><span>今回初GET</span><b class="pink">' + C.fmtInt(st.newCount) + "枚</b></div>" +
+            '<div class="h-kpi"><span>推定買取合計</span><b class="' + (hasValue ? "y" : "none") + '">' + (hasValue ? C.fmtYen(st.total) : "価格未定") + "</b></div>" +
+            '<div class="h-kpi"><span>収支（買取−使用）</span><b class="' + balCls + '">' + balTxt + "</b></div>" +
+            "</div>" +
+            '<div class="h-break">' + bk + "</div>" +
+            "</div>" +
+            '<div class="h-tools">' +
+            '<div class="h-filters" id="hFilters" role="group" aria-label="結果の絞り込み"></div>' +
+            '<div class="h-bar"><span class="h-count" id="hCount"></span><button class="h-sort" id="hSort" type="button"></button></div>' +
+            "</div>" +
+            '<p class="h-hint">💡 「' + esc(Series) + "」の100連（パラレル率 " + esc(paraRateLabel()) + "・独自設定）。カードをタップすると名前・買取参考額・図鑑の所持数が見られます。</p>" +
+            '<div id="hGridBox"></div>';
+          $("result").innerHTML = resultShell("100連 " + C.fmtYen(cost) + " の結果", body);
+          bindShare();
+          bindHundredTools();
         }
 
         function renderChase(res, isNew) {
@@ -2131,6 +2389,14 @@
             return "【アイカツ！アンコール シミュレーションガチャ】10連（¥1,000）の結果" +
               (Last.series === "第1弾" ? "｜買取表換算 ¥" + C.fmtInt(tot) : "") +
               "\n最高：" + bestRarity(cards) + "｜" + tal + "\n" + tag;
+          }
+          if (Last.mode === "hundred") {
+            var hc = Last.cards;
+            var hTot = hc.reduce(function (a, c) { return a + (c.price > 0 ? c.price : 0); }, 0);
+            var hTal = rarityTally(hc).map(function (t) { return t.rarity + "×" + t.n; }).join("・");
+            return "【アイカツ！アンコール シミュレーションガチャ】100連（¥10,000）の結果" +
+              (Last.series === "第1弾" ? "｜推定買取 ¥" + C.fmtInt(hTot) : "") +
+              "\n最高：" + bestRarity(hc) + "｜" + hTal + "\n" + tag;
           }
           if (Last.mode === "chase") {
             var r = Last.res;
@@ -2560,6 +2826,77 @@
           drawDexBar(ctx, 1120, data);
         }
 
+        function hPickCards(cards) {
+          var list = (cards || []).slice();
+          list.sort(function (a, b) {
+            var d = hRank(a.rarity) - hRank(b.rarity);
+            return d ? d : (b.price || 0) - (a.price || 0);
+          });
+          return list.slice(0, 10);
+        }
+
+        /* 100連の結果画像：上部にレア別枚数・初GET・推定買取合計、下にレア上位10枚 */
+        function drawHundredBody(ctx, data, imgs) {
+          var sy = 288;
+          rrFill(ctx, 56, sy, 968, 210, 28, "#ffffff");
+          ctx.fillStyle = "#40222f";
+          setFont(ctx, "900", 40);
+          ctx.fillText("100連（" + C.fmtYen(C.HUNDRED_COUNT * C.PRICE) + "）の結果", 92, sy + 56);
+          ctx.textAlign = "right";
+          if (data.hasValue) {
+            ctx.fillStyle = "#7a5a68";
+            setFont(ctx, "700", 23);
+            ctx.fillText("推定買取合計", 988, sy + 44);
+            ctx.fillStyle = "#d98a16";
+            setFont(ctx, "900", 42);
+            ctx.fillText(C.fmtYen(data.total), 988, sy + 92);
+          } else {
+            ctx.fillStyle = "#7a5a68";
+            setFont(ctx, "700", 24);
+            ctx.fillText("第2弾は価格未定", 988, sy + 60);
+          }
+          ctx.textAlign = "left";
+
+          var cx = 92;
+          C.RARITY_ORDER.forEach(function (r) {
+            var n = (data.tally && data.tally[r]) || 0;
+            var label = r + "×" + C.fmtInt(n);
+            setFont(ctx, "900", 22);
+            var w = measure(ctx, label) + 34;
+            var cols = RAR_COLORS[r] || RAR_COLORS["N"];
+            rrFill(ctx, cx, sy + 110, w, 40, 20, lin(ctx, cx, sy + 110, cx + w, sy + 110, cols.length > 2 ? [cols[0], cols[2]] : cols));
+            ctx.fillStyle = "#fff";
+            ctx.globalAlpha = n ? 1 : 0.5;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(label, cx + w / 2, sy + 131);
+            ctx.globalAlpha = 1;
+            ctx.textAlign = "left";
+            ctx.textBaseline = "alphabetic";
+            cx += w + 9;
+          });
+
+          ctx.fillStyle = "#c22a63";
+          setFont(ctx, "800", 24);
+          ctx.fillText("今回初GET " + C.fmtInt(data.newCount) + "種 ／ レア上位" + C.fmtInt((data.picks || []).length) + "枚をピックアップ", 92, sy + 188);
+
+          var cardW = 160, cardH = 233, gapX = 42, startX = 56;
+          var rowY = [520, 812];
+          (data.picks || []).forEach(function (c, i) {
+            var col = i % 5, row = Math.floor(i / 5);
+            var x = startX + col * (cardW + gapX);
+            var y = rowY[row] || rowY[0];
+            drawCardArt(ctx, c, x, y, cardW, cardH, imgs[c.id]);
+            ctx.fillStyle = "#40222f";
+            setFont(ctx, "900", 17);
+            ctx.fillText(fitLine(ctx, c.name, cardW), x, y + cardH + 24);
+            ctx.fillStyle = c.price > 0 ? "#d98a16" : "#8a6b78";
+            setFont(ctx, "900", 18);
+            ctx.fillText(c.price > 0 ? C.fmtYen(c.price) : "価格未定", x, y + cardH + 50);
+          });
+          drawDexBar(ctx, 1116, data, 80);
+        }
+
         function drawChaseBody(ctx, data, imgs) {
           var r = data.res;
           rrFill(ctx, 56, 288, 968, 150, 28, "#ffffff");
@@ -2604,6 +2941,7 @@
           drawDecor(ctx);
           drawHeader(ctx, data);
           if (kind === "ten") drawTenBody(ctx, data, imgs);
+          else if (kind === "hundred") drawHundredBody(ctx, data, imgs);
           else if (kind === "single") drawSingleBody(ctx, data, imgs);
           else drawChaseBody(ctx, data, imgs);
           drawFooter(ctx);
@@ -2666,6 +3004,7 @@
         function imageCards(kind) {
           if (!Last) return [];
           if (kind === "ten") return Last.cards.slice();
+          if (kind === "hundred") return hPickCards(Last.cards);
           if (kind === "single") return Last.cards.slice();
           return Last.res && Last.res.target ? [Last.res.target] : [];
         }
@@ -2675,6 +3014,16 @@
           if (kind === "ten") {
             base.cards = Last.cards;
             base.total = Last.cards.reduce(function (a, c) { return a + (c.price > 0 ? c.price : 0); }, 0);
+            base.hasValue = Last.series === "第1弾";
+            return base;
+          }
+          if (kind === "hundred") {
+            var hst = hundredStats(Last.cards, Last.news || []);
+            base.cards = Last.cards;
+            base.picks = hPickCards(Last.cards);
+            base.tally = hst.tally;
+            base.newCount = hst.newCount;
+            base.total = hst.total;
             base.hasValue = Last.series === "第1弾";
             return base;
           }
@@ -2848,6 +3197,7 @@
           });
           $("btnSingle").addEventListener("click", drawSingle);
           $("btnTen").addEventListener("click", drawTen);
+          $("btnHundred").addEventListener("click", drawHundred);
           $("btnChase").addEventListener("click", function () { toggleChase(); });
           $("btnChaseRun").addEventListener("click", runChase);
           $("chaseSearch").addEventListener("input", function () { buildChaseOptions(false); });
