@@ -103,23 +103,22 @@
     if (act) window.nbTrack('tool_engagement', { action: act, ui: trim(t.id || t.className, 40) });
   }, true);
 
-  /* ---------- コミケ巡回ナビ：タブ・日付・ジャンル・マップ ---------- */
-  function hook(id, action, labelOf) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.addEventListener('click', function (e) {
-      var b = e.target && e.target.closest ? e.target.closest('button,[data-day],[data-genre],[data-block]') : null;
-      var label = '';
-      if (b) label = trim(b.getAttribute('data-day') || b.getAttribute('data-genre') || b.getAttribute('data-block') || b.textContent, 24);
-      else if (labelOf) label = labelOf(e);
-      window.nbTrack('tool_engagement', { action: action, label: label });
-    });
-  }
-  hook('mainTabs', 'switch_tab');
-  hook('startSeg', 'start_point');
-  hook('genreSeg', 'switch_genre');
-  hook('mapArea', 'map_open');
-  hook('mapOther', 'map_open');
-  hook('nowChips', 'set_position');
-  hook('daySegs', 'switch_day');
+  /* ---------- コミケ巡回ナビ：タブ・日付・ジャンル・マップ ----------
+     （このスクリプトは head で読むので、要素は後から生まれる。document で受ける） */
+  var ZONES = {
+    mainTabs: 'switch_tab', startSeg: 'start_point', genreSeg: 'switch_genre',
+    mapArea: 'map_open', mapOther: 'map_open', nowChips: 'set_position', daySegs: 'switch_day'
+  };
+  document.addEventListener('click', function (e) {
+    var n = e.target;
+    while (n && n !== document) {
+      if (n.id && ZONES[n.id]) {
+        var b = e.target.closest ? e.target.closest('button,[data-day],[data-genre],[data-block]') : null;
+        var label = b ? (b.getAttribute('data-day') || b.getAttribute('data-genre') || b.getAttribute('data-block') || b.textContent) : (e.target.textContent || '');
+        window.nbTrack('tool_engagement', { action: ZONES[n.id], label: trim(label, 24) });
+        break;
+      }
+      n = n.parentElement;
+    }
+  }, true);
 })();
