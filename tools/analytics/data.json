@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17 16:23 JST",
+  "updatedAt": "2026-12-18 04:23 JST",
   "x": {
     "current": {
-      "followers": 1041,
-      "following": 24,
-      "posts": 269,
-      "deltaFollowers": 1,
-      "note": "16時・フォロワー1,041人(+1)・投稿269(+1)。スターライトガチャ公開141RP(+5)/744いいね(+10)/1,174BM(+15)/138,999imp(+7,671)、ヨドバシ秋葉原レポ27いいね・3RP、note 5,283imp(+32)/PV1,467(+10)"
+      "followers": 1043,
+      "following": 26,
+      "posts": 271,
+      "deltaFollowers": 2,
+      "note": "04時・フォロワー1,043人(+2)・投稿271(+2: スノープリンセス高騰・@Miironiwa_aikt引用)。スターライトガチャ公開150RP(+9)/760いいね(+16)/1,189BM(+15)/159,300imp(+20,301)、ヨドバシ秋葉原レポ40いいね/7RP、店舗ガイド動画24いいね/5RP、note 5,441imp(+158)/PV1,494(+27)"
     },
     "followerHistory": [
       {
@@ -530,9 +530,39 @@
         "followers": 1041,
         "posts": 269,
         "memo": "+1人（16時・スターライトガチャ公開138,999imp/141RP/744いいね/1,174BM、ヨドバシ秋葉原レポ27いいね、note 5,283imp/PV1,467）"
+      },
+      {
+        "date": "12/18 04:23",
+        "followers": 1043,
+        "posts": 271,
+        "memo": "+2人（未明・スターライトガチャ15.9万imp・店舗ガイド動画24いいね・スノープリンセス高騰投稿）"
       }
     ],
     "postsLatest": [
+      {
+        "id": "miiro_quote_1218",
+        "label": "ガチャ結果引用返信（@Miironiwa_aikt）",
+        "posted": "12/18 03:24頃",
+        "snippet": "みいろさん遊んでくれてありがとうございます！ そしてスミレちゃんパラレルおめでとうございますー🎉 みいろさん引き強！！！",
+        "impressions": 0,
+        "prevImpressions": 0,
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0
+      },
+      {
+        "id": "snow_princess_koutou_1218",
+        "label": "スノープリンセス 初日から異例の高騰📈（画像3枚）",
+        "posted": "12/18 01:20頃",
+        "snippet": "スノープリンセス 初日から異例の高騰📈 氷上スミレERパラレル売却価格 5:30 37,100円 9:06 40,000円 13:08 60,000円 16:59 78,888円 メルカリでは87,999円も🔥…",
+        "impressions": 0,
+        "prevImpressions": 0,
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0
+      },
       {
         "id": "idol_k15_quote_1217",
         "label": "ガチャ結果引用返信（@idol_k15）",
@@ -553,9 +583,9 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 3,
-        "likes": 27,
-        "bookmarks": 2
+        "reposts": 7,
+        "likes": 40,
+        "bookmarks": 5
       },
       {
         "id": "shopguide_video_1217",
@@ -565,9 +595,9 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 1,
-        "reposts": 1,
-        "likes": 8,
-        "bookmarks": 12
+        "reposts": 5,
+        "likes": 24,
+        "bookmarks": 36
       },
       {
         "id": "c109_4buildings_xarticle_1216",
@@ -598,12 +628,12 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 138999,
-        "prevImpressions": 131328,
+        "impressions": 159300,
+        "prevImpressions": 138999,
         "replies": 1,
-        "reposts": 141,
-        "likes": 744,
-        "bookmarks": 1174
+        "reposts": 150,
+        "likes": 760,
+        "bookmarks": 1189
       },
       {
         "id": "starlight_gacha_teaser_1216",
@@ -853,13 +883,15 @@
     "posts": 268
   },
   "note": {
-    "updatedAt": "2026/12/17 13:46 集計",
-    "period": "2026/11/20〜2026/12/17",
+    "updatedAt": "2026/12/18 04:12 集計",
+    "period": "2026/11/21〜2026/12/18",
     "summary": {
-      "impressions": 5251,
-      "pv": 1457,
+      "impressions": 5441,
+      "pv": 1494,
       "likes": 50,
-      "comments": 3
+      "comments": 3,
+      "publishedArticles": 9,
+      "followerGain": 2
     },
     "history": [
       {
@@ -1364,6 +1396,14 @@
         "pv": 1457,
         "likes": 50,
         "comments": 3
+      },
+      {
+        "date": "12/18 04:12",
+        "impressions": 5441,
+        "pv": 1494,
+        "likes": 50,
+        "comments": 3,
+        "memo": "12/17日別400imp・12/18日別15imp（第2弾買い時179imp/109PV）"
       }
     ],
     "dailyImpressions": [
@@ -1433,38 +1473,42 @@
       },
       {
         "date": "12/17",
-        "impressions": 257
+        "impressions": 400
+      },
+      {
+        "date": "12/18",
+        "impressions": 15
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 160,
-        "pv": 104,
+        "views": 179,
+        "pv": 109,
         "likes": 6,
         "comments": 0
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 263,
-        "pv": 160,
+        "views": 283,
+        "pv": 172,
         "likes": 4,
         "comments": 1
       },
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 361,
-        "pv": 110,
+        "views": 388,
+        "pv": 118,
         "likes": 3,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1235,
+        "views": 1267,
         "pv": 52,
         "likes": 5,
         "comments": 0
@@ -1472,7 +1516,7 @@
       {
         "date": "12/07",
         "title": "C109 ツールまとめ",
-        "views": 1079,
+        "views": 1093,
         "pv": 17,
         "likes": 4,
         "comments": 0
@@ -1480,23 +1524,23 @@
       {
         "date": "12/06",
         "title": "アイカツツール3つまとめ",
-        "views": 452,
-        "pv": 50,
+        "views": 469,
+        "pv": 51,
         "likes": 4,
         "comments": 0
       },
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 737,
-        "pv": 945,
+        "views": 760,
+        "pv": 946,
         "likes": 9,
         "comments": 2
       },
       {
         "date": "12/03",
         "title": "送料無料25パターン",
-        "views": 529,
+        "views": 530,
         "pv": 12,
         "likes": 6,
         "comments": 0
@@ -1504,27 +1548,27 @@
       {
         "date": "12/01",
         "title": "送料無料あと500円",
-        "views": 467,
+        "views": 472,
         "pv": 17,
         "likes": 9,
         "comments": 0
       }
     ],
     "current": {
-      "asOf": "2026/12/17 15:51 集計",
-      "period": "2026/11/20〜2026/12/17",
-      "impressions": 5283,
-      "pv": 1467,
+      "asOf": "2026/12/18 04:12 集計",
+      "period": "2026/11/21〜2026/12/18",
+      "impressions": 5441,
+      "pv": 1494,
       "likes": 50,
       "comments": 3,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/17 15:51 集計",
-      "impressions28d": 5283,
-      "pv28d": 1467,
+      "updatedAt": "2026/12/18 04:12 集計",
+      "impressions28d": 5441,
+      "pv28d": 1494,
       "likes28d": 50,
       "comments28d": 3,
-      "todayImpressions": 257
+      "todayImpressions": 15
     }
   }
 }
