@@ -2,6 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
+<script src="../../ga4.js" data-tool="starlight-gacha"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#e5447e" />
@@ -2142,6 +2143,18 @@
           renderPokedex();
           if (ZukanOpen) renderZukan();
           updateShare();
+          /* GA4: ガチャを引いた回数（1連／10連／100連／狙い撃ち）だけを送る */
+          try {
+            if (window.nbTrack && Last) {
+              window.nbTrack('tool_engagement', {
+                action: 'draw',
+                mode: Last.mode,
+                series: Series,
+                para: Last.para || '',
+                cost: Last.cost || 0
+              });
+            }
+          } catch (e) { /* 計測失敗はプレイに影響させない */ }
         }
 
         /* データ差し替え後に、表示中の結果を新しいデータで描き直す */
