@@ -734,6 +734,32 @@
         word-break: break-word;
       }
       .adbox-note { margin: 8px 0 0; font-size: 0.58rem; line-height: 1.65; color: var(--ink2); }
+      /* ---------- Amazonアソシエイト（PR）2枚並び 2026-12-17 ---------- */
+      /* 商品画像はAmazon配信URL（m.media-amazon.com）を直リンク。保存・再アップロードは規約NGなのでしない。 */
+      .amz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+      .amz-card {
+        display: flex; flex-direction: column; min-width: 0; background: var(--panel);
+        border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+        text-decoration: none; color: var(--ink); box-shadow: 0 1px 3px rgba(194, 42, 99, 0.07);
+      }
+      .amz-card:active { transform: scale(0.99); }
+      .amz-img { display: block; aspect-ratio: 1 / 1; background: #fff; padding: 6px; }
+      .amz-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .amz-t {
+        margin: 0; padding: 7px 8px 0; font-size: 0.68rem; font-weight: 900; line-height: 1.45; color: var(--ink);
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;
+        line-break: strict;
+      }
+      .amz-m { display: flex; align-items: center; gap: 5px; margin-top: auto; padding: 7px 8px 8px; }
+      .amz-pr {
+        flex: none; font-size: 8.5px; font-weight: 900; letter-spacing: 0.08em; line-height: 1.6;
+        color: var(--ink2); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px;
+      }
+      .amz-st {
+        flex: 1; min-width: 0; font-size: 0.6rem; font-weight: 800; color: var(--pink-d); line-height: 1.4;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .amz-disclosure { margin-top: 8px; font-size: 0.62rem; line-height: 1.7; color: var(--ink2); text-align: center; }
       .foot { margin-top: 14px; font-size: 0.62rem; color: var(--ink2); line-height: 1.7; text-align: center; }
       .foot a { color: var(--pink-d); }
 
@@ -924,20 +950,30 @@
         <a class="line" href="https://line.me/ti/g2/Ey5GIqdRx4IdjAmuQbyVXHcnWGVGLrJ3MwDk6g" target="_blank" rel="noopener">💬 オプチャで引き結果の報告・雑談</a>
       </nav>
 
-      <!-- A8広告（PR）: eeo store ／ 素材ID 001（テキスト）／ 提携完了 2026-12-15 -->
-      <section class="adbox" id="a8-eeo" aria-label="広告（PR）: eeo store">
+      <!-- Amazonアソシエイト（PR）: アイカツ！アンコール関連商品 2枚並び 2026-12-17 -->
+      <section class="adbox" id="amz-products" aria-label="広告（PR）: Amazon アイカツ！アンコール関連商品">
         <div class="adbox-in">
-          <div class="adbox-head"><span class="adbox-pr">PR</span><span class="adbox-kick">広告｜アイカツ！グッズの通販</span></div>
-          <p class="adbox-title">ガチャのあとに見たい、描き下ろしグッズ</p>
-          <p class="adbox-copy">アイカツ！シリーズの描き下ろしグッズを扱う通販サイトです。缶バッジ、アクリルキーホルダー、ミニ色紙、アクリルスタンドなどをまとめて見られます。</p>
-          <p class="adbox-cta"><a href="https://px.a8.net/svt/ejp?a8mat=4BIRAH+555TWY+4XOE+5YJRM" rel="nofollow">eeo store</a> <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIRAH+555TWY+4XOE+5YJRM" alt=""></p>
-          <p class="adbox-note">※本ページにはアフィリエイト広告（PR）が含まれます。価格・在庫・販売状況はリンク先の表示が優先です。</p>
+          <div class="adbox-head"><span class="adbox-pr">PR</span><span class="adbox-kick">広告｜Amazonでさがす アイカツ！アンコール</span></div>
+          <div class="amz-grid">
+            <a class="amz-card" href="https://www.amazon.co.jp/dp/B0HSB21WS6?tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer" title="バンダイ(BANDAI) アイカツ！アンコール カードホルダー（Amazonで見る）">
+              <span class="amz-img"><img src="https://m.media-amazon.com/images/I/51aHIbuTe3L._AC_SX355_.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="amz-t">バンダイ(BANDAI) アイカツ！アンコール カードホルダー</span>
+              <span class="amz-m"><span class="amz-pr">PR</span><span class="amz-st">予約受付中・Amazon</span></span>
+            </a>
+            <a class="amz-card" href="https://www.amazon.co.jp/dp/B0HNJ5QK3D?tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer" title="[バンダイ(BANDAI)] アイカツフォン アンコール（特典：『たまごっちパラダイス カチューシャのアイカツ！カード』付き） 対象年齢 6 才以上（Amazonで見る）">
+              <span class="amz-img"><img src="https://m.media-amazon.com/images/I/81b2u8HqU1L._AC_SX355_.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="amz-t">[バンダイ(BANDAI)] アイカツフォン アンコール（特典：『たまごっちパラダイス カチューシャのアイカツ！カード』付き） 対象年齢 6 才以上</span>
+              <span class="amz-m"><span class="amz-pr">PR</span><span class="amz-st">在庫あり・Amazon</span></span>
+            </a>
+          </div>
+          <p class="adbox-note">※本ページにはアフィリエイト広告（PR）が含まれます。価格・在庫・特典はリンク先のAmazonでご確認ください。</p>
         </div>
       </section>
 
       <footer class="foot">
         <p>本ツールは「ねだん部」の非公式ファンメイドです。実際のガチャ商品・発売元・カード画像の権利者とは関係ありません。</p>
         <p>すべて画面上のシミュレーションで、実際の購入や課金は発生しません。排出率は公式未公表のため、本ツール独自の設定です。</p>
+        <p class="amz-disclosure">Amazonのアソシエイトとして、ねだん部は適格販売により収入を得ています。</p>
         <p class="nb-x-foot">ねだん部のX：<a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">ねだん部 X（@nedanbu）</a></p>
       </footer>
     </div>
