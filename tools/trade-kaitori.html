@@ -42,7 +42,7 @@
     </style>
     <script>
       /* 内部計測: 旧URLへの流入数だけ数える（即時転送のため滞在時間は計らない） */
-      try{ if(navigator.sendBeacon){ navigator.sendBeacon('https://aikatsu-shopguide.pages.dev/api/ping', new Blob([JSON.stringify({tool:'trade-kaitori',event:'view'})],{type:'text/plain'})); } }catch(_){}
+      try{ if(navigator.sendBeacon){ navigator.sendBeacon('https://aikatsu-shopguide.pages.dev/api/ping', new Blob([JSON.stringify({tool:'trade-kaitori',v:1})],{type:'text/plain'})); } }catch(_){}
       location.replace("./aikatsu-kaitori.html");
     </script>
   </head>
