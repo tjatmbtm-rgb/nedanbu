@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17 14:23 JST",
+  "updatedAt": "2026-12-17 16:23 JST",
   "x": {
     "current": {
-      "followers": 1040,
+      "followers": 1041,
       "following": 24,
-      "posts": 268,
-      "deltaFollowers": 4,
-      "note": "14時・フォロワー1,040人(+4)・投稿268(+3)。スターライトガチャ公開136RP(+3)/734いいね(+7)/1,159BM(+10)/131,328imp(+8,463)、稼働店舗ガイド動画・ヨドバシ秋葉原現地レポ投稿、note 5,251imp(+58)/PV1,457(+5)"
+      "posts": 269,
+      "deltaFollowers": 1,
+      "note": "16時・フォロワー1,041人(+1)・投稿269(+1)。スターライトガチャ公開141RP(+5)/744いいね(+10)/1,174BM(+15)/138,999imp(+7,671)、ヨドバシ秋葉原レポ27いいね・3RP、note 5,283imp(+32)/PV1,467(+10)"
     },
     "followerHistory": [
       {
@@ -524,9 +524,27 @@
         "followers": 1040,
         "posts": 268,
         "memo": "+4人（14時・スターライトガチャ公開131,328imp/136RP/734いいね/1,159BM、店舗ガイド動画＆ヨドバシ秋葉原レポ投稿、note 5,251imp/PV1,457）"
+      },
+      {
+        "date": "12/17 16:23",
+        "followers": 1041,
+        "posts": 269,
+        "memo": "+1人（16時・スターライトガチャ公開138,999imp/141RP/744いいね/1,174BM、ヨドバシ秋葉原レポ27いいね、note 5,283imp/PV1,467）"
       }
     ],
     "postsLatest": [
+      {
+        "id": "idol_k15_quote_1217",
+        "label": "ガチャ結果引用返信（@idol_k15）",
+        "posted": "12/17 14:57頃",
+        "snippet": "遊んでくれてありがとうございます！ すごーーーい！ 今日リアルでも引いちゃってください🥰",
+        "impressions": 0,
+        "prevImpressions": 0,
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 0
+      },
       {
         "id": "yodobashi_akiba_report_1217",
         "label": "ヨドバシ秋葉原現地レポ（画像3枚）",
@@ -535,9 +553,9 @@
         "impressions": 0,
         "prevImpressions": 0,
         "replies": 0,
-        "reposts": 0,
-        "likes": 0,
-        "bookmarks": 0
+        "reposts": 3,
+        "likes": 27,
+        "bookmarks": 2
       },
       {
         "id": "shopguide_video_1217",
@@ -548,8 +566,8 @@
         "prevImpressions": 0,
         "replies": 1,
         "reposts": 1,
-        "likes": 5,
-        "bookmarks": 4
+        "likes": 8,
+        "bookmarks": 12
       },
       {
         "id": "c109_4buildings_xarticle_1216",
@@ -572,7 +590,7 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 5,
-        "likes": 58,
+        "likes": 60,
         "bookmarks": 7
       },
       {
@@ -580,12 +598,12 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 131328,
-        "prevImpressions": 122865,
+        "impressions": 138999,
+        "prevImpressions": 131328,
         "replies": 1,
-        "reposts": 136,
-        "likes": 734,
-        "bookmarks": 1159
+        "reposts": 141,
+        "likes": 744,
+        "bookmarks": 1174
       },
       {
         "id": "starlight_gacha_teaser_1216",
@@ -1415,14 +1433,14 @@
       },
       {
         "date": "12/17",
-        "impressions": 225
+        "impressions": 257
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 157,
+        "views": 160,
         "pv": 104,
         "likes": 6,
         "comments": 0
@@ -1430,23 +1448,23 @@
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 259,
-        "pv": 156,
+        "views": 263,
+        "pv": 160,
         "likes": 4,
         "comments": 1
       },
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 357,
-        "pv": 108,
+        "views": 361,
+        "pv": 110,
         "likes": 3,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1228,
+        "views": 1235,
         "pv": 52,
         "likes": 5,
         "comments": 0
@@ -1454,31 +1472,31 @@
       {
         "date": "12/07",
         "title": "C109 ツールまとめ",
-        "views": 1075,
-        "pv": 16,
+        "views": 1079,
+        "pv": 17,
         "likes": 4,
         "comments": 0
       },
       {
         "date": "12/06",
         "title": "アイカツツール3つまとめ",
-        "views": 450,
-        "pv": 49,
+        "views": 452,
+        "pv": 50,
         "likes": 4,
         "comments": 0
       },
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 732,
-        "pv": 944,
+        "views": 737,
+        "pv": 945,
         "likes": 9,
         "comments": 2
       },
       {
         "date": "12/03",
         "title": "送料無料25パターン",
-        "views": 528,
+        "views": 529,
         "pv": 12,
         "likes": 6,
         "comments": 0
@@ -1486,27 +1504,27 @@
       {
         "date": "12/01",
         "title": "送料無料あと500円",
-        "views": 465,
-        "pv": 16,
+        "views": 467,
+        "pv": 17,
         "likes": 9,
         "comments": 0
       }
     ],
     "current": {
-      "asOf": "2026/12/17 13:46 集計",
+      "asOf": "2026/12/17 15:51 集計",
       "period": "2026/11/20〜2026/12/17",
-      "impressions": 5251,
-      "pv": 1457,
+      "impressions": 5283,
+      "pv": 1467,
       "likes": 50,
       "comments": 3,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/17 13:46 集計",
-      "impressions28d": 5251,
-      "pv28d": 1457,
+      "updatedAt": "2026/12/17 15:51 集計",
+      "impressions28d": 5283,
+      "pv28d": 1467,
       "likes28d": 50,
       "comments28d": 3,
-      "todayImpressions": 225
+      "todayImpressions": 257
     }
   }
 }
