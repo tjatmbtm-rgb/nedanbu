@@ -503,6 +503,7 @@
       .chase-target .tmeta .cd { font-size: 0.68rem; color: var(--ink2); font-weight: 700; }
       .notable { margin-top: 10px; }
       .notable h4 { font-size: 0.74rem; font-weight: 900; color: var(--ink2); margin-bottom: 5px; }
+      .notable-note { margin: 0 0 6px; font-size: 0.62rem; font-weight: 700; color: var(--ink2); line-height: 1.55; }
       .nlist { display: flex; flex-wrap: wrap; gap: 4px; max-height: 168px; overflow: auto; }
       .nchip {
         display: inline-flex; align-items: center; gap: 4px; font-size: 0.64rem; font-weight: 700;
@@ -573,6 +574,29 @@
       }
       .btn-save[disabled] { opacity: 0.6; }
       .res-hint { font-size: 0.62rem; color: var(--ink2); line-height: 1.5; margin: 0; }
+
+      /* ---------- 結果直下の「次にやること」導線 2026-12-18 ---------- */
+      .nextbox {
+        margin-top: 12px; padding: 10px 10px 11px; border: 1px solid var(--line); border-radius: 14px;
+        background: linear-gradient(160deg, var(--pink-s) 0%, var(--panel) 72%); box-shadow: var(--shadow);
+      }
+      .nextbox-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+      .nextbox-head h3 { font-size: 0.86rem; font-weight: 900; color: var(--ink); }
+      .nextbox-kick { font-size: 0.6rem; font-weight: 800; color: var(--ink2); }
+      .next-list { display: grid; gap: 7px; margin-top: 8px; }
+      .next-btn {
+        display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 8px 10px;
+        border-radius: 12px; text-decoration: none; color: #fff;
+        box-shadow: 0 2px 8px rgba(194, 42, 99, 0.18); -webkit-tap-highlight-color: transparent;
+      }
+      .next-btn:active { transform: scale(0.99); }
+      .next-btn .ni { flex: none; font-size: 1.1rem; line-height: 1; }
+      .next-btn .nt { display: block; flex: 1 1 auto; min-width: 0; }
+      .next-btn .nt b { display: block; font-size: 0.8rem; font-weight: 900; line-height: 1.4; }
+      .next-btn .nt span { display: block; font-size: 0.62rem; font-weight: 700; line-height: 1.45; opacity: 0.92; }
+      .next-btn .na { flex: none; font-size: 1.05rem; font-weight: 900; opacity: 0.9; }
+      .next-btn.shop { background: linear-gradient(135deg, #3f97e0, #2f7fd4); }
+      .next-btn.x { background: linear-gradient(135deg, #3a3a40, #16161a); }
 
       /* ---------- inline reset confirm ---------- */
       .reset-confirm {
@@ -2140,6 +2164,23 @@
         }
 
         /* ---------- result rendering ---------- */
+        /* 結果直下の回遊導線（店舗ガイド・X）。1回/10連/100連/狙い撃ちの全結果に出す */
+        function nextActionsHTML() {
+          return '<section class="nextbox" aria-labelledby="nextTitle">' +
+            '<div class="nextbox-head"><h3 id="nextTitle">🎀 次にやること</h3>' +
+            '<span class="nextbox-kick">結果を見たら、ここから</span></div>' +
+            '<div class="next-list">' +
+            '<a class="next-btn shop" href="https://aikatsu-shopguide.pages.dev/" target="_blank" rel="noopener">' +
+            '<span class="ni" aria-hidden="true">🏪</span>' +
+            '<span class="nt"><b>近くの稼働店・制限ルールを見る</b><span>稼働状況と制限ルールを一覧でチェック</span></span>' +
+            '<span class="na" aria-hidden="true">›</span></a>' +
+            '<a class="next-btn x" href="https://x.com/nedanbu" target="_blank" rel="noopener">' +
+            '<span class="ni" aria-hidden="true">𝕏</span>' +
+            '<span class="nt"><b>最新パラレル・店舗速報を見る</b><span>新パラレル・再販・稼働の速報はXで</span></span>' +
+            '<span class="na" aria-hidden="true">›</span></a>' +
+            "</div></section>";
+        }
+
         function resultShell(kicker, bodyHTML) {
           return '<div class="panel" style="margin-top:0">' +
             '<div class="res-head"><h2>🎀 結果</h2>' +
@@ -2150,6 +2191,7 @@
             '<button class="btn-save" id="btnSaveImage" type="button">🖼️ 結果画像を作る</button>' +
             '<p class="res-hint">押すとプレビュー画面が開きます（1080×1350のPNG）。保存はプレビューから。</p>' +
             "</div>" +
+            nextActionsHTML() +
             "</div>";
         }
 
@@ -2360,6 +2402,7 @@
             '<div class="cd">' + esc(t.code) + "｜" + esc(t.rarity) + "｜" + esc(t.series) + "</div>" +
             '<div class="cd">買取参考 ' + (t.price > 0 ? C.fmtYen(t.price) : "価格未定") + "</div></div></div>" +
             '<div class="notable"><h4>途中で出た ER・パラレル（' + C.fmtInt(notable.length) + "枚）</h4>" +
+            '<p class="notable-note">※ この欄はER・パラレルの抜き出しです。通常PRも通常どおり排出され、図鑑にも加算されます。</p>' +
             (notable.length ? '<div class="nlist">' + nlist + "</div>" : '<p class="note">残念、途中にER以上は出ませんでした。</p>') +
             "</div></div>" +
             '<div class="summary"><p class="sumline">挑戦 ' + C.fmtInt(res.draws) + "回 ／ 使用 <b>" + C.fmtYen(res.cost) + "</b> ／ 1回あたり " + C.fmtYen(C.PRICE) + "</p></div>";
