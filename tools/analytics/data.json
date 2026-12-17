@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17 08:23 JST",
+  "updatedAt": "2026-12-17 10:23 JST",
   "x": {
     "current": {
       "followers": 1035,
       "following": 24,
       "posts": 265,
-      "deltaFollowers": 2,
-      "note": "朝8時・フォロワー1,035人(+2)・投稿265(+0)。スターライトガチャ公開129RP(+3)/713いいね(+11)/1,128BM(+13)/111,683imp(+3,830)、パラレル14種4RP/54いいね/6BM、note 5,142imp(+53)/PV1,441(+4)"
+      "deltaFollowers": 0,
+      "note": "午前10時・フォロワー1,035人(+0)・投稿265(+0)。スターライトガチャ公開131RP(+2)/721いいね(+8)/1,140BM(+12)/116,093imp(+4,410)、パラレル14種4RP/55いいね(+1)/6BM/2,963imp、note 5,145imp(+3)/PV1,442(+1)"
     },
     "followerHistory": [
       {
@@ -512,6 +512,12 @@
         "followers": 1035,
         "posts": 265,
         "memo": "+2人（朝8時・スターライトガチャ公開111,683imp/129RP/713いいね/1,128BM、note 5,142imp/PV1,441）"
+      },
+      {
+        "date": "12/17 10:23",
+        "followers": 1035,
+        "posts": 265,
+        "memo": "+0人（午前10時・スターライトガチャ公開116,093imp/131RP/721いいね/1,140BM、note 5,145imp/PV1,442）"
       }
     ],
     "postsLatest": [
@@ -532,11 +538,11 @@
         "label": "第2弾パラレル14種揃い報告（画像14枚）",
         "posted": "12/16 19:15頃",
         "snippet": "パラレル14種が揃いました！絶対みんな見て！みんなビジュつよつよ眼福です 明日みんな頑張りましょう🔥",
-        "impressions": 2505,
+        "impressions": 2963,
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 4,
-        "likes": 54,
+        "likes": 55,
         "bookmarks": 6
       },
       {
@@ -544,22 +550,22 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 111683,
-        "prevImpressions": 107853,
+        "impressions": 116093,
+        "prevImpressions": 111683,
         "replies": 1,
-        "reposts": 129,
-        "likes": 713,
-        "bookmarks": 1128
+        "reposts": 131,
+        "likes": 721,
+        "bookmarks": 1140
       },
       {
         "id": "starlight_gacha_teaser_1216",
         "label": "スターライトガチャ夕方公開予告（動画）",
         "posted": "12/16 10:18",
         "snippet": "⚠️音量注意 本日夕方頃公開！ 2弾前のシミュレーションガチャ",
-        "impressions": 14875,
-        "prevImpressions": 10405,
+        "impressions": 14944,
+        "prevImpressions": 14875,
         "replies": 0,
-        "reposts": 12,
+        "reposts": 11,
         "likes": 166,
         "bookmarks": 97
       },
@@ -572,8 +578,8 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 13,
-        "likes": 116,
-        "bookmarks": 79
+        "likes": 117,
+        "bookmarks": 80
       },
       {
         "id": "aikatsu_2nd_quote_1215",
@@ -796,11 +802,11 @@
     ]
   },
   "note": {
-    "updatedAt": "2026/12/17 07:39 集計",
+    "updatedAt": "2026/12/17 09:45 集計",
     "period": "2026/11/20〜2026/12/17",
     "summary": {
-      "impressions": 5142,
-      "pv": 1441,
+      "impressions": 5145,
+      "pv": 1442,
       "likes": 47,
       "comments": 2,
       "followerDelta": 2,
@@ -1298,6 +1304,13 @@
         "pv": 1441,
         "likes": 47,
         "comments": 2
+      },
+      {
+        "date": "12/17 09:45",
+        "impressions": 5145,
+        "pv": 1442,
+        "likes": 47,
+        "comments": 2
       }
     ],
     "dailyImpressions": [
@@ -1367,14 +1380,14 @@
       },
       {
         "date": "12/17",
-        "impressions": 116
+        "impressions": 119
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 141,
+        "views": 143,
         "pv": 101,
         "likes": 5,
         "comments": 0
@@ -1383,7 +1396,7 @@
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
         "views": 247,
-        "pv": 148,
+        "pv": 149,
         "likes": 4,
         "comments": 1
       },
@@ -1447,13 +1460,13 @@
     "current": {
       "asOf": "2026/12/17 05:39 集計",
       "period": "2026/11/20〜2026/12/17",
-      "impressions": 5142,
-      "pv": 1441,
+      "impressions": 5145,
+      "pv": 1442,
       "likes": 47,
       "comments": 2,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/17 07:39 集計"
+      "updatedAt": "2026/12/17 09:45 集計"
     }
   }
 }
