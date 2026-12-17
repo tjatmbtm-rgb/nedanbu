@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18 06:23 JST",
+  "updatedAt": "2026-12-18 08:23 JST",
   "x": {
     "current": {
       "followers": 1043,
       "following": 26,
       "posts": 271,
       "deltaFollowers": 0,
-      "note": "06時・フォロワー1,043人(+0)・投稿271(+0)。スターライトガチャ公開150RP/760いいね/1,189BM/159,544imp(+244)、ヨドバシ秋葉原レポ40いいね/7RP、店舗ガイド動画24いいね/5RP、note 5,465imp(+24)/PV1,495(+1)"
+      "note": "08時・フォロワー1,043人(+0)・投稿271(+0)。スターライトガチャ公開150RP/760いいね/1,188BM/160,839imp(+1,295)、ヨドバシ秋葉原レポ40いいね/7RP/5BM、店舗ガイド動画25いいね/5RP/40BM、note 5,467imp(+2)/PV1,495(+0)"
     },
     "followerHistory": [
       {
@@ -542,6 +542,12 @@
         "followers": 1043,
         "posts": 271,
         "memo": "+0人（早朝・スターライトガチャ15.95万imp・note 5,465imp/1,495PV）"
+      },
+      {
+        "date": "12/18 08:23",
+        "followers": 1043,
+        "posts": 271,
+        "memo": "+0人（朝・スターライトガチャ16.08万imp・店舗ガイド動画25いいね/40BM・note 5,467imp/1,495PV）"
       }
     ],
     "postsLatest": [
@@ -554,7 +560,7 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 0,
-        "likes": 0,
+        "likes": 2,
         "bookmarks": 0
       },
       {
@@ -602,8 +608,8 @@
         "prevImpressions": 0,
         "replies": 1,
         "reposts": 5,
-        "likes": 24,
-        "bookmarks": 36
+        "likes": 25,
+        "bookmarks": 40
       },
       {
         "id": "c109_4buildings_xarticle_1216",
@@ -634,12 +640,12 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 159544,
-        "prevImpressions": 159300,
+        "impressions": 160839,
+        "prevImpressions": 159544,
         "replies": 1,
         "reposts": 150,
         "likes": 760,
-        "bookmarks": 1189
+        "bookmarks": 1188
       },
       {
         "id": "starlight_gacha_teaser_1216",
@@ -889,10 +895,10 @@
     "posts": 268
   },
   "note": {
-    "updatedAt": "2026/12/18 05:39 集計",
+    "updatedAt": "2026/12/18 07:42 集計",
     "period": "2026/11/21〜2026/12/18",
     "summary": {
-      "impressions": 5465,
+      "impressions": 5467,
       "pv": 1495,
       "likes": 50,
       "comments": 3,
@@ -1418,6 +1424,14 @@
         "likes": 50,
         "comments": 3,
         "memo": "12/17日別408imp・12/18日別31imp（第2弾買い時185imp/109PV）"
+      },
+      {
+        "date": "12/18 07:42",
+        "impressions": 5467,
+        "pv": 1495,
+        "likes": 50,
+        "comments": 3,
+        "memo": "12/17日別408imp・12/18日別33imp（第2弾買い時187imp/109PV）"
       }
     ],
     "dailyImpressions": [
@@ -1491,14 +1505,14 @@
       },
       {
         "date": "12/18",
-        "impressions": 31
+        "impressions": 33
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 185,
+        "views": 187,
         "pv": 109,
         "likes": 6,
         "comments": 0
@@ -1569,20 +1583,20 @@
       }
     ],
     "current": {
-      "asOf": "2026/12/18 05:39 集計",
+      "asOf": "2026/12/18 07:42 集計",
       "period": "2026/11/21〜2026/12/18",
-      "impressions": 5465,
+      "impressions": 5467,
       "pv": 1495,
       "likes": 50,
       "comments": 3,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/18 05:39 集計",
-      "impressions28d": 5465,
+      "updatedAt": "2026/12/18 07:42 集計",
+      "impressions28d": 5467,
       "pv28d": 1495,
       "likes28d": 50,
       "comments28d": 3,
-      "todayImpressions": 31
+      "todayImpressions": 33
     }
   }
 }
