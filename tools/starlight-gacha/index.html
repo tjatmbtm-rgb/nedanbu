@@ -810,6 +810,14 @@
       .nb-x-foot { margin-top: 8px; }
       .nb-x-foot a { color: var(--pink-d); font-weight: 800; }
       @media (prefers-color-scheme: dark) { .nb-x-link { color: #2a0e1a; } }
+      /* 3ツール統合ハブ導線 */
+      .nb-hub-wrap { position: relative; z-index: 1; margin: 10px 0 0; }
+      .nb-hub-link { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 .25em; min-height: 44px;
+        padding: 9px 18px; max-width: 100%; box-sizing: border-box; text-align: center; overflow-wrap: anywhere;
+        border-radius: 999px; background: linear-gradient(135deg, #0b2233 0%, #0f6467 100%); color: #fff;
+        border: 2px solid #5eead4; font-weight: 900; font-size: 0.78rem; line-height: 1.35; text-decoration: none;
+        box-shadow: 0 4px 12px rgba(15, 118, 110, 0.26); }
+      .nb-hub-link:active { transform: translateY(1px); }
     </style>
   </head>
   <body>
@@ -834,6 +842,7 @@
           <span class="chip">100連 ¥10,000</span>
           <span class="chip">🎯 出るまで引く</span>
         </div>
+        <div class="nb-hub-wrap"><a class="nb-hub-link" href="https://nedanbu.pages.dev/tools/aikatsu-hub/" data-nb-action="open_hub"><span class="nb-hub-t1">✨ 3ツール統合版</span><span class="nb-hub-t2">（レーダー・店舗ガイド・ガチャ）&nbsp;→</span></a></div>
         <div class="nb-x-wrap">
           <a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a>
         </div>

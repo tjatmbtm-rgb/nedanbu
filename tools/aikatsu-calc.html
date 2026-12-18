@@ -269,6 +269,17 @@
       @media (prefers-color-scheme: dark) { .nb-x-link { color: #2a0e1a; } }
       .nb-x-foot { text-align: center; font-size: 0.8rem; margin: 18px 0 0; }
       .nb-x-foot a { color: var(--pink); font-weight: 800; }
+      /* 3ツール統合ハブ導線 */
+      .nb-hub-wrap { margin: 0 0 12px; }
+      .nb-hub-link {
+        display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 0.25em;
+        min-height: 46px; padding: 10px 20px; max-width: 100%; box-sizing: border-box;
+        font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 0.86rem; line-height: 1.35;
+        text-align: center; overflow-wrap: anywhere; text-decoration: none; border-radius: 999px;
+        border: 2.5px solid #5eead4; background: linear-gradient(135deg, #0b2233 0%, #0f6467 100%);
+        color: #fff; box-shadow: 3px 3px 0 var(--line);
+      }
+      .nb-hub-link:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
     </style>
   </head>
   <body>
@@ -281,6 +292,7 @@
         <strong>第2弾パラレルも追加予定</strong>です（発売・相場が分かり次第、このページに載せます）。
       </p>
 
+      <div class="nb-hub-wrap"><a class="nb-hub-link" href="https://nedanbu.pages.dev/tools/aikatsu-hub/" data-nb-action="open_hub"><span class="nb-hub-t1">✨ 3ツール統合版</span><span class="nb-hub-t2">（レーダー・店舗ガイド・ガチャ）&nbsp;→</span></a></div>
       <div class="nb-x-wrap">
         <a class="nb-x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>ねだん部 X（@nedanbu）</span><span class="nb-x-ar" aria-hidden="true">→</span></a>
       </div>
