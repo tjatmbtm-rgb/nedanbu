@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18 22:22 JST",
+  "updatedAt": "2026-12-19 00:23 JST",
   "x": {
     "current": {
-      "followers": 1047,
+      "followers": 1045,
       "following": 30,
       "posts": 273,
-      "deltaFollowers": 1,
-      "note": "22時・フォロワー1,047人(+1)・投稿273(+0)。3ツール統合ハブ投稿1,639imp(+1,416)/2RP/10いいね/8BM。固定スターライトガチャ155RP/761いいね/1,185BM/172,796imp(+736)、note 5,678imp(+27)/PV1,540(+5)"
+      "deltaFollowers": -2,
+      "note": "0時・フォロワー1,045人(-2)・投稿273(+0)。3ツール統合ハブ投稿1,800imp(+161)/2RP/10いいね/10BM(+2)。固定スターライトガチャ155RP/760いいね(-1)/1,187BM(+2)/173,407imp(+611)、note 5,734imp(+56)/PV1,549(+9)"
     },
     "followerHistory": [
       {
@@ -590,6 +590,12 @@
         "followers": 1047,
         "posts": 273,
         "memo": "+1人（22時・3ツール統合ハブ1,639imp/10いいね/8BM・スターライトガチャ17.28万imp・note 5,678imp/1,540PV）"
+      },
+      {
+        "date": "12/19 00:23",
+        "followers": 1045,
+        "posts": 273,
+        "memo": "-2人（0時・3ツール統合ハブ1,800imp/10いいね/10BM・スターライトガチャ17.34万imp・note 5,734imp/1,549PV）"
       }
     ],
     "postsLatest": [
@@ -598,12 +604,12 @@
         "label": "アイカツ！3ツール統合ハブ告知",
         "posted": "12/18 20:10",
         "snippet": "人気3ツールを1つにまとめました🎀 明日の土曜は行く前に稼働＆カード切れを確認、並んでる間も100連ガチャで遊べます！",
-        "impressions": 1639,
-        "prevImpressions": 0,
+        "impressions": 1800,
+        "prevImpressions": 1639,
         "replies": 0,
         "reposts": 2,
         "likes": 10,
-        "bookmarks": 8
+        "bookmarks": 10
       },
       {
         "id": "miiro_quote_1218",
@@ -694,12 +700,12 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 172796,
-        "prevImpressions": 169311,
+        "impressions": 173407,
+        "prevImpressions": 172796,
         "replies": 1,
         "reposts": 155,
-        "likes": 761,
-        "bookmarks": 1185
+        "likes": 760,
+        "bookmarks": 1187
       },
       {
         "id": "starlight_gacha_teaser_1216",
@@ -949,11 +955,11 @@
     "posts": 273
   },
   "note": {
-    "updatedAt": "2026/12/18 21:48 集計",
-    "period": "2026/11/21〜2026/12/18",
+    "updatedAt": "2026/12/18 23:57 集計",
+    "period": "2026/11/22〜2026/12/19",
     "summary": {
-      "impressions": 5678,
-      "pv": 1540,
+      "impressions": 5734,
+      "pv": 1549,
       "likes": 50,
       "comments": 3,
       "publishedArticles": 9,
@@ -1542,43 +1548,87 @@
         "likes": 50,
         "comments": 3,
         "memo": "12/18日別244imp（第2弾買い時217imp/112PV、便利ツール324imp/186PV）"
+      },
+      {
+        "date": "12/18 23:57",
+        "impressions": 5734,
+        "pv": 1549,
+        "likes": 50,
+        "comments": 3,
+        "memo": "12/18確定300imp・12/19集計0imp（第2弾買い時227imp/112PV、便利ツール339imp/186PV）"
       }
     ],
     "dailyImpressions": [
       {
-        "date": "12/01",
+        "date": "11/22",
+        "impressions": 0
+      },
+      {
+        "date": "11/23",
+        "impressions": 0
+      },
+      {
+        "date": "11/24",
+        "impressions": 0
+      },
+      {
+        "date": "11/25",
+        "impressions": 0
+      },
+      {
+        "date": "11/26",
+        "impressions": 0
+      },
+      {
+        "date": "11/27",
+        "impressions": 0
+      },
+      {
+        "date": "11/28",
+        "impressions": 0
+      },
+      {
+        "date": "11/29",
+        "impressions": 0
+      },
+      {
+        "date": "11/30",
+        "impressions": 0
+      },
+      {
+        "date": "12/1",
         "impressions": 3
       },
       {
-        "date": "12/02",
+        "date": "12/2",
         "impressions": 8
       },
       {
-        "date": "12/03",
+        "date": "12/3",
         "impressions": 318
       },
       {
-        "date": "12/04",
+        "date": "12/4",
         "impressions": 346
       },
       {
-        "date": "12/05",
+        "date": "12/5",
         "impressions": 117
       },
       {
-        "date": "12/06",
+        "date": "12/6",
         "impressions": 151
       },
       {
-        "date": "12/07",
+        "date": "12/7",
         "impressions": 1447
       },
       {
-        "date": "12/08",
+        "date": "12/8",
         "impressions": 409
       },
       {
-        "date": "12/09",
+        "date": "12/9",
         "impressions": 274
       },
       {
@@ -1615,14 +1665,18 @@
       },
       {
         "date": "12/18",
-        "impressions": 244
+        "impressions": 300
+      },
+      {
+        "date": "12/19",
+        "impressions": 0
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 217,
+        "views": 227,
         "pv": 112,
         "likes": 6,
         "comments": 0
@@ -1630,7 +1684,7 @@
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 324,
+        "views": 339,
         "pv": 186,
         "likes": 4,
         "comments": 1
@@ -1638,15 +1692,15 @@
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 423,
-        "pv": 140,
+        "views": 429,
+        "pv": 149,
         "likes": 3,
         "comments": 0
       },
       {
         "date": "12/07",
         "title": "C109 午後入場記事",
-        "views": 1305,
+        "views": 1309,
         "pv": 53,
         "likes": 5,
         "comments": 0
@@ -1654,7 +1708,7 @@
       {
         "date": "12/07",
         "title": "C109 ツールまとめ",
-        "views": 1108,
+        "views": 1112,
         "pv": 18,
         "likes": 4,
         "comments": 0
@@ -1662,7 +1716,7 @@
       {
         "date": "12/06",
         "title": "アイカツツール3つまとめ",
-        "views": 490,
+        "views": 499,
         "pv": 51,
         "likes": 4,
         "comments": 0
@@ -1670,7 +1724,7 @@
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 801,
+        "views": 808,
         "pv": 950,
         "likes": 9,
         "comments": 2
@@ -1678,7 +1732,7 @@
       {
         "date": "12/03",
         "title": "送料無料25パターン",
-        "views": 533,
+        "views": 534,
         "pv": 12,
         "likes": 6,
         "comments": 0
@@ -1693,20 +1747,20 @@
       }
     ],
     "current": {
-      "asOf": "2026/12/18 21:48 集計",
-      "period": "2026/11/21〜2026/12/18",
-      "impressions": 5678,
-      "pv": 1540,
+      "asOf": "2026/12/18 23:57 集計",
+      "period": "2026/11/22〜2026/12/19",
+      "impressions": 5734,
+      "pv": 1549,
       "likes": 50,
       "comments": 3,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/18 21:48 集計",
-      "impressions28d": 5678,
-      "pv28d": 1540,
+      "updatedAt": "2026/12/18 23:57 集計",
+      "impressions28d": 5734,
+      "pv28d": 1549,
       "likes28d": 50,
       "comments28d": 3,
-      "todayImpressions": 244
+      "todayImpressions": 0
     }
   }
 }
