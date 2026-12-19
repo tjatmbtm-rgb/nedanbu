@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20 06:23 JST",
+  "updatedAt": "2026-12-20 08:23 JST",
   "x": {
     "current": {
-      "followers": 1041,
+      "followers": 1039,
       "following": 30,
       "posts": 273,
-      "deltaFollowers": 0,
-      "note": "6時・フォロワー1,041人(+0)・投稿273(+0)。3ツール統合ハブ投稿2,752imp(+6)/3RP/12いいね/11BM。固定スターライトガチャ154RP(+0)/764いいね(+0)/1,190BM(+0)/181,057imp(+68)。"
+      "deltaFollowers": -2,
+      "note": "8時・フォロワー1,039人(-2)・投稿273(+0)。3ツール統合ハブ投稿2,759imp(+7)/3RP/12いいね/11BM。固定スターライトガチャ154RP(+0)/764いいね(+0)/1,189BM(-1)/181,225imp(+168)。"
     },
     "followerHistory": [
       {
@@ -686,6 +686,12 @@
         "followers": 1041,
         "posts": 273,
         "memo": "+0人（早朝・3ツール統合ハブ2,752imp/12いいね/11BM・スターライトガチャ18.11万imp・note 6,230imp/1,635PV）"
+      },
+      {
+        "date": "12/20 08:23",
+        "followers": 1039,
+        "posts": 273,
+        "memo": "-2人（朝8時・3ツール統合ハブ2,759imp/12いいね/11BM・スターライトガチャ18.12万imp・note 6,230imp/1,635PV）"
       }
     ],
     "postsLatest": [
@@ -694,8 +700,8 @@
         "label": "アイカツ！3ツール統合ハブ告知",
         "posted": "12/18 20:10",
         "snippet": "人気3ツールを1つにまとめました🎀 明日の土曜は行く前に稼働＆カード切れを確認、並んでる間も100連ガチャで遊べます！",
-        "impressions": 2752,
-        "prevImpressions": 2746,
+        "impressions": 2759,
+        "prevImpressions": 2752,
         "replies": 0,
         "reposts": 3,
         "likes": 12,
@@ -790,24 +796,24 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 181057,
-        "prevImpressions": 180834,
+        "impressions": 181225,
+        "prevImpressions": 181057,
         "replies": 1,
         "reposts": 154,
         "likes": 764,
-        "bookmarks": 1190
+        "bookmarks": 1189
       },
       {
         "id": "starlight_gacha_teaser_1216",
         "label": "スターライトガチャ夕方公開予告（動画）",
         "posted": "12/16 10:18",
         "snippet": "⚠️音量注意 本日夕方頃公開！ 2弾前のシミュレーションガチャ",
-        "impressions": 181057,
-        "prevImpressions": 14944,
+        "impressions": 181225,
+        "prevImpressions": 181057,
         "replies": 1,
         "reposts": 154,
         "likes": 764,
-        "bookmarks": 1190
+        "bookmarks": 1189
       },
       {
         "id": "aikatsu_2nd_buy_timing_1215",
@@ -1040,12 +1046,12 @@
         "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 締切時 33,938imp / 540返信 / 655RP / 944いいね（2026-12-14 00:23 JST時点）"
       }
     ],
-    "followers": 1041,
+    "followers": 1039,
     "following": 30,
     "posts": 273
   },
   "note": {
-    "updatedAt": "2026/12/20 05:41 集計",
+    "updatedAt": "2026/12/20 07:40 集計",
     "period": "2026/11/23〜2026/12/20",
     "summary": {
       "impressions": 6190,
@@ -1758,6 +1764,14 @@
         "likes": 50,
         "comments": 3,
         "memo": "12/19確定417imp(+32)・12/20集計18imp(+8)（便利ツール517imp/203PV、第2弾買い時281imp/122PV、並んで引くvsフリマ849imp/956PV）"
+      },
+      {
+        "date": "12/20 08:23",
+        "impressions": 6230,
+        "pv": 1635,
+        "likes": 50,
+        "comments": 3,
+        "memo": "2026/12/20 07:40集計（前回05:41集計から変動なし：12/19確定417imp・12/20集計18imp）"
       }
     ],
     "dailyImpressions": [
@@ -1949,7 +1963,7 @@
       }
     ],
     "current": {
-      "asOf": "2026/12/20 05:41 集計",
+      "asOf": "2026/12/20 07:40 集計",
       "period": "2026/11/23〜2026/12/20",
       "impressions": 6230,
       "pv": 1635,
@@ -1957,7 +1971,7 @@
       "comments": 3,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/20 05:41 集計",
+      "updatedAt": "2026/12/20 07:40 集計",
       "impressions28d": 6230,
       "pv28d": 1635,
       "likes28d": 50,
