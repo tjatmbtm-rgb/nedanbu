@@ -542,6 +542,11 @@
     (function () {
       'use strict';
 
+      /* ページ内エラーの記録（目に見える影響はありません） */
+      window.__kibunErr = window.__kibunErr || [];
+      window.addEventListener('error', function (e) { try { window.__kibunErr.push(String((e && e.message) || e)); } catch (x) {} });
+      window.addEventListener('unhandledrejection', function (e) { try { window.__kibunErr.push('rejection: ' + String(e && e.reason)); } catch (x) {} });
+
       var $ = function (s, r) { return (r || document).querySelector(s); };
       var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -562,6 +567,7 @@
          収録楽曲（YouTubeで実在する動画のみ。動画ID・曲名・チャンネル名は確認済み）
          ============================================================ */
       var BUILTIN = [
+        { id: 'mv-invitation', videoId: 'cpf-qE2IgdY', title: 'アイカツ！INVITATION', channel: 'アイカツ!チャンネル【公式】', cat: 'mv', diff: 0, mode: 'ノンクレジットED映像', startSec: 0, endSec: 90, note: 'アンコール放送の新エンディングテーマ。' },
         { id: 'mv-idol', videoId: 'Pzcy_683rH4', title: 'アイドル活動！', channel: '「アイカツ ! アンコール」公式', cat: 'mv', diff: 0, mode: 'ミュージックビデオ', startSec: 0, endSec: 85, note: 'アイカツ！の定番ナンバー。' },
         { id: 'mv-signalize', videoId: 'IqXPgqMdFN4', title: 'Signalize!', channel: '「アイカツ ! アンコール」公式', cat: 'mv', diff: 0, mode: 'ミュージックビデオ', startSec: 0, endSec: 112, note: '初代主題歌のミュージックビデオ。' },
         { id: 'mv-tarte', videoId: '7zVgxRTgLJk', title: 'タルト・タタン', channel: '「アイカツ ! アンコール」公式', cat: 'mv', diff: 0, mode: 'ミュージックビデオ', startSec: 0, endSec: 117, note: 'クールな人気曲。' },
@@ -573,8 +579,7 @@
         { id: 'play-aikatsu2', videoId: 'b7T7fzgRfuI', title: 'AIKATSU！×AIKATSU！', channel: 'あゆみアイカツ!', cat: 'play', diff: 4, mode: 'テレビアニメ アイカツ！モード', startSec: 110, endSec: 226, note: 'プレイ動画・★4。' },
         { id: 'play-hello', videoId: 'J8xaz6PUFM4', title: 'ハローニューワールド', channel: 'あゆみアイカツ!', cat: 'play', diff: 5, mode: 'SPステージ', startSec: 30, endSec: 151, note: 'プレイ動画・★5 とてもむずかしい。' },
         { id: 'play-winter', videoId: '_ExJZoEHeQ0', title: 'はろー！Winter Love♪', channel: 'あゆみアイカツ!', cat: 'play', diff: 5, mode: 'SPステージ', startSec: 27, endSec: 145, note: 'プレイ動画・★5 とてもむずかしい。' },
-        { id: 'play-shiawase', videoId: 'vXsp3fJUv_E', title: 'シアワセ方程式', channel: 'か', cat: 'play', diff: 2, mode: 'アイカツ！', startSec: 24, endSec: 142, note: 'プレイ動画・★2 ふつう。' },
-        { id: 'play-fashion', videoId: 'HaMO52AngqY', title: 'fashion check！', channel: 'りんねる', cat: 'play', diff: 2, mode: 'アイカツ！', startSec: 73, endSec: 238, note: 'プレイ動画・★2 ふつう。' }
+        { id: 'play-shiawase', videoId: 'vXsp3fJUv_E', title: 'シアワセ方程式', channel: 'か', cat: 'play', diff: 2, mode: 'アイカツ！', startSec: 24, endSec: 142, note: 'プレイ動画・★2 ふつう。' }
       ];
 
       var CAT_LABEL = { mv: '公式MV', play: 'プレイ動画', custom: '追加した動画' };
