@@ -674,6 +674,7 @@
           var now = (window.performance && performance.now) ? performance.now() : Date.now();
           if (now - last[color] < 32) return;
           last[color] = now;
+          try { (window.__kibunSfx = window.__kibunSfx || []).push(color); } catch (x) {}
           var t = c.currentTime + 0.002;
           if (color === 'red') {
             /* 赤（上）: シンセヒット — 明るい和音のスタブ */
@@ -1406,6 +1407,7 @@
         el.classList.remove('is-lit');
         void el.offsetWidth;
         el.classList.add('is-lit');
+        try { (window.__kibunPads = window.__kibunPads || []).push(color + '@' + Math.round((window.performance && performance.now) ? performance.now() : 0)); } catch (x) {}
         var rect = el.getBoundingClientRect();
         var x = (info && typeof info.x === 'number') ? info.x - rect.left : rect.width / 2;
         var y = (info && typeof info.y === 'number') ? info.y - rect.top : rect.height / 2;
