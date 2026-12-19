@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20 00:23 JST",
+  "updatedAt": "2026-12-20 02:23 JST",
   "x": {
     "current": {
-      "followers": 1040,
+      "followers": 1041,
       "following": 30,
       "posts": 273,
-      "deltaFollowers": 0,
-      "note": "0時・フォロワー1,040人(+0)・投稿273(+0)。3ツール統合ハブ投稿2,702imp(+93)/3RP/12いいね/11BM。固定スターライトガチャ154RP(-1)/764いいね(+1)/1,188BM(+0)/180,467imp(+529)、note 6,176imp(+23)/PV1,618(+4)"
+      "deltaFollowers": 1,
+      "note": "2時・フォロワー1,041人(+1)・投稿273(+0)。3ツール統合ハブ投稿2,734imp(+32)/3RP/12いいね/11BM。固定スターライトガチャ154RP(+0)/764いいね(+0)/1,190BM(+2)/180,834imp(+367)、note 6,176imp(+0)/PV1,618(+0)"
     },
     "followerHistory": [
       {
@@ -668,6 +668,12 @@
         "followers": 1040,
         "posts": 273,
         "memo": "±0人（0時・3ツール統合ハブ2,702imp/12いいね/11BM・スターライトガチャ18.05万imp・note 6,176imp/1,618PV）"
+      },
+      {
+        "date": "12/20 02:23",
+        "followers": 1041,
+        "posts": 273,
+        "memo": "+1人（深夜・3ツール統合ハブ2,734imp/12いいね/11BM・スターライトガチャ18.08万imp・note 6,176imp/1,618PV）"
       }
     ],
     "postsLatest": [
@@ -676,8 +682,8 @@
         "label": "アイカツ！3ツール統合ハブ告知",
         "posted": "12/18 20:10",
         "snippet": "人気3ツールを1つにまとめました🎀 明日の土曜は行く前に稼働＆カード切れを確認、並んでる間も100連ガチャで遊べます！",
-        "impressions": 2702,
-        "prevImpressions": 2609,
+        "impressions": 2734,
+        "prevImpressions": 2702,
         "replies": 0,
         "reposts": 3,
         "likes": 12,
@@ -772,12 +778,12 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 180467,
-        "prevImpressions": 179938,
+        "impressions": 180834,
+        "prevImpressions": 180467,
         "replies": 1,
         "reposts": 154,
         "likes": 764,
-        "bookmarks": 1188
+        "bookmarks": 1190
       },
       {
         "id": "starlight_gacha_teaser_1216",
@@ -1022,7 +1028,7 @@
         "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 締切時 33,938imp / 540返信 / 655RP / 944いいね（2026-12-14 00:23 JST時点）"
       }
     ],
-    "followers": 1040,
+    "followers": 1041,
     "following": 30,
     "posts": 273
   },
@@ -1915,7 +1921,7 @@
       }
     ],
     "current": {
-      "asOf": "2026/12/19 23:58 集計",
+      "asOf": "2026/12/20 01:33 集計",
       "period": "2026/11/23〜2026/12/20",
       "impressions": 6176,
       "pv": 1618,
@@ -1923,7 +1929,7 @@
       "comments": 3,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/19 23:58 集計",
+      "updatedAt": "2026/12/20 01:33 集計",
       "impressions28d": 6176,
       "pv28d": 1618,
       "likes28d": 50,
