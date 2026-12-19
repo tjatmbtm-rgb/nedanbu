@@ -597,7 +597,54 @@
       .next-btn .nt span { display: block; font-size: 0.62rem; font-weight: 700; line-height: 1.45; opacity: 0.92; }
       .next-btn .na { flex: none; font-size: 1.05rem; font-weight: 900; opacity: 0.9; }
       .next-btn.shop { background: linear-gradient(135deg, #3f97e0, #2f7fd4); }
+      .next-btn.hub { background: linear-gradient(135deg, #0b2233 0%, #0f6467 100%); border: 1.5px solid #5eead4; }
       .next-btn.x { background: linear-gradient(135deg, #3a3a40, #16161a); }
+
+      /* ---------- 結果画面のAmazonおすすめ（PR）2026-12-19 ---------- */
+      .res-amz {
+        margin-top: 11px; padding: 10px 10px 9px 13px; position: relative; overflow: hidden;
+        border: 1px solid var(--line); border-radius: 14px;
+        background: linear-gradient(160deg, var(--panel2) 0%, var(--panel) 70%);
+        box-shadow: var(--shadow);
+      }
+      .res-amz::before {
+        content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+        background: linear-gradient(180deg, #f2903a, var(--pink));
+      }
+      .res-amz.hit {
+        border-color: #f0a7c6;
+        background: linear-gradient(160deg, var(--pink-s) 0%, var(--panel) 74%);
+      }
+      .res-amz.hit.para { border-color: #e9b34a; }
+      .res-amz.hit.para::before { background: linear-gradient(180deg, #f5a623, #e5447e 55%, #8b5cf6); }
+      .res-amz-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+      .res-amz-pr {
+        flex: none; background: var(--pink-d); color: #fff; font-size: 9px; font-weight: 900;
+        letter-spacing: 0.1em; line-height: 1.7; border-radius: 4px; padding: 0 5px;
+      }
+      .res-amz-kick { font-size: 0.76rem; font-weight: 900; color: var(--ink); line-height: 1.45; }
+      .res-amz.hit .res-amz-kick { color: var(--pink-d); }
+      .res-amz-lead { margin: 3px 0 0; font-size: 0.62rem; font-weight: 700; color: var(--ink2); line-height: 1.55; }
+      .res-amz-list { display: grid; gap: 6px; margin-top: 7px; }
+      .res-amz-item {
+        display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 5px 8px 5px 5px;
+        border: 1px solid var(--line); border-radius: 11px; background: var(--panel);
+        text-decoration: none; color: var(--ink); -webkit-tap-highlight-color: transparent;
+      }
+      .res-amz-item:active { transform: scale(0.99); }
+      .res-amz-img {
+        flex: none; width: 46px; height: 46px; border-radius: 8px; background: #fff;
+        padding: 3px; display: block; overflow: hidden;
+      }
+      .res-amz-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+      .res-amz-tx { flex: 1 1 auto; min-width: 0; display: block; }
+      .res-amz-tx b {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        font-size: 0.7rem; font-weight: 900; line-height: 1.4;
+      }
+      .res-amz-tx span { display: block; margin-top: 2px; font-size: 0.58rem; font-weight: 800; color: var(--pink-d); line-height: 1.35; }
+      .res-amz-go { flex: none; font-size: 1.05rem; font-weight: 900; color: var(--pink-d); }
+      .res-amz-note { margin: 6px 0 0; font-size: 0.54rem; color: var(--ink2); line-height: 1.55; }
 
       /* ---------- inline reset confirm ---------- */
       .reset-confirm {
@@ -984,20 +1031,20 @@
         <a class="line" href="https://line.me/ti/g2/Ey5GIqdRx4IdjAmuQbyVXHcnWGVGLrJ3MwDk6g" target="_blank" rel="noopener">💬 オプチャで引き結果の報告・雑談</a>
       </nav>
 
-      <!-- Amazonアソシエイト（PR）: アイカツ！アンコール関連商品 2枚並び 2026-12-17 -->
+      <!-- Amazonアソシエイト（PR）: アイカツ！アンコール関連商品 2枚並び 2026-12-17（2026-12-19: 実績の高いアイカツフォン先頭へ） -->
       <section class="adbox" id="amz-products" aria-label="広告（PR）: Amazon アイカツ！アンコール関連商品">
         <div class="adbox-in">
-          <div class="adbox-head"><span class="adbox-pr">PR</span><span class="adbox-kick">広告｜Amazonでさがす アイカツ！アンコール</span></div>
+          <div class="adbox-head"><span class="adbox-pr">PR</span><span class="adbox-kick">広告｜ガチャのあとに人気の2商品（Amazon アイカツ！アンコール）</span></div>
           <div class="amz-grid">
-            <a class="amz-card" href="https://www.amazon.co.jp/dp/B0HSB21WS6?tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer" title="バンダイ(BANDAI) アイカツ！アンコール カードホルダー（Amazonで見る）">
-              <span class="amz-img"><img src="https://m.media-amazon.com/images/I/51aHIbuTe3L._AC_SX355_.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
-              <span class="amz-t">バンダイ(BANDAI) アイカツ！アンコール カードホルダー</span>
-              <span class="amz-m"><span class="amz-pr">PR</span><span class="amz-st">予約受付中・Amazon</span></span>
-            </a>
-            <a class="amz-card" href="https://www.amazon.co.jp/dp/B0HNJ5QK3D?tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer" title="[バンダイ(BANDAI)] アイカツフォン アンコール（特典：『たまごっちパラダイス カチューシャのアイカツ！カード』付き） 対象年齢 6 才以上（Amazonで見る）">
+            <a class="amz-card" href="https://www.amazon.co.jp/dp/B0HNJ5QK3D?tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer" data-nb-label="gacha-bottom:アイカツフォン アンコール" title="[バンダイ(BANDAI)] アイカツフォン アンコール（特典：『たまごっちパラダイス カチューシャのアイカツ！カード』付き） 対象年齢 6 才以上（Amazonで見る）">
               <span class="amz-img"><img src="https://m.media-amazon.com/images/I/81b2u8HqU1L._AC_SX355_.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
               <span class="amz-t">[バンダイ(BANDAI)] アイカツフォン アンコール（特典：『たまごっちパラダイス カチューシャのアイカツ！カード』付き） 対象年齢 6 才以上</span>
               <span class="amz-m"><span class="amz-pr">PR</span><span class="amz-st">在庫あり・Amazon</span></span>
+            </a>
+            <a class="amz-card" href="https://www.amazon.co.jp/dp/B0HSB21WS6?tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer" data-nb-label="gacha-bottom:カードホルダー" title="バンダイ(BANDAI) アイカツ！アンコール カードホルダー（Amazonで見る）">
+              <span class="amz-img"><img src="https://m.media-amazon.com/images/I/51aHIbuTe3L._AC_SX355_.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>
+              <span class="amz-t">バンダイ(BANDAI) アイカツ！アンコール カードホルダー</span>
+              <span class="amz-m"><span class="amz-pr">PR</span><span class="amz-st">予約受付中・Amazon</span></span>
             </a>
           </div>
           <p class="adbox-note">※本ページにはアフィリエイト広告（PR）が含まれます。価格・在庫・特典はリンク先のAmazonでご確認ください。</p>
@@ -2028,14 +2075,18 @@
           if (!html) html = '<option value="">該当なし</option>';
           sel.innerHTML = html;
 
+          /* 絞り込み後も、前の選択が残っていれば保つ。消えていたら絞り込み結果の先頭を選ぶ
+             （2026-12-19: 以前は絞り込みに無いER★を選ぼうとして選択が空になり、
+              入力してもプルダウンが切り替わらないことがあった） */
           var wanted = prev || ChaseTarget;
           var ok = false;
-          Array.prototype.forEach.call(sel.options, function (o) { if (o.value === wanted) ok = true; });
+          Array.prototype.forEach.call(sel.options, function (o) { if (o.value && o.value === wanted) ok = true; });
           if (ok) {
             sel.value = wanted;
+          } else if (list.length) {
+            sel.value = list[0].id;
           } else {
-            var first = C.seriesCards(Series).filter(function (c) { return c.rarity === "ER★"; })[0] || C.seriesCards(Series)[0];
-            if (first) sel.value = first.id;
+            sel.value = "";
           }
           ChaseTarget = sel.value;
           renderChaseInfo();
@@ -2045,6 +2096,10 @@
           var sel = $("chaseSelect");
           var info = $("chaseInfo");
           if (!sel || !info) return;
+          if (!sel.value) {
+            info.textContent = "該当するカードがありません。別の名前や番号で検索してみてね。";
+            return;
+          }
           var card = C.cardById(sel.value);
           if (!card) { info.textContent = "カードが見つかりませんでした。"; return; }
           var rate = C.rateInfo(Series, PresetKey);
@@ -2186,7 +2241,54 @@
         }
 
         /* ---------- result rendering ---------- */
-        /* 結果直下の回遊導線（店舗ガイド・X）。1回/10連/100連/狙い撃ちの全結果に出す */
+        /* 結果画面のAmazonおすすめ（PR）。2026-12-19追加。
+           既存の #amz-products と同じ正規アフィリエイトリンク（2商品・同じタグ）だけを使う。 */
+        var AMZ_PRODUCTS = [
+          {
+            asin: "B0HNJ5QK3D",
+            label: "gacha-result:アイカツフォン アンコール",
+            short: "[バンダイ(BANDAI)] アイカツフォン アンコール",
+            st: "特典カード付き・在庫あり・Amazon",
+            title: "[バンダイ(BANDAI)] アイカツフォン アンコール（特典：『たまごっちパラダイス カチューシャのアイカツ！カード』付き） 対象年齢 6 才以上",
+            img: "https://m.media-amazon.com/images/I/81b2u8HqU1L._AC_SX355_.jpg"
+          },
+          {
+            asin: "B0HSB21WS6",
+            label: "gacha-result:カードホルダー",
+            short: "バンダイ(BANDAI) アイカツ！アンコール カードホルダー",
+            st: "予約受付中・Amazon",
+            title: "バンダイ(BANDAI) アイカツ！アンコール カードホルダー",
+            img: "https://m.media-amazon.com/images/I/51aHIbuTe3L._AC_SX355_.jpg"
+          }
+        ];
+
+        function amzTier(rarity) {
+          if (rarity === "ER★" || rarity === "PR★") {
+            return { cls: " hit para", kick: "🎉 " + esc(rarity) + " 当選おめでとう！", lead: "記念に、ガチャの仲間や当たったカードの収納をAmazonでチェック。" };
+          }
+          if (rarity === "ER") return { cls: " hit", kick: "🎉 ER当選おめでとう！", lead: "ガチャの仲間や当たったカードの収納をAmazonでチェック。" };
+          if (rarity === "PR") return { cls: " hit", kick: "🌟 PR当選！", lead: "ガチャの仲間や当たったカードの収納をAmazonでチェック。" };
+          return { cls: "", kick: "🛍 Amazonでさがす アイカツ！アンコール", lead: "ガチャのあとに、関連グッズをAmazonでチェック。" };
+        }
+
+        function resultAmzHTML(rarity) {
+          var tier = amzTier(rarity || "");
+          var items = AMZ_PRODUCTS.map(function (p) {
+            return '<a class="res-amz-item" href="https://www.amazon.co.jp/dp/' + p.asin + '?tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer"' +
+              ' title="' + esc(p.title) + '（Amazonで見る）" data-nb-label="' + esc(p.label) + '">' +
+              '<span class="res-amz-img"><img src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async" onerror="this.remove()"></span>' +
+              '<span class="res-amz-tx"><b>' + esc(p.short) + '</b><span>' + esc(p.st) + '</span></span>' +
+              '<span class="res-amz-go" aria-hidden="true">›</span></a>';
+          }).join("");
+          return '<section class="res-amz' + tier.cls + '" aria-label="広告（PR）: Amazon アイカツ！アンコール関連商品">' +
+            '<div class="res-amz-head"><span class="res-amz-pr">PR</span><span class="res-amz-kick">' + tier.kick + '</span></div>' +
+            '<p class="res-amz-lead">' + tier.lead + '</p>' +
+            '<div class="res-amz-list">' + items + '</div>' +
+            '<p class="res-amz-note">※本ページにはアフィリエイト広告（PR）が含まれます。価格・在庫・特典はリンク先のAmazonでご確認ください。</p>' +
+            '</section>';
+        }
+
+        /* 結果直下の回遊導線（店舗ガイド・3ツール統合ハブ・X）。1回/10連/100連/狙い撃ちの全結果に出す */
         function nextActionsHTML() {
           return '<section class="nextbox" aria-labelledby="nextTitle">' +
             '<div class="nextbox-head"><h3 id="nextTitle">🎀 次にやること</h3>' +
@@ -2196,6 +2298,10 @@
             '<span class="ni" aria-hidden="true">🏪</span>' +
             '<span class="nt"><b>近くの稼働店・制限ルールを見る</b><span>稼働状況と制限ルールを一覧でチェック</span></span>' +
             '<span class="na" aria-hidden="true">›</span></a>' +
+            '<a class="next-btn hub" href="https://nedanbu.pages.dev/tools/aikatsu-hub/" target="_blank" rel="noopener" data-nb-action="open_hub">' +
+            '<span class="ni" aria-hidden="true">✨</span>' +
+            '<span class="nt"><b>3ツール統合アプリでつづける</b><span>稼働レーダー・店舗ガイド・ガチャを1つに</span></span>' +
+            '<span class="na" aria-hidden="true">›</span></a>' +
             '<a class="next-btn x" href="https://x.com/nedanbu" target="_blank" rel="noopener">' +
             '<span class="ni" aria-hidden="true">𝕏</span>' +
             '<span class="nt"><b>最新パラレル・店舗速報を見る</b><span>新パラレル・再販・稼働の速報はXで</span></span>' +
@@ -2203,12 +2309,13 @@
             "</div></section>";
         }
 
-        function resultShell(kicker, bodyHTML) {
+        function resultShell(kicker, bodyHTML, promoHTML) {
           return '<div class="panel" style="margin-top:0">' +
             '<div class="res-head"><h2>🎀 結果</h2>' +
             '<a class="share" id="shareBtn" href="#" target="_blank" rel="noopener">𝕏 結果をシェアする</a></div>' +
             (kicker ? '<p class="kicker">' + kicker + "</p>" : "") +
             bodyHTML +
+            (promoHTML || "") +
             '<div class="res-actions">' +
             '<button class="btn-save" id="btnSaveImage" type="button">🖼️ 結果画像を作る</button>' +
             '<p class="res-hint">押すとプレビュー画面が開きます（1080×1350のPNG）。保存はプレビューから。</p>' +
@@ -2226,7 +2333,7 @@
             '<div class="cprice">買取参考 ' + priceHTML(c) + "</div>" +
             (isNew ? '<div class="note" style="color:var(--pink-d);font-weight:800">✨ 図鑑に NEW で追加！</div>' : "") +
             "</div></div>";
-          $("result").innerHTML = resultShell("1回 ¥100 の結果", body);
+          $("result").innerHTML = resultShell("1回 ¥100 の結果", body, resultAmzHTML(c.rarity));
           bindShare();
         }
 
@@ -2245,7 +2352,7 @@
             '<p class="sumline">最高レア <b style="background:' + rarColor(best) + ';-webkit-background-clip:text;background-clip:text;color:transparent">' + esc(best) + "</b> ／ 内訳 " + tallyHTML(cards) + "</p>" +
             '<p class="sumline">買取表換算 <b class="y">' + (Series === "第1弾" ? C.fmtYen(total) : "対象外（第2弾は価格未定）") + "</b> ／ 使用 <b>" + C.fmtYen(C.TEN_COUNT * C.PRICE) + "</b></p>" +
             "</div>";
-          $("result").innerHTML = resultShell("10連 ¥1,000 の結果", body);
+          $("result").innerHTML = resultShell("10連 ¥1,000 の結果", body, resultAmzHTML(best));
           bindShare();
         }
 
@@ -2388,6 +2495,7 @@
             "</div>" +
             '<div class="h-break">' + bk + "</div>" +
             "</div>" +
+            resultAmzHTML(st.best || "") +
             '<div class="h-tools">' +
             '<div class="h-filters" id="hFilters" role="group" aria-label="結果の絞り込み"></div>' +
             '<div class="h-bar"><span class="h-count" id="hCount"></span><button class="h-sort" id="hSort" type="button"></button></div>' +
@@ -2418,18 +2526,27 @@
           }).join("");
           if (notable.length > shown.length) nlist += '<span class="nchip">ほか ' + C.fmtInt(notable.length - shown.length) + "枚</span>";
 
+          /* 通常PRの排出枚数（途中ハイライトには出ないが図鑑に加算される） */
+          var prCount = 0;
+          Object.keys(res.counts || {}).forEach(function (id) {
+            var cc = C.cardById(id);
+            if (cc && cc.rarity === "PR") prCount += res.counts[id];
+          });
+          var notableCards = notable.map(function (n) { return C.cardById(n.cardId); }).filter(function (c) { return !!c; });
+          var routeRarity = res.hit ? t.rarity : bestRarity(notableCards);
+
           var body = '<div class="chase-res">' + head +
             '<div class="chase-target"><div class="th">' + artHTML(t, { isNew: isNew }) + "</div>" +
             '<div class="tmeta"><div class="nm">' + esc(t.name) + "</div>" +
             '<div class="cd">' + esc(t.code) + "｜" + esc(t.rarity) + "｜" + esc(t.series) + "</div>" +
             '<div class="cd">買取参考 ' + (t.price > 0 ? C.fmtYen(t.price) : "価格未定") + "</div></div></div>" +
-            '<div class="notable"><h4>途中で出た ER・パラレル（' + C.fmtInt(notable.length) + "枚）</h4>" +
-            '<p class="notable-note">※ この欄はER・パラレルの抜き出しです。通常PRも通常どおり排出され、図鑑にも加算されます。</p>' +
+            '<div class="notable"><h4>途中で出た ER・パラレル（ER★・PR★・ER／' + C.fmtInt(notable.length) + "枚）</h4>" +
+            '<p class="notable-note">※ この欄は ER★・PR★・ER の抜き出しです。通常のPRも通常どおり排出され、図鑑にも加算されます（この欄には出ません）。今回の通常PR：<b>' + C.fmtInt(prCount) + "枚</b></p>" +
             (notable.length ? '<div class="nlist">' + nlist + "</div>" : '<p class="note">残念、途中にER以上は出ませんでした。</p>') +
             "</div></div>" +
             '<div class="summary"><p class="sumline">挑戦 ' + C.fmtInt(res.draws) + "回 ／ 使用 <b>" + C.fmtYen(res.cost) + "</b> ／ 1回あたり " + C.fmtYen(C.PRICE) + "</p></div>";
 
-          $("result").innerHTML = resultShell("狙い撃ち（上限 " + C.fmtInt(res.maxDraws) + "回）", body);
+          $("result").innerHTML = resultShell("狙い撃ち（上限 " + C.fmtInt(res.maxDraws) + "回）", body, resultAmzHTML(routeRarity));
           bindShare();
         }
 
