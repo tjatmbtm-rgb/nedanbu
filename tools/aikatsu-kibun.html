@@ -478,7 +478,7 @@
             <input type="text" id="addUrl" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" inputmode="url" />
           </label>
           <label class="field">曲名（必須）
-            <input type="text" id="addTitle" maxlength="80" placeholder="例：タルト・タタン" autocomplete="off" />
+            <input type="text" id="addTitleInput" maxlength="80" placeholder="例：タルト・タタン" autocomplete="off" />
           </label>
           <div class="two-col">
             <label class="field">開始秒（任意）
@@ -795,7 +795,7 @@
       var addForm = $('#addForm');
       var addErr = $('#addErr');
       var addUrl = $('#addUrl');
-      var addTitle = $('#addTitle');
+      var addTitle = $('#addTitleInput');
       var addStart = $('#addStart');
       var addEnd = $('#addEnd');
       var addNote = $('#addNote');
