@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20 08:23 JST",
+  "updatedAt": "2026-12-20 10:23 JST",
   "x": {
     "current": {
-      "followers": 1039,
+      "followers": 1040,
       "following": 30,
       "posts": 273,
-      "deltaFollowers": -2,
-      "note": "8時・フォロワー1,039人(-2)・投稿273(+0)。3ツール統合ハブ投稿2,759imp(+7)/3RP/12いいね/11BM。固定スターライトガチャ154RP(+0)/764いいね(+0)/1,189BM(-1)/181,225imp(+168)。"
+      "deltaFollowers": 1,
+      "note": "10時・フォロワー1,040人(+1)・投稿273(+0)。3ツール統合ハブ投稿2,785imp(+26)/3RP/12いいね/11BM。固定スターライトガチャ154RP(+0)/764いいね(+0)/1,190BM(+1)/181,837imp(+612)。"
     },
     "followerHistory": [
       {
@@ -692,6 +692,12 @@
         "followers": 1039,
         "posts": 273,
         "memo": "-2人（朝8時・3ツール統合ハブ2,759imp/12いいね/11BM・スターライトガチャ18.12万imp・note 6,230imp/1,635PV）"
+      },
+      {
+        "date": "12/20 10:23",
+        "followers": 1040,
+        "posts": 273,
+        "memo": "+1人（午前10時・3ツール統合ハブ2,785imp/12いいね/11BM・スターライトガチャ18.18万imp・note 6,232imp/1,635PV）"
       }
     ],
     "postsLatest": [
@@ -700,8 +706,8 @@
         "label": "アイカツ！3ツール統合ハブ告知",
         "posted": "12/18 20:10",
         "snippet": "人気3ツールを1つにまとめました🎀 明日の土曜は行く前に稼働＆カード切れを確認、並んでる間も100連ガチャで遊べます！",
-        "impressions": 2759,
-        "prevImpressions": 2752,
+        "impressions": 2785,
+        "prevImpressions": 2759,
         "replies": 0,
         "reposts": 3,
         "likes": 12,
@@ -796,12 +802,12 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 181225,
-        "prevImpressions": 181057,
+        "impressions": 181837,
+        "prevImpressions": 181225,
         "replies": 1,
         "reposts": 154,
         "likes": 764,
-        "bookmarks": 1189
+        "bookmarks": 1190
       },
       {
         "id": "starlight_gacha_teaser_1216",
@@ -1046,16 +1052,16 @@
         "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 締切時 33,938imp / 540返信 / 655RP / 944いいね（2026-12-14 00:23 JST時点）"
       }
     ],
-    "followers": 1039,
+    "followers": 1040,
     "following": 30,
     "posts": 273
   },
   "note": {
-    "updatedAt": "2026/12/20 07:40 集計",
+    "updatedAt": "2026/12/20 09:45 集計",
     "period": "2026/11/23〜2026/12/20",
     "summary": {
-      "impressions": 6190,
-      "pv": 1630,
+      "impressions": 6232,
+      "pv": 1635,
       "likes": 50,
       "comments": 3,
       "publishedArticles": 9,
@@ -1772,6 +1778,14 @@
         "likes": 50,
         "comments": 3,
         "memo": "2026/12/20 07:40集計（前回05:41集計から変動なし：12/19確定417imp・12/20集計18imp）"
+      },
+      {
+        "date": "12/20 10:23",
+        "impressions": 6232,
+        "pv": 1635,
+        "likes": 50,
+        "comments": 3,
+        "memo": "2026/12/20 09:45集計（12/19確定417imp・12/20集計20imp(+2)、並んで引くvsフリマ851imp(+2)/956PV）"
       }
     ],
     "dailyImpressions": [
@@ -1885,7 +1899,7 @@
       },
       {
         "date": "12/20",
-        "impressions": 18
+        "impressions": 20
       }
     ],
     "articles": [
@@ -1940,7 +1954,7 @@
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 849,
+        "views": 851,
         "pv": 956,
         "likes": 9,
         "comments": 2
@@ -1963,20 +1977,20 @@
       }
     ],
     "current": {
-      "asOf": "2026/12/20 07:40 集計",
+      "asOf": "2026/12/20 09:45 集計",
       "period": "2026/11/23〜2026/12/20",
-      "impressions": 6230,
+      "impressions": 6232,
       "pv": 1635,
       "likes": 50,
       "comments": 3,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/20 07:40 集計",
-      "impressions28d": 6230,
+      "updatedAt": "2026/12/20 09:45 集計",
+      "impressions28d": 6232,
       "pv28d": 1635,
       "likes28d": 50,
       "comments28d": 3,
-      "todayImpressions": 18
+      "todayImpressions": 20
     }
   }
 }
