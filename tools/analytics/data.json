@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-20 12:23 JST",
+  "updatedAt": "2026-12-20 14:23 JST",
   "x": {
     "current": {
       "followers": 1039,
       "following": 30,
       "posts": 273,
-      "deltaFollowers": -1,
-      "note": "12時・フォロワー1,039人(-1)・投稿273(+0)。3ツール統合ハブ投稿2,814imp(+29)/2RP(-1)/12いいね/11BM。固定スターライトガチャ154RP(+0)/764いいね(+0)/1,190BM(+0)/182,497imp(+660)。"
+      "deltaFollowers": 0,
+      "note": "14時・フォロワー1,039人(+0)・投稿273(+0)。3ツール統合ハブ投稿2,844imp(+30)/2RP(+0)/12いいね(+0)/11BM(+0)。固定スターライトガチャ154RP(+0)/764いいね(+0)/1,189BM(-1)/183,171imp(+674)。"
     },
     "followerHistory": [
       {
@@ -704,6 +704,12 @@
         "followers": 1039,
         "posts": 273,
         "memo": "-1人（12時・3ツール統合ハブ2,814imp/12いいね/11BM・スターライトガチャ18.25万imp・note 6,238imp/1,642PV）"
+      },
+      {
+        "date": "12/20 14:23",
+        "followers": 1039,
+        "posts": 273,
+        "memo": "+0人（14時・3ツール統合ハブ2,844imp/12いいね/11BM・スターライトガチャ18.32万imp・note 6,261imp/1,642PV）"
       }
     ],
     "postsLatest": [
@@ -712,8 +718,8 @@
         "label": "アイカツ！3ツール統合ハブ告知",
         "posted": "12/18 20:10",
         "snippet": "人気3ツールを1つにまとめました🎀 明日の土曜は行く前に稼働＆カード切れを確認、並んでる間も100連ガチャで遊べます！",
-        "impressions": 2814,
-        "prevImpressions": 2785,
+        "impressions": 2844,
+        "prevImpressions": 2814,
         "replies": 0,
         "reposts": 2,
         "likes": 12,
@@ -808,20 +814,20 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 182497,
-        "prevImpressions": 181837,
+        "impressions": 183171,
+        "prevImpressions": 182497,
         "replies": 1,
         "reposts": 154,
         "likes": 764,
-        "bookmarks": 1190
+        "bookmarks": 1189
       },
       {
         "id": "starlight_gacha_teaser_1216",
         "label": "スターライトガチャ夕方公開予告（動画）",
         "posted": "12/16 10:18",
         "snippet": "⚠️音量注意 本日夕方頃公開！ 2弾前のシミュレーションガチャ",
-        "impressions": 181225,
-        "prevImpressions": 181057,
+        "impressions": 183171,
+        "prevImpressions": 181225,
         "replies": 1,
         "reposts": 154,
         "likes": 764,
@@ -1063,13 +1069,14 @@
     "posts": 273
   },
   "note": {
-    "updatedAt": "2026-12-20 12:23 JST",
+    "updatedAt": "2026/12/20 13:46 集計",
     "period": "2026/11/23〜2026/12/20",
     "summary": {
-      "impressions": 6238,
+      "impressions": 6261,
       "pv": 1642,
       "likes": 50,
       "comments": 3,
+      "salesYen": 0,
       "publishedArticles": 9,
       "followerGain": 2
     },
@@ -1800,6 +1807,14 @@
         "likes": 50,
         "comments": 3,
         "memo": "2026/12/20 11:45集計（12/19確定417imp・12/20集計26imp(+6)、累計PV1,642(+7)）"
+      },
+      {
+        "date": "12/20 14:23",
+        "impressions": 6261,
+        "pv": 1642,
+        "likes": 50,
+        "comments": 3,
+        "memo": "2026/12/20 13:46集計（12/19確定417imp・12/20集計49imp(+23)、累計PV1,642(+0)）"
       }
     ],
     "dailyImpressions": [
@@ -1913,14 +1928,14 @@
       },
       {
         "date": "12/20",
-        "impressions": 26
+        "impressions": 49
       }
     ],
     "articles": [
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 281,
+        "views": 284,
         "pv": 123,
         "likes": 6,
         "comments": 0
@@ -1928,7 +1943,7 @@
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
-        "views": 520,
+        "views": 529,
         "pv": 204,
         "likes": 4,
         "comments": 1
@@ -1936,7 +1951,7 @@
       {
         "date": "12/09",
         "title": "第1弾カード1,795件データ分析",
-        "views": 502,
+        "views": 505,
         "pv": 196,
         "likes": 3,
         "comments": 0
@@ -1968,7 +1983,7 @@
       {
         "date": "12/03",
         "title": "アイカツ「並んで引く vs フリマ」",
-        "views": 854,
+        "views": 856,
         "pv": 956,
         "likes": 9,
         "comments": 2
@@ -1991,20 +2006,20 @@
       }
     ],
     "current": {
-      "asOf": "2026/12/20 09:45 集計",
+      "asOf": "2026/12/20 13:46 集計",
       "period": "2026/11/23〜2026/12/20",
-      "impressions": 6238,
+      "impressions": 6261,
       "pv": 1642,
       "likes": 50,
       "comments": 3,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/20 09:45 集計",
-      "impressions28d": 6232,
-      "pv28d": 1635,
+      "updatedAt": "2026/12/20 13:46 集計",
+      "impressions28d": 6261,
+      "pv28d": 1642,
       "likes28d": 50,
       "comments28d": 3,
-      "todayImpressions": 20
+      "todayImpressions": 49
     }
   }
 }
