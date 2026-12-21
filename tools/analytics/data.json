@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21 08:25 JST",
+  "updatedAt": "2026-12-21 10:24 JST",
   "x": {
     "current": {
-      "followers": 1037,
+      "followers": 1036,
       "following": 30,
       "posts": 273,
-      "deltaFollowers": 0,
-      "note": "8時・フォロワー1,037人(+0)・投稿273(+0)。3ツール統合ハブ投稿3,010imp(+5)/2RP(+0)/12いいね(+0)/11BM(+0)。固定スターライトガチャ153RP(+0)/767いいね(+0)/1,192BM(+0)/185,873imp(+130)。新規要返信メンション0件。"
+      "deltaFollowers": -1,
+      "note": "10時・フォロワー1,036人(-1)・投稿273(+0)。3ツール統合ハブ投稿3,016imp(+6)/2RP(+0)/12いいね(+0)/11BM(+0)。固定スターライトガチャ153RP(+0)/767いいね(+0)/1,190BM(-2)/186,265imp(+392)。新規要返信メンション0件。"
     },
     "followerHistory": [
       {
@@ -746,6 +746,12 @@
         "followers": 1037,
         "posts": 273,
         "memo": "+0人（8時・3ツール統合ハブ3,010imp/12いいね/11BM・スターライトガチャ18.59万imp・note 6,482imp/1,694PV）"
+      },
+      {
+        "date": "12/21 10:24",
+        "followers": 1036,
+        "posts": 273,
+        "memo": "-1人（10時・3ツール統合ハブ3,016imp/12いいね/11BM・スターライトガチャ18.63万imp・note 6,486imp/1,694PV）"
       }
     ],
     "postsLatest": [
@@ -754,8 +760,8 @@
         "label": "アイカツ！3ツール統合ハブ告知",
         "posted": "12/18 20:10",
         "snippet": "人気3ツールを1つにまとめました🎀 明日の土曜は行く前に稼働＆カード切れを確認、並んでる間も100連ガチャで遊べます！",
-        "impressions": 3010,
-        "prevImpressions": 3005,
+        "impressions": 3016,
+        "prevImpressions": 3010,
         "replies": 0,
         "reposts": 2,
         "likes": 12,
@@ -850,24 +856,24 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 185873,
-        "prevImpressions": 185743,
+        "impressions": 186265,
+        "prevImpressions": 185873,
         "replies": 1,
         "reposts": 153,
         "likes": 767,
-        "bookmarks": 1192
+        "bookmarks": 1190
       },
       {
         "id": "starlight_gacha_teaser_1216",
         "label": "スターライトガチャ夕方公開予告（動画）",
         "posted": "12/16 10:18",
         "snippet": "⚠️音量注意 本日夕方頃公開！ 2弾前のシミュレーションガチャ",
-        "impressions": 185873,
-        "prevImpressions": 185690,
+        "impressions": 186265,
+        "prevImpressions": 185873,
         "replies": 1,
         "reposts": 153,
         "likes": 767,
-        "bookmarks": 1192
+        "bookmarks": 1190
       },
       {
         "id": "aikatsu_2nd_buy_timing_1215",
@@ -1100,15 +1106,15 @@
         "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 締切時 33,938imp / 540返信 / 655RP / 944いいね（2026-12-14 00:23 JST時点）"
       }
     ],
-    "followers": 1037,
+    "followers": 1036,
     "following": 30,
     "posts": 273
   },
   "note": {
-    "updatedAt": "2026/12/21 07:41 集計",
+    "updatedAt": "2026/12/21 09:43 集計",
     "period": "2026/11/24〜2026/12/21",
     "summary": {
-      "impressions": 6482,
+      "impressions": 6486,
       "pv": 1694,
       "likes": 51,
       "comments": 3,
@@ -1899,6 +1905,14 @@
         "likes": 51,
         "comments": 3,
         "memo": "2026/12/21 07:41集計（12/20確定231imp(+0)・12/21集計39imp(+5)、累計PV1,694(+1)、スキ51(+0)）"
+      },
+      {
+        "date": "12/21 10:24",
+        "impressions": 6486,
+        "pv": 1694,
+        "likes": 51,
+        "comments": 3,
+        "memo": "2026/12/21 09:43集計（12/20確定231imp(+0)・12/21集計43imp(+4)、累計PV1,694(+0)、スキ51(+0)）"
       }
     ],
     "dailyImpressions": [
@@ -2016,7 +2030,7 @@
       },
       {
         "date": "12/21",
-        "impressions": 39
+        "impressions": 43
       }
     ],
     "articles": [
@@ -2094,20 +2108,20 @@
       }
     ],
     "current": {
-      "asOf": "2026/12/21 05:40 集計",
+      "asOf": "2026/12/21 09:43 集計",
       "period": "2026/11/24〜2026/12/21",
-      "impressions": 6477,
-      "pv": 1693,
+      "impressions": 6486,
+      "pv": 1694,
       "likes": 51,
       "comments": 3,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/21 05:40 集計",
-      "impressions28d": 6477,
-      "pv28d": 1693,
+      "updatedAt": "2026/12/21 09:43 集計",
+      "impressions28d": 6486,
+      "pv28d": 1694,
       "likes28d": 51,
       "comments28d": 3,
-      "todayImpressions": 34
+      "todayImpressions": 43
     }
   }
 }
