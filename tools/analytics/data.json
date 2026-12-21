@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21 12:24 JST",
+  "updatedAt": "2026-12-21 14:24 JST",
   "x": {
     "current": {
       "followers": 1037,
       "following": 30,
       "posts": 273,
-      "deltaFollowers": 1,
-      "note": "12時・フォロワー1,037人(+1)・投稿273(+0)。3ツール統合ハブ投稿3,035imp(+19)/2RP(+0)/12いいね(+0)/11BM(+0)。固定スターライトガチャ153RP(+0)/767いいね(+0)/1,189BM(-1)/186,914imp(+649)。新規要返信メンション0件。"
+      "deltaFollowers": 0,
+      "note": "14時・フォロワー1,037人(+0)・投稿273(+0)。3ツール統合ハブ投稿3,047imp(+12)/2RP(+0)/12いいね(+0)/11BM(+0)。固定スターライトガチャ153RP(+0)/767いいね(+0)/1,190BM(+1)/187,610imp(+696)。新規要返信メンション0件。"
     },
     "followerHistory": [
       {
@@ -758,6 +758,12 @@
         "followers": 1037,
         "posts": 273,
         "memo": "+1人（12時・3ツール統合ハブ3,035imp/12いいね/11BM・スターライトガチャ18.69万imp・note 6,511imp/1,706PV）"
+      },
+      {
+        "date": "12/21 14:24",
+        "followers": 1037,
+        "posts": 273,
+        "memo": "+0人（14時・3ツール統合ハブ3,047imp/12いいね/11BM・スターライトガチャ18.76万imp・note 6,538imp/1,708PV）"
       }
     ],
     "postsLatest": [
@@ -766,8 +772,8 @@
         "label": "アイカツ！3ツール統合ハブ告知",
         "posted": "12/18 20:10",
         "snippet": "人気3ツールを1つにまとめました🎀 明日の土曜は行く前に稼働＆カード切れを確認、並んでる間も100連ガチャで遊べます！",
-        "impressions": 3035,
-        "prevImpressions": 3016,
+        "impressions": 3047,
+        "prevImpressions": 3035,
         "replies": 0,
         "reposts": 2,
         "likes": 12,
@@ -1120,8 +1126,8 @@
     "updatedAt": "2026/12/21 11:45 集計",
     "period": "2026/11/24〜2026/12/21",
     "summary": {
-      "impressions": 6511,
-      "pv": 1706,
+      "impressions": 6538,
+      "pv": 1708,
       "likes": 51,
       "comments": 3,
       "salesYen": 0,
@@ -1927,6 +1933,14 @@
         "likes": 51,
         "comments": 3,
         "memo": "2026/12/21 11:45集計（12/20確定231imp(+0)・12/21集計68imp(+25)、累計PV1,706(+12)、スキ51(+0)）"
+      },
+      {
+        "date": "12/21 14:24",
+        "impressions": 6538,
+        "pv": 1708,
+        "likes": 51,
+        "comments": 3,
+        "memo": "2026/12/21 13:46集計（12/20確定231imp(+0)・12/21集計95imp(+27)、累計PV1,708(+2)、スキ51(+0)）"
       }
     ],
     "dailyImpressions": [
@@ -2044,7 +2058,7 @@
       },
       {
         "date": "12/21",
-        "impressions": 68
+        "impressions": 95
       }
     ],
     "articles": [
@@ -2055,16 +2069,16 @@
         "pv": 128,
         "likes": 6,
         "comments": 0,
-        "impressions": 315
+        "impressions": 317
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ",
         "views": 630,
-        "pv": 216,
+        "pv": 217,
         "likes": 5,
         "comments": 1,
-        "impressions": 640
+        "impressions": 648
       },
       {
         "date": "12/09",
@@ -2078,9 +2092,10 @@
         "date": "12/07",
         "title": "C109 午後入場記事",
         "views": 1378,
-        "pv": 59,
+        "pv": 61,
         "likes": 5,
-        "comments": 0
+        "comments": 0,
+        "impressions": 1388
       },
       {
         "date": "12/07",
@@ -2104,7 +2119,8 @@
         "views": 879,
         "pv": 958,
         "likes": 9,
-        "comments": 2
+        "comments": 2,
+        "impressions": 880
       },
       {
         "date": "12/03",
@@ -2112,7 +2128,8 @@
         "views": 544,
         "pv": 12,
         "likes": 6,
-        "comments": 0
+        "comments": 0,
+        "impressions": 545
       },
       {
         "date": "12/01",
@@ -2124,20 +2141,20 @@
       }
     ],
     "current": {
-      "asOf": "2026/12/21 11:45 集計",
+      "asOf": "2026/12/21 13:46 集計",
       "period": "2026/11/24〜2026/12/21",
-      "impressions": 6511,
-      "pv": 1706,
+      "impressions": 6538,
+      "pv": 1708,
       "likes": 51,
       "comments": 3,
       "publishedArticles": 9,
       "followerGain": 2,
-      "updatedAt": "2026/12/21 11:45 集計",
-      "impressions28d": 6511,
-      "pv28d": 1706,
+      "updatedAt": "2026/12/21 13:46 集計",
+      "impressions28d": 6538,
+      "pv28d": 1708,
       "likes28d": 51,
       "comments28d": 3,
-      "todayImpressions": 68
+      "todayImpressions": 95
     }
   }
 }
