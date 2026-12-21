@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-22 04:24 JST",
+  "updatedAt": "2026-12-22 06:24 JST",
   "x": {
     "current": {
-      "followers": 1037,
+      "followers": 1036,
       "following": 34,
       "posts": 282,
-      "deltaFollowers": 1,
-      "note": "4時・フォロワー1,037人(+1)・投稿282(+8)。3ツール統合ハブ投稿3,129imp(+69)/2RP(+0)/12いいね(+0)/11BM(+0)。固定スターライトガチャ154RP(+0)/768いいね(+1)/1,186BM(-2)/189,937imp(+1,797)。新規要返信メンション0件。"
+      "deltaFollowers": -1,
+      "note": "6時・フォロワー1,036人(-1)・投稿282(+0)。3ツール統合ハブ投稿3,130imp(+1)/2RP(+0)/12いいね(+0)/11BM(+0)。固定スターライトガチャ154RP(+0)/768いいね(+0)/1,185BM(-1)/189,968imp(+31)。新規要返信メンション0件。"
     },
     "followerHistory": [
       {
@@ -776,6 +776,12 @@
         "followers": 1037,
         "posts": 282,
         "memo": "+1人（4時・3ツール統合ハブ3,129imp・スターライトガチャ18.99万imp・note 6,711imp/1,750PV）"
+      },
+      {
+        "date": "12/22 06:24",
+        "followers": 1036,
+        "posts": 282,
+        "memo": "-1人（6時・3ツール統合ハブ3,130imp・スターライトガチャ18.99万imp・note 6,768imp/1,764PV）"
       }
     ],
     "postsLatest": [
@@ -784,8 +790,8 @@
         "label": "アイカツ！3ツール統合ハブ告知",
         "posted": "12/18 20:10",
         "snippet": "人気3ツールを1つにまとめました🎀 明日の土曜は行く前に稼働＆カード切れを確認、並んでる間も100連ガチャで遊べます！",
-        "impressions": 3129,
-        "prevImpressions": 3060,
+        "impressions": 3130,
+        "prevImpressions": 3129,
         "replies": 0,
         "reposts": 2,
         "likes": 12,
@@ -1130,16 +1136,16 @@
         "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 締切時 33,938imp / 540返信 / 655RP / 944いいね（2026-12-14 00:23 JST時点）"
       }
     ],
-    "followers": 1037,
+    "followers": 1036,
     "following": 34,
     "posts": 282
   },
   "note": {
-    "updatedAt": "2026/12/22 04:13 集計",
+    "updatedAt": "2026/12/22 05:38 集計",
     "period": "2026/11/25〜2026/12/22",
     "summary": {
-      "impressions": 6711,
-      "pv": 1750,
+      "impressions": 6768,
+      "pv": 1764,
       "likes": 52,
       "comments": 4,
       "salesYen": 0,
@@ -1968,6 +1974,14 @@
         "pv": 1750,
         "likes": 52,
         "comments": 4
+      },
+      {
+        "date": "12/22 06:24",
+        "impressions": 6768,
+        "pv": 1764,
+        "likes": 52,
+        "comments": 4,
+        "memo": "2026/12/22 05:38集計（12/20確定231imp・12/21更新292imp(+53)・12/22集計33imp(+4)、累計PV1,764(+14)、スキ52(+0)）"
       }
     ],
     "dailyImpressions": [
@@ -1996,39 +2010,39 @@
         "impressions": 0
       },
       {
-        "date": "12/01",
+        "date": "12/1",
         "impressions": 3
       },
       {
-        "date": "12/02",
+        "date": "12/2",
         "impressions": 8
       },
       {
-        "date": "12/03",
+        "date": "12/3",
         "impressions": 318
       },
       {
-        "date": "12/04",
+        "date": "12/4",
         "impressions": 346
       },
       {
-        "date": "12/05",
+        "date": "12/5",
         "impressions": 117
       },
       {
-        "date": "12/06",
+        "date": "12/6",
         "impressions": 151
       },
       {
-        "date": "12/07",
+        "date": "12/7",
         "impressions": 1447
       },
       {
-        "date": "12/08",
+        "date": "12/8",
         "impressions": 409
       },
       {
-        "date": "12/09",
+        "date": "12/9",
         "impressions": 274
       },
       {
@@ -2077,85 +2091,85 @@
       },
       {
         "date": "12/21",
-        "impressions": 239
+        "impressions": 292
       },
       {
         "date": "12/22",
-        "impressions": 29
+        "impressions": 33
       }
     ],
     "articles": [
       {
         "date": "12/21",
         "title": "3ツール統合「稼働＆カード切れレーダー」の見方・使い方",
-        "views": 17,
-        "pv": 4,
+        "views": 29,
+        "pv": 5,
         "likes": 1,
         "comments": 1,
-        "impressions": 17
+        "impressions": 29
       },
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
-        "views": 348,
-        "pv": 134,
+        "views": 356,
+        "pv": 135,
         "likes": 6,
         "comments": 0,
-        "impressions": 348
+        "impressions": 356
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ🎀",
-        "views": 704,
-        "pv": 225,
+        "views": 714,
+        "pv": 227,
         "likes": 5,
         "comments": 1,
-        "impressions": 704
+        "impressions": 714
       },
       {
         "date": "12/09",
         "title": "1,795件の落札データで出した答え",
-        "views": 577,
-        "pv": 256,
+        "views": 583,
+        "pv": 260,
         "likes": 3,
         "comments": 0,
-        "impressions": 577
+        "impressions": 583
       },
       {
         "date": "12/07",
         "title": "コミケC109午後入場",
-        "views": 1402,
-        "pv": 63,
+        "views": 1407,
+        "pv": 64,
         "likes": 5,
         "comments": 0,
-        "impressions": 1402
+        "impressions": 1407
       },
       {
         "date": "12/07",
         "title": "コミケC109巡回",
-        "views": 1176,
-        "pv": 23,
+        "views": 1183,
+        "pv": 25,
         "likes": 4,
         "comments": 0,
-        "impressions": 1176
+        "impressions": 1183
       },
       {
         "date": "12/06",
         "title": "無料ツール3つまとめ",
-        "views": 563,
-        "pv": 56,
+        "views": 564,
+        "pv": 57,
         "likes": 4,
         "comments": 0,
-        "impressions": 563
+        "impressions": 564
       },
       {
         "date": "12/03",
         "title": "並んで引く vs フリマ",
-        "views": 884,
-        "pv": 959,
+        "views": 890,
+        "pv": 961,
         "likes": 9,
         "comments": 2,
-        "impressions": 884
+        "impressions": 890
       },
       {
         "date": "12/03",
@@ -2169,28 +2183,28 @@
       {
         "date": "12/01",
         "title": "送料無料あと500円",
-        "views": 494,
+        "views": 496,
         "pv": 18,
         "likes": 9,
         "comments": 0,
-        "impressions": 494
+        "impressions": 496
       }
     ],
     "current": {
-      "asOf": "2026/12/21 15:53 集計",
-      "period": "2026/11/24〜2026/12/21",
-      "impressions": 6711,
-      "pv": 1750,
+      "asOf": "2026/12/22 05:38 集計",
+      "period": "2026/11/25〜2026/12/22",
+      "impressions": 6768,
+      "pv": 1764,
       "likes": 52,
       "comments": 4,
       "publishedArticles": 10,
       "followerGain": 2,
-      "updatedAt": "2026/12/21 15:53 集計",
-      "impressions28d": 6564,
-      "pv28d": 1719,
-      "likes28d": 51,
-      "comments28d": 3,
-      "todayImpressions": 121
+      "updatedAt": "2026/12/22 05:38 集計",
+      "impressions28d": 6768,
+      "pv28d": 1764,
+      "likes28d": 52,
+      "comments28d": 4,
+      "todayImpressions": 33
     }
   }
 }
