@@ -1,0 +1,1750 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script src="../../ga4.js" data-tool="winter-anime-mylist"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF7F1">
+<meta name="description" content="2027冬アニメで観たい作品を選ぶだけで、曜日別に整理された4:5の「マイ視聴表」画像（1080×1350）が作れる無料メーカー。◎本命の初回放送はGoogleカレンダー／.icsに通知登録OK。選択は端末内に自動保存、画像は外部送信なしで生成します。">
+<link rel="canonical" href="https://nedanbu.pages.dev/tools/winter-anime-mylist/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ねだん部">
+<meta property="og:title" content="2027冬アニメ マイ視聴表メーカー｜ねだん部">
+<meta property="og:description" content="2027冬アニメで観たい作品を選んで、曜日別に整理された4:5の「マイ視聴表」画像（1080×1350）を作れる無料メーカー。初回放送はGoogleカレンダー／.icsに通知登録OK。選択は端末内に保存、画像は外部送信なし。">
+<meta property="og:url" content="https://nedanbu.pages.dev/tools/winter-anime-mylist/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027冬アニメ マイ視聴表メーカー｜ねだん部">
+<meta name="twitter:description" content="観たい2027冬アニメを選ぶだけで、曜日別の「マイ視聴表」画像が作れる無料メーカー。初回放送はカレンダー登録OK・登録不要。">
+<link rel="icon" href="data:,">
+<title>2027冬アニメ マイ視聴表メーカー｜ねだん部</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :root {
+    --bg: #FAF7F1;
+    --surface: #FFFFFF;
+    --surface-2: #F4EFE5;
+    --ink: #221E18;
+    --ink2: #6B6457;
+    --ink3: #9A9284;
+    --line: #EAE2D3;
+    --accent: #C2402A;
+    --accent-d: #A2321E;
+    --accent-s: #FBEAE3;
+    --teal: #0E7C70;
+    --teal-s: #E2F3F0;
+    --blue: #3358C4;
+    --blue-s: #E9EEFB;
+    --shadow: 0 1px 2px rgba(34, 30, 24, .04), 0 6px 18px rgba(34, 30, 24, .05);
+    --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, Meiryo, system-ui, -apple-system, sans-serif;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { -webkit-user-select: text; user-select: text; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    line-height: 1.55;
+    background:
+      radial-gradient(680px 320px at 106% -6%, #FBEDE1 0%, rgba(251, 237, 225, 0) 72%),
+      var(--bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font-family: inherit; color: inherit; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid rgba(194, 64, 42, .32); outline-offset: 2px; }
+  h1, h2, h3, p { margin: 0; }
+
+  .app { max-width: 520px; margin: 0 auto; min-height: 100vh; padding-bottom: 8px; }
+
+  /* ---------- top bar ---------- */
+  .topbar { display: flex; align-items: center; padding: 12px 16px 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    flex: none; width: 27px; height: 27px; border-radius: 8px; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+  .brand-text b { font-size: 10px; color: var(--ink3); letter-spacing: .14em; font-weight: 700; }
+  .brand-text span { font-size: 14.5px; font-weight: 800; letter-spacing: .01em; white-space: nowrap; }
+
+  /* ---------- sticky top (tabs + live dock) ---------- */
+  .stickyhead {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 247, 241, .95);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    padding-top: 4px;
+  }
+  .tabs {
+    margin: 0 16px 10px; background: #EDE6D8; border-radius: 13px; padding: 3px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+  }
+  .tabs button {
+    height: 38px; border: 0; background: transparent; border-radius: 10px;
+    font-size: 13px; font-weight: 700; color: var(--ink2);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(34, 30, 24, .12); }
+  .tabs .step {
+    width: 18px; height: 18px; border-radius: 50%; background: rgba(34, 30, 24, .09);
+    font-size: 10.5px; font-weight: 800; display: grid; place-items: center; line-height: 1;
+  }
+  .tabs button[aria-selected="true"] .step { background: var(--accent); color: #fff; }
+
+  .dock {
+    margin: 0 16px 10px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 18px; padding: 10px; display: flex; align-items: center; gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  #mini { width: 88px; height: 110px; flex: none; border-radius: 11px; border: 1px solid var(--line); display: block; background: #fff; }
+  .dock-info { flex: 1; min-width: 0; }
+  .dock-label { font-size: 10.5px; color: var(--ink3); letter-spacing: .08em; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dock-count { display: flex; align-items: baseline; gap: 3px; line-height: 1.15; }
+  .dock-count b { font-size: 27px; font-weight: 800; letter-spacing: -.01em; }
+  .dock-count span { font-size: 12px; color: var(--ink2); font-weight: 600; }
+  .dock-sub { font-size: 11px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .dock-go { flex: none; height: 42px; padding: 0 13px; font-size: 12.5px; border-radius: 12px; }
+  @media (max-width: 350px) {
+    .dock { gap: 8px; padding: 8px; }
+    #mini { width: 72px; height: 90px; }
+    .dock-go { padding: 0 9px; font-size: 11.5px; }
+    .dock-count b { font-size: 22px; }
+  }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    height: 46px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface);
+    font-size: 13.5px; font-weight: 800; color: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none; padding: 0 14px; transition: transform .08s, background .15s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:active { background: var(--accent-d); }
+  .btn.xbtn { background: #161616; border-color: #161616; color: #fff; }
+  .btn[disabled] { opacity: .45; cursor: default; }
+
+  /* ---------- pick pane ---------- */
+  .filters { padding: 2px 16px 0; }
+  .chips { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 1px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips.vodchips { margin-top: 5px; }
+  .chip {
+    flex: none; height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink2); font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip.svc { height: 31px; font-size: 11.5px; padding: 0 10px; }
+  .chip.svc[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .chip.excl[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .searchrow { display: flex; gap: 8px; margin-top: 8px; }
+  .search { position: relative; flex: 1; min-width: 0; }
+  .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--ink3); pointer-events: none; }
+  .search input {
+    width: 100%; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+    padding: 0 12px 0 34px; font-size: 14px; font-weight: 500; -webkit-appearance: none; appearance: none;
+  }
+  .search input::placeholder { color: var(--ink3); }
+  .search input:focus { outline: none; border-color: var(--ink2); box-shadow: 0 0 0 3px rgba(34, 30, 24, .07); }
+  .addbtn {
+    flex: none; height: 42px; padding: 0 12px; border-radius: 12px; border: 1px dashed #D2C4AA;
+    background: transparent; color: var(--accent); font-size: 12.5px; font-weight: 700; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .listmeta {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 12px 18px 6px; font-size: 11.5px; color: var(--ink3); font-weight: 600;
+  }
+  .listmeta .lcount { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .meta-tools { display: flex; gap: 12px; flex: none; }
+  .toggleonly {
+    border: 0; background: none; padding: 4px 0; font-size: 11.5px; font-weight: 700; color: var(--ink3);
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .toggleonly[aria-pressed="true"] { color: var(--accent); }
+  .toggleonly .box { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid currentColor; display: inline-block; position: relative; }
+  .toggleonly[aria-pressed="true"] .box { background: var(--accent); border-color: var(--accent); }
+  .toggleonly[aria-pressed="true"] .box::after {
+    content: ""; position: absolute; left: 3px; top: 1px; width: 4px; height: 7px;
+    border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg);
+  }
+  .clearall { border: 0; background: none; padding: 4px 0; font-size: 11.5px; font-weight: 700; color: var(--ink3); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+
+  .quick {
+    margin: 4px 16px 6px; padding: 12px 13px; border-radius: 16px; border: 1px solid #E7CDB9;
+    background: linear-gradient(135deg, #FFF8F0 0%, #FBE9DD 100%);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .quick-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .quick-txt b { font-size: 13px; font-weight: 800; }
+  .quick-txt span { font-size: 11px; color: var(--ink2); line-height: 1.5; }
+  .quick .btn { flex: none; height: 40px; padding: 0 12px; font-size: 12.5px; }
+
+  .worklist { list-style: none; margin: 0; padding: 2px 16px 4px; display: flex; flex-direction: column; gap: 8px; }
+  .work { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; transition: border-color .15s, background .15s, box-shadow .15s; }
+  .work.on { border-color: #E2B2A1; background: #FFFBF8; box-shadow: var(--shadow); }
+  .work-main { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: none; border: 0; text-align: left; border-radius: 14px; }
+  .daybadge {
+    flex: none; width: 38px; height: 38px; border-radius: 11px; background: var(--accent-s); color: var(--accent-d);
+    display: grid; place-items: center; font-size: 15px; font-weight: 800;
+  }
+  .work-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .work-title { font-size: 13.5px; font-weight: 700; line-height: 1.42; color: var(--ink); overflow-wrap: anywhere; }
+  .work-meta { font-size: 11px; color: var(--ink2); line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+  .work-vod { font-size: 10.5px; color: var(--ink3); line-height: 1.5; overflow-wrap: anywhere; }
+  .tag { font-size: 10px; font-weight: 700; padding: 0 6px; border-radius: 999px; line-height: 1.65; white-space: nowrap; }
+  .tag.free { background: var(--teal-s); color: var(--teal); }
+  .tag.fast { background: var(--blue-s); color: var(--blue); }
+  .tag.movie { background: var(--accent-s); color: var(--accent-d); }
+  .tag.cust { background: var(--surface-2); color: var(--ink2); }
+  .check {
+    flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #CFC5B2; background: #fff;
+    display: grid; place-items: center; transition: background .15s, border-color .15s;
+  }
+  .work.on .check { background: var(--accent); border-color: var(--accent); }
+  .work.on .check::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg) translate(-1px, -1px); }
+  .work-sub { display: flex; align-items: center; gap: 6px; padding: 0 12px 10px 60px; flex-wrap: wrap; }
+  .markseg { display: flex; gap: 6px; }
+  .markseg button {
+    height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+    font-size: 12px; font-weight: 700; color: var(--ink2); display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .markseg button[aria-pressed="true"][data-mark="honmei"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .markseg button[aria-pressed="true"][data-mark="plan"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .remove-btn { margin-left: auto; height: 30px; padding: 0 6px; border: 0; background: none; color: var(--ink3); font-size: 11.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .empty { margin: 4px 16px 0; padding: 26px 16px; text-align: center; color: var(--ink2); font-size: 12.5px; line-height: 1.8; background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; }
+
+  /* ---------- footer links ---------- */
+  .links { margin: 20px 16px 0; padding: 14px 4px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .links a { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--ink2); text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 2px 0; }
+  .links a .arr { color: var(--ink3); font-weight: 600; }
+  .links .note { font-size: 10.5px; color: var(--ink3); line-height: 1.65; margin-top: 2px; }
+
+  /* ---------- image pane ---------- */
+  .preview-wrap { padding: 4px 16px 0; display: flex; justify-content: center; }
+  #canvas {
+    width: 100%; max-width: 300px; height: auto; aspect-ratio: 4 / 5; display: block;
+    border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(34, 30, 24, .10); background: #fff;
+  }
+  .controls { padding: 12px 16px 0; display: flex; flex-direction: column; gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field > span { font-size: 11px; font-weight: 700; color: var(--ink3); letter-spacing: .04em; display: flex; justify-content: space-between; align-items: center; }
+  .field > span em { font-style: normal; font-weight: 600; letter-spacing: 0; }
+  .field input {
+    height: 42px; width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+    padding: 0 12px; font-size: 14px; font-weight: 600; -webkit-appearance: none; appearance: none;
+  }
+  .field input:focus { outline: none; border-color: var(--ink2); box-shadow: 0 0 0 3px rgba(34, 30, 24, .07); }
+  .field input::placeholder { color: var(--ink3); font-weight: 500; }
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .theme-btn {
+    height: 58px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--surface);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    font-size: 11px; font-weight: 700; color: var(--ink2); padding: 0;
+  }
+  .theme-btn .sw { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid rgba(34, 30, 24, .16); position: relative; display: block; }
+  .theme-btn .sw::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--sw-dot); }
+  .theme-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); background: #FFFBF8; }
+  .switchrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; }
+  .switchrow .swtxt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .switchrow .swtxt b { font-size: 12.5px; font-weight: 800; }
+  .switchrow .swtxt span { font-size: 10.5px; color: var(--ink2); line-height: 1.45; }
+  .switchbtn { flex: none; width: 48px; height: 28px; border-radius: 999px; border: 1px solid var(--line); background: #E9E2D4; position: relative; padding: 0; }
+  .switchbtn::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: left .15s; }
+  .switchbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+  .switchbtn[aria-pressed="true"]::after { left: 22px; }
+  .save-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .share-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .share-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--ink3); letter-spacing: .04em; }
+  .copybtn { height: 30px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 11px; font-weight: 700; color: var(--ink2); }
+  .copybtn.ok { background: var(--teal-s); border-color: transparent; color: var(--teal); }
+  .share-text {
+    margin: 0; font-family: inherit; font-size: 12px; line-height: 1.68; color: var(--ink2);
+    white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface-2); border-radius: 11px; padding: 10px 11px;
+    -webkit-user-select: text; user-select: text;
+  }
+  .share-card .btn { width: 100%; height: 44px; }
+
+  /* ---------- calendar card ---------- */
+  .cal-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; color: var(--ink); }
+  .cal-badge { flex: none; font-size: 9.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: var(--accent-s); color: var(--accent-d); }
+  .cal-empty { font-size: 11.5px; color: var(--ink2); line-height: 1.65; margin: 0; }
+  .cal-list { display: flex; flex-direction: column; gap: 8px; }
+  .cal-row { display: flex; flex-direction: column; gap: 5px; padding: 8px 0 0; border-top: 1px dashed var(--line); }
+  .cal-row:first-child { border-top: 0; padding-top: 0; }
+  .cal-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .cal-info b { font-size: 12.5px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+  .cal-info span { font-size: 10.5px; color: var(--ink2); line-height: 1.5; }
+  .cal-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cal-btn {
+    height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface);
+    font-size: 11px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+  }
+  .cal-btn.g { border-color: #C8D3F2; background: #F3F6FE; color: #2A4BB0; }
+  .cal-btn.i { border-color: #BCDCD6; background: #ECF8F6; color: #0B6B61; }
+  .cal-na { font-size: 10.5px; color: var(--ink3); font-weight: 700; }
+  .cal-card .btn { width: 100%; height: 42px; font-size: 12.5px; }
+  .cal-note { font-size: 10px; color: var(--ink3); line-height: 1.6; margin: 0; }
+
+  /* ---------- modals ---------- */
+  .modal { position: fixed; inset: 0; z-index: 100; background: rgba(30, 24, 18, .5); display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+  @media (min-width: 480px) { .modal { align-items: center; } }
+  .modal-card {
+    width: 100%; max-width: 420px; background: #fff; border-radius: 22px; padding: 16px 16px 18px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .24); max-height: 92vh; overflow: auto;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; }
+  .modal-head h3 { font-size: 15px; font-weight: 800; }
+  .iconbtn { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--surface-2); font-size: 14px; font-weight: 700; color: var(--ink2); display: grid; place-items: center; }
+  .dayseg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .dayseg button { height: 38px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 700; color: var(--ink2); padding: 0; }
+  .dayseg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .markseg.big { display: flex; }
+  .markseg.big button { flex: 1; height: 42px; font-size: 13px; }
+  .modal-card .btn { width: 100%; }
+  .err { margin: -4px 0 0; font-size: 11.5px; color: #B3261E; font-weight: 700; }
+  .modal-note { font-size: 11.5px; color: var(--ink2); line-height: 1.65; }
+  .save-preview-img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 120;
+    background: rgba(28, 24, 19, .94); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 10px 16px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    max-width: calc(100vw - 32px); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ね</span>
+      <span class="brand-text">
+        <b>ねだん部</b>
+        <span>2027冬アニメ マイ視聴表メーカー</span>
+      </span>
+    </div>
+  </header>
+
+  <div class="stickyhead">
+    <nav class="tabs" role="tablist" aria-label="編集ステップ">
+      <button type="button" role="tab" id="tabPick" aria-controls="panePick" aria-selected="true"><span class="step" aria-hidden="true">1</span>選ぶ</button>
+      <button type="button" role="tab" id="tabImage" aria-controls="paneImage" aria-selected="false" tabindex="-1"><span class="step" aria-hidden="true">2</span>画像・保存</button>
+    </nav>
+
+    <section class="dock" id="dock" aria-label="選択中のプレビュー">
+      <canvas id="mini" width="264" height="330" aria-hidden="true"></canvas>
+      <div class="dock-info">
+        <div class="dock-label">選んだ作品</div>
+        <div class="dock-count"><b id="dockCount">0</b><span>本</span></div>
+        <div class="dock-sub" id="dockSub">◎ 本命 0 ・ ◯ 予定 0</div>
+      </div>
+      <button type="button" class="btn primary dock-go" id="goImage">仕上げる →</button>
+    </section>
+  </div>
+
+  <main>
+    <!-- ============ 選ぶ ============ -->
+    <section id="panePick" role="tabpanel" aria-labelledby="tabPick">
+      <div class="filters">
+        <div class="chips" id="dayChips" role="group" aria-label="曜日で絞り込み"></div>
+        <div class="chips vodchips" id="vodChips" role="group" aria-label="配信サービスで絞り込み"></div>
+        <div class="searchrow">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <input id="q" type="search" placeholder="作品名・ジャンルで検索" autocomplete="off" enterkeyhint="search" aria-label="作品を検索">
+          </label>
+          <button type="button" class="addbtn" id="addCustom">＋ 自由追加</button>
+        </div>
+      </div>
+      <div class="listmeta">
+        <span class="lcount" id="listCount">全42作品</span>
+        <span class="meta-tools">
+          <button type="button" class="toggleonly" id="onlySelected" aria-pressed="false"><span class="box" aria-hidden="true"></span>選択中のみ</button>
+          <button type="button" class="clearall" id="clearSel" hidden>全解除</button>
+        </span>
+      </div>
+      <div class="quick" id="quickStart" hidden>
+        <div class="quick-txt">
+          <b>✨ 人気作で試す</b>
+          <span>話題の10本を1タップでセット。完成イメージがすぐ見られます。</span>
+        </div>
+        <button type="button" class="btn primary" id="popularBtn">人気作で試す</button>
+      </div>
+      <ul class="worklist" id="workList" aria-label="作品一覧"></ul>
+      <footer class="links">
+        <a href="https://nedanbu.pages.dev/tools/winter-anime-vod/" target="_blank" rel="noopener noreferrer"><span>配信先を比較する（2027冬アニメ早見表）</span><span class="arr" aria-hidden="true">→</span></a>
+        <a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><span>𝕏 ねだん部（@nedanbu）を見る</span><span class="arr" aria-hidden="true">→</span></a>
+        <p class="note">※選んだ作品はこの端末に自動保存されます。画像は端末内で生成され、外部には送信されません。<br>※放送日時は2026-12-25時点の公開情報です。最新情報は各作品公式・早見表でご確認ください。</p>
+      </footer>
+    </section>
+
+    <!-- ============ 画像・保存 ============ -->
+    <section id="paneImage" role="tabpanel" aria-labelledby="tabImage" hidden>
+      <div class="preview-wrap">
+        <canvas id="canvas" width="1080" height="1350" role="img" aria-label="視聴表画像のプレビュー"></canvas>
+      </div>
+      <div class="controls">
+        <label class="field">
+          <span>タイトル</span>
+          <input id="titleInput" type="text" maxlength="24" placeholder="2027冬アニメ マイ視聴表" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>名前（任意）</span>
+          <input id="nameInput" type="text" maxlength="16" placeholder="例：@your_id" autocomplete="off">
+        </label>
+        <div class="field">
+          <span>テーマ</span>
+          <div class="themes" id="themes" role="group" aria-label="画像のテーマ"></div>
+        </div>
+        <div class="switchrow">
+          <span class="swtxt"><b>画像に配信タグを表示</b><span>作品ごとに「配信 dアニメ・U-NEXT ほか」を添えます</span></span>
+          <button type="button" class="switchbtn" id="showVodToggle" aria-pressed="false" aria-label="画像に配信タグを表示"></button>
+        </div>
+        <div class="save-row">
+          <button type="button" class="btn primary" id="savePng">PNGで保存</button>
+          <button type="button" class="btn" id="openSaveModal">長押しで保存</button>
+        </div>
+        <div class="cal-card" id="calCard">
+          <div class="cal-head"><span>◎ 本命の初回放送カレンダー</span><span class="cal-badge">30分前アラーム付き</span></div>
+          <div class="cal-list" id="calList"></div>
+          <button type="button" class="btn" id="calBulk">📅 本命すべての .ics をまとめて保存</button>
+          <p class="cal-note">※ 初回放送日時が確定している ◎ 本命 だけ登録できます（映画・日時未確定は対象外）。Googleカレンダー側は通知（30分前）を手動でONにしてください。.ics には放送30分前のアラームが入っています。</p>
+        </div>
+        <div class="share-card">
+          <div class="share-head">
+            <span>X投稿用テキスト</span>
+            <button type="button" class="copybtn" id="copyBtn">コピー</button>
+          </div>
+          <pre class="share-text" id="shareText"></pre>
+          <a class="btn xbtn" id="xIntent" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">𝕏 投稿画面を開く</a>
+        </div>
+      </div>
+      <footer class="links">
+        <a href="https://nedanbu.pages.dev/tools/winter-anime-vod/" target="_blank" rel="noopener noreferrer"><span>配信先を比較する（2027冬アニメ早見表）</span><span class="arr" aria-hidden="true">→</span></a>
+        <a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer"><span>𝕏 ねだん部（@nedanbu）を見る</span><span class="arr" aria-hidden="true">→</span></a>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<!-- ============ 自由追加モーダル ============ -->
+<div class="modal" id="addModal" hidden role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="addModalTitle">自由に追加</h3>
+      <button type="button" class="iconbtn" id="addModalClose" aria-label="閉じる">✕</button>
+    </div>
+    <label class="field">
+      <span>作品タイトル <em>必須</em></span>
+      <input id="cTitle" type="text" maxlength="40" placeholder="例：深夜アニメ○○（再放送）" autocomplete="off">
+    </label>
+    <div class="field">
+      <span>曜日</span>
+      <div class="dayseg" id="cDays" role="group" aria-label="放送曜日"></div>
+    </div>
+    <label class="field">
+      <span>時間（任意）</span>
+      <input id="cTime" type="text" maxlength="20" placeholder="例：24:30〜" autocomplete="off">
+    </label>
+    <div class="field">
+      <span>区分</span>
+      <div class="markseg big" id="cMark" role="group" aria-label="区分">
+        <button type="button" data-mark="plan" aria-pressed="true">◯ 視聴予定</button>
+        <button type="button" data-mark="honmei" aria-pressed="false">◎ 本命</button>
+      </div>
+    </div>
+    <p class="err" id="cErr" hidden>作品タイトルを入力してください</p>
+    <button type="button" class="btn primary" id="cAdd">追加する</button>
+  </div>
+</div>
+
+<!-- ============ 長押し保存モーダル ============ -->
+<div class="modal" id="saveModal" hidden role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="saveModalTitle">画像を保存・シェア</h3>
+      <button type="button" class="iconbtn" id="saveModalClose" aria-label="閉じる">✕</button>
+    </div>
+    <p class="modal-note">画像を<b>長押しして保存</b>できます（アプリ内ブラウザで便利）。下のボタンからも保存できます。</p>
+    <img class="save-preview-img" id="saveModalImg" alt="書き出した視聴表画像のプレビュー">
+    <button type="button" class="btn primary" id="saveModalDownload">PNGをダウンロード</button>
+    <a class="btn xbtn" id="saveModalX" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">𝕏 投稿画面を開く</a>
+    <button type="button" class="btn" id="saveModalDone">閉じる</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+     データ：2027冬アニメ 全42作品（2026-12-25 時点で公式・公開情報を確認）
+     出典：各作品公式サイト／アニミル！2027冬アニメ一覧（2026-12-21確認）／
+           のざのざノート 2027年冬アニメ76作品まとめ（2026-12-21）／各公式ニュース
+     day  : 放送・公開の曜日（月曜始まり。深夜24時台はその曜日扱い）
+     meta : 画像に添える短い時間・開始日表記
+     pick : 一覧に出す短い放送情報
+     vod  : 確認できた配信先タグ（未確認は空配列）
+     exclusive : 先行・最速・独占配信あり（「独占・先行」チップで絞り込み）
+     ===================================================================== */
+  var DAYS = ["月", "火", "水", "木", "金", "土", "日"];
+  var DAY_EN = { "月": "MON", "火": "TUE", "水": "WED", "木": "THU", "金": "FRI", "土": "SAT", "日": "SUN" };
+  var WORKS = [{"id":"iruma","title":"魔入りました！入間くん if Episode of 魔フィア","short":"魔入りました！入間くん 魔フィア","day":"月","date":"1/4(月)","time":"23:00〜","meta":"23:00〜","pick":"1/4(月) 23:00〜 ・ NHK総合","broadcaster":"NHK総合","vod":["dアニメ","U-NEXT","ABEMA","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"アニメタイムズ・U-NEXT・アニメ放題で1/5 12:00〜先行","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://www.nhk-character.com/chara/irumafia/","startIso":"2027-01-04T23:00:00+09:00","sort":1380,"keys":"まいりました いるま 入間くん まふぃあ 魔フィア 悪魔 ファンタジー 異世界 にほんほうそう nhk iruma mafia","tags":[]},{"id":"zatsuyo","title":"雑用付与術師が自分の最強に気付くまで","short":"雑用付与術師が自分の最強に気付くまで","day":"月","date":"1/4(月)","time":"22:00〜","meta":"22:00〜","pick":"1/4(月) 22:00〜 ・ TOKYO MX・MBS・BS11ほか","broadcaster":"TOKYO MX・MBS・BS11ほか","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"Netflixは1・2話同時配信（2話以降、地上波先行）","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://zatsuyofuyo-pr.com/","startIso":"2027-01-04T22:00:00+09:00","sort":1320,"keys":"ざつようふよじゅつし 雑用付与術師 さいきょう 最強 気付くまで ファンタジー 異世界 zatsuyo","tags":[]},{"id":"sudachi","title":"すだちの魔王城","short":"すだちの魔王城","day":"月","date":"1/4(月)","time":"23:30〜","meta":"23:30〜","pick":"1/4(月) 23:30〜 ・ TOKYO MX・BS11","broadcaster":"TOKYO MX・BS11","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"Prime Videoで12/31 23:30〜地上波4日間先行","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://www.sudachi-anime.com/","startIso":"2027-01-04T23:30:00+09:00","sort":1410,"keys":"すだちのまおうじょう すだち 魔王城 まおうじょう ファンタジー 異世界 sudachi","tags":[]},{"id":"akazukin","title":"赤ずきん、旅の途中で死体と出会う。","short":"赤ずきん、旅の途中で死体と出会う。","day":"月","date":"1/11(月)","time":"23:00〜","meta":"23:00〜","pick":"1/11(月) 23:00〜 ・ TOKYO MX・BS日テレ・読売テレビ","broadcaster":"TOKYO MX・BS日テレ・読売テレビ","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Lemino","バンダイ","TELASA"],"exclusive":true,"exNote":"dアニメで第1話1/3 23:00〜地上波先行・最速","genre":"ミステリー・ファンタジー","type":"TV","officialUrl":"https://akazukin-anime.com/","startIso":"2027-01-11T23:00:00+09:00","sort":1380,"keys":"あかずきん 赤ずきん 旅の途中 死体 ミステリー ファンタジー akazukin","tags":[]},{"id":"sakamoto","title":"SAKAMOTO DAYS 第2期","short":"SAKAMOTO DAYS 第2期","day":"月","date":"1/18(月)","time":"24:00〜","meta":"24:00〜","pick":"1/18(月) 24:00〜 ・ テレ東系","broadcaster":"テレ東系","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"Netflixで1話先行（1話のみ放送と同時）","genre":"アクション・バトル","type":"TV","officialUrl":"https://sakamotodays.jp/","startIso":"2027-01-19T00:00:00+09:00","sort":1440,"keys":"さかもとでいず sakamoto days サカモトデイズ 殺し屋 アクション バトル 第2期","tags":[]},{"id":"medaka","title":"黒岩メダカに私の可愛いが通じない Season2","short":"黒岩メダカに私の可愛いが通じない S2","day":"火","date":"1/5(火)","time":"24:00〜","meta":"24:00〜","pick":"1/5(火) 24:00〜 ・ テレ東系","broadcaster":"テレ東系","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"dアニメ・U-NEXT・アニメ放題で1/5 24:30〜先行","genre":"恋愛・青春","type":"TV","officialUrl":"https://monaxmedaka.com/","startIso":"2027-01-06T00:00:00+09:00","sort":1440,"keys":"くろいわ めだか 黒岩メダカ 可愛いが通じない ラブコメ 恋愛 青春 シーズン2 medaka","tags":[]},{"id":"marriage","title":"マリッジトキシン 第2期","short":"マリッジトキシン 第2期","day":"火","date":"1/5(火)","time":"23:00〜","meta":"23:00〜","pick":"1/5(火) 23:00〜 ・ カンテレ・フジテレビ系","broadcaster":"カンテレ・フジテレビ系（火アニバル!!）","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":false,"exNote":"","genre":"アクション・バトル","type":"TV","officialUrl":"https://www.marriagetoxin-anime.com/","startIso":"2027-01-05T23:00:00+09:00","sort":1380,"keys":"まりっじときしん マリッジトキシン 婚姻 毒 アクション バトル 第2期 marriage toxin","tags":[]},{"id":"matsuri","title":"茉莉花官吏伝","short":"茉莉花官吏伝","day":"火","date":"1/5(火)","time":"23:00〜","meta":"23:00〜","pick":"1/5(火) 23:00〜 ・ TOKYO MX・MBS・BS11ほか","broadcaster":"TOKYO MX・MBS・BS11・テレビ愛知ほか","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"dアニメ・U-NEXT・アニメ放題で1/5 22:30〜地上波先行・最速","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://matsurika-anime.com/","startIso":"2027-01-05T23:00:00+09:00","sort":1380,"keys":"まつりか かんりでん 茉莉花 官吏 後宮 中華 ファンタジー 異世界 matsuri","tags":[]},{"id":"iseleve","title":"異世界でチート能力を手にした俺は、現実世界をも無双する ～レベルアップは人生を変えた～ 2nd Season","short":"いせれべ 2nd Season","day":"火","date":"1/12(火)","time":"24:30〜","meta":"24:30〜","pick":"1/12(火) 24:30〜 ・ TOKYO MX・BS11ほか","broadcaster":"TOKYO MX・BS11ほか","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"FODで1/11 24:30〜先行","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://www.iseleve.com/","startIso":"2027-01-13T00:30:00+09:00","sort":1470,"keys":"いせれべ 異世界でチート能力を手にした俺は 現実世界をも無双する レベルアップ 人生 ファンタジー 異世界 2nd season iseleve","tags":[]},{"id":"touken","title":"わんぱく！刀剣乱舞","short":"わんぱく！刀剣乱舞","day":"水","date":"1/6(水)","time":"21:54〜","meta":"21:54〜","pick":"1/6(水) 21:54〜 ・ TOKYO MX","broadcaster":"TOKYO MX","vod":["dアニメ","U-NEXT","Prime","DMM TV","Hulu","FOD","Lemino","バンダイ","TELASA"],"exclusive":false,"exNote":"","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://touken-ranbu.athree3pr.com/","startIso":"2027-01-06T21:54:00+09:00","sort":1314,"keys":"わんぱく とうけんらんぶ 刀剣乱舞 刀剣男士 サンリオ ファンタジー touken ranbu","tags":[]},{"id":"soudouki","title":"異世界転生騒動記","short":"異世界転生騒動記","day":"水","date":"1/6(水)","time":"22:00〜","meta":"22:00〜","pick":"1/6(水) 22:00〜 ・ TOKYO MX・BSフジほか","broadcaster":"TOKYO MX・BSフジほか","vod":["dアニメ","U-NEXT","ABEMA"],"exclusive":true,"exNote":"dアニメ・ABEMA・U-NEXTで地上波1週間先行・独占","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://www.soudouki.com/","startIso":"2027-01-06T22:00:00+09:00","sort":1320,"keys":"いせかい てんせい そうどうき 異世界転生騒動記 ファンタジー 異世界 soudouki","tags":[]},{"id":"kekkai","title":"結界師の一輪華","short":"結界師の一輪華","day":"水","date":"1/6(水)","time":"23:00〜","meta":"23:00〜","pick":"1/6(水) 23:00〜 ・ TOKYO MXほか全12局","broadcaster":"TOKYO MXほか全12局（第1話は1時間SP）","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"Netflixで1/6 23:00〜地上波同時・先行配信","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://kekkaishi-ichirinka-anime.com/","startIso":"2027-01-06T23:00:00+09:00","sort":1380,"keys":"けっかいし 一輪華 いちりんか 結界師 和風 ファンタジー 異世界 kekkaishi","tags":[]},{"id":"sss","title":"死して生きるSSS級ハンター","short":"死して生きるSSS級ハンター","day":"水","date":"1/6(水)","time":"24:45〜","meta":"24:45〜","pick":"1/6(水) 24:45〜 ・ フジテレビ「+Ultra」","broadcaster":"フジテレビ「+Ultra」ほか","vod":[],"exclusive":false,"exNote":"国内配信先は未発表","genre":"アクション・バトル","type":"TV","officialUrl":"https://sss-revival.com/","startIso":"2027-01-07T00:45:00+09:00","sort":1485,"keys":"しして いきる SSS級 ハンター エスエスエス アクション バトル 復活 sss hunter","tags":[]},{"id":"ansatsu","title":"世界最高の暗殺者、異世界貴族に転生する 2ndシーズン","short":"世界最高の暗殺者 2ndシーズン","day":"水","date":"1/13(水)","time":"22:30〜","meta":"22:30〜","pick":"1/13(水) 22:30〜 ・ AT-X（TOKYO MX 23:30〜）","broadcaster":"AT-X・TOKYO MXほか","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"ABEMA・dアニメで1/13 23:00〜地上波先行・最速","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://ansatsu-kizoku.jp/","startIso":"2027-01-13T22:30:00+09:00","sort":1350,"keys":"せかいさいこう あんさつしゃ 暗殺者 異世界貴族 転生 2nd シーズン ファンタジー 異世界 ansatsu","tags":[]},{"id":"spice","title":"狼と香辛料 MERCHANT MEETS THE WISE WOLF 第2期","short":"狼と香辛料 第2期","day":"水","date":"1/13(水)","time":"24:00〜","meta":"24:00〜","pick":"1/13(水) 24:00〜 ・ テレ東ほか","broadcaster":"テレ東ほか","vod":[],"exclusive":false,"exNote":"配信先は未発表","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://spice-and-wolf.com/","startIso":"2027-01-14T00:00:00+09:00","sort":1440,"keys":"おおかみ こうしんりょう 狼と香辛料 ホロ 商人 第2期 ファンタジー spice wolf","tags":[]},{"id":"monogatari","title":"業物語 かれんオウガ","short":"業物語 かれんオウガ","day":"木","date":"12/31(木)","time":"21:00〜","meta":"21:00〜","pick":"12/31(木) 21:00〜 ・ TOKYO MX・BS11ほか","broadcaster":"TOKYO MX・BS11・群馬テレビ・とちぎテレビ","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":false,"exNote":"配信は12/31 22:00〜（地上波終了後）","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://www.monogatari-series.com/oms/","startIso":"2026-12-31T21:00:00+09:00","sort":1260,"keys":"わざものがたり かれん おうが 業物語 物語シリーズ 西尾維新 大晦日 monogatari","tags":[]},{"id":"chihara","title":"地雷なんですか？地原さん","short":"地雷なんですか？地原さん","day":"木","date":"1/7(木)","time":"24:26〜","meta":"24:26〜","pick":"1/7(木) 24:26〜 ・ MBS/TBS系28局","broadcaster":"MBS/TBS系28局（スーパーアニメイズム TURBO）","vod":["dアニメ","U-NEXT","ABEMA","Netflix","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"dアニメ・アニメタイムズで1/7 25:00〜最速","genre":"コメディ・日常","type":"TV","officialUrl":"https://chiharasan-anime.com/","startIso":"2027-01-08T00:26:00+09:00","sort":1466,"keys":"じらい ちはらさん 地原 地雷系 学園 ラブコメ コメディ 日常 chihara","tags":[]},{"id":"odebu","title":"おデブ悪女に転生したら、なぜかラスボス王子様に執着されています","short":"おデブ悪女に転生したら、なぜかラスボス王子様に執着されています","day":"金","date":"1/1(金)","time":"22:30〜","meta":"22:30〜","pick":"1/1(金) 22:30〜 ・ AT-X（TOKYO MXは1/8 25:00〜）","broadcaster":"AT-X（TOKYO MX・BS日テレ・CBCは1/8〜）","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"dアニメ・ABEMA・U-NEXT・アニメ放題で1/1 25:00〜先行・最速","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://odebuakujo-anime.com/","startIso":"2027-01-01T22:30:00+09:00","sort":1350,"keys":"おでぶ あくじょ おデブ悪女 転生 ラスボス 王子様 執着 悪役令嬢 ファンタジー 異世界 odebu","tags":[]},{"id":"kunare","title":"気になってる人が男じゃなかった","short":"気になってる人が男じゃなかった","day":"金","date":"1/8(金)","time":"23:00〜","meta":"23:00〜","pick":"1/8(金) 23:00〜 ・ 日本テレビ系フラアニ枠","broadcaster":"日本テレビ系（FRIDAY ANIME NIGHT）","vod":[],"exclusive":false,"exNote":"配信先は公式発表待ち（未確認）","genre":"恋愛・青春","type":"TV","officialUrl":"https://kinioto-anime.com/","startIso":"2027-01-08T23:00:00+09:00","sort":1380,"keys":"きになってるひとがおとこじゃなかった 気になってる人 男じゃなかった 恋愛 青春 くらぶ CloverWorks kinioto","tags":[]},{"id":"bless","title":"ブレス","short":"ブレス","day":"金","date":"1/8(金)","time":"23:30〜","meta":"23:30〜","pick":"1/8(金) 23:30〜 ・ フジテレビ系 ノイタミナ","broadcaster":"フジテレビ系（ノイタミナ）","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"Prime Videoで1/8 24:00〜最速","genre":"恋愛・青春","type":"TV","officialUrl":"https://bless-anime.com/","startIso":"2027-01-08T23:30:00+09:00","sort":1410,"keys":"ぶれす ブレス メイク モデル 青春 ノイタミナ 恋愛 bless","tags":[]},{"id":"mygo","title":"BanG Dream! MyGO!!!!! // Ave Mujica","short":"BanG Dream! MyGO!!!!! // Ave Mujica","day":"金","date":"1/8(金)","time":"24:15〜","meta":"24:15〜","pick":"1/8(金) 24:15〜 ・ 日本テレビ系（#2以降は金曜23:30）","broadcaster":"日本テレビ系全国30局","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"Hulu・ABEMA・dアニメで1/8 24:30〜先行","genre":"音楽・アイドル","type":"TV","officialUrl":"https://anime.bang-dream.com/mygo-avemujica/","startIso":"2027-01-09T00:15:00+09:00","sort":1455,"keys":"ばんどり まいごー あヴぇむじか アヴェムジカ bang dream mygo ave mujica バンド 音楽 アイドル バンドリ マイゴー banG","tags":[["free","無料あり"]]},{"id":"kakunaru","title":"描くなるうえは","short":"描くなるうえは","day":"金","date":"1/8(金)","time":"24:30〜","meta":"24:30〜","pick":"1/8(金) 24:30〜 ・ TOKYO MX・BS11","broadcaster":"TOKYO MX・BS11（AT-Xは1/11〜）","vod":["dアニメ","U-NEXT","ABEMA","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"アニメタイムズ・ABEMAで1/8 24:30〜最速","genre":"青春・芸術","type":"TV","officialUrl":"https://kakunaru-anime.com/","startIso":"2027-01-09T00:30:00+09:00","sort":1470,"keys":"かくなるうえは 描くなるうえは 絵 美術 芸術 青春 学園 kakunaru","tags":[]},{"id":"historie","title":"ヒストリエ","short":"ヒストリエ","day":"金","date":"1/8(金)","time":"25:23〜","meta":"25:23〜","pick":"1/8(金) 25:23〜 ・ MBS/TBS系（アニメイズム）","broadcaster":"MBS/TBS系（アニメイズム）ほか","vod":["Prime"],"exclusive":true,"exNote":"Prime Videoで1/8 25:53〜最速（初回2話連続）","genre":"歴史・ドラマ","type":"TV","officialUrl":"https://www.historie.info/","startIso":"2027-01-09T01:23:00+09:00","sort":1523,"keys":"ひすとりえ ヒストリエ 岩明均 歴史 古代 マケドニア ドラマ historie","tags":[]},{"id":"gundamseed","title":"機動戦士ガンダムSEED FREEDOM ZERO","short":"機動戦士ガンダムSEED FREEDOM ZERO","day":"金","date":"1/15(金)","time":null,"meta":"1/15 全国公開","pick":"1/15(金) 劇場公開","broadcaster":"劇場公開","vod":[],"exclusive":false,"exNote":"","genre":"ロボット・SF","type":"映画","officialUrl":"https://gundam-official.com/series/seed-freedom-zero","startIso":null,"sort":1998,"keys":"きどうせんし がんだむ シード フリーダム ゼロ gundam seed freedom zero 劇場 映画 ロボット sf","tags":[]},{"id":"aikatsu-movie","title":"アイカツスターズ！〜星々のProgress〜","short":"アイカツスターズ！〜星々のProgress〜","day":"金","date":"1/22(金)","time":null,"meta":"1/22 全国公開","pick":"1/22(金) 全国公開","broadcaster":"劇場公開","vod":[],"exclusive":false,"exNote":"","genre":"音楽・アイドル","type":"映画","officialUrl":"https://www.aikatsu.net/aikatsustars_movie_progress/","startIso":null,"sort":1999,"keys":"あいかつ スターズ 星々 プログレス アイカツスターズ 映画 ムビチケ 劇場 アイドル 音楽 aikatsu","tags":[]},{"id":"yaiba","title":"真・侍伝YAIBA 第2期 かぐや編","short":"真・侍伝YAIBA 第2期 かぐや編","day":"土","date":"1/9(土)","time":"17:30〜","meta":"17:30〜","pick":"1/9(土) 17:30〜 ・ 読売テレビ・日本テレビ系","broadcaster":"読売テレビ・日本テレビ系全国ネット","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","Lemino","バンダイ","TELASA"],"exclusive":false,"exNote":"","genre":"アクション・バトル","type":"TV","officialUrl":"https://www.yaiba-pr.com/","startIso":"2027-01-09T17:30:00+09:00","sort":1050,"keys":"やいば しんじゅでん 真侍伝 かぐや 第2期 青山剛昌 アクション バトル yaiba","tags":[]},{"id":"nekoryuu","title":"猫と竜 第2期","short":"猫と竜 第2期","day":"土","date":"1/9(土)","time":"21:00〜","meta":"21:00〜","pick":"1/9(土) 21:00〜 ・ TOKYO MX","broadcaster":"TOKYO MX（BS日テレ・読売テレビ・AT-Xほか）","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"dアニメ・ABEMAで1/2 21:30〜地上波1週間先行・最速","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://nekoryuu-pr.com/","startIso":"2027-01-09T21:00:00+09:00","sort":1260,"keys":"ねことりゅう 猫と竜 ねこ りゅう 第2期 ファンタジー 癒し nekoryuu","tags":[]},{"id":"onepunch","title":"ワンパンマン 第3期 第2クール","short":"ワンパンマン 第3期 第2クール","day":"土","date":"1/9(土)","time":"23:00〜","meta":"23:00〜","pick":"1/9(土) 23:00〜 ・ テレ東系6局","broadcaster":"テレ東系6局ネット（BSテレ東は24:00〜）","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","Disney+","Lemino","バンダイ","TELASA"],"exclusive":false,"exNote":"","genre":"アクション・バトル","type":"TV","officialUrl":"https://www.onepunchman-anime.net/","startIso":"2027-01-09T23:00:00+09:00","sort":1380,"keys":"わんぱんまん ワンパンマン サイタマ ヒーロー 第3期 第2クール アクション バトル onepunch","tags":[]},{"id":"akanebanashi","title":"あかね噺 第2期","short":"あかね噺 第2期","day":"土","date":"1/9(土)","time":"23:30〜","meta":"23:30〜","pick":"1/9(土) 23:30〜 ・ テレビ朝日系（IMAnimation）","broadcaster":"テレビ朝日系全国24局ネット（IMAnimation）","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"ABEMA・Netflixで1/10 0:00〜先行（ABEMAは無料）","genre":"落語・ヒューマン","type":"TV","officialUrl":"https://akane-banashi.com/","startIso":"2027-01-09T23:30:00+09:00","sort":1410,"keys":"あかねばなし あかね噺 落語 噺家 第2期 前座修業篇 ヒューマン akanebanashi","tags":[["free","無料あり"]]},{"id":"dengeki","title":"電撃デイジー","short":"電撃デイジー","day":"土","date":"1/9(土)","time":"23:30〜","meta":"23:30〜","pick":"1/9(土) 23:30〜 ・ TOKYO MX・BS11ほか","broadcaster":"TOKYO MX・BS11・とちぎテレビ・群馬テレビ","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Lemino","バンダイ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"ABEMA・U-NEXT・アニメ放題で1/9 23:30〜地上波同時・最速","genre":"恋愛・青春","type":"TV","officialUrl":"https://dengeki-daisy.com/","startIso":"2027-01-09T23:30:00+09:00","sort":1410,"keys":"でんげきでいじー 電撃デイジー 最富キョウスケ 少女漫画 恋愛 サスペンス dengeki daisy","tags":[]},{"id":"hirayasumi","title":"ひらやすみ","short":"ひらやすみ","day":"土","date":"1/9(土)","time":"23:45〜","meta":"23:45〜","pick":"1/9(土) 23:45〜 ・ NHK総合","broadcaster":"NHK総合","vod":["Netflix","U-NEXT"],"exclusive":false,"exNote":"放送終了後 深夜1:15〜 Netflix・U-NEXTで配信","genre":"コメディ・日常","type":"TV","officialUrl":"https://hirayasumi-anime.jp/","startIso":"2027-01-09T23:45:00+09:00","sort":1425,"keys":"ひらやすみ 真造圭伍 日常 コメディ 青春 杉並 星野源 hirayasumi","tags":[]},{"id":"mashle","title":"マッシュル-MASHLE- 三魔対争神覚者最終試験編","short":"マッシュル-MASHLE- 三魔対争神覚者最終試験編","day":"土","date":"1/9(土)","time":"24:00〜","meta":"24:00〜","pick":"1/9(土) 24:00〜 ・ TOKYO MX・BS11ほか","broadcaster":"TOKYO MX・BS11・群馬テレビ・とちぎテレビ","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"ABEMA・dアニメ・Huluで1/9 24:00〜地上波同時・最速","genre":"アクション・バトル","type":"TV","officialUrl":"https://mashle.pw/","startIso":"2027-01-10T00:00:00+09:00","sort":1440,"keys":"まっしゅる mashle マッシュル 三魔対争神覚者最終試験編 魔法 バトル ファンタジー 第3期","tags":[]},{"id":"fable","title":"ザ・ファブル 第2期","short":"ザ・ファブル 第2期","day":"土","date":"1/9(土)","time":"24:55〜","meta":"24:55〜","pick":"1/9(土) 24:55〜 ・ 日本テレビ系","broadcaster":"日本テレビ系（順次全国放送）","vod":["Disney+"],"exclusive":true,"exNote":"Disney+で1/9 25:25〜見放題独占（SVOD独占）","genre":"アクション・バトル","type":"TV","officialUrl":"https://www.vap.co.jp/the-fable-anime/","startIso":"2027-01-10T00:55:00+09:00","sort":1495,"keys":"ざふぁぶる ファブル 殺し屋 南勝久 第2期 アクション サスペンス fable","tags":[]},{"id":"arcanadea","title":"アルカナディア","short":"アルカナディア","day":"土","date":"1/9(土)","time":"25:30〜","meta":"25:30〜","pick":"1/9(土) 25:30〜 ・ テレビ朝日系（NUMAnimation）","broadcaster":"テレビ朝日系全国24局ネット（NUMAnimation）","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"ABEMA・dアニメで1/9 26:00〜先行","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://www.arcanadea-anime.com/","startIso":"2027-01-10T01:30:00+09:00","sort":1530,"keys":"あるかなでぃあ アルカナディア コトブキヤ プラモデル ファンタジー 異世界 arcanadea","tags":[]},{"id":"kizuguchi","title":"傷口と包帯","short":"傷口と包帯","day":"土","date":"1/9(土)","time":"26:00〜","meta":"26:00〜","pick":"1/9(土) 26:00〜 ・ ABC・テレ朝系（AT-X 23:00先行）","broadcaster":"ABCテレビ・テレビ朝日系（ANiMAZiNG!!!）","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"ABEMAで1/9 26:30〜最速／AT-X 1/9 23:00先行放送","genre":"恋愛・青春","type":"TV","officialUrl":"https://houtaidoumei.com/","startIso":"2027-01-10T02:00:00+09:00","sort":1560,"keys":"きずぐちとほうたい 傷口 包帯 ヨワラー ラブコメ 恋愛 青春 kizuguchi","tags":[]},{"id":"himehimo","title":"姫騎士様のヒモ","short":"姫騎士様のヒモ","day":"日","date":"1/3(日)","time":"23:30〜","meta":"23:30〜","pick":"1/3(日) 23:30〜 ・ AT-X（TOKYO MX 24:30〜）","broadcaster":"AT-X・TOKYO MX・BS朝日","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"dアニメで1/3 24:00〜地上波先行・単独最速","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://himehimo.jp/","startIso":"2027-01-03T23:30:00+09:00","sort":1410,"keys":"ひめきしさまのひも 姫騎士様 ヒモ ファンタジー 異世界 himehimo","tags":[]},{"id":"mercedes","title":"欠けた月のメルセデス","short":"欠けた月のメルセデス","day":"日","date":"1/10(日)","time":"16:30〜","meta":"16:30〜","pick":"1/10(日) 16:30〜 ・ TBS系全国28局","broadcaster":"TBS系全国28局ネット","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"ABEMA・dアニメ・U-NEXT・アニメ放題で1/10 17:00〜見放題最速","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://mercedes-anime.com/","startIso":"2027-01-10T16:30:00+09:00","sort":990,"keys":"かけたつきのめるせです 欠けた月 メルセデス 吸血鬼 異世界 転生 ファンタジー mercedes","tags":[]},{"id":"shangri","title":"シャングリラ・フロンティア 3rd season","short":"シャングリラ・フロンティア 3rd season","day":"日","date":"1/10(日)","time":"17:00〜","meta":"17:00〜","pick":"1/10(日) 17:00〜 ・ MBS/TBS系（日5）","broadcaster":"MBS・TBS系全国28局ネット","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":false,"exNote":"","genre":"アクション・バトル","type":"TV","officialUrl":"https://anime.shangrilafrontier.com/","startIso":"2027-01-10T17:00:00+09:00","sort":1020,"keys":"しゃんぐりら ふろんてぃあ シャングリラ フロンティア サンラク ゲーム 異世界 3rd season shangri","tags":[]},{"id":"ramen","title":"ラーメン赤猫 其の二","short":"ラーメン赤猫 其の二","day":"日","date":"1/10(日)","time":"17:30〜","meta":"17:30〜","pick":"1/10(日) 17:30〜 ・ テレ東系","broadcaster":"テレ東系列・BS11・AT-Xほか","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"Prime Videoで先行配信","genre":"コメディ・日常","type":"TV","officialUrl":"https://ramenakaneko.com/","startIso":"2027-01-10T17:30:00+09:00","sort":1050,"keys":"らーめんあかねこ ラーメン赤猫 其の二 猫 グルメ コメディ 日常 ramen akaneko","tags":[]},{"id":"hasu","title":"ラブライブ！蓮ノ空女学院スクールアイドルクラブ","short":"ラブライブ！蓮ノ空","day":"日","date":"1/10(日)","time":"22:30〜","meta":"22:30〜","pick":"1/10(日) 22:30〜 ・ TOKYO MX・BS11ほか","broadcaster":"TOKYO MX・BS11ほか全9局","vod":["dアニメ","U-NEXT","ABEMA","Prime","DMM TV","Hulu","バンダイ","ニコニコ","TELASA"],"exclusive":false,"exNote":"公式YouTube・ABEMA・ニコ生で地上波同時無料配信（アーカイブ1週間）","genre":"音楽・アイドル","type":"TV","officialUrl":"https://www.lovelive-anime.jp/hasunosora/","startIso":"2027-01-10T22:30:00+09:00","sort":1350,"keys":"らぶらいぶ はすのそら れんのくう 蓮ノ空 スクールアイドル はす 学園 アイドル 音楽 hasunosora","tags":[["free","無料あり"]]},{"id":"kaze","title":"風を継ぐもの","short":"風を継ぐもの","day":"日","date":"1/10(日)","time":"23:30〜","meta":"23:30〜","pick":"1/10(日) 23:30〜 ・ CBC/TBS系（アガルアニメ）","broadcaster":"CBC/TBS系全国28局ネット（アガルアニメ）","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Lemino","バンダイ","ニコニコ","アニメタイムズ","TELASA"],"exclusive":true,"exNote":"U-NEXT・アニメ放題で1/11 0:00〜最速","genre":"歴史・青春","type":"TV","officialUrl":"https://kaze-tsugu.com/","startIso":"2027-01-10T23:30:00+09:00","sort":1410,"keys":"かぜをつぐもの 風を継ぐもの 新選組 京都 壬生 歴史 青春 オリジナル kaze","tags":[]},{"id":"futsutsuka","title":"ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第2クール","short":"ふつつかな悪女 第2クール","day":"日","date":"1/10(日)","time":"23:45〜","meta":"23:45〜","pick":"1/10(日) 23:45〜 ・ テレ東系","broadcaster":"テレ東系列6局","vod":["dアニメ","U-NEXT","ABEMA","Prime","Netflix","DMM TV","Hulu","FOD","Disney+","Lemino","バンダイ","ニコニコ","TELASA"],"exclusive":true,"exNote":"ABEMAで1/10 24:15〜無料最速（クール中は最新話まで無料）","genre":"ファンタジー・異世界","type":"TV","officialUrl":"https://futsutsuka.net/","startIso":"2027-01-10T23:45:00+09:00","sort":1425,"keys":"ふつつか なあくじょ ふつつかな悪女 雛宮蝶鼠 とりかえ伝 後宮 中華 第2クール 第二幕 futsutsuka","tags":[["free","無料あり"]]}];
+  WORKS.forEach(function (w, i) { w.ord = i; });
+
+  var DEFAULT_TITLE = "2027冬アニメ マイ視聴表";
+  var LS_KEY = "nedanbu_winter_anime_mylist_v1";
+  var POPULAR_IDS = ["kunare", "mashle", "shangri", "sakamoto", "ansatsu", "onepunch", "spice", "kakunaru", "marriage", "chihara"];
+  var POPULAR_HONMEI = ["kunare", "mashle", "shangri"];
+
+  /* ---------- 画像テーマ（4色） ---------- */
+  var THEMES = {
+    cream: {
+      label: "クリーム", bg: "#FBF4E4", bg2: "#F3E6CC", ink: "#241E17", ink2: "#5B5245", ink3: "#8F8370",
+      line: "#DECDA9", frame: "#E7D8B6", accent: "#C2402A", badgeBg: "#C2402A", badgeInk: "#FFF8EE",
+      markHonmei: "#C2402A", markPlan: "#6B6152"
+    },
+    white: {
+      label: "ホワイト", bg: "#FFFFFF", bg2: "#F2F5FA", ink: "#171A21", ink2: "#565D6B", ink3: "#8A92A2",
+      line: "#E3E7EE", frame: "#EBEEF4", accent: "#2F55C7", badgeBg: "#171A21", badgeInk: "#FFFFFF",
+      markHonmei: "#2F55C7", markPlan: "#6B7280"
+    },
+    night: {
+      label: "ナイト", bg: "#12151C", bg2: "#1A1F2B", ink: "#F2F4F9", ink2: "#B3BBCB", ink3: "#7F889B",
+      line: "#2B3242", frame: "#242B3A", accent: "#F0C36A", badgeBg: "#F0C36A", badgeInk: "#1B1608",
+      markHonmei: "#F0C36A", markPlan: "#AAB2C2"
+    },
+    mint: {
+      label: "ミント", bg: "#EAF5F3", bg2: "#D8EDE9", ink: "#12302F", ink2: "#45625F", ink3: "#78918D",
+      line: "#BFDFD9", frame: "#D2E9E4", accent: "#0E7C70", badgeBg: "#0E7C70", badgeInk: "#FFFFFF",
+      markHonmei: "#0E7C70", markPlan: "#5A7774"
+    }
+  };
+  var THEME_ORDER = ["cream", "white", "night", "mint"];
+
+  /* ---------- state ---------- */
+  var state = {
+    marks: {},        // id -> 'honmei' | 'plan'
+    custom: [],       // { id, title, day, meta, sort }
+    title: "",        // 空のときDEFAULT_TITLE
+    name: "",
+    theme: "cream",
+    day: "all",
+    vod: "all",
+    q: "",
+    onlySelected: false,
+    showVod: false,
+    tab: "pick"
+  };
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function norm(s) {
+    try { s = String(s || "").normalize("NFKC"); } catch (e) {}
+    return s.toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function parseSort(timeStr, fallback) {
+    var m = String(timeStr || "").match(/(\d{1,2}):(\d{2})/);
+    if (m) return Number(m[1]) * 60 + Number(m[2]);
+    return fallback == null ? 1997 : fallback;
+  }
+
+  /* ---------- データ操作 ---------- */
+  function allWorks() {
+    var list = WORKS.slice();
+    state.custom.forEach(function (c) {
+      list.push({
+        id: c.id, title: c.title, short: c.title, day: c.day, time: c.meta || null,
+        date: c.day + "曜", meta: c.meta || "", vod: [], exclusive: false, exNote: "",
+        pick: c.day + "曜 ・ 自由追加" + (c.meta ? " ・ " + c.meta : ""), broadcaster: "自由追加",
+        genre: "", type: "TV", officialUrl: "", startIso: null,
+        sort: c.sort, tags: [["cust", "自由追加"]], keys: c.title, ord: 900 + list.length, custom: true
+      });
+    });
+    return list;
+  }
+  function findWork(id) {
+    var all = allWorks();
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+  function selectedWorks() {
+    var list = allWorks().filter(function (w) { return !!state.marks[w.id]; });
+    list.forEach(function (w) { w.mark = state.marks[w.id]; });
+    list.sort(function (a, b) {
+      return (DAYS.indexOf(a.day) - DAYS.indexOf(b.day)) || (a.sort - b.sort) || (a.ord - b.ord);
+    });
+    return list;
+  }
+  function counts() {
+    var sel = selectedWorks();
+    var hon = 0;
+    sel.forEach(function (w) { if (w.mark === "honmei") hon++; });
+    return { total: sel.length, hon: hon, plan: sel.length - hon };
+  }
+
+  /* ---------- 永続化 ---------- */
+  function saveState() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        marks: state.marks, custom: state.custom, title: state.title, name: state.name,
+        theme: state.theme, day: state.day, vod: state.vod, onlySelected: state.onlySelected,
+        showVod: state.showVod
+      }));
+    } catch (e) {}
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== "object") return;
+      if (d.marks && typeof d.marks === "object") {
+        Object.keys(d.marks).forEach(function (k) {
+          if (d.marks[k] === "honmei" || d.marks[k] === "plan") state.marks[k] = d.marks[k];
+        });
+      }
+      if (Array.isArray(d.custom)) {
+        d.custom.forEach(function (c) {
+          if (!c || typeof c.title !== "string" || !c.title.trim()) return;
+          if (DAYS.indexOf(c.day) < 0) return;
+          var id = (typeof c.id === "string" && c.id) ? c.id : ("c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5));
+          state.custom.push({ id: id, title: c.title.trim().slice(0, 40), day: c.day, meta: String(c.meta || "").slice(0, 20), sort: parseSort(c.meta) });
+          if (state.marks[id] !== "honmei" && state.marks[id] !== "plan") state.marks[id] = "plan";
+        });
+      }
+      if (typeof d.title === "string") state.title = d.title.slice(0, 24);
+      if (typeof d.name === "string") state.name = d.name.slice(0, 16);
+      if (THEMES[d.theme]) state.theme = d.theme;
+      if (d.day === "all" || DAYS.indexOf(d.day) >= 0) state.day = d.day;
+      if (typeof d.vod === "string") state.vod = d.vod;
+      state.onlySelected = !!d.onlySelected;
+      state.showVod = !!d.showVod;
+    } catch (e) {}
+  }
+
+  /* =====================================================================
+     Canvas 2D：4:5（1080×1350）視聴表の描画
+     ===================================================================== */
+  var CW = 1080, CH = 1350;
+  var FONT = '"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,Meiryo,system-ui,sans-serif';
+  var mainCanvas, miniCanvas;
+
+  function font(size, weight) { return (weight || 500) + " " + Math.round(size) + "px " + FONT; }
+  function hexA(hex, a) {
+    var h = hex.replace("#", "");
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var n = parseInt(h, 16);
+    return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")";
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function tracked(ctx, text, x, y, spacing) {
+    var cx = x;
+    var chars = Array.from(text);
+    for (var i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], cx, y);
+      cx += ctx.measureText(chars[i]).width + spacing;
+    }
+    return cx;
+  }
+
+  /* テキストを幅 maxW で折り返す（スペース優先、長い語は文字単位で折る） */
+  function wrapAll(ctx, text, maxW) {
+    text = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    if (!text) return [""];
+    var tokens = text.split(" ");
+    var lines = [], cur = "";
+    for (var ti = 0; ti < tokens.length; ti++) {
+      var tok = tokens[ti];
+      var sep = cur ? " " : "";
+      if (ctx.measureText(cur + sep + tok).width <= maxW) {
+        cur = cur + sep + tok;
+        continue;
+      }
+      if (cur) { lines.push(cur); cur = ""; }
+      if (ctx.measureText(tok).width <= maxW) { cur = tok; continue; }
+      var chars = Array.from(tok);
+      for (var ci = 0; ci < chars.length; ci++) {
+        var test = cur + chars[ci];
+        if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = chars[ci]; }
+        else cur = test;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [""];
+  }
+  function wrapClamped(ctx, text, maxW, maxLines) {
+    var all = wrapAll(ctx, text, maxW);
+    if (all.length <= maxLines) return all;
+    var lines = all.slice(0, maxLines);
+    var last = Array.from(lines[maxLines - 1]);
+    while (last.length && ctx.measureText(last.join("") + "…").width > maxW) last.pop();
+    lines[maxLines - 1] = last.join("") + "…";
+    return lines;
+  }
+
+  function layoutTitle(ctx, text, maxW) {
+    var sizes = [92, 84, 76, 68, 60, 52, 46];
+    for (var i = 0; i < sizes.length; i++) {
+      ctx.font = font(sizes[i], 900);
+      var lines = wrapAll(ctx, text, maxW);
+      if (lines.length <= 2) {
+        return { size: sizes[i], lines: lines, lh: Math.round(sizes[i] * 1.16) };
+      }
+    }
+    ctx.font = font(46, 900);
+    return { size: 46, lines: wrapClamped(ctx, text, maxW, 2), lh: Math.round(46 * 1.16) };
+  }
+
+  function itemMetrics(s) {
+    return {
+      title: Math.round(30 * s), meta: Math.round(20 * s), vod: Math.round(15.5 * s),
+      mark: Math.round(30 * s), markW: Math.round(42 * s),
+      lh: Math.round(40 * s), metaH: Math.round(27 * s), vodH: Math.round(23 * s),
+      gap: Math.round(18 * s), baseOff: Math.round(28 * s), metaBase: Math.round(24 * s), vodBase: Math.round(21 * s)
+    };
+  }
+  function blockHead() { return { h: 52, gap: 20 }; }
+
+  function displayTitle(it) { return it.short || it.title; }
+  function itemVodText(it) {
+    if (!state.showVod) return "";
+    var v = it.vod || [];
+    if (!v.length) return "";
+    var head = v.slice(0, 3).join("・");
+    var rest = v.length - Math.min(3, v.length);
+    return "配信 " + head + (rest > 0 ? " ほか" + rest + "社" : "");
+  }
+  function itemLines(ctx, it, colW, m) {
+    ctx.font = font(m.title, 600);
+    return wrapClamped(ctx, displayTitle(it), colW - m.markW, 2);
+  }
+  function itemHeight(ctx, it, colW, m) {
+    var lines = itemLines(ctx, it, colW, m);
+    var h = lines.length * m.lh;
+    if (it.meta) h += m.metaH;
+    if (itemVodText(it)) h += m.vodH;
+    return h + m.gap;
+  }
+  function measureBlock(ctx, block, colW, s) {
+    var m = itemMetrics(s);
+    var bh = blockHead();
+    var h = bh.h + Math.round(bh.gap * Math.max(0.7, s));
+    for (var i = 0; i < block.items.length; i++) h += itemHeight(ctx, block.items[i], colW, m);
+    return h;
+  }
+
+  function buildBlocks(sel) {
+    var byDay = {};
+    DAYS.forEach(function (d) { byDay[d] = []; });
+    sel.forEach(function (w) { if (byDay[w.day]) byDay[w.day].push(w); });
+    return DAYS.filter(function (d) { return byDay[d].length > 0; })
+      .map(function (d) { return { day: d, items: byDay[d] }; });
+  }
+
+  /* 連続する曜日ブロックを cols 列に分け、最も高い列の高さが最小になる切り位置を返す（DP） */
+  function partition(hs, cols) {
+    var n = hs.length;
+    if (n === 0) return [];
+    if (cols <= 1 || n === 1) return [[0, n]];
+    if (cols >= n) {
+      var single = [];
+      for (var i = 0; i < n; i++) single.push([i, i + 1]);
+      while (single.length < cols) single.push([n, n]);
+      return single;
+    }
+    var pre = [0];
+    for (var p = 0; p < n; p++) pre.push(pre[p] + hs[p]);
+    function sum(a, b) { return pre[b] - pre[a]; }
+    var INF = 1e12;
+    // dp[k][i]: first i blocks split into k non-empty groups -> minimal max group height
+    var dp = [], cut = [];
+    for (var k = 0; k <= cols; k++) {
+      dp.push(new Array(n + 1).fill(INF));
+      cut.push(new Array(n + 1).fill(-1));
+    }
+    dp[0][0] = 0;
+    for (var kk = 1; kk <= cols; kk++) {
+      for (var ii = kk; ii <= n; ii++) {
+        for (var j = kk - 1; j < ii; j++) {
+          var prev = dp[kk - 1][j];
+          if (prev >= INF) continue;
+          var cand = Math.max(prev, sum(j, ii));
+          if (cand < dp[kk][ii]) { dp[kk][ii] = cand; cut[kk][ii] = j; }
+        }
+      }
+    }
+    var ranges = [];
+    var cur = n;
+    for (var k2 = cols; k2 >= 1; k2--) {
+      var j2 = cut[k2][cur];
+      ranges.unshift([j2, cur]);
+      cur = j2;
+    }
+    return ranges;
+  }
+
+  function colGapFor(cols) { return cols >= 5 ? 22 : (cols === 4 ? 30 : 44); }
+
+  function planLayout(ctx, blocks, innerW, availH) {
+    if (blocks.length === 1) {
+      for (var s0 = 1; s0 >= 0.40; s0 -= 0.05) {
+        var h0 = measureBlock(ctx, blocks[0], innerW, s0);
+        if (h0 <= availH) return { cols: 1, colW: innerW, s: s0, groups: [[blocks[0]]], availH: availH, maxH: h0 };
+      }
+      return { cols: 1, colW: innerW, s: 0.40, groups: [[blocks[0]]], availH: availH, maxH: measureBlock(ctx, blocks[0], innerW, 0.40) };
+    }
+    var attempts = [];
+    for (var s1 = 1; s1 >= 0.60; s1 -= 0.05) attempts.push({ cols: 2, s: Math.round(s1 * 100) / 100 });
+    for (var s2 = 1; s2 >= 0.40; s2 -= 0.04) attempts.push({ cols: 3, s: Math.round(s2 * 100) / 100 });
+    for (var s3 = 0.90; s3 >= 0.30; s3 -= 0.04) attempts.push({ cols: 4, s: Math.round(s3 * 100) / 100 });
+    for (var s4 = 0.80; s4 >= 0.30; s4 -= 0.05) attempts.push({ cols: 5, s: Math.round(s4 * 100) / 100 });
+    var best = null;
+    for (var ci = 0; ci < attempts.length; ci++) {
+      var at = attempts[ci];
+      var gap = colGapFor(at.cols);
+      var colW = (innerW - (at.cols - 1) * gap) / at.cols;
+      var hs = blocks.map(function (b) { return measureBlock(ctx, b, colW, at.s); });
+      var ranges = partition(hs, at.cols);
+      var maxH = 0;
+      var groups = ranges.map(function (rg) {
+        var gs = hs.slice(rg[0], rg[1]);
+        var s = 0; gs.forEach(function (v) { s += v; });
+        if (s > maxH) maxH = s;
+        return blocks.slice(rg[0], rg[1]);
+      });
+      var cand = { cols: at.cols, colW: colW, s: at.s, groups: groups, availH: availH, maxH: maxH };
+      if (maxH <= availH) return cand;
+      if (!best || maxH < best.maxH) best = cand;
+    }
+    return best;
+  }
+
+  function drawBlock(ctx, t, x, y, colW, block, s) {
+    var m = itemMetrics(s);
+    var bh = blockHead();
+    var badge = bh.h;
+    // 曜日バッジ
+    roundRect(ctx, x, y, badge, badge, 14);
+    ctx.fillStyle = t.badgeBg; ctx.fill();
+    ctx.fillStyle = t.badgeInk;
+    ctx.font = font(30, 800);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(block.day, x + badge / 2, y + badge / 2 + 1);
+    ctx.textBaseline = "alphabetic";
+    // 英字曜日
+    ctx.textAlign = "left"; ctx.fillStyle = t.ink3; ctx.font = font(18, 700);
+    tracked(ctx, DAY_EN[block.day], x + badge + 16, y + badge / 2 + 6, 3);
+    // 本数
+    ctx.textAlign = "right"; ctx.fillStyle = t.ink3; ctx.font = font(20, 600);
+    ctx.fillText(block.items.length + "本", x + colW, y + badge / 2 + 6);
+    ctx.textAlign = "left";
+
+    var cy = y + badge + Math.round(bh.gap * Math.max(0.7, s));
+    for (var i = 0; i < block.items.length; i++) {
+      var it = block.items[i];
+      // 区分マーク
+      ctx.font = font(m.mark, 800);
+      ctx.fillStyle = it.mark === "honmei" ? t.markHonmei : t.markPlan;
+      ctx.fillText(it.mark === "honmei" ? "◎" : "◯", x, cy + m.baseOff);
+      // タイトル
+      var lines = itemLines(ctx, it, colW, m);
+      ctx.font = font(m.title, 600);
+      ctx.fillStyle = t.ink;
+      for (var li = 0; li < lines.length; li++) {
+        ctx.fillText(lines[li], x + m.markW, cy + m.baseOff + li * m.lh);
+      }
+      var below = lines.length * m.lh;
+      // 時間メモ
+      if (it.meta) {
+        ctx.font = font(m.meta, 500);
+        ctx.fillStyle = t.ink3;
+        ctx.fillText(it.meta, x + m.markW, cy + below + m.metaBase);
+        below += m.metaH;
+      }
+      // 配信タグ（オプション）
+      var vtxt = itemVodText(it);
+      if (vtxt) {
+        ctx.font = font(m.vod, 500);
+        ctx.fillStyle = t.ink2;
+        ctx.fillText(vtxt, x + m.markW, cy + below + m.vodBase);
+        below += m.vodH;
+      }
+      cy += below + m.gap;
+    }
+    return cy;
+  }
+
+  function drawEmptyState(ctx, t, top, bottom, W, M) {
+    var cy = (top + bottom) / 2;
+    var bh = 240, by = cy - bh / 2, bw = W - M * 2;
+    ctx.save();
+    ctx.setLineDash([12, 10]);
+    ctx.lineWidth = 2.5; ctx.strokeStyle = t.line;
+    roundRect(ctx, M, by, bw, bh, 26); ctx.stroke();
+    ctx.restore();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = t.ink2; ctx.font = font(30, 700);
+    ctx.fillText("観たい作品を選ぶと、ここに", W / 2, by + bh / 2 - 30);
+    ctx.fillText("あなたの視聴表ができます", W / 2, by + bh / 2 + 16);
+    ctx.fillStyle = t.ink3; ctx.font = font(21, 500);
+    ctx.fillText("一覧をタップして追加", W / 2, by + bh / 2 + 72);
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  }
+
+  function paintCanvas() {
+    if (!mainCanvas) return;
+    var ctx = mainCanvas.getContext("2d");
+    var W = CW, H = CH, M = 78;
+    var t = THEMES[state.theme] || THEMES.cream;
+    var sel = selectedWorks();
+    var c = counts();
+
+    ctx.save();
+    ctx.clearRect(0, 0, W, H);
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+    // 背景
+    ctx.fillStyle = t.bg; ctx.fillRect(0, 0, W, H);
+    var g = ctx.createRadialGradient(W * 0.94, H * 0.02, 20, W * 0.94, H * 0.02, 620);
+    g.addColorStop(0, hexA(t.accent, 0.085)); g.addColorStop(1, hexA(t.accent, 0));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var g2 = ctx.createRadialGradient(W * 0.04, H * 0.98, 20, W * 0.04, H * 0.98, 560);
+    g2.addColorStop(0, hexA(t.accent, 0.055)); g2.addColorStop(1, hexA(t.accent, 0));
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+    // 細いフレーム
+    ctx.strokeStyle = t.frame; ctx.lineWidth = 2;
+    roundRect(ctx, 30, 30, W - 60, H - 60, 30); ctx.stroke();
+
+    // ---- ヘッダー ----
+    ctx.fillStyle = t.accent; ctx.font = font(21, 800);
+    tracked(ctx, "WINTER 2027 ・ MY WATCH LIST", M, 112, 5.5);
+
+    var titleText = String(state.title || "").trim() || DEFAULT_TITLE;
+    var TL = layoutTitle(ctx, titleText, W - M * 2);
+    var titleTop = 138;
+    ctx.fillStyle = t.ink; ctx.font = font(TL.size, 900);
+    var base0 = titleTop + Math.round(TL.size * 0.98);
+    for (var i = 0; i < TL.lines.length; i++) {
+      ctx.fillText(TL.lines[i], M, base0 + i * TL.lh);
+    }
+    var afterTitle = titleTop + TL.lines.length * TL.lh;
+
+    // メタ（名前・本数）
+    var name = String(state.name || "").trim();
+    var metaBits = [];
+    if (name) metaBits.push("by " + name);
+    metaBits.push("全" + c.total + "本");
+    if (c.total > 0) metaBits.push("◎ " + c.hon + " ・ ◯ " + c.plan);
+    var metaY = afterTitle + 42;
+    ctx.font = font(23, 600); ctx.fillStyle = t.ink2;
+    ctx.fillText(metaBits.join("   ｜   "), M, metaY);
+
+    // 区切り線
+    var divY = metaY + 30;
+    ctx.strokeStyle = t.line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(M, divY); ctx.lineTo(W - M, divY); ctx.stroke();
+    ctx.fillStyle = t.accent; ctx.fillRect(M, divY - 3, 56, 6);
+
+    // ---- フッター ----
+    var footLine = H - 104;
+    ctx.strokeStyle = t.line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(M, footLine); ctx.lineTo(W - M, footLine); ctx.stroke();
+    ctx.fillStyle = t.accent; ctx.fillRect(M, footLine + 34, 11, 11);
+    ctx.fillStyle = t.ink2; ctx.font = font(19, 700);
+    ctx.fillText("ねだん部", M + 20, footLine + 46);
+    var nw = ctx.measureText("ねだん部").width;
+    ctx.fillStyle = t.accent; ctx.font = font(19, 800);
+    ctx.fillText("#2027冬アニメ", M + 20 + nw + 18, footLine + 46);
+    ctx.textAlign = "right"; ctx.fillStyle = t.ink3; ctx.font = font(19, 500);
+    ctx.fillText("nedanbu.pages.dev/tools/winter-anime-vod/", W - M, footLine + 46);
+    ctx.textAlign = "left";
+
+    // ---- 本文 ----
+    var bodyTop = divY + 46;
+    var bodyBottom = footLine - 40;
+    var availH = bodyBottom - bodyTop;
+    var blocks = buildBlocks(sel);
+    var qa = { blocks: blocks.length, items: c.total, overflow: false, cols: 0, s: 0, maxH: 0, availH: Math.round(availH) };
+
+    if (!blocks.length) {
+      drawEmptyState(ctx, t, bodyTop, bodyBottom, W, M);
+    } else {
+      var plan = planLayout(ctx, blocks, W - M * 2, availH);
+      var CG = colGapFor(plan.cols);
+      qa.cols = plan.cols; qa.s = plan.s; qa.maxH = Math.round(plan.maxH);
+      qa.overflow = plan.maxH > availH + 1;
+      for (var gi = 0; gi < plan.groups.length; gi++) {
+        var grp = plan.groups[gi];
+        if (!grp.length) continue;
+        var cx = M + gi * (plan.colW + CG);
+        var heights = grp.map(function (b) { return measureBlock(ctx, b, plan.colW, plan.s); });
+        var sum = 0; heights.forEach(function (h) { sum += h; });
+        var extra = 0;
+        if (grp.length > 1 && availH > sum) extra = Math.min(54, (availH - sum) / (grp.length - 1));
+        var yy = bodyTop;
+        for (var bi = 0; bi < grp.length; bi++) {
+          drawBlock(ctx, t, cx, yy, plan.colW, grp[bi], plan.s);
+          yy += heights[bi] + extra;
+        }
+      }
+    }
+
+    ctx.restore();
+    mainCanvas.dataset.qa = JSON.stringify(qa);
+
+    // ミニプレビューへ転写
+    if (miniCanvas) {
+      var mctx = miniCanvas.getContext("2d");
+      mctx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
+      mctx.drawImage(mainCanvas, 0, 0, miniCanvas.width, miniCanvas.height);
+    }
+
+    // aria-label
+    mainCanvas.setAttribute("aria-label",
+      "視聴表画像のプレビュー：全" + c.total + "本（◎本命" + c.hon + "・◯視聴予定" + c.plan + "）" +
+      (c.total ? "。" + buildBlocks(sel).map(function (b) { return b.day + "曜 " + b.items.map(function (x) { return x.title; }).join("、"); }).join(" / ") : ""));
+  }
+
+  /* =====================================================================
+     UI 描画
+     ===================================================================== */
+  function renderTabs() {
+    var isPick = state.tab !== "image";
+    $("#tabPick").setAttribute("aria-selected", isPick ? "true" : "false");
+    $("#tabPick").tabIndex = isPick ? 0 : -1;
+    $("#tabImage").setAttribute("aria-selected", isPick ? "false" : "true");
+    $("#tabImage").tabIndex = isPick ? -1 : 0;
+    $("#panePick").hidden = !isPick;
+    $("#paneImage").hidden = isPick;
+    $("#dock").hidden = !isPick;
+  }
+
+  function renderChips() {
+    var host = $("#dayChips");
+    host.innerHTML = "";
+    var items = [{ v: "all", label: "すべて" }].concat(DAYS.map(function (d) { return { v: d, label: d }; }));
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.day = it.v;
+      b.setAttribute("aria-pressed", state.day === it.v ? "true" : "false");
+      b.textContent = it.label;
+      host.appendChild(b);
+    });
+  }
+
+  /* 配信先チップ：実データにあるものだけ（3作品以上）を表示 */
+  function renderVodChips() {
+    var host = $("#vodChips");
+    host.innerHTML = "";
+    var items = [{ v: "all", label: "すべて", cls: "chip svc" }];
+    var order = ["Netflix", "Prime", "dアニメ", "ABEMA", "U-NEXT"];
+    order.forEach(function (svc) {
+      var n = WORKS.filter(function (w) { return (w.vod || []).indexOf(svc) >= 0; }).length;
+      if (n >= 3) items.push({ v: svc, label: svc, cls: "chip svc" });
+    });
+    items.push({ v: "exclusive", label: "独占・先行", cls: "chip svc excl" });
+    ["DMM TV", "Hulu", "FOD", "Disney+", "アニメタイムズ", "ニコニコ", "バンダイ", "Lemino", "TELASA"].forEach(function (svc) {
+      var n = WORKS.filter(function (w) { return (w.vod || []).indexOf(svc) >= 0; }).length;
+      if (n >= 3) items.push({ v: svc, label: svc, cls: "chip svc" });
+    });
+    items.forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = it.cls; b.dataset.vod = it.v;
+      b.setAttribute("aria-pressed", state.vod === it.v ? "true" : "false");
+      b.textContent = it.label;
+      host.appendChild(b);
+    });
+  }
+
+  function renderThemes() {
+    var host = $("#themes");
+    host.innerHTML = "";
+    THEME_ORDER.forEach(function (id) {
+      var t = THEMES[id];
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "theme-btn"; b.dataset.theme = id;
+      b.setAttribute("aria-pressed", state.theme === id ? "true" : "false");
+      b.innerHTML = '<span class="sw" style="background:' + t.bg + ';--sw-dot:' + t.accent + '"></span><span>' + esc(t.label) + "</span>";
+      host.appendChild(b);
+    });
+  }
+
+  function matchesVod(w, filter) {
+    if (!filter || filter === "all") return true;
+    if (filter === "exclusive") return !!w.exclusive;
+    return (w.vod || []).indexOf(filter) >= 0;
+  }
+
+  function filterWorks() {
+    var all = allWorks();
+    var qTerms = norm(state.q).split(" ").filter(Boolean);
+    var list = all.filter(function (w) {
+      if (state.day !== "all" && w.day !== state.day) return false;
+      if (!matchesVod(w, state.vod)) return false;
+      if (state.onlySelected && !state.marks[w.id]) return false;
+      if (qTerms.length) {
+        var hay = norm(w.title + " " + (w.short || "") + " " + (w.keys || "") + " " + (w.genre || "") + " " + w.day + "曜");
+        for (var i = 0; i < qTerms.length; i++) if (hay.indexOf(qTerms[i]) < 0) return false;
+      }
+      return true;
+    });
+    list.sort(function (a, b) {
+      return (DAYS.indexOf(a.day) - DAYS.indexOf(b.day)) || (a.sort - b.sort) || (a.ord - b.ord);
+    });
+    return list;
+  }
+
+  function vodShortText(w) {
+    var v = w.vod || [];
+    if (!v.length) return "配信先は未確認";
+    return v.slice(0, 4).join("・") + (v.length > 4 ? " ほか" + (v.length - 4) + "社" : "");
+  }
+
+  function metaHtml(w) {
+    var parts = [esc(w.pick)];
+    if (w.exclusive) parts.push('<span class="tag fast">独占・先行</span>');
+    (w.tags || []).forEach(function (tg) {
+      parts.push('<span class="tag ' + tg[0] + '">' + esc(tg[1]) + "</span>");
+    });
+    return parts.join("");
+  }
+
+  function renderList() {
+    var host = $("#workList");
+    var list = filterWorks();
+    var all = allWorks();
+    var qTerms = norm(state.q).split(" ").filter(Boolean);
+    var total = all.length;
+
+    // 件数表示
+    var label = "";
+    var seg = [];
+    if (state.day !== "all") seg.push(state.day + "曜");
+    if (state.vod === "exclusive") seg.push("独占・先行");
+    else if (state.vod !== "all") seg.push(state.vod);
+    if (qTerms.length) label = "検索：" + list.length + "件";
+    else if (seg.length) label = seg.join("・") + "：" + list.length + "作品";
+    else label = "全" + total + "作品";
+    if (state.onlySelected) label += " ・ 選択中のみ";
+    $("#listCount").textContent = label + " ・ タップで追加";
+
+    // 全解除ボタン
+    var c = counts();
+    $("#clearSel").hidden = c.total === 0;
+
+    var html = "";
+    if (!list.length) {
+      host.innerHTML = "";
+      var empty = document.createElement("li");
+      empty.className = "empty";
+      empty.innerHTML = "該当する作品がありません。<br>絞り込みを変えるか、「＋ 自由追加」から作品を追加できます。";
+      host.appendChild(empty);
+      return;
+    }
+    list.forEach(function (w) {
+      var mark = state.marks[w.id];
+      var on = !!mark;
+      var shown = w.short || w.title;
+      var vodTxt = vodShortText(w);
+      html += '<li class="work' + (on ? " on" : "") + '" data-id="' + esc(w.id) + '">' +
+        '<button type="button" class="work-main" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(w.title + (on ? "を選択から解除" : "を視聴表に追加")) + '">' +
+          '<span class="daybadge" aria-hidden="true">' + esc(w.day) + "</span>" +
+          '<span class="work-body">' +
+            '<span class="work-title" title="' + esc(w.title) + '">' + esc(shown) + "</span>" +
+            '<span class="work-meta">' + metaHtml(w) + "</span>" +
+            '<span class="work-vod">' + (w.vod && w.vod.length ? "配信: " + esc(vodTxt) : "配信: " + esc(vodTxt)) + "</span>" +
+          "</span>" +
+          '<span class="check" aria-hidden="true"></span>' +
+        "</button>";
+      if (on) {
+        html += '<div class="work-sub">' +
+          '<div class="markseg" role="group" aria-label="区分">' +
+            '<button type="button" data-mark="honmei" aria-pressed="' + (mark === "honmei" ? "true" : "false") + '" aria-label="' + esc(w.title + "を◎本命にする") + '">◎ 本命</button>' +
+            '<button type="button" data-mark="plan" aria-pressed="' + (mark === "plan" ? "true" : "false") + '" aria-label="' + esc(w.title + "を◯視聴予定にする") + '">◯ 視聴予定</button>' +
+          "</div>" +
+          (w.custom ? '<button type="button" class="remove-btn" data-remove="' + esc(w.id) + '">削除</button>' : "") +
+        "</div>";
+      }
+      html += "</li>";
+    });
+    host.innerHTML = html;
+  }
+
+  function renderDock() {
+    var c = counts();
+    $("#dockCount").textContent = String(c.total);
+    $("#dockSub").textContent = "◎ 本命 " + c.hon + " ・ ◯ 予定 " + c.plan;
+    var qs = $("#quickStart");
+    if (qs) qs.hidden = c.total !== 0;
+  }
+
+  function syncInputs() {
+    var ti = $("#titleInput"), ni = $("#nameInput");
+    if (ti.value !== state.title) ti.value = state.title;
+    if (ni.value !== state.name) ni.value = state.name;
+    var tg = $("#showVodToggle");
+    if (tg) tg.setAttribute("aria-pressed", state.showVod ? "true" : "false");
+  }
+
+  /* ---------- カレンダー（◎本命の初回放送） ---------- */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function gcalUrl(w) {
+    var d = new Date(w.startIso);
+    var e = new Date(d.getTime() + 30 * 60000);
+    function fmt(dt) { return dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z"); }
+    var params = [
+      "action=TEMPLATE",
+      "text=" + encodeURIComponent("📺 " + w.title + "（初回放送）"),
+      "dates=" + fmt(d) + "/" + fmt(e),
+      "details=" + encodeURIComponent((w.pick || "") + "\n" + (w.broadcaster || "") + "\n" + (w.officialUrl || "")),
+      "ctz=Asia/Tokyo"
+    ];
+    return "https://calendar.google.com/calendar/render?" + params.join("&");
+  }
+
+  function icsEsc(s) {
+    return String(s == null ? "" : s).replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/[,;]/g, function (m) { return "\\" + m; });
+  }
+  function icsFold(line) {
+    // RFC5545: 75オクテット上限。日本語を含むため保守的に文字数60で折る
+    var out = [], cur = "", len = 0;
+    var chars = Array.from(line);
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      var bl = 0;
+      var cp = ch.codePointAt(0);
+      if (cp <= 0x7f) bl = 1; else if (cp <= 0x7ff) bl = 2; else if (cp <= 0xffff) bl = 3; else bl = 4;
+      if (len + bl > 72 && cur.length) { out.push(cur); cur = " " + ch; len = 1 + bl; }
+      else { cur += ch; len += bl; }
+    }
+    if (cur) out.push(cur);
+    return out.join("\r\n");
+  }
+  function icsLocal(iso) {
+    var d = new Date(new Date(iso).getTime() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + "T" +
+      pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + "00";
+  }
+  function buildIcs(works) {
+    var L = [];
+    L.push("BEGIN:VCALENDAR");
+    L.push("VERSION:2.0");
+    L.push("PRODID:-//nedanbu//2027 Winter Anime Mylist//JA");
+    L.push("CALSCALE:GREGORIAN");
+    L.push("METHOD:PUBLISH");
+    L.push("X-WR-CALNAME:2027冬アニメ ◎本命 初回放送");
+    L.push("X-WR-TIMEZONE:Asia/Tokyo");
+    L.push("BEGIN:VTIMEZONE");
+    L.push("TZID:Asia/Tokyo");
+    L.push("BEGIN:STANDARD");
+    L.push("DTSTART:19700101T000000");
+    L.push("TZOFFSETFROM:+0900");
+    L.push("TZOFFSETTO:+0900");
+    L.push("TZNAME:JST");
+    L.push("END:STANDARD");
+    L.push("END:VTIMEZONE");
+    works.forEach(function (w) {
+      if (!w.startIso) return;
+      var st = icsLocal(w.startIso);
+      var en = icsLocal(new Date(new Date(w.startIso).getTime() + 30 * 60000).toISOString());
+      L.push("BEGIN:VEVENT");
+      L.push("UID:" + w.id + "-2027winter-honmei@nedanbu.pages.dev");
+      L.push("DTSTAMP:20261225T000000Z");
+      L.push("DTSTART;TZID=Asia/Tokyo:" + st);
+      L.push("DTEND;TZID=Asia/Tokyo:" + en);
+      L.push("SUMMARY:" + icsEsc("📺 " + w.title + "（初回放送）"));
+      L.push("DESCRIPTION:" + icsEsc((w.pick || "") + " / " + (w.broadcaster || "") + (w.exNote ? " / " + w.exNote : "")));
+      if (w.officialUrl) L.push("URL:" + w.officialUrl);
+      L.push("BEGIN:VALARM");
+      L.push("ACTION:DISPLAY");
+      L.push("TRIGGER:-PT30M");
+      L.push("DESCRIPTION:" + icsEsc("📺 " + (w.short || w.title) + " 初回放送 30分前"));
+      L.push("END:VALARM");
+      L.push("END:VEVENT");
+    });
+    L.push("END:VCALENDAR");
+    return L.map(icsFold).join("\r\n") + "\r\n";
+  }
+  function downloadIcs(works, filename) {
+    var ics = buildIcs(works);
+    var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+    return ics;
+  }
+
+  function honmeiWorks() {
+    return selectedWorks().filter(function (w) { return w.mark === "honmei"; });
+  }
+
+  function renderCal() {
+    var host = $("#calList");
+    if (!host) return;
+    var hon = honmeiWorks();
+    var withTime = hon.filter(function (w) { return !!w.startIso; });
+    var bulk = $("#calBulk");
+    if (!hon.length) {
+      host.innerHTML = '<p class="cal-empty">◎ 本命 にした作品がここに並びます。Googleカレンダー / .ics に初回放送を登録できます（タップで選択リストの「◎ 本命」に切り替え）。</p>';
+      if (bulk) { bulk.disabled = true; bulk.textContent = "📅 本命すべての .ics をまとめて保存"; }
+      return;
+    }
+    var html = "";
+    hon.forEach(function (w) {
+      html += '<div class="cal-row" data-cal-id="' + esc(w.id) + '">' +
+        '<div class="cal-info"><b>' + esc(w.short || w.title) + "</b>" +
+        "<span>" + esc(w.date + (w.time ? " " + w.time : (w.type === "映画" ? " 公開" : " 放送開始"))) + " ・ " + esc(w.broadcaster || "") + "</span></div>";
+      if (w.startIso) {
+        html += '<div class="cal-actions">' +
+          '<a class="cal-btn g" data-gcal="' + esc(w.id) + '" href="' + esc(gcalUrl(w)) + '" target="_blank" rel="noopener noreferrer">📅 Googleカレンダー</a>' +
+          '<button type="button" class="cal-btn i" data-ics="' + esc(w.id) + '">📅 .ics（30分前通知）</button>' +
+          "</div>";
+      } else {
+        html += '<span class="cal-na">日時未確定のためカレンダー登録は対象外です</span>';
+      }
+      html += "</div>";
+    });
+    host.innerHTML = html;
+    if (bulk) {
+      bulk.disabled = withTime.length === 0;
+      bulk.textContent = "📅 本命" + (withTime.length ? " " + withTime.length + "本" : "") + "の .ics をまとめて保存";
+    }
+  }
+
+  /* ---------- X 共有テキスト ---------- */
+  function xWeighted(s) {
+    var w = 0, cs = Array.from(String(s));
+    for (var i = 0; i < cs.length; i++) w += cs[i].codePointAt(0) <= 0x7f ? 1 : 2;
+    return w;
+  }
+  /* 重み予算 cap に収まる範囲で作品名を並べる（1文字も入らなければ count:0） */
+  function pickNames(names, cap) {
+    var out = [], used = 0;
+    for (var i = 0; i < names.length && out.length < 4; i++) {
+      var w = xWeighted(names[i]);
+      var add = w + (out.length ? 2 : 0);
+      if (out.length === 0 ? w > cap : used + add > cap) break;
+      out.push(names[i]); used += add;
+    }
+    var rest = names.length - out.length;
+    if (!out.length) return { text: "", count: 0 };
+    return { text: out.join("、") + (rest > 0 ? " ほか" + rest + "本" : ""), count: out.length };
+  }
+  var SHARE_URL = "https://nedanbu.pages.dev/tools/winter-anime-vod/";
+  function buildShareText() {
+    var sel = selectedWorks();
+    var c = counts();
+    var title = String(state.title || "").trim() || DEFAULT_TITLE;
+    if (xWeighted(title) > 40) {
+      var s = "", cs = Array.from(title);
+      for (var j = 0; j < cs.length; j++) { if (xWeighted(s + cs[j]) + 2 > 40) break; s += cs[j]; }
+      title = s + "…";
+    }
+    if (c.total === 0) {
+      return [title + " 📺", "2027冬アニメ、今季は何を観る？", "", "#2027冬アニメ",
+        "配信先は早見表で → " + SHARE_URL].join("\n");
+    }
+    var header = title + " 📺 全" + c.total + "本";
+    var suffix = "\n\n#2027冬アニメ\n配信先は早見表で → " + SHARE_URL;
+    // Xの重み付き280字に収める（272を上限に調整）
+    var budget = 272 - xWeighted(header) - xWeighted(suffix) - 2;
+    var hon = sel.filter(function (w) { return w.mark === "honmei"; }).map(function (w) { return w.title; });
+    var plan = sel.filter(function (w) { return w.mark === "plan"; }).map(function (w) { return w.title; });
+    var out = [header];
+    var used = 0;
+    if (hon.length) {
+      var hLabel = "◎ 本命：";
+      var hCap = Math.max(20, Math.floor(budget * 0.68));
+      var r1 = pickNames(hon, hCap - xWeighted(hLabel));
+      if (r1.count > 0) {
+        out.push(hLabel + r1.text);
+        used += xWeighted(hLabel) + xWeighted(r1.text);
+      } else {
+        out.push("◎ 本命 " + hon.length + "本");
+        used += xWeighted("◎ 本命 " + hon.length + "本");
+      }
+    }
+    if (plan.length) {
+      var pLabel = "◯ 視聴予定：";
+      var rest = budget - used - 1 - xWeighted(pLabel);
+      var r2 = rest >= 12 ? pickNames(plan, rest) : { text: "", count: 0 };
+      if (r2.count > 0) out.push(pLabel + r2.text);
+      else out.push("◯ 視聴予定 " + plan.length + "本");
+    }
+    var text = out.join("\n") + suffix;
+    // 念のため最終ガード（280超なら作品名部分を詰める）
+    if (xWeighted(text) > 280) {
+      text = header + "\n◯ 視聴予定 " + plan.length + "本" + suffix;
+    }
+    return text;
+  }
+  function syncShare() {
+    var text = buildShareText();
+    $("#shareText").textContent = text;
+    var url = "https://x.com/intent/tweet?text=" + encodeURIComponent(text);
+    $("#xIntent").href = url;
+    $("#saveModalX").href = url;
+  }
+
+  /* ---------- 再描画 ---------- */
+  function repaint() {
+    paintCanvas();
+  }
+  function refreshAll() {
+    renderChips(); renderVodChips(); renderList(); renderDock(); renderThemes(); renderCal(); syncInputs(); syncShare(); repaint();
+  }
+  function afterMarksChange() {
+    renderList(); renderDock(); renderCal(); syncShare(); repaint();
+  }
+
+  /* =====================================================================
+     イベント
+     ===================================================================== */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("#toast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2200);
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    renderTabs();
+    if (tab === "image") {
+      renderCal();
+      repaint();
+      syncShare();
+      try { window.scrollTo({ top: 0, behavior: "auto" }); } catch (e) { window.scrollTo(0, 0); }
+    }
+  }
+
+  function savePngDownload() {
+    if (!mainCanvas) return;
+    var filename = "winter-anime-mylist-2027.png";
+    function fire(url, revoke) {
+      var a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      if (revoke) setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+    }
+    if (mainCanvas.toBlob) {
+      mainCanvas.toBlob(function (blob) {
+        if (blob) fire(URL.createObjectURL(blob), true);
+        else fire(mainCanvas.toDataURL("image/png"), false);
+      }, "image/png");
+    } else {
+      fire(mainCanvas.toDataURL("image/png"), false);
+    }
+  }
+
+  function openSaveModal() {
+    repaint();
+    var img = $("#saveModalImg");
+    img.src = mainCanvas.toDataURL("image/png");
+    syncShare();
+    $("#saveModal").hidden = false;
+  }
+  function closeSaveModal() {
+    $("#saveModal").hidden = true;
+    $("#saveModalImg").removeAttribute("src");
+  }
+
+  /* ----- 自由追加モーダル ----- */
+  var addModalState = { day: "月", mark: "plan" };
+  function buildAddDays() {
+    var host = $("#cDays");
+    host.innerHTML = "";
+    DAYS.forEach(function (d) {
+      var b = document.createElement("button");
+      b.type = "button"; b.dataset.day = d;
+      b.setAttribute("aria-pressed", addModalState.day === d ? "true" : "false");
+      b.textContent = d;
+      host.appendChild(b);
+    });
+  }
+  function openAddModal() {
+    addModalState.day = (state.day !== "all") ? state.day : "月";
+    addModalState.mark = "plan";
+    $("#cTitle").value = "";
+    $("#cTime").value = "";
+    $("#cErr").hidden = true;
+    buildAddDays();
+    $$("#cMark button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.mark === addModalState.mark ? "true" : "false");
+    });
+    $("#addModal").hidden = false;
+    setTimeout(function () { try { $("#cTitle").focus(); } catch (e) {} }, 40);
+  }
+  function closeAddModal() { $("#addModal").hidden = true; }
+  function submitCustom() {
+    var title = $("#cTitle").value.replace(/\s+/g, " ").trim();
+    if (!title) { $("#cErr").hidden = false; try { $("#cTitle").focus(); } catch (e) {} return; }
+    var time = $("#cTime").value.replace(/\s+/g, " ").trim().slice(0, 20);
+    var id = "c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    state.custom.push({ id: id, title: title.slice(0, 40), day: addModalState.day, meta: time, sort: parseSort(time) });
+    state.marks[id] = addModalState.mark;
+    state.q = ""; $("#q").value = "";
+    state.day = addModalState.day;
+    state.vod = "all";
+    state.onlySelected = false; $("#onlySelected").setAttribute("aria-pressed", "false");
+    saveState();
+    closeAddModal();
+    renderChips(); renderVodChips(); renderList(); renderDock(); renderCal(); syncShare(); repaint();
+    toast("「" + title.slice(0, 14) + (title.length > 14 ? "…" : "") + "」を追加しました");
+  }
+
+  /* ----- 人気作で試す ----- */
+  function applyPopular() {
+    state.marks = {};
+    POPULAR_IDS.forEach(function (id) {
+      state.marks[id] = POPULAR_HONMEI.indexOf(id) >= 0 ? "honmei" : "plan";
+    });
+    state.day = "all"; state.vod = "all"; state.q = ""; $("#q").value = "";
+    state.onlySelected = false; $("#onlySelected").setAttribute("aria-pressed", "false");
+    saveState();
+    renderChips(); renderVodChips(); renderList(); renderDock(); renderCal(); syncShare(); repaint();
+    toast("人気の10作品をセットしました。タップで調整できます");
+  }
+
+  /* ----- クリップボード ----- */
+  function copyShareText() {
+    var text = $("#shareText").textContent;
+    var btn = $("#copyBtn");
+    function done(ok) {
+      if (!ok) { toast("コピーできませんでした。テキストを長押しでコピーしてください"); return; }
+      btn.textContent = "コピーしました ✓";
+      btn.classList.add("ok");
+      toast("X投稿用テキストをコピーしました");
+      setTimeout(function () { btn.textContent = "コピー"; btn.classList.remove("ok"); }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ----- 初期化 ----- */
+  function init() {
+    mainCanvas = $("#canvas");
+    miniCanvas = $("#mini");
+    loadState();
+
+    // tabs
+    $("#tabPick").addEventListener("click", function () { switchTab("pick"); });
+    $("#tabImage").addEventListener("click", function () { switchTab("image"); });
+    $("#goImage").addEventListener("click", function () { switchTab("image"); });
+    $(".tabs").addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      var next = state.tab === "image" ? "pick" : "image";
+      switchTab(next);
+      (next === "image" ? $("#tabImage") : $("#tabPick")).focus();
+    });
+
+    // day chips
+    $("#dayChips").addEventListener("click", function (e) {
+      var b = e.target.closest(".chip");
+      if (!b) return;
+      state.day = b.dataset.day;
+      saveState();
+      renderChips(); renderList();
+    });
+    // vod chips
+    $("#vodChips").addEventListener("click", function (e) {
+      var b = e.target.closest(".chip");
+      if (!b) return;
+      state.vod = b.dataset.vod;
+      saveState();
+      renderVodChips(); renderList();
+    });
+
+    // search
+    $("#q").addEventListener("input", function (e) {
+      state.q = e.target.value;
+      renderList();
+    });
+
+    // only selected
+    $("#onlySelected").addEventListener("click", function () {
+      state.onlySelected = !state.onlySelected;
+      this.setAttribute("aria-pressed", state.onlySelected ? "true" : "false");
+      saveState();
+      renderList();
+    });
+    // clear all
+    $("#clearSel").addEventListener("click", function () {
+      state.marks = {};
+      saveState();
+      afterMarksChange();
+      toast("選択をすべて解除しました");
+    });
+    // popular
+    $("#popularBtn").addEventListener("click", applyPopular);
+
+    // work list (delegation)
+    $("#workList").addEventListener("click", function (e) {
+      var li = e.target.closest(".work");
+      if (!li) return;
+      var id = li.dataset.id;
+      var rm = e.target.closest("[data-remove]");
+      if (rm) {
+        state.custom = state.custom.filter(function (c) { return c.id !== id; });
+        delete state.marks[id];
+        saveState();
+        afterMarksChange();
+        toast("自由追加した作品を削除しました");
+        return;
+      }
+      var mb = e.target.closest("[data-mark]");
+      if (mb) {
+        state.marks[id] = mb.dataset.mark;
+        saveState();
+        afterMarksChange();
+        return;
+      }
+      var mainBtn = e.target.closest(".work-main");
+      if (mainBtn) {
+        if (state.marks[id]) delete state.marks[id];
+        else state.marks[id] = "plan";
+        saveState();
+        afterMarksChange();
+      }
+    });
+
+    // custom add
+    $("#addCustom").addEventListener("click", openAddModal);
+    $("#addModalClose").addEventListener("click", closeAddModal);
+    $("#addModal").addEventListener("click", function (e) { if (e.target === this) closeAddModal(); });
+    $("#cDays").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      addModalState.day = b.dataset.day;
+      buildAddDays();
+    });
+    $("#cMark").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      addModalState.mark = b.dataset.mark;
+      $$("#cMark button").forEach(function (x) {
+        x.setAttribute("aria-pressed", x.dataset.mark === addModalState.mark ? "true" : "false");
+      });
+    });
+    $("#cAdd").addEventListener("click", submitCustom);
+    $("#cTitle").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submitCustom(); } });
+    $("#cTitle").addEventListener("input", function () { $("#cErr").hidden = true; });
+
+    // theme
+    $("#themes").addEventListener("click", function (e) {
+      var b = e.target.closest(".theme-btn");
+      if (!b) return;
+      state.theme = b.dataset.theme;
+      saveState();
+      renderThemes(); repaint();
+    });
+
+    // show vod tags on image
+    $("#showVodToggle").addEventListener("click", function () {
+      state.showVod = !state.showVod;
+      this.setAttribute("aria-pressed", state.showVod ? "true" : "false");
+      saveState();
+      repaint();
+    });
+
+    // calendar list
+    $("#calList").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ics]");
+      if (!b) return;
+      var w = findWork(b.dataset.ics);
+      if (!w || !w.startIso) return;
+      downloadIcs([w], "winter-anime-2027-honmei-" + w.id + ".ics");
+      toast("「" + (w.short || w.title).slice(0, 14) + "」の .ics を保存しました（30分前通知）");
+    });
+    $("#calBulk").addEventListener("click", function () {
+      var list = honmeiWorks().filter(function (w) { return !!w.startIso; });
+      if (!list.length) { toast("登録できる ◎ 本命 がありません（日時確定の作品を ◎ 本命 に）"); return; }
+      downloadIcs(list, "winter-anime-2027-honmei-all.ics");
+      toast("◎ 本命 " + list.length + "本分の .ics を保存しました（30分前通知）");
+    });
+
+    // title & name
+    $("#titleInput").addEventListener("input", function (e) {
+      state.title = e.target.value.slice(0, 24);
+      saveState(); repaint(); syncShare();
+    });
+    $("#nameInput").addEventListener("input", function (e) {
+      state.name = e.target.value.slice(0, 16);
+      saveState(); repaint();
+    });
+
+    // save
+    $("#savePng").addEventListener("click", function () { repaint(); savePngDownload(); });
+    $("#openSaveModal").addEventListener("click", openSaveModal);
+    $("#saveModalClose").addEventListener("click", closeSaveModal);
+    $("#saveModalDone").addEventListener("click", closeSaveModal);
+    $("#saveModal").addEventListener("click", function (e) { if (e.target === this) closeSaveModal(); });
+    $("#saveModalDownload").addEventListener("click", savePngDownload);
+
+    // copy
+    $("#copyBtn").addEventListener("click", copyShareText);
+
+    // esc closes modals
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (!$("#addModal").hidden) closeAddModal();
+      if (!$("#saveModal").hidden) closeSaveModal();
+    });
+
+    renderTabs();
+    refreshAll();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>

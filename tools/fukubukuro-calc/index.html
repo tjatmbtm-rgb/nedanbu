@@ -1,0 +1,3455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script src="../../ga4.js" data-tool="fukubukuro-calc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F1EA">
+<title>2027年 福袋・初売り 損益電卓｜ねだん部</title>
+<meta name="description" content="福袋の販売価格と中身の定価から「元が取れるか」を3秒でチェックできる無料電卓。中身が公開済みの2027福袋プリセットと、中身が見えないシークレット福袋の「最低◯個当たりで元が取れる」逆算モードに対応。4:5の結果カード画像とXシェア文も作れます。ねだん部。">
+<link rel="canonical" href="https://nedanbu.pages.dev/tools/fukubukuro-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ねだん部">
+<meta property="og:title" content="2027年 福袋・初売り 損益電卓｜ねだん部">
+<meta property="og:description" content="福袋の販売価格と中身の定価から「元が取れるか」を3秒でチェックできる無料電卓。中身が公開済みの2027福袋プリセットと、シークレット福袋の「最低◯個当たりで元が取れる」逆算モードに対応。">
+<meta property="og:url" content="https://nedanbu.pages.dev/tools/fukubukuro-calc/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027年 福袋・初売り 損益電卓｜ねだん部">
+<meta name="twitter:description" content="福袋は得か損か3秒で判定。価格と中身の定価を入れるだけの無料電卓。2027福袋プリセットとシークレット逆算モードつき。">
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  :root{
+    color-scheme:light;
+    --bg:#F3F1EA;
+    --card:#FFFFFF;
+    --ink:#1B211F;
+    --ink2:#454D4A;
+    --muted:#7B8380;
+    --line:#E6E2D8;
+    --line2:#EFECE4;
+    --soft:#F8F7F2;
+    --field:#FFFFFF;
+    --field-line:#D6D2C6;
+    --accent:#0F7B63;
+    --accent-ink:#0B5F4C;
+    --accent-soft:#E2F3EB;
+    --good:#0C7A5B;
+    --good-bg:#E1F4EB;
+    --good-line:#B7E3D0;
+    --mid:#9A5B09;
+    --mid-bg:#FBEFD9;
+    --mid-line:#F0D6A4;
+    --bad:#AC3428;
+    --bad-bg:#FBE8E4;
+    --bad-line:#F2C4BC;
+    --neutral:#5D6562;
+    --neutral-bg:#EDEBE4;
+    --pay:#2B2620;
+    --face-bar:#CDBA9C;
+    --track:#EFECE4;
+    --tab-2:#0C7A5B;
+    --tab-2-bg:#E1F4EB;
+    --tab-1:#2F5D8C;
+    --tab-1-bg:#E6EFF8;
+    --tab-0:#9A4536;
+    --tab-0-bg:#F8EAE6;
+    --shadow:0 1px 2px rgba(27,33,31,.04), 0 10px 26px -18px rgba(27,33,31,.22);
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#F7F5EF 0,#F3F1EA 220px,#F1EFE8 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",system-ui,-apple-system,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
+  }
+  button{font-family:inherit;cursor:pointer}
+  input{font-family:inherit}
+  .wrap{max-width:480px;margin:0 auto;padding:18px 16px calc(30px + env(safe-area-inset-bottom))}
+
+  /* ---------- header ---------- */
+  .head{padding:4px 2px 14px}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--good-line);border-radius:999px;padding:4px 11px 4px 9px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .eyebrow .sep{opacity:.45;margin:0 1px}
+  .head h1{margin:11px 0 4px;font-size:26px;font-weight:800;letter-spacing:.01em;line-height:1.28}
+  .head .lead{margin:0;font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.6}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#E8E5DC;border:1px solid var(--line);border-radius:17px;padding:4px;margin:0 0 12px}
+  .tab-btn{appearance:none;border:none;background:transparent;border-radius:13px;min-height:48px;padding:8px 4px;font-size:13.5px;font-weight:800;color:var(--ink2);line-height:1.25;display:flex;align-items:center;justify-content:center;gap:5px;letter-spacing:.01em}
+  .tab-btn .t-ico{font-size:14px;line-height:1}
+  .tab-btn.active{background:#fff;color:var(--accent-ink);box-shadow:0 1px 3px rgba(27,33,31,.14)}
+  .tab-btn:active{transform:scale(.99)}
+  .tab-hint{margin:-6px 2px 10px;font-size:11px;font-weight:600;color:var(--muted);line-height:1.55}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:12px;box-shadow:var(--shadow)}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .sec-title{margin:0;font-size:15px;font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:6px}
+  .sec-note{margin:5px 0 0;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.6}
+  .count{display:inline-block;min-width:20px;text-align:center;font-size:11.5px;font-weight:800;color:var(--ink2);background:var(--line2);border-radius:999px;padding:1px 7px}
+  .size-badge{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+
+  /* ---------- hero result ---------- */
+  .hero{margin-top:0;padding:16px 16px 14px}
+  .verdict{display:flex;align-items:flex-start;gap:8px;border-radius:16px;padding:12px 14px;font-size:15px;font-weight:800;line-height:1.45;letter-spacing:.01em;background:var(--neutral-bg);color:var(--neutral);transition:background .2s,color .2s}
+  .verdict .v-emoji{flex:0 0 auto;font-size:17px;line-height:1.35}
+  .verdict .v-text{min-width:0;overflow-wrap:anywhere}
+  .hero[data-verdict="good"] .verdict{background:var(--good-bg);color:var(--good)}
+  .hero[data-verdict="mid"] .verdict{background:var(--mid-bg);color:var(--mid)}
+  .hero[data-verdict="bad"] .verdict{background:var(--bad-bg);color:var(--bad)}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .stat{background:var(--soft);border:1px solid var(--line2);border-radius:14px;padding:10px 12px 11px;min-width:0}
+  .stat-label{font-size:11px;font-weight:800;color:var(--ink2);letter-spacing:.02em;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+  .stat-label .hint{font-size:10px;font-weight:700;color:var(--muted)}
+  .stat-val{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.3;margin-top:1px;white-space:nowrap}
+  .hero[data-verdict="good"] #realVal{color:var(--good)}
+  .hero[data-verdict="mid"] #realVal{color:var(--mid)}
+  .hero[data-verdict="bad"] #realVal{color:var(--bad)}
+  .stat-chip{display:inline-block;margin-top:3px;font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--line2);color:var(--muted);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:360px){
+    .stat-chip{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+  }
+  .stat-chip.plus{background:var(--good-bg);color:var(--good)}
+  .stat-chip.minus{background:var(--bad-bg);color:var(--bad)}
+  .stat-chip.zero{background:var(--line2);color:var(--muted)}
+
+  /* secret hero */
+  .hero2 .stat-val{font-size:clamp(17px,5.2vw,21px)}
+  .hero2 .stat-chip{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+  .hero2[data-verdict="good"] #secBurden{color:var(--good)}
+  .hero2[data-verdict="good"] .stat-chip.plus{background:var(--good-bg);color:var(--good)}
+  .hero2 .verdict{font-size:15px}
+
+  .bars{margin-top:13px;display:flex;flex-direction:column;gap:10px}
+  .bar-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px}
+  .bar-head b{font-size:12.5px;font-weight:800;color:var(--ink)}
+  .bar-track{height:9px;border-radius:999px;background:var(--track);overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;width:0;transition:width .25s ease}
+  .bar-fill.pay{background:var(--pay)}
+  .bar-fill.face{background:var(--face-bar)}
+  .bar-fill.real{background:var(--neutral)}
+  .hero[data-verdict="good"] .bar-fill.real{background:var(--good)}
+  .hero[data-verdict="mid"] .bar-fill.real{background:#B26A0C}
+  .hero[data-verdict="bad"] .bar-fill.real{background:#B93A2D}
+  .hero-note{margin:12px 0 0;font-size:11px;font-weight:600;color:var(--muted);line-height:1.55}
+
+  /* ---------- presets ---------- */
+  .presets{padding:14px 2px 0}
+  .mini-label{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.05em;margin-bottom:7px}
+  .preset-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .preset-head .mini-label{margin-bottom:0}
+  .text-clear{appearance:none;border:none;background:transparent;color:var(--muted);font-size:11.5px;font-weight:800;padding:2px 4px;text-decoration:underline;text-underline-offset:2px;line-height:1.3}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;line-height:1.2;transition:background .15s,border-color .15s,color .15s}
+  .chip.active{background:var(--accent-soft);border-color:#9FD8C4;color:var(--accent-ink);font-weight:800}
+  .chip:active{transform:scale(.98)}
+  .preset-meta{margin-top:9px;font-size:11px;font-weight:600;color:var(--ink2);background:var(--soft);border:1px solid var(--line2);border-radius:12px;padding:8px 10px;line-height:1.6}
+  .pm-head{display:flex;flex-direction:column;gap:4px}
+  .pm-status{align-self:flex-start;display:inline-block;font-size:10.5px;font-weight:800;line-height:1.45;border-radius:999px;padding:2px 9px;border:1px solid transparent;overflow-wrap:anywhere}
+  .pm-status.pre{background:var(--mid-bg);color:var(--mid);border-color:var(--mid-line)}
+  .pm-status.open{background:var(--good-bg);color:var(--good);border-color:var(--good-line)}
+  .pm-status.end{background:var(--neutral-bg);color:var(--neutral);border-color:var(--line)}
+  .pm-src{font-size:10px;font-weight:700;color:var(--muted);line-height:1.5}
+  .pm-sched{margin-top:6px;padding-top:6px;border-top:1px solid var(--line2);display:flex;flex-direction:column;gap:5px}
+  .pm-ev{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+  .pm-ev-k{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px;line-height:1.5;white-space:nowrap}
+  .pm-ev-v{flex:1 1 140px;min-width:0;font-size:11px;font-weight:700;color:var(--ink);line-height:1.5}
+  .pm-ev-v small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.5}
+  .pm-ev-side{flex:0 0 auto;display:flex;align-items:center;gap:4px;margin-left:auto}
+  .pm-ev-tag{display:inline-block;font-size:9.5px;font-weight:800;border-radius:999px;padding:1px 7px;line-height:1.5;white-space:nowrap;background:var(--line2);color:var(--muted)}
+  .pm-ev-tag.open{background:var(--good-bg);color:var(--good)}
+  .cal-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:2px;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:8px;padding:3px 7px;font-size:10px;font-weight:800;line-height:1.4;text-decoration:none;white-space:nowrap;min-height:28px}
+  .cal-btn:active{transform:scale(.97)}
+  .cal-btn.gcal{border-color:#B7D0EE;background:#F1F7FD;color:#2F5D8C}
+  .cal-btn.ics{border-color:#B7E0CF;background:var(--accent-soft);color:var(--accent-ink)}
+  .pm-calnote{margin:6px 0 0;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.55}
+  .pm-notes{margin:7px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+  .pm-notes li{position:relative;padding-left:9px;font-size:10.5px;font-weight:600;color:var(--ink2);line-height:1.6;overflow-wrap:anywhere}
+  .pm-notes li:before{content:"";position:absolute;left:1px;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+  .pm-notes b{font-weight:800;color:var(--ink)}
+  .pm-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .pm-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--accent);background:#fff;color:var(--accent-ink);font-size:11.5px;font-weight:800;text-decoration:none;line-height:1.3}
+  .pm-link.plain{border-color:var(--line);color:var(--ink2)}
+  .pm-link:active{transform:scale(.98)}
+  .pm-asof{margin:7px 0 0;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.5}
+  .more-presets{margin-top:9px}
+  .more-presets summary{font-size:11.5px;font-weight:800;color:var(--muted);cursor:pointer;list-style:none;padding:3px 1px;line-height:1.4}
+  .more-presets summary::-webkit-details-marker{display:none}
+  .more-presets summary:before{content:"▸ ";font-size:10px}
+  .more-presets[open] summary:before{content:"▾ "}
+  .more-presets .chips{margin-top:7px}
+
+  /* ---------- v3: filter chips + compact preset grid ---------- */
+  .filter-row{display:flex;gap:6px;overflow-x:auto;padding:1px 2px 8px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filter-row::-webkit-scrollbar{display:none}
+  .filter-chip{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;letter-spacing:.01em}
+  .filter-chip.active{background:var(--accent-soft);border-color:#9FD8C4;color:var(--accent-ink)}
+  .filter-chip:active{transform:scale(.98)}
+  .preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .preset-item{appearance:none;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:7px 9px 7px;display:flex;flex-direction:column;gap:3px;min-height:66px;min-width:0;transition:border-color .15s,background .15s,box-shadow .15s}
+  .preset-item.active{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px rgba(15,123,99,.10)}
+  .preset-item.dim{background:var(--soft)}
+  .preset-item.dim .pname{color:var(--ink2)}
+  .preset-item:active{transform:scale(.99)}
+  .preset-top{display:flex;align-items:center;gap:5px;min-width:0}
+  .pdot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#9AA09D}
+  .pdot.open{background:#0C9A6E}
+  .pdot.pre{background:#D18A12}
+  .pdot.end{background:#9AA09D}
+  .pst{font-size:9.5px;font-weight:800;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .pprice{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .pname{font-size:11.5px;font-weight:800;color:var(--ink);line-height:1.3;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-width:0;overflow-wrap:anywhere}
+  .ptag{align-self:flex-start;display:inline-block;max-width:100%;font-size:9px;font-weight:800;border-radius:999px;padding:1px 6px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ptag.payback{background:var(--good-bg);color:var(--good);border:1px solid var(--good-line)}
+  .ptag.voucher{background:var(--line2);color:var(--ink2)}
+  .ptag.unknown{background:var(--soft);color:var(--muted);border:1px solid var(--line2)}
+  .preset-empty{margin:4px 0 0;padding:12px;border:1px dashed var(--line);border-radius:12px;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted)}
+  .preset-legend{margin:7px 2px 0;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.55}
+  @media (max-width:360px){
+    .preset-item{padding:6px 7px}
+    .pprice{font-size:10.5px}
+    .pname{font-size:10.5px}
+    .ptag{font-size:8.5px;padding:0 5px}
+  }
+
+  /* ---------- fields ---------- */
+  .field{display:block;margin-top:12px;min-width:0}
+  .field:first-of-type{margin-top:10px}
+  .field-label{display:flex;align-items:baseline;gap:5px;font-size:11.5px;font-weight:800;color:var(--ink2);letter-spacing:.02em;margin-bottom:5px}
+  .field-label em{font-style:normal;font-size:10px;font-weight:700;color:var(--muted);background:var(--line2);border-radius:999px;padding:0 6px}
+  .field input, .field textarea, .item-top input, .item-top textarea{
+    width:100%;height:46px;border:1.5px solid var(--field-line);border-radius:12px;background:var(--field);
+    padding:0 12px;font-size:16px;font-weight:700;color:var(--ink);outline:none;line-height:1.2;font-family:inherit;
+  }
+  .field textarea, .item-top textarea{
+    height:auto;min-height:44px;padding:10px 12px;line-height:1.4;resize:none;overflow:hidden;display:block;
+    overflow-wrap:anywhere;word-break:break-word;
+  }
+  .field input::placeholder, .field textarea::placeholder, .item-top input::placeholder, .item-top textarea::placeholder{color:#A9AFAC;font-weight:600}
+  .field input:focus, .field textarea:focus, .item-top input:focus, .item-top textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,123,99,.14)}
+  .yen-wrap{position:relative}
+  .yen-wrap > span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:800;color:var(--muted);pointer-events:none}
+  .yen-wrap input{padding-left:27px}
+  .grid2{display:grid;grid-template-columns:1.12fr .88fr;gap:8px}
+  .grid2 .field{margin-top:12px}
+
+  /* ---------- ratio buttons ---------- */
+  .ratio-label{margin-top:12px}
+  .ratio-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .ratio-btn{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:11px;height:44px;font-size:13.5px;font-weight:800;color:var(--ink2);line-height:1.2}
+  .ratio-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+  .ratio-btn:active{transform:scale(.98)}
+  .ratio-note{margin:8px 0 0;font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.5}
+
+  /* ---------- simulation ---------- */
+  .sim-list{display:flex;flex-direction:column;gap:6px;margin-top:11px}
+  .sim-row{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line2);border-radius:13px;padding:10px 12px;min-height:44px}
+  .sim-row.ok{background:var(--good-bg);border-color:var(--good-line)}
+  .sim-k{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--ink2)}
+  .sim-row.ok .sim-k{color:var(--good)}
+  .sim-val{margin-left:auto;font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .sim-row.ok .sim-val{color:var(--good)}
+  .sim-tag{flex:0 0 auto;font-size:10.5px;font-weight:800;background:#fff;border:1px solid var(--good-line);color:var(--good);border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .sim-empty{margin-top:11px;padding:16px 12px;border:1px dashed var(--line);border-radius:14px;text-align:center;font-size:12px;font-weight:600;color:var(--muted);line-height:1.7}
+  .sim-more{margin:8px 2px 0;font-size:11px;font-weight:600;color:var(--muted);line-height:1.5}
+
+  /* ---------- items ---------- */
+  .add-btn{appearance:none;border:1px solid #B7E0CF;background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;line-height:1.2}
+  .add-btn:active{transform:scale(.97)}
+  .items{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+  .item{background:var(--soft);border:1px solid var(--line2);border-radius:15px;padding:9px}
+  .item-top{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+  .item-top .item-name{flex:1 1 calc(100% - 36px);min-width:0;min-height:40px;font-size:14.5px;padding:9px 10px;line-height:1.38}
+  .item-top .item-del{order:2;flex:0 0 30px;width:30px;height:40px;appearance:none;border:none;background:transparent;color:#9AA09D;font-size:19px;font-weight:700;line-height:1;border-radius:9px}
+  .item-top .yen-wrap{order:3;flex:0 0 132px}
+  .item-top .yen-wrap input{height:38px;padding-left:24px;font-size:15px;text-align:right;padding-right:10px}
+  .item-top .yen-wrap > span{left:9px;font-size:12.5px}
+  .item-top .item-price-hint{order:4;flex:1 1 auto;align-self:center;font-size:10.5px;font-weight:700;color:var(--muted);padding-left:2px}
+  .item-del:active{background:var(--line2)}
+  .seg{display:flex;gap:3px;margin-top:7px;background:#EFEDE7;border-radius:11px;padding:3px}
+  .seg-btn{flex:1 1 0;appearance:none;border:none;background:transparent;border-radius:9px;padding:8px 0;font-size:12px;font-weight:700;color:#6E7572;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
+  .seg-btn.on[data-val="2"]{background:var(--tab-2-bg);color:var(--tab-2);font-weight:800;box-shadow:0 1px 2px rgba(12,122,91,.14)}
+  .seg-btn.on[data-val="1"]{background:var(--tab-1-bg);color:var(--tab-1);font-weight:800;box-shadow:0 1px 2px rgba(47,93,140,.14)}
+  .seg-btn.on[data-val="0"]{background:var(--tab-0-bg);color:var(--tab-0);font-weight:800;box-shadow:0 1px 2px rgba(154,69,54,.14)}
+  .item-note{margin:6px 2px 0;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+  .empty{margin-top:11px;padding:18px 12px;border:1px dashed var(--line);border-radius:14px;text-align:center;font-size:12px;font-weight:600;color:var(--muted);line-height:1.7}
+
+  /* ---------- card export ---------- */
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+  .theme-btn{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:9px 3px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.3;letter-spacing:0}
+  .theme-btn .swatch{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--sw1) 0 50%,var(--sw2) 50% 100%);border:1px solid rgba(0,0,0,.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+  .theme-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:800}
+  .card-preview{margin-top:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#E9E6DD;line-height:0}
+  .card-preview canvas{display:block;width:100%;height:auto;aspect-ratio:4/5}
+  .btn-row{display:flex;gap:8px;margin-top:12px}
+  .btn{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink2);border-radius:13px;height:47px;padding:0 10px;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;line-height:1.2;letter-spacing:.01em}
+  .btn:active{transform:scale(.985)}
+  .btn.primary{flex:1.45 1 0;border-color:var(--accent);background:var(--accent);color:#fff}
+  .btn.ghost{flex:1 1 0}
+  .btn.dark{flex:1.35 1 0;border-color:#16191B;background:#16191B;color:#fff}
+  .btn.plain{flex:1 1 0}
+
+  /* ---------- share ---------- */
+  .share-text{margin-top:10px;background:var(--soft);border:1px solid var(--line2);border-radius:14px;padding:11px 12px;font-size:12.5px;font-weight:600;line-height:1.75;color:var(--ink2);white-space:pre-wrap;word-break:break-word;-webkit-user-select:text;user-select:text}
+
+  /* ---------- footer ---------- */
+  .foot{margin-top:18px;padding:0 2px;text-align:center}
+  .x-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--ink2);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px}
+  .foot-note{margin:11px 0 0;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.75}
+
+  /* ---------- sticky mini bar ---------- */
+  .sticky-bar{position:fixed;top:0;left:50%;transform:translate(-50%,-110%);width:100%;max-width:480px;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 6px 18px -14px rgba(27,33,31,.35);transition:transform .2s ease;pointer-events:none}
+  .sticky-bar.show{transform:translate(-50%,0)}
+  .sb-verdict{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+  .sb-val{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--ink2);white-space:nowrap}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(20,25,23,.58);display:flex;align-items:center;justify-content:center;padding:14px}
+  .modal-card{background:#fff;border-radius:20px;padding:15px;width:min(410px,100%);max-height:94vh;overflow:auto;box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+  .modal-card h3{margin:0 0 4px;font-size:15px;font-weight:800}
+  .modal-card p{margin:0 0 10px;font-size:11.5px;font-weight:600;color:var(--ink2);line-height:1.7}
+  .modal-card img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+  .modal-actions{display:flex;gap:8px;margin-top:11px}
+  .modal-actions .btn{flex:1 1 0;height:44px;font-size:13px}
+
+  /* ---------- toast ---------- */
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:120;background:rgba(24,30,28,.94);color:#fff;font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center;line-height:1.4}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:360px){
+    .sim-row{padding:9px 10px;gap:5px}
+    .sim-k{font-size:11.5px}
+    .sim-val{font-size:13.5px}
+    .sim-tag{font-size:9.5px;padding:1px 5px}
+    .tab-btn{font-size:12.5px}
+  }
+  @media (max-width:340px){
+    .hero2 .stats{grid-template-columns:1fr}
+  }
+
+  /* ---------- v4: search / compare / stepper / rate ---------- */
+  .search-wrap{position:relative;display:flex;align-items:center;margin:0 0 8px}
+  .search-ico{position:absolute;left:11px;font-size:13px;line-height:1;pointer-events:none;opacity:.75}
+  .search-input{width:100%;height:42px;border:1.5px solid var(--field-line);border-radius:12px;background:#fff;padding:0 38px 0 32px;font-size:16px;font-weight:700;color:var(--ink);outline:none;line-height:1.2}
+  .search-input::placeholder{color:#A9AFAC;font-weight:600;font-size:13px}
+  .search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,123,99,.14)}
+  .search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .search-clear{position:absolute;right:5px;width:34px;height:34px;border:none;border-radius:9px;background:transparent;color:var(--muted);font-size:18px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center}
+  .search-clear:active{background:var(--line2)}
+  .ptile{position:relative;min-width:0}
+  .ptile .preset-item{width:100%;height:100%;padding-bottom:9px;gap:5px}
+  .cmp-star{position:absolute;right:4px;bottom:4px;width:28px;height:28px;border:none;border-radius:50%;background:transparent;color:#9AA09D;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:2}
+  .cmp-star:active{transform:scale(.94);background:var(--line2)}
+  .cmp-star.on{color:#B36A00;background:#FBEFD9}
+  .ptile .pname{margin-bottom:4px}
+  .ptile .ptag{max-width:calc(100% - 30px);min-height:20px;display:inline-flex;align-items:center}
+  .compare-wrap{margin-top:10px}
+  .compare-bar{width:100%;min-height:44px;appearance:none;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent-ink);border-radius:13px;padding:8px 12px;font-size:12.5px;font-weight:800;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+  .compare-bar:active{transform:scale(.99)}
+  .compare-bar.wait{border:1px dashed var(--line);background:var(--soft);color:var(--muted);font-weight:700;cursor:default}
+  .compare-bar .cb-arrow{font-size:10px}
+  .compare-panel{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 9px 9px;box-shadow:var(--shadow)}
+  .cmp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmp-table th,.cmp-table td{padding:6px 2px;vertical-align:top;text-align:center;border-bottom:1px solid var(--line2);overflow-wrap:anywhere;font-size:10px;line-height:1.4;font-weight:700;color:var(--ink)}
+  .cmp-table thead th{border-bottom:1.5px solid var(--line);padding-top:2px}
+  .cmp-table th.cmp-rowh{width:44px;text-align:left;font-size:9.5px;font-weight:800;color:var(--ink2);padding-left:1px;letter-spacing:-.02em}
+  .cmp-name{appearance:none;border:none;background:transparent;padding:0;margin:0;font-family:inherit;font-size:10px;font-weight:800;color:var(--ink);text-align:center;line-height:1.35;text-decoration:underline;text-underline-offset:2px}
+  .cmp-rm{appearance:none;border:none;background:var(--line2);color:var(--ink2);border-radius:999px;width:22px;height:22px;font-size:12px;font-weight:800;line-height:1;margin:3px auto 0;display:flex;align-items:center;justify-content:center}
+  .cmp-val{font-size:10.5px;font-weight:800;white-space:normal}
+  .cmp-plus{color:var(--good)}
+  .cmp-minus{color:var(--bad)}
+  .cmp-zero{color:var(--muted)}
+  .cmp-st{display:inline-block;font-size:9px;font-weight:800;border-radius:999px;padding:1px 5px;line-height:1.5;white-space:normal}
+  .cmp-st.open{background:var(--good-bg);color:var(--good)}
+  .cmp-st.pre{background:var(--mid-bg);color:var(--mid)}
+  .cmp-st.end{background:var(--neutral-bg);color:var(--neutral)}
+  .cmp-note{margin:7px 2px 0;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.55}
+  .pm-cmp-btn{align-self:flex-start;appearance:none;border:1.5px solid var(--accent);background:#fff;color:var(--accent-ink);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:800;line-height:1.3;min-height:32px}
+  .pm-cmp-btn.on{background:var(--mid-bg);border-color:var(--mid-line);color:var(--mid)}
+  .pm-cmp-btn:active{transform:scale(.98)}
+  .rate-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .rate-chip{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--line2);color:var(--ink2);line-height:1.55;white-space:nowrap}
+  .rate-chip.good{background:var(--good-bg);color:var(--good)}
+  .rate-chip.warn{background:var(--bad-bg);color:var(--bad)}
+  .ticket-row{margin-top:7px;background:#EFEDE7;border-radius:11px;padding:4px;display:flex;align-items:center;gap:6px}
+  .step-btn{flex:0 0 42px;width:42px;height:40px;appearance:none;border:none;border-radius:9px;background:#fff;color:var(--accent-ink);font-size:20px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(27,33,31,.08)}
+  .step-btn:disabled{opacity:.35}
+  .step-btn:active:not(:disabled){transform:scale(.95)}
+  .step-mid{flex:1 1 auto;min-width:0;text-align:center;line-height:1.25}
+  .step-val{display:block;font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .step-sub{display:block;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item-price[readonly]{background:var(--line2);color:var(--ink2)}
+  @media (max-width:360px){
+    .cmp-table th,.cmp-table td{font-size:9px;padding:5px 1px}
+    .cmp-table th.cmp-rowh{width:38px;font-size:8.5px}
+    .cmp-name{font-size:9px}
+    .cmp-val{font-size:9.5px}
+    .rate-chip{font-size:9.5px;padding:2px 7px}
+  }
+</style>
+</head>
+<body>
+<div class="sticky-bar" id="stickyBar" aria-hidden="true">
+  <div class="sb-verdict" id="sbVerdict">—</div>
+  <div class="sb-val" id="sbVal">実質 0円</div>
+</div>
+
+<div class="wrap">
+  <header class="head">
+    <div class="eyebrow"><span class="dot"></span>ねだん部 無料ツール<span class="sep">/</span>2027 新春</div>
+    <h1>福袋・初売り 損益電卓</h1>
+    <p class="lead">中身がわかる福袋も、見えない福袋も。3秒で「買い」か判定。</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="入力モード切替">
+    <button type="button" class="tab-btn active" id="tabKnown" role="tab" aria-selected="true" aria-controls="panelKnown" data-tab="known"><span class="t-ico" aria-hidden="true">🟢</span>中身がわかる</button>
+    <button type="button" class="tab-btn" id="tabSecret" role="tab" aria-selected="false" aria-controls="panelSecret" data-tab="secret"><span class="t-ico" aria-hidden="true">🎁</span>中身が見えない</button>
+  </div>
+  <p class="tab-hint" id="tabHint">公開済みの2027福袋プリセットか手入力で、定価と自分の価値から判定。</p>
+
+  <!-- =========================================================
+       TAB 1 : 中身がわかる
+  ========================================================= -->
+  <div id="panelKnown" role="tabpanel" aria-labelledby="tabKnown">
+
+    <section class="card hero" id="hero" data-verdict="neutral" aria-live="polite">
+      <div class="verdict" id="verdict">
+        <span class="v-emoji" id="vEmoji">✨</span>
+        <span class="v-text" id="vText">計算中…</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">実質価値 <span class="hint">自分基準</span></div>
+          <div class="stat-val" id="realVal">0円</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">額面合計 <span class="hint">定価</span></div>
+          <div class="stat-val" id="faceVal">0円</div>
+          <div class="stat-chip zero" id="faceChip" hidden>定価比 ±0円</div>
+        </div>
+      </div>
+      <div class="rate-row" id="rateRow">
+        <span class="rate-chip" id="rateFaceChip" hidden></span>
+        <span class="rate-chip" id="rateRealChip" hidden></span>
+      </div>
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row">
+          <div class="bar-head"><span>支払総額</span><b id="barPayVal">0円</b></div>
+          <div class="bar-track"><div class="bar-fill pay" id="barPay"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>額面合計（定価）</span><b id="barFaceVal">0円</b></div>
+          <div class="bar-track"><div class="bar-fill face" id="barFace"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>実質価値（自分基準）</span><b id="barRealVal">0円</b></div>
+          <div class="bar-track"><div class="bar-fill real" id="barReal"></div></div>
+        </div>
+      </div>
+      <p class="hero-note" id="heroNote">販売価格を入れると、その場で判定が出ます。</p>
+    </section>
+
+    <section class="presets" aria-label="2027公式プリセット">
+      <div class="preset-head">
+        <div class="mini-label">2027 公式プリセット <span class="count" id="presetCount">27</span></div>
+        <button type="button" class="text-clear" id="clearBtn">クリア</button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">🔍</span>
+        <input id="presetSearch" type="search" class="search-input" placeholder="福袋名・店名で検索（例：銀だこ・大戸屋）" autocomplete="off" aria-label="プリセットを検索">
+        <button type="button" id="presetSearchClear" class="search-clear" hidden aria-label="検索をクリア">×</button>
+      </div>
+      <div class="filter-row" id="presetFilters" role="tablist" aria-label="プリセット絞り込み">
+        <button type="button" class="filter-chip active" data-filter="all" role="tab" aria-selected="true">すべて</button>
+        <button type="button" class="filter-chip" data-filter="buy" role="tab" aria-selected="false">🟢 買える</button>
+        <button type="button" class="filter-chip" data-filter="payback" role="tab" aria-selected="false">🎫 券だけで元取れ</button>
+        <button type="button" class="filter-chip" data-filter="cafe" role="tab" aria-selected="false">カフェ</button>
+        <button type="button" class="filter-chip" data-filter="food" role="tab" aria-selected="false">フード</button>
+        <button type="button" class="filter-chip" data-filter="end" role="tab" aria-selected="false">受付終了</button>
+      </div>
+      <div class="preset-grid" id="presetChips" role="group" aria-label="2027公式福袋プリセット"></div>
+      <p class="preset-empty" id="presetEmpty" hidden>この条件のプリセットはありません。</p>
+      <p class="preset-legend">● 緑＝予約受付中・店頭販売中 ／ ● オレンジ＝発売前 ／ ● グレー＝受付終了 ／ ☆＝比較に追加（最大4件）</p>
+      <div class="compare-wrap" id="compareWrap" hidden>
+        <button type="button" class="compare-bar" id="compareBar" aria-expanded="false" aria-controls="comparePanel">比較する（0件）</button>
+        <div class="compare-panel" id="comparePanel" hidden></div>
+      </div>
+      <div class="preset-meta" id="presetMeta" hidden></div>
+      <details class="more-presets">
+        <summary>手入力の参考例を見る</summary>
+        <div class="chips" id="sampleChips">
+          <button type="button" class="chip" data-preset="cosme">コスメ福袋</button>
+          <button type="button" class="chip" data-preset="cafe">カフェ・食品</button>
+          <button type="button" class="chip" data-preset="oshi">推し活・アニメ</button>
+          <button type="button" class="chip" data-preset="apparel">アパレル</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">福袋の情報</h2>
+      <label class="field" for="nameInput">
+        <span class="field-label">福袋名 <em>任意</em></span>
+        <textarea id="nameInput" rows="1" maxlength="40" placeholder="例：〇〇 コスメ福袋 2027" autocomplete="off"></textarea>
+      </label>
+      <div class="grid2">
+        <label class="field" for="priceInput">
+          <span class="field-label">販売価格</span>
+          <div class="yen-wrap"><span>¥</span><input id="priceInput" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+        </label>
+        <label class="field" for="shipInput">
+          <span class="field-label">送料 <em>任意</em></span>
+          <div class="yen-wrap"><span>¥</span><input id="shipInput" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <h2 class="sec-title">中身アイテム <span class="count" id="itemCount">0</span></h2>
+        <button class="add-btn" id="addBtn" type="button">＋ 追加</button>
+      </div>
+      <p class="sec-note">◎ 絶対欲しい＝100% ／ ◯ まあ使う＝50% ／ △ いらない＝0% で「実質価値」を計算。チケットは使う枚数に合わせて調整してね。</p>
+      <div class="items" id="itemList"></div>
+      <div class="empty" id="emptyState" hidden>まだ中身がありません。「＋ 追加」か上のプリセットから入れてね。</div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       TAB 2 : 中身が見えない（逆算モード）
+  ========================================================= -->
+  <div id="panelSecret" role="tabpanel" aria-labelledby="tabSecret" hidden>
+
+    <section class="card hero hero2" id="hero2" data-verdict="neutral" aria-live="polite">
+      <div class="verdict">
+        <span class="v-emoji" id="secEmoji">🎁</span>
+        <span class="v-text" id="secVerdict">計算中…</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">実質負担額 <span class="hint">購入総額 − チケット</span></div>
+          <div class="stat-val" id="secBurden">0円</div>
+          <div class="stat-chip zero" id="secBurdenChip">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">ランダム1点 平均 <span class="hint">目安</span></div>
+          <div class="stat-val" id="secAvg">約0円 / 点</div>
+          <div class="stat-chip" id="secAvgChip">点数を入れてね</div>
+        </div>
+      </div>
+      <div class="rate-row" id="secRateRow">
+        <span class="rate-chip" id="secRateChip" hidden></span>
+      </div>
+      <p class="hero-note" id="secNote">販売価格・確定チケット・点数・総額を入れると、元が取れる当たり数を逆算します。</p>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">福袋の情報</h2>
+      <label class="field" for="secName">
+        <span class="field-label">福袋名 <em>任意</em></span>
+        <textarea id="secName" rows="1" maxlength="40" placeholder="例：シークレット福袋 2027" autocomplete="off"></textarea>
+      </label>
+      <div class="grid2">
+        <label class="field" for="secPrice">
+          <span class="field-label">販売価格</span>
+          <div class="yen-wrap"><span>¥</span><input id="secPrice" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+        </label>
+        <label class="field" for="secShip">
+          <span class="field-label">送料 <em>任意</em></span>
+          <div class="yen-wrap"><span>¥</span><input id="secShip" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">確定チケット・クーポン</h2>
+      <p class="sec-note">中身が不明でも「必ず使える額」は先に回収できます。実際に使う割合を選んでね。</p>
+      <label class="field" for="secTicket">
+        <span class="field-label">確定チケット・クーポン額 <em>0円でもOK</em></span>
+        <div class="yen-wrap"><span>¥</span><input id="secTicket" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+      </label>
+      <div class="field-label ratio-label">自分が実際に使う割合</div>
+      <div class="ratio-row" id="ratioRow" role="group" aria-label="チケットを使う割合">
+        <button type="button" class="ratio-btn active" data-ratio="1" aria-pressed="true">100%</button>
+        <button type="button" class="ratio-btn" data-ratio="0.7" aria-pressed="false">70%</button>
+        <button type="button" class="ratio-btn" data-ratio="0.5" aria-pressed="false">50%</button>
+        <button type="button" class="ratio-btn" data-ratio="0" aria-pressed="false">0%</button>
+      </div>
+      <p class="ratio-note" id="ratioNote">実際に使う見込み：0円</p>
+    </section>
+
+    <section class="card">
+      <h2 class="sec-title">ランダム中身</h2>
+      <p class="sec-note">チケット以外の、当たり・外れがランダムで入る部分の点数と総額目安。</p>
+      <div class="grid2">
+        <label class="field" for="secPoints">
+          <span class="field-label">ランダムの点数</span>
+          <input id="secPoints" type="text" inputmode="numeric" placeholder="例：5" autocomplete="off">
+        </label>
+        <label class="field" for="secValue">
+          <span class="field-label">総額の目安</span>
+          <div class="yen-wrap"><span>¥</span><input id="secValue" type="text" inputmode="numeric" placeholder="15000" autocomplete="off"></div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <h2 class="sec-title">当たり数別シミュレーション</h2>
+        <span class="size-badge">平均定価で試算</span>
+      </div>
+      <p class="sec-note" id="simNote">当たり1個＝ランダム1点の平均定価で回収した場合の実質損益。</p>
+      <div class="sim-list" id="simList"></div>
+      <div class="sim-empty" id="simEmpty">販売価格・点数・総額を入れると、0個〜全点当たりの損益がここに並びます。</div>
+      <p class="sim-more" id="simMore" hidden></p>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       SHARED : 結果カード / Xシェア
+  ========================================================= -->
+  <section class="card">
+    <div class="sec-head">
+      <h2 class="sec-title">結果カード</h2>
+      <span class="size-badge">4:5 ／ 1080 × 1350</span>
+    </div>
+    <p class="sec-note">テーマを選んで画像保存。Xに添付してそのままシェアできるよ。</p>
+    <div class="themes" role="group" aria-label="カードの配色テーマ">
+      <button type="button" class="theme-btn active" data-theme="ivory" aria-pressed="true"><span class="swatch" style="--sw1:#F6F1E6;--sw2:#1F7A63"></span><span>ウォーム<br>アイボリー</span></button>
+      <button type="button" class="theme-btn" data-theme="mint" aria-pressed="false"><span class="swatch" style="--sw1:#E9F6F1;--sw2:#0C8F71"></span><span>クリーン<br>ミント</span></button>
+      <button type="button" class="theme-btn" data-theme="navy" aria-pressed="false"><span class="swatch" style="--sw1:#0E1A2C;--sw2:#6BD5C0"></span><span>ダーク<br>ネイビー</span></button>
+    </div>
+    <div class="card-preview"><canvas id="cardCanvas" width="1080" height="1350" aria-label="結果カードのプレビュー"></canvas></div>
+    <div class="btn-row">
+      <button class="btn primary" id="saveBtn" type="button">⬇ 画像を保存（PNG）</button>
+      <button class="btn ghost" id="longPressBtn" type="button">📱 長押し保存</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="sec-title">Xでシェア</h2>
+    <div class="share-text" id="shareText"></div>
+    <div class="btn-row">
+      <button class="btn plain" id="copyBtn" type="button">テキストをコピー</button>
+      <a class="btn dark" id="xPostBtn" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">𝕏 投稿画面を開く</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <a class="x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">𝕏 ねだん部（@nedanbu）を見る</a>
+    <p class="foot-note">※ 2027福袋のプリセットは各社公式発表ベースの参考値です（2026年12月25日時点）。定価は目安なので、実際の価格・発売状況はお店や公式で確認してね。<br>入力内容はこの端末の中にだけ保存されます（外部送信なし）。</p>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">スマホは長押しで保存</h3>
+    <p>下の画像を<strong>長押し →「画像を保存」</strong>。うまくいかないときは下のボタンからも保存できます。</p>
+    <img id="modalImg" alt="結果カード画像のプレビュー">
+    <div class="modal-actions">
+      <button class="btn primary" id="modalDownload" type="button">⬇ PNGダウンロード</button>
+      <button class="btn" id="modalClose" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'nedanbu_fukubukuro_calc_v2';
+  var KEY_V1 = 'nedanbu_fukubukuro_calc_v1';
+  var FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
+  var RATIOS = [1, 0.7, 0.5, 0];
+
+  function $(id) { return document.getElementById(id); }
+
+  var $hero = $('hero'), $vEmoji = $('vEmoji'), $vText = $('vText'),
+    $realVal = $('realVal'), $faceVal = $('faceVal'), $faceChip = $('faceChip'),
+    $barPay = $('barPay'), $barFace = $('barFace'), $barReal = $('barReal'),
+    $barPayVal = $('barPayVal'), $barFaceVal = $('barFaceVal'), $barRealVal = $('barRealVal'),
+    $heroNote = $('heroNote'), $stickyBar = $('stickyBar'), $sbVerdict = $('sbVerdict'), $sbVal = $('sbVal'),
+    $presetChips = $('presetChips'), $sampleChips = $('sampleChips'), $clearBtn = $('clearBtn'),
+    $presetFilters = $('presetFilters'), $presetEmpty = $('presetEmpty'), $presetCount = $('presetCount'),
+    $presetMeta = $('presetMeta'),
+    $nameInput = $('nameInput'), $priceInput = $('priceInput'), $shipInput = $('shipInput'),
+    $itemList = $('itemList'), $emptyState = $('emptyState'), $itemCount = $('itemCount'), $addBtn = $('addBtn'),
+    $hero2 = $('hero2'), $secEmoji = $('secEmoji'), $secVerdict = $('secVerdict'),
+    $secBurden = $('secBurden'), $secBurdenChip = $('secBurdenChip'),
+    $secAvg = $('secAvg'), $secAvgChip = $('secAvgChip'), $secNote = $('secNote'),
+    $secName = $('secName'), $secPrice = $('secPrice'), $secShip = $('secShip'),
+    $secTicket = $('secTicket'), $ratioRow = $('ratioRow'), $ratioNote = $('ratioNote'),
+    $secPoints = $('secPoints'), $secValue = $('secValue'),
+    $simList = $('simList'), $simEmpty = $('simEmpty'), $simMore = $('simMore'), $simNote = $('simNote'),
+    $tabKnown = $('tabKnown'), $tabSecret = $('tabSecret'), $panelKnown = $('panelKnown'), $panelSecret = $('panelSecret'), $tabHint = $('tabHint'),
+    $cardCanvas = $('cardCanvas'), $saveBtn = $('saveBtn'), $longPressBtn = $('longPressBtn'),
+    $shareText = $('shareText'), $copyBtn = $('copyBtn'), $xPostBtn = $('xPostBtn'),
+    $modal = $('modal'), $modalImg = $('modalImg'), $modalDownload = $('modalDownload'), $modalClose = $('modalClose'),
+    $toast = $('toast'),
+    $rateFaceChip = $('rateFaceChip'), $rateRealChip = $('rateRealChip'), $secRateChip = $('secRateChip'),
+    $presetSearch = $('presetSearch'), $presetSearchClear = $('presetSearchClear'),
+    $compareWrap = $('compareWrap'), $compareBar = $('compareBar'), $comparePanel = $('comparePanel');
+
+  /* ------------------------------------------------------------
+   * Presets
+   * 2027 = 公式発表ベースの実データ（確認できた金額だけ）
+   * item: [name, price, value]  value 2=◎ 1=◯ 0=△
+   * price 0 の「定価非公表」アイテムは判定に足さず、自分で入力できる
+   * sample = v1 からの手入力参考例
+   * ------------------------------------------------------------ */
+  var PRESETS = {
+    mido3900: {
+      key: 'mido3900', kind: '2027', genre: 'cafe',
+      shortName: 'ミスド福袋 3,900', voucher: 4400,
+      calName: 'ミスド福袋2027 3,900円',
+      label: 'ミスド福袋 3,900円（2027）',
+      name: 'ミスド福袋 3,900円（2027）',
+      price: 3900, shipping: 0,
+      items: [
+        ['ドーナツ引換カード 20個分（1個税込220円以下）', 4400, 2, '有効期限 2027/5/31(月) 23:59:59｜税込220円以下のドーナツ1個と引換（差額払い不可）', 20, 220],
+        ['スケジュールン（オリジナルシール付き）', 0, 2, '定価非公表｜縦約18.2×横12.8cm・1月始まり・日曜始まり'],
+        ['アクリルチャーム（全5種からランダム1個）', 0, 2, '定価非公表｜全5種（ポン・デ・ライオン、フレンチウーラー、チョコリングマ、ハニーシッポ、D-ピピコ）'],
+        ['ポーチ（表裏で異なるデザイン）', 0, 2, '定価非公表｜縦約15×横約22cm']
+      ],
+      sourceName: 'ミスタードーナツ公式',
+      links: [
+        { label: '公式・応募ページを見る ↗', url: 'https://www.misterdonut.jp/m_menu/goods/fukubukuro2027_lp/' },
+        { label: 'ニュースリリース(11/12)', url: 'https://www.misterdonut.jp/businessinfo/news_release/pdf/nr_261112_01.pdf' }
+      ],
+      statusRules: [
+        { until: '2026-12-26T00:00:00+09:00', text: '発売前｜12/26(土)から店頭販売・予約券配布中', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（12/26〜・なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'yoyaku', label: '予約券配布', when: '2026/12/18(金)〜（一部店舗）', sub: '予約券の受取は12/26(土)〜12/30(水)（12/30は不可の店舗あり）・なくなり次第終了', dt: '2026-12-18T09:00:00+09:00', kind: 'start', nowTag: '配布中', calTitle: '予約券の配布開始', calDesc: '一部ショップで予約券を配布（12/18〜・数量限定）。予約券の受取は12/26(土)〜12/30(水)（12/30は不可の店舗あり）。' },
+        { key: 'sale', label: '店頭販売', when: '2026/12/26(土)〜順次（店舗により異なる）', sub: 'ネット先行予約は中止・なくなり次第終了', dt: '2026-12-26T09:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '店頭販売スタート', calDesc: 'ミスド福袋2027（3,900円）の店頭販売が12/26(土)から順次開始（ショップにより開始日が異なる・なくなり次第終了）。' },
+        { key: 'expiry', label: '引換期限', when: '2027/5/31(月) 23:59:59', sub: 'ドーナツ引換カード（6/1 0:00以降は使えない）', dt: '2027-05-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'ドーナツ引換カードの有効期限', calDesc: 'ミスド福袋2027（3,900円）のドーナツ引換カード（20個分）の有効期限。6/1 0:00以降は営業時間内でも使えない。残数の払い戻しなし。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['引換カード', '20個分（1個税込220円以下×20個＝最大4,400円相当）。税込220円以下のドーナツ1個と引換。好きなタイミング・好きな個数で使え、分割可（1個ずつ判定）'],
+        ['上限・対象外', '公式表記は「1個税込220円以下」でイートイン/持ち帰りの区分なし（店内飲食は税込表示が上がるため境目の商品は店頭表示で確認）。220円超は対象外・差額払いの案内なし'],
+        ['使える場所', '全国のミスド店頭（一部店舗・出張販売先・デリバリー不可）。アプリ連携で残数確認・家族や友人とシェア可。引換時の楽天ポイント・dポイント付与なし'],
+        ['ネットオーダー', '不正アクセス対応で利用停止中（2026/12/10 公式お知らせ・再開時期未発表）'],
+        ['有効期限', '2027/5/31(月) 23:59:59。期限切れは残個数にかかわらず無効・払い戻しなし'],
+        ['グッズ（定価非公表）', 'スケジュールン（縦約18.2×横12.8cm・1月始まり・日曜始まり・オリジナルシール付き／壁紙カレンダーDL期限2027/12/31）、アクリルチャーム（縦約3.2〜4.4×横約2.8〜3.4cm・厚み約0.3cm・全5種からランダム1個）、ポーチ（縦約15×横約22cm・表裏で異なるデザイン）'],
+        ['価格・税', '3,900円（税込・テイクアウト価格表記）。ドーナツ引換カードを含む福袋は軽減税率対象外']
+      ]
+    },
+    mido6800: {
+      key: 'mido6800', kind: '2027', genre: 'cafe',
+      shortName: 'ミスド福袋 6,800', voucher: 7700,
+      calName: 'ミスド福袋2027 6,800円',
+      label: 'ミスド福袋 6,800円（2027）',
+      name: 'ミスド福袋 6,800円（2027）',
+      price: 6800, shipping: 0,
+      items: [
+        ['ドーナツ引換カード 35個分（1個税込220円以下）', 7700, 2, '有効期限 2027/5/31(月) 23:59:59｜税込220円以下のドーナツ1個と引換（差額払い不可）', 35, 220],
+        ['フレンチウーラー ぬいぐるみチャーム', 0, 2, '定価非公表｜直径約10cm・本体/中綿ポリエステル'],
+        ['フレンチウーラー ヘアバンド', 0, 2, '定価非公表｜刺繍面約28cm・ゴム約23cm・幅約8cm'],
+        ['トートバッグ（ショルダータイプ）', 0, 2, '定価非公表｜高さ約30×口前幅約38×底マチ約6cm・取っ手約55cm'],
+        ['立体シール（ポン・デ・ライオンと仲間たち）', 0, 2, '定価非公表｜縦約15×横約9.5cm・PVC'],
+        ['ドーナツに合うドリップコーヒーセット（3種 各1袋）', 0, 2, '定価非公表｜ポン・デ・リング/フレンチクルーラー/ゴールデンチョコレートに合うブレンド各1袋']
+      ],
+      sourceName: 'ミスタードーナツ公式',
+      links: [
+        { label: '公式・応募ページを見る ↗', url: 'https://www.misterdonut.jp/m_menu/goods/fukubukuro2027_lp/' },
+        { label: 'ニュースリリース(11/12)', url: 'https://www.misterdonut.jp/businessinfo/news_release/pdf/nr_261112_01.pdf' }
+      ],
+      statusRules: [
+        { until: '2026-12-26T00:00:00+09:00', text: '発売前｜12/26(土)から店頭販売・予約券配布中', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（12/26〜・なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'yoyaku', label: '予約券配布', when: '2026/12/18(金)〜（一部店舗）', sub: '予約券の受取は12/26(土)〜12/30(水)（12/30は不可の店舗あり）・なくなり次第終了', dt: '2026-12-18T09:00:00+09:00', kind: 'start', nowTag: '配布中', calTitle: '予約券の配布開始', calDesc: '一部ショップで予約券を配布（12/18〜・数量限定）。予約券の受取は12/26(土)〜12/30(水)（12/30は不可の店舗あり）。' },
+        { key: 'sale', label: '店頭販売', when: '2026/12/26(土)〜順次（店舗により異なる）', sub: 'ネット先行予約は中止・なくなり次第終了', dt: '2026-12-26T09:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '店頭販売スタート', calDesc: 'ミスド福袋2027（6,800円）の店頭販売が12/26(土)から順次開始（ショップにより開始日が異なる・なくなり次第終了）。' },
+        { key: 'expiry', label: '引換期限', when: '2027/5/31(月) 23:59:59', sub: 'ドーナツ引換カード（6/1 0:00以降は使えない）', dt: '2027-05-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'ドーナツ引換カードの有効期限', calDesc: 'ミスド福袋2027（6,800円）のドーナツ引換カード（35個分）の有効期限。6/1 0:00以降は営業時間内でも使えない。残数の払い戻しなし。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['引換カード', '35個分（1個税込220円以下×35個＝最大7,700円相当）。税込220円以下のドーナツ1個と引換。好きなタイミング・好きな個数で使え、分割可（1個ずつ判定）'],
+        ['上限・対象外', '公式表記は「1個税込220円以下」でイートイン/持ち帰りの区分なし（店内飲食は税込表示が上がるため境目の商品は店頭表示で確認）。220円超は対象外・差額払いの案内なし'],
+        ['使える場所', '全国のミスド店頭（一部店舗・出張販売先・デリバリー不可）。アプリ連携で残数確認・シェア可。引換時の楽天ポイント・dポイント付与なし'],
+        ['ネットオーダー', '不正アクセス対応で利用停止中（2026/12/10 公式お知らせ・再開時期未発表）'],
+        ['有効期限', '2027/5/31(月) 23:59:59。期限切れは残個数にかかわらず無効・払い戻しなし'],
+        ['グッズ（定価非公表）', 'ぬいぐるみチャーム直径約10cm（本体・中綿ポリエステル）／ヘアバンド 刺繍面約28cm・ゴム約23cm・幅約8cm（ポリエステル）／トートバッグ 高さ約30×口前幅約38×底マチ約6cm・取っ手幅約2.5cm・長さ約55cm（綿・ポリエステル）／立体シール 縦約15×横約9.5cm（PVC）'],
+        ['ドリップコーヒー', '「ドーナツに合う」福袋限定ブレンド3種（ポン・デ・リング／フレンチクルーラー／ゴールデンチョコレート）各1袋。マグカップ等の小物は付属しない'],
+        ['デジタル特典', 'アプリ会員証の福袋オリジナルデザイン（引換カードを2027/1/31 23:59までにアプリ登録で対象）'],
+        ['価格・税', '6,800円（税込・テイクアウト価格表記）。ドーナツ引換カードを含む福袋は軽減税率対象外']
+      ]
+    },
+    sbux9500: {
+      key: 'sbux9500', kind: '2027', genre: 'cafe',
+      shortName: 'スターバックス福袋 9,500', voucher: 7500,
+      calName: 'スターバックス福袋2027',
+      label: 'スターバックス福袋 2027（9,500円）',
+      name: 'スターバックス福袋 2027（9,500円）',
+      price: 9500, shipping: 0,
+      items: [
+        ['ドリンクチケット7枚（店内700円／持ち帰り687円まで）', 4900, 2, '有効期間 2027/1/1(金)〜2027/6/27(日)｜超えた分は差額支払いで利用可', 7, 700],
+        ['コーヒー豆チケット1枚（税込2,000円まで）', 2000, 2, '有効期間 2027/1/4(月)〜2027/7/2(金)｜超えた分は差額支払い・RESERVE等は一部対象外'],
+        ['フードトライアルチケット6枚（1枚100円引き）', 600, 2, '有効期間 2027/1/1(金)〜2027/6/27(日)｜持ち帰りは1枚98円引き', 6, 100],
+        ['コーヒー豆 パイクプレイス®ロースト 100g（中挽き）', 820, 2, '公式オンラインストア通常価格 820円（税込）'],
+        ['コーヒー豆 ライトノート ブレンド® 100g（中挽き）', 820, 2, '公式オンラインストア通常価格 820円（税込）'],
+        ['トートバッグ（口が絞れる仕様）', 0, 2, '定価非公表'],
+        ['福袋限定ステンレスボトル（2027限定デザイン）', 0, 2, '定価非公表'],
+        ['グッズ3点（福袋限定品・過去販売品がランダム）', 0, 2, '定価非公表｜中身の組み合わせは福袋ごとに異なる']
+      ],
+      sourceName: 'スターバックス公式',
+      links: [
+        { label: '公式・応募ページを見る ↗', url: 'https://www.starbucks.co.jp/youkou/luckybag/' }
+      ],
+      statusRules: [
+        { until: '2026-11-04T10:00:00+09:00', text: 'エントリー開始前（11/4 10:00〜）', tone: 'pre', short: '受付前' },
+        { until: '2026-11-15T23:59:59+09:00', text: 'エントリー受付中（〜11/15 23:59）', tone: 'open', short: '受付中' },
+        { until: '2026-11-25T11:00:00+09:00', text: '抽選待ち（当選発表 11/25 11:00頃）', tone: 'pre', short: '抽選待ち' },
+        { until: '2026-12-02T23:59:59+09:00', text: '当選者購入手続き中（決済期限 12/2 23:59）', tone: 'pre', short: '購入手続き中' },
+        { until: null, text: '受付終了（オンライン抽選販売のみ・再販売なし）', tone: 'end', short: '受付終了' }
+      ],
+      events: [
+        { key: 'entry', label: '応募締切', when: '2026/11/15(日) 23:59', sub: 'エントリー期間 11/4(水)10:00〜11/15(日)23:59（My Starbucks会員・1人1回）', dt: '2026-11-15T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '抽選エントリー締切', calDesc: 'スターバックス福袋2027のオンライン抽選エントリー締切（11/4 10:00〜11/15 23:59）。My Starbucks会員限定・お一人様1回。' },
+        { key: 'announce', label: '当選発表', when: '2026/11/25(水) 11:00〜17:00頃', sub: '当選者にMy Starbucks登録メールアドレスへ案内を配信', dt: '2026-11-25T11:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: '当選発表', calDesc: 'スターバックス福袋2027の当選発表（11/25 11:00〜17:00頃）。当選者にMy Starbucks登録メールアドレスへ当選の案内を配信。' },
+        { key: 'pay', label: '決済期限', when: '2026/12/2(水) 23:59', sub: '当選者はオンラインストアで購入手続き', dt: '2026-12-02T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '当選者の購入手続き 決済期限', calDesc: '当選者は決済期限までにオンラインストアで購入手続き。期限を過ぎると当選無効（繰り上げ抽選あり・再販売なし）。' },
+        { key: 'ship', label: '配送', when: '2027/1/1(金)〜1/7(木)', sub: '購入手続き時に選んだ配送日にお届け', dt: '2027-01-01T09:00:00+09:00', end: '2027-01-07T23:59:00+09:00', kind: 'range', nowTag: '配送期間中', expiredTag: '終了', calTitle: '福袋の配送期間', calDesc: 'スターバックス福袋2027の配送期間（2027/1/1〜1/7のうち購入時に選んだ日）。' },
+        { key: 'expiry', label: 'チケット期限', when: '2027/6/27(日)（ドリンク・フード）／7/2(金)（豆）', sub: 'ドリンク・フード：1/1〜6/27 ／ コーヒー豆：1/4〜7/2', dt: '2027-06-27T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'ドリンク・フードチケットの有効期限', calDesc: 'ドリンクチケット7枚・フードトライアルチケット6枚の有効期間は2027/1/1〜6/27。コーヒー豆チケットは2027/1/4〜7/2。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['ドリンクチケット7枚', '1枚でドリンク1杯。店内700円（税10%）／持ち帰り687円（税8%）まで。超えた分は差額を支払えば利用可。有効期間 2027/1/1(金)〜6/27(日)。一部店舗不可'],
+        ['フードトライアル6枚', '1枚でフード1個を店内100円引き（税10%）／持ち帰り98円引き（税8%）。有効期間 2027/1/1(金)〜6/27(日)'],
+        ['コーヒー豆チケット1枚', '税込2,000円（税率8%）までのコーヒー豆商品1点と引換。超えた分は差額支払い。有効期間 2027/1/4(月)〜7/2(金)。STARBUCKS RESERVE®のコーヒー豆・ティー等は一部対象外'],
+        ['コーヒー豆2種', 'パイクプレイス®ロースト／ライトノート ブレンド® 各100g（中挽き）。公式オンラインストア通常価格の各820円（税込）を定価として計上'],
+        ['グッズ（定価非公表）・総額', '福袋限定ステンレスボトル（2027限定デザイン）・トートバッグ（口が絞れる仕様）・グッズ3点（福袋限定品や過去販売商品がランダム）。中身の組み合わせ・内容総額は福袋ごとに異なり、総額は非公表（公式FAQ）。グッズ定価は非公表'],
+        ['販売方式', 'オンラインストアの抽選販売のみ（店頭販売・先着販売なし）。9,500円（税込）・送料無料']
+      ]
+    },
+    tullys5500: {
+      key: 'tullys5500', kind: '2027', genre: 'cafe',
+      shortName: 'タリーズ HAPPY BAG 5,500', voucher: 3120,
+      calName: 'タリーズ 2027 HAPPY BAG 5,500円',
+      label: 'タリーズ 2027 HAPPY BAG（5,500円）',
+      name: 'タリーズ 2027 HAPPY BAG（5,500円）',
+      price: 5500, shipping: 0,
+      items: [
+        ['ドリンクチケット6枚（1杯税込520円まで）', 3120, 2, '有効期限 2027/6/9(水)｜全サイズ可・差額支払い可・一会計3枚まで', 6, 520],
+        ['限定トートバッグ（キルティング）', 0, 2, '定価非公表｜約高さ210×幅320×マチ130mm'],
+        ['干支ミニテディ（未年・3種から1体）', 0, 2, '定価非公表｜3種のうちいずれか1体（選べない）'],
+        ['タリーズ コーヒービーンズ チョコレート', 0, 2, '定価非公表｜ブラジル産イエローボルボン種'],
+        ['巾着ポーチ（ロイヤルミルクティーブレンド ティーバッグ5個入り）', 0, 2, '定価非公表'],
+        ['シングルサーブ（5種）アソートボックス', 0, 2, '定価非公表｜ハウスブレンド/ブラックスリー/ブラジル バウ/デカフェ ブラジル IP農園/キリマンジャロ KIBO']
+      ],
+      sourceName: 'タリーズ公式',
+      links: [
+        { label: '公式・応募ページを見る ↗', url: 'https://www.tullys.co.jp/cpn/happybag2027/' },
+        { label: '商品ページ(5,500円)', url: 'https://www.tullys.co.jp/menu/goods/bag/2027_happy_bag_5500.html' }
+      ],
+      statusRules: [
+        { until: '2026-11-11T11:00:00+09:00', text: '予約開始前（11/11 11:00〜）', tone: 'pre', short: '予約前' },
+        { until: '2026-12-11T00:00:00+09:00', text: '予約受付中（受取 12/11〜12/17）', tone: 'open', short: '予約受付中' },
+        { until: '2026-12-18T00:00:00+09:00', text: '店頭販売中｜予約の受取期間（12/11〜12/17）', tone: 'open', short: '店頭販売中' },
+        { until: null, text: '店頭販売中（12/11〜・なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'reserve', label: '予約受付', when: '2026/11/11(水) 11:00〜（オンラインのみ）', sub: '予約の受取 12/11(金)〜12/17(木)', dt: '2026-11-11T11:00:00+09:00', kind: 'start', nowTag: '終了', calTitle: '予約受付開始', calDesc: 'タリーズ 2027 HAPPY BAG（5,500円）のオンライン予約受付（11/11 11:00〜）。受取期間は12/11〜12/17。' },
+        { key: 'sale', label: '店頭販売', when: '2026/12/11(金)〜', sub: 'なくなり次第終了・一部店舗で発売日が異なる', dt: '2026-12-11T00:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '店頭販売スタート', calDesc: 'タリーズ 2027 HAPPY BAG（5,500円）の店頭販売開始（12/11〜・なくなり次第終了）。' },
+        { key: 'expiry', label: 'チケット期限', when: '2027/6/9(水)', sub: 'ドリンクチケット（店内・持ち帰りとも1杯税込520円まで）', dt: '2027-06-09T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'ドリンクチケットの有効期限', calDesc: 'タリーズ 2027 HAPPY BAG（5,500円）のドリンクチケット（1杯税込520円まで）の有効期限。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['ドリンクチケット6枚', '店内・持ち帰りとも1杯税込520円まで。520円以内なら全サイズ可。超えた分は差額支払いで利用可。お釣りなし・換金不可・一会計3枚まで・カスタマイズ別料金・セット/割引チケット併用不可・一部店舗不可。有効期限 2027/6/9(水)'],
+        ['限定トートバッグ', 'ストライプ柄ステッチのキルティング・約高さ210×幅320×マチ130mm（ハンドル含まず）・内ポケット＆タンブラーホルダー付き'],
+        ['干支ミニテディ（未年）', '3種のうちいずれか1体（デザインは選べない）'],
+        ['巾着ポーチ', 'ロイヤルミルクティーブレンド ティーバッグ5個入り'],
+        ['コーヒービーンズ チョコレート', 'ブラジル産イエローブルボン種のコーヒー豆をミルク感のあるチョコでコーティング'],
+        ['シングルサーブ（5種）', 'ハウスブレンド／ブラックスリー／タリーズ ブラジル バウ／デカフェ ブラジル IP農園／キリマンジャロ KIBO タリメ スイートウォッシュド'],
+        ['価格（グッズ定価非公表）', '5,500円（税込）。グッズ・コーヒーの定価は非公表']
+      ]
+    },
+    tullys10000: {
+      key: 'tullys10000', kind: '2027', genre: 'cafe',
+      shortName: 'タリーズ HAPPY BAG 10,000', voucher: 7800,
+      calName: 'タリーズ 2027 HAPPY BAG 10,000円',
+      label: 'タリーズ 2027 HAPPY BAG（10,000円）',
+      name: 'タリーズ 2027 HAPPY BAG（10,000円）',
+      price: 10000, shipping: 0,
+      items: [
+        ['ドリンクチケット15枚（1杯税込520円まで）', 7800, 2, '有効期限 2027/6/9(水)｜全サイズ可・差額支払い可・一会計3枚まで', 15, 520],
+        ['限定ペーパーバッグ', 0, 2, '定価非公表'],
+        ['モバイルボトル（3色から1本・実容量180ml）', 0, 2, '定価非公表｜色は選べない'],
+        ['ソフトフラッフィーブランケット（約600×900mm）', 0, 2, '定価非公表｜ボタン付き'],
+        ['シングルサーブ（5種）アソートボックス', 0, 2, '定価非公表'],
+        ['コロンビア トリマ（140g/豆）', 0, 2, 'HAPPY BAG限定ビーンズ（定価非公表）'],
+        ['パプアニューギニア イーストハイランド（140g/豆）', 0, 2, 'HAPPY BAG限定ビーンズ（定価非公表）'],
+        ['ブラジル バウ レッド＆イエローブルボン（140g/豆）', 0, 2, 'HAPPY BAG限定ビーンズ（定価非公表）'],
+        ['ウガンダ（140g/豆）', 0, 2, 'HAPPY BAG限定ビーンズ（定価非公表）']
+      ],
+      sourceName: 'タリーズ公式',
+      links: [
+        { label: '公式・応募ページを見る ↗', url: 'https://www.tullys.co.jp/cpn/happybag2027/' },
+        { label: '商品ページ(10,000円)', url: 'https://www.tullys.co.jp/menu/goods/bag/2027_happy_bag_10000.html' }
+      ],
+      statusRules: [
+        { until: '2026-11-11T11:00:00+09:00', text: '予約開始前（11/11 11:00〜）', tone: 'pre', short: '予約前' },
+        { until: '2026-12-11T00:00:00+09:00', text: '予約受付中（受取 12/11〜12/17）', tone: 'open', short: '予約受付中' },
+        { until: '2026-12-18T00:00:00+09:00', text: '店頭販売中｜予約の受取期間（12/11〜12/17）', tone: 'open', short: '店頭販売中' },
+        { until: null, text: '店頭販売中（12/11〜・なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'reserve', label: '予約受付', when: '2026/11/11(水) 11:00〜（オンラインのみ）', sub: '予約の受取 12/11(金)〜12/17(木)', dt: '2026-11-11T11:00:00+09:00', kind: 'start', nowTag: '終了', calTitle: '予約受付開始', calDesc: 'タリーズ 2027 HAPPY BAG（10,000円）のオンライン予約受付（11/11 11:00〜）。受取期間は12/11〜12/17。' },
+        { key: 'sale', label: '店頭販売', when: '2026/12/11(金)〜', sub: 'なくなり次第終了・一部店舗で発売日が異なる', dt: '2026-12-11T00:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '店頭販売スタート', calDesc: 'タリーズ 2027 HAPPY BAG（10,000円）の店頭販売開始（12/11〜・なくなり次第終了）。' },
+        { key: 'expiry', label: 'チケット期限', when: '2027/6/9(水)', sub: 'ドリンクチケット（店内・持ち帰りとも1杯税込520円まで）', dt: '2027-06-09T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'ドリンクチケットの有効期限', calDesc: 'タリーズ 2027 HAPPY BAG（10,000円）のドリンクチケット（1杯税込520円まで）の有効期限。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['ドリンクチケット15枚', '店内・持ち帰りとも1杯税込520円まで。520円以内なら全サイズ可。超えた分は差額支払いで利用可。お釣りなし・換金不可・一会計3枚まで。有効期限 2027/6/9(水)'],
+        ['モバイルボトル', '実容量180ml・3色のうち1本（色は選べない）'],
+        ['ソフトフラッフィーブランケット', '約高さ600×幅900mm・ボタン付き'],
+        ['限定ビーンズ4種', 'コロンビア トリマ／パプアニューギニア イーストハイランド／ブラジル バウ レッド＆イエローブルボン／ウガンダ（各140g・豆）'],
+        ['シングルサーブ（5種）', 'ハウスブレンド／ブラックスリー／タリーズ ブラジル バウ／デカフェ ブラジル IP農園／キリマンジャロ KIBO タリメ スイートウォッシュド'],
+        ['混同注意', 'オンラインストア限定にも10,000円セットあり（ドリンクチケット12枚・ビーンズキャニスター等の別内容）。こちらは店頭販売の10,000円バッグ'],
+        ['価格（グッズ定価非公表）', '10,000円（税込）。限定品・限定豆の定価は非公表']
+      ]
+    },
+    mcd4200: {
+      key: 'mcd4200', kind: '2027', genre: 'food',
+      shortName: 'マクドナルドの福袋 4,200', voucher: 4260,
+      calName: 'マクドナルドの福袋2027',
+      label: 'マクドナルドの福袋 2027（4,200円）',
+      name: 'マクドナルドの福袋 2027（4,200円）',
+      price: 4200, shipping: 0,
+      items: [
+        ['ビッグマック 無料券×1', 500, 2, '有効期限 2027/2/28(日)まで'],
+        ['ザクザクジューシーマック 無料券×1', 460, 2, '有効期限 2027/2/28(日)まで'],
+        ['マックフライポテトM 無料券×2', 700, 2, '1枚は2027/2/28(日)まで・もう1枚は4/30(金)まで'],
+        ['てりやきマックバーガー 無料券×1', 400, 2, '有効期限 2027/4/30(金)まで'],
+        ['スパイシーザクザクジューシーマック 無料券×1', 470, 2, '有効期限 2027/4/30(金)まで'],
+        ['ベーコンレタスバーガー 無料券×1', 450, 2, '有効期限 2027/6/30(水)まで'],
+        ['フィレオフィッシュ 無料券×1', 410, 2, '有効期限 2027/6/30(水)まで'],
+        ['チキンマックナゲット5ピース 無料券×1', 290, 2, '有効期限 2027/6/30(水)まで'],
+        ['お好きな炭酸ドリンクM2個 無料券×1', 580, 2, '有効期限 2027/6/30(水)まで（Mサイズ290円×2個分）'],
+        ['ポテトクッションブランケット（2WAY）', 0, 2, '定価非公表'],
+        ['折りたたみミニボックス（全3色から1つ）', 0, 2, '定価非公表・色は選べない'],
+        ['スマホスタンド（ゴールデンアーチ型）', 0, 2, '定価非公表'],
+        ['小物入れ（ポテトケース型）', 0, 2, '定価非公表']
+      ],
+      sourceName: 'マクドナルド公式',
+      links: [
+        { label: '公式・応募ページを見る ↗', url: 'https://www.mcdonalds.co.jp/campaign/lb-2027-fgvi2/' },
+        { label: 'ニュースリリース(11/24)', url: 'https://www.mcdonalds.co.jp/company/news/2026/1124a/' }
+      ],
+      statusRules: [
+        { until: '2026-11-24T14:00:00+09:00', text: '応募開始前（11/24 14:00〜）', tone: 'pre', short: '受付前' },
+        { until: '2026-12-09T23:59:59+09:00', text: '応募受付中（〜12/9 23:59）', tone: 'open', short: '受付中' },
+        { until: '2026-12-16T14:00:00+09:00', text: '抽選待ち（当選発表 12/16 14:00）', tone: 'pre', short: '抽選待ち' },
+        { until: '2027-01-01T08:00:00+09:00', text: '受付終了｜当選者は1/1 8:00〜購入可', tone: 'end', short: '受付終了' },
+        { until: '2027-01-09T23:59:00+09:00', text: '当選者販売期間中（〜1/9）', tone: 'open', short: '販売中' },
+        { until: null, text: '受付終了（販売終了）', tone: 'end', short: '受付終了' }
+      ],
+      events: [
+        { key: 'entry', label: '応募締切', when: '2026/12/9(水) 23:59', sub: '応募期間 11/24(火)14:00〜12/9(水)23:59（マクドナルド公式アプリ）', dt: '2026-12-09T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '事前抽選の応募締切', calDesc: 'マクドナルドの福袋2027の事前抽選応募締切（11/24 14:00〜12/9 23:59・公式アプリ）。お一人様1個。' },
+        { key: 'announce', label: '当選発表', when: '2026/12/16(水) 14:00', sub: '抽選結果発表期間 12/16(水)14:00〜1/1(金)7:59（公式アプリ）', dt: '2026-12-16T14:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: '抽選結果発表', calDesc: 'マクドナルド公式アプリで抽選結果を確認（12/16 14:00〜1/1 7:59）。' },
+        { key: 'sale', label: '販売（当選者）', when: '2027/1/1(金) 8:00〜1/9(土) 各店営業終了', sub: '24時間営業店は翌4:59まで・当選画面の店舗で購入（期間内に購入しないと当選無効）', dt: '2027-01-01T08:00:00+09:00', end: '2027-01-09T23:59:00+09:00', kind: 'range', nowTag: '販売期間中', expiredTag: '終了', calTitle: '当選者への販売期間', calDesc: '当選者は当選画面に記載の店舗で福袋2027（4,200円）を購入。2027/1/1 8:00〜1/9 各店営業終了まで（24時間営業店は翌4:59まで）。期間内に購入しないと当選無効。' },
+        { key: 'expiry', label: '無料券期限', when: '2027/2/28(日)・4/30(金)・6/30(水)', sub: '3期間に分かれている（ビッグマック等は2/28まで）', dt: '2027-02-28T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '商品無料券の有効期限（2/28まで）', calDesc: '商品無料券の有効期限は3期間。2027/2/28(日)まで＝ビッグマック・ザクザクジューシーマック・ポテトM／4/30(金)まで＝てりやきマックバーガー・スパイシーザクザクジューシーマック・ポテトM／6/30(水)まで＝ベーコンレタスバーガー・フィレオフィッシュ・チキンマックナゲット5ピース・お好きな炭酸ドリンクM×2。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['商品無料券', '計10枚・店頭販売価格 最大合計4,260円相当（税込）。一部店舗を除く全国のマクドナルド店舗で利用可'],
+        ['期限3期間', '2/28(日)まで＝ビッグマック・ザクザクジューシーマック・ポテトM1枚／4/30(金)まで＝てりやきマックバーガー・スパイシーザクザクジューシーマック・ポテトM1枚／6/30(水)まで＝ベーコンレタスバーガー・フィレオフィッシュ・チキンマックナゲット5ピース・お好きな炭酸ドリンクM2個'],
+        ['個別価格', '公式メニューの店頭価格（税込・標準店舗）：ビッグマック500／ザクザクジューシーマック460／スパイシーザクザクジューシーマック470／てりやきマックバーガー400／ベーコンレタスバーガー450／フィレオフィッシュ410／ポテトM350×2／ナゲット5ピース290／炭酸ドリンクM290×2＝合計4,260円（公式の最大合計と一致）。特定店舗・特殊立地・デリバリーでは価格が異なる'],
+        ['グッズ4点（定価非公表）', 'ポテトクッションブランケット（カバーに入れるとクッションに変身する2WAY）・折りたたみミニボックス（全3色から1つ・色は選べない）・スマホスタンド（ゴールデンアーチ型）・小物入れ（マックフライポテトのパッケージがモチーフ）'],
+        ['その他', '1万名様に金色のマックカード500円分が当たるチャンス。当選確約券（Myマクドナルド リワード 7,777ポイント・先着7,777名）は12/9 23:59で提供終了'],
+        ['販売方式', '事前抽選販売（マクドナルド公式アプリのみ）。お一人様1個・4,200円（税込）。当選画面に記載の店舗でのみ購入可']
+      ]
+    },
+    doutor12000: {
+      key: 'doutor12000', kind: '2027', genre: 'cafe',
+      shortName: 'ドトール×シナモ 12,000', voucher: 2400,
+      calName: 'ドトール×シナモロール 福袋2027 12,000円',
+      label: 'ドトール×シナモロール 12,000円（2027）',
+      name: 'ドトール×シナモロール オリジナルバッグセット 12,000円（2027）',
+      price: 12000, shipping: 0,
+      items: [
+        ['コーヒーチケット 8枚（ブレンドS・アメリカンS・アイスS）', 2400, 2, '有効期間 2026/12/26(土)〜2027/5/31(月)｜1枚=1杯（各店メニューに応じた最小サイズ）・セット不可・差額サイズアップ不可・ドリンク変更不可・併用不可・換金不可', 8, 300],
+        ['ドリップカフェ マイルドブレンド 20パック', 2040, 2, '公式店頭価格 5パック510円×4（税込）'],
+        ['ドリップカフェ カフェインレス 10パック', 1080, 2, '公式店頭価格 5パック540円×2（税込）'],
+        ['シナモロール オリジナルぬいぐるみ', 0, 2, '定価非公表｜約W300×H185×D150mm・ドトールユニフォーム姿の限定品'],
+        ['シナモロール オリジナルトートバッグ（さがら刺繍）', 0, 2, '定価非公表｜約W315×H240×D130mm・両サイドのボタンで幅調整可'],
+        ['シナモロール オリジナルポーチ', 0, 2, '定価非公表｜約W180×H110mm・内ポケット・カラビナ付き'],
+        ['シナモロール ラメ入りゆらゆらキーホルダー（全セット共通）', 0, 2, '定価非公表｜約W70×D10×H70mm・PVC/ミネラルオイル/スパンコール']
+      ],
+      sourceName: 'ドトールコーヒー公式',
+      links: [
+        { label: '公式・福袋2027特設ページ ↗', url: 'https://www.doutor.co.jp/dcs/campaign/2027_fukubukuro/index.html' },
+        { label: 'ニュースリリース(10/28)', url: 'https://www.doutor.co.jp/news/newsrelease/detail/20261027152842.html' }
+      ],
+      statusRules: [
+        { until: '2026-12-26T00:00:00+09:00', text: '発売前｜予約は12/25(金)まで・12/26(土)から店頭販売/お渡し', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（12/26〜2027/1/11・数量限定）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'reserve', label: '予約締切', when: '2026/12/25(金)', sub: '店頭予約 10/30〜12/25（予約時に商品代金を支払い）', dt: '2026-12-25T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '店頭予約の締切', calDesc: 'ドトール×シナモロール福袋2027（12,000円セット）の店頭予約締切（10/30〜12/25・予約時に商品代金を支払い）。12/26から店頭販売・お渡し。' },
+        { key: 'sale', label: '店頭販売・お渡し', when: '2026/12/26(土)〜2027/1/11(月・祝)', sub: '数量限定・なくなり次第終了（店舗により取扱いが異なる）', dt: '2026-12-26T09:00:00+09:00', end: '2027-01-11T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '店頭販売・お渡し期間', calDesc: 'ドトール×シナモロール福袋2027（12,000円セット）の店頭販売・商品お渡し期間（12/26〜2027/1/11）。数量限定・なくなり次第終了。' },
+        { key: 'expiry', label: 'チケット有効期限', when: '2027/5/31(月)', sub: 'コーヒーチケット8枚（ブレンドS等1杯と引換）', dt: '2027-05-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'コーヒーチケットの有効期限', calDesc: 'ドトール×シナモロール福袋2027（12,000円セット）のコーヒーチケット8枚の有効期限（2026/12/26〜2027/5/31）。ブレンドS・アメリカンS・アイスSのいずれか1杯と引換。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['コーヒーチケット8枚', '1枚でブレンドコーヒーS・アメリカンS・アイスコーヒーSのいずれか1杯と引換（各店メニューに応じた最小サイズ＝公式店内価格300円）。有効期間 2026/12/26〜2027/5/31。セット不可・追加料金のサイズアップ/ドリンク変更不可・他の特典/割引券併用不可・換金不可'],
+        ['ドリップカフェ', 'マイルドブレンド20パック（5パック510円×4＝2,040円）＋カフェインレス10パック（5パック540円×2＝1,080円）。公式店頭価格ベース（税込）'],
+        ['シナモロール限定グッズ', 'ぬいぐるみ（約W300×H185×D150mm）／トートバッグ（約W315×H240×D130mm・さがら刺繍）／ポーチ（約W180×H110mm）／全セット共通のラメ入りゆらゆらキーホルダー（約W70×D10×H70mm）。定価非公表のため0円で計算'],
+        ['販売方式', '店頭予約 10/30〜12/25（予約時に代金支払い）→ 店頭販売/お渡し 12/26〜2027/1/11。数量限定・店舗により予約可能な商品が異なる'],
+        ['価格', '12,000円（税込）']
+      ]
+    },
+    doutor7500: {
+      key: 'doutor7500', kind: '2027', genre: 'cafe',
+      shortName: 'ドトール×シナモ 7,500', voucher: 1200,
+      calName: 'ドトール×シナモロール 福袋2027 7,500円',
+      label: 'ドトール×シナモロール 7,500円（2027）',
+      name: 'ドトール×シナモロール オリジナルバッグセット 7,500円（2027）',
+      price: 7500, shipping: 0,
+      items: [
+        ['コーヒーチケット 4枚（ブレンドS・アメリカンS・アイスS）', 1200, 2, '有効期間 2026/12/26(土)〜2027/5/31(月)｜1枚=1杯（各店メニューに応じた最小サイズ）・セット不可・差額サイズアップ不可・ドリンク変更不可・併用不可・換金不可', 4, 300],
+        ['ドリップカフェ マイルドブレンド 10パック', 1020, 2, '公式店頭価格 5パック510円×2（税込）'],
+        ['ドリップカフェ カフェインレス 5パック', 540, 2, '公式店頭価格 5パック540円（税込）'],
+        ['シナモロール オリジナルマスコットチャーム', 0, 2, '定価非公表｜約W190×H120×D80mm・手のひらサイズ'],
+        ['シナモロール オリジナルコーデュロイバッグ', 0, 2, '定価非公表｜約W350×H220×D120mm・外ポケット3・ペットボトルホルダー付き'],
+        ['シナモロール ラメ入りゆらゆらキーホルダー（全セット共通）', 0, 2, '定価非公表｜約W70×D10×H70mm・PVC/ミネラルオイル/スパンコール']
+      ],
+      sourceName: 'ドトールコーヒー公式',
+      links: [
+        { label: '公式・福袋2027特設ページ ↗', url: 'https://www.doutor.co.jp/dcs/campaign/2027_fukubukuro/index.html' },
+        { label: 'ニュースリリース(10/28)', url: 'https://www.doutor.co.jp/news/newsrelease/detail/20261027152842.html' }
+      ],
+      statusRules: [
+        { until: '2026-12-26T00:00:00+09:00', text: '発売前｜予約は12/25(金)まで・12/26(土)から店頭販売/お渡し', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（12/26〜2027/1/11・数量限定）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'reserve', label: '予約締切', when: '2026/12/25(金)', sub: '店頭予約 10/30〜12/25（予約時に商品代金を支払い）', dt: '2026-12-25T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '店頭予約の締切', calDesc: 'ドトール×シナモロール福袋2027（7,500円セット）の店頭予約締切（10/30〜12/25・予約時に商品代金を支払い）。12/26から店頭販売・お渡し。' },
+        { key: 'sale', label: '店頭販売・お渡し', when: '2026/12/26(土)〜2027/1/11(月・祝)', sub: '数量限定・なくなり次第終了（店舗により取扱いが異なる）', dt: '2026-12-26T09:00:00+09:00', end: '2027-01-11T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '店頭販売・お渡し期間', calDesc: 'ドトール×シナモロール福袋2027（7,500円セット）の店頭販売・商品お渡し期間（12/26〜2027/1/11）。数量限定・なくなり次第終了。' },
+        { key: 'expiry', label: 'チケット有効期限', when: '2027/5/31(月)', sub: 'コーヒーチケット4枚（ブレンドS等1杯と引換）', dt: '2027-05-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'コーヒーチケットの有効期限', calDesc: 'ドトール×シナモロール福袋2027（7,500円セット）のコーヒーチケット4枚の有効期限（2026/12/26〜2027/5/31）。ブレンドS・アメリカンS・アイスSのいずれか1杯と引換。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['コーヒーチケット4枚', '1枚でブレンドコーヒーS・アメリカンS・アイスコーヒーSのいずれか1杯と引換（各店メニューに応じた最小サイズ＝公式店内価格300円）。有効期間 2026/12/26〜2027/5/31。セット不可・追加料金のサイズアップ/ドリンク変更不可・他の特典/割引券併用不可・換金不可'],
+        ['ドリップカフェ', 'マイルドブレンド10パック（5パック510円×2＝1,020円）＋カフェインレス5パック（540円）。公式店頭価格ベース（税込）'],
+        ['シナモロール限定グッズ', 'マスコットチャーム（約W190×H120×D80mm）／コーデュロイバッグ（約W350×H220×D120mm・外ポケット3・ペットボトルホルダー付き）／全セット共通のラメ入りゆらゆらキーホルダー。定価非公表のため0円で計算'],
+        ['販売方式', '店頭予約 10/30〜12/25（予約時に代金支払い）→ 店頭販売/お渡し 12/26〜2027/1/11。数量限定・店舗により予約可能な商品が異なる'],
+        ['価格', '7,500円（税込）']
+      ]
+    },
+    kfc3900: {
+      key: 'kfc3900', kind: '2027', genre: 'food',
+      shortName: 'ケンタ福袋 3,900', voucher: 5280,
+      calName: 'ケンタ福袋2027',
+      label: 'ケンタ福袋 2027（3,900円）',
+      name: 'ケンタ福袋 2027（3,900円）',
+      price: 3900, shipping: 0,
+      items: [
+        ['オリジナルチキン2ピース 引換券×3枚', 1980, 2, '公式メニュー単品価格 1ピース330円×2×3（税込）｜有効期限 2027/3/31(水)', 3, 660],
+        ['バーガー1個 引換券×2枚', 980, 2, 'オリジナルチキンバーガー／和風チキンカツバーガーの2種から選べる｜公式単品価格490円×2｜期限 2027/3/31', 2, 490],
+        ['ポテト(S) 引換券×2枚', 580, 2, '公式単品価格290円×2｜期限 2027/3/31', 2, 290],
+        ['ビスケット 引換券×2枚', 580, 2, '公式単品価格290円×2｜期限 2027/3/31', 2, 290],
+        ['カーネルクリスピー1ピース 引換券×2枚', 580, 2, '公式単品価格290円×2｜期限 2027/3/31', 2, 290],
+        ['チョコパイ 引換券×2枚', 580, 2, '公式単品価格290円×2｜期限 2027/3/31', 2, 290],
+        ['KFCバーレル型ココットケンタ', 0, 2, '定価非公表｜口径Φ110×底82×H87mm程度・陶磁器・バーレルをモチーフにした小型耐熱容器'],
+        ['クーポンつきケンタおみくじ', 0, 2, '定価非公表｜小吉=オリジナルチキン1ピース無料券／中吉=チキンフィレバーガー無料券／大吉=トクトク4ピースパック無料券（当たった券はその場で引換可）｜外れてもクーポン2種｜期限 2027/3/31'],
+        ['KFCオリジナル手提げ紙袋', 0, 2, '定価非公表']
+      ],
+      sourceName: '日本KFC公式',
+      links: [
+        { label: '公式・特設サイト ↗', url: 'https://www.kfc-fukubukuro2027.com/' },
+        { label: 'ニュースリリース(11/6)', url: 'https://japan.kfc.co.jp/news_release/8190' },
+        { label: '重要なお知らせ(12/17)', url: 'https://www.kfc.co.jp/notices/gh0RCXAFWHFawOOxRZIIn' }
+      ],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜事前抽選は終了・2027/1/1(金)から店頭販売（数量限定）', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（2027/1/1〜数量限定・一部店舗で販売なし）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'entry', label: '応募締切', when: '2026/11/26(木) 23:59', sub: '事前抽選販売 11/13(金)9:00〜11/26(木)23:59（KFCモバイルオーダー会員・1人1回）', dt: '2026-11-26T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '事前抽選販売の応募締切', calDesc: 'ケンタ福袋2027の事前抽選販売の応募締切（11/13 9:00〜11/26 23:59）。専用特設サイトのみ・KFCモバイルオーダー会員登録必須・1アカウント1回。' },
+        { key: 'announce', label: '当選発表', when: '2026/12/7(月)以降順次', sub: '当選者にメール・プッシュ通知で案内', dt: '2026-12-07T09:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: '当選発表', calDesc: 'ケンタ福袋2027の事前抽選の当選発表（12/7以降順次）。当選者にはメールとプッシュ通知で案内。' },
+        { key: 'preorder', label: '事前注文締切', when: '2026/12/16(水) 23:59', sub: '当選者はモバイルオーダーで注文・決済（期限を過ぎると当選無効）', dt: '2026-12-16T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '当選者の事前注文・決済締切', calDesc: 'ケンタ福袋2027当選者のモバイルオーダー事前注文・決済締切（12/7当選告知後〜12/16 23:59）。' },
+        { key: 'sale', label: '店頭販売', when: '2027/1/1(金)〜（数量限定）', sub: '一部店舗で販売なし・開始日が異なる｜当選者は1/1〜1/7に予約店舗で受取', dt: '2027-01-01T00:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '店頭販売スタート', calDesc: 'ケンタ福袋2027（3,900円）の店頭販売が2027/1/1(金)から数量限定で開始。一部店舗では販売なし・開始日が異なる。事前抽選の当選者は1/1〜1/7に予約店舗で受け取り。' },
+        { key: 'expiry', label: '引換券期限', when: '2027/3/31(水)', sub: 'KFC全店共通引換券・クーポンつきケンタおみくじ ともに', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '引換券・おみくじの有効期限', calDesc: 'ケンタ福袋2027のKFC全店共通引換券（総額5,280円相当）とクーポンつきケンタおみくじの有効期限。2027/3/31(水)まで。一部店舗では利用不可。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['引換券の内訳', 'オリジナルチキン2ピース×3枚（1,980円相当）／バーガー1個×2枚（980円相当）／ポテトS×2枚（580円相当）／ビスケット×2枚（580円相当）／カーネルクリスピー1ピース×2枚（580円相当）／チョコパイ×2枚（580円相当）＝合計5,280円相当'],
+        ['バーガー引換券', 'オリジナルチキンバーガー／和風チキンカツバーガーの2種のみ対象。公式メニュー単品価格は各490円'],
+        ['有効期限', 'KFC全店共通引換券・クーポンつきケンタおみくじ ともに2027/3/31(水)まで。一部店舗では利用不可'],
+        ['おみくじ', '小吉＝オリジナルチキン1ピース無料券／中吉＝チキンフィレバーガー無料券／大吉＝トクトク4ピースパック無料券。当たった無料券はその場で引換可。外れてもおトクなクーポン2種が必ずもらえる'],
+        ['ココット', 'KFCバーレル型ココットケンタ（口径Φ110×底82×H87mm程度・陶磁器）。スープ・グラタン・デザート・小物入れに'],
+        ['販売方式', '事前抽選販売 11/13〜11/26（終了）→当選者事前注文 12/7〜12/16（終了）→受取 2027/1/1〜1/7。2027/1/1から数量限定の店頭販売あり（事前抽選で販売予定数量に達した場合は当選者のみ）'],
+        ['価格', '3,900円（税込）']
+      ]
+    },
+    mos5000: {
+      key: 'mos5000', kind: '2027', genre: 'food',
+      shortName: '2027モス福袋 5,000', voucher: 5000,
+      calName: '2027モス福袋',
+      label: '2027モス福袋（5,000円）',
+      name: '「ハイキュー!!」×モスバーガー 2027モス福袋（5,000円）',
+      price: 5000, shipping: 0,
+      items: [
+        ['お食事補助券 5,000円分（500円×10枚）', 5000, 2, '有効期間 2026/12/30(水)〜2027/3/31(水)｜1枚=会計から500円引き・1会計で複数枚可・おつりなし', 10, 500],
+        ['スクエアキルティングポーチ', 0, 2, '定価非公表｜約横15×高さ15×マチ4cm・ポリエステル/合成皮革/亜鉛合金'],
+        ['マルチボウル', 0, 2, '定価非公表｜約直径12×高さ6.5cm・メラミン樹脂・耐熱温度100℃'],
+        ['木製スプーン', 0, 2, '定価非公表｜約長さ19×幅4cm・天然木（合成漆器）'],
+        ['オリジナルジッパーバッグ（3枚セット）', 0, 2, '定価非公表｜約横17.5×高さ17cm・烏野高/音駒高/梟谷学園の3校デザイン'],
+        ['描き下ろしデザイン専用袋', 0, 2, '定価非公表｜約横27×高さ40cm']
+      ],
+      sourceName: 'モスバーガー公式',
+      links: [
+        { label: '公式・特設ページ ↗', url: 'https://www.mos.jp/oc/haikyu2611/' },
+        { label: 'ニュースリリース(11/4)', url: 'https://www.mos.co.jp/company/pr_pdf/pr_261104_1.pdf' }
+      ],
+      statusRules: [
+        { until: '2026-12-25T02:00:00+09:00', text: '予約受付中｜ネット特別予約 〜12/24 26:00（=12/25 2:00）', tone: 'open', short: '予約受付中' },
+        { until: '2026-12-30T00:00:00+09:00', text: '受付終了｜予約者の受取は12/30(水)〜1/11(月・祝)', tone: 'end', short: '受付終了' },
+        { until: '2027-01-12T00:00:00+09:00', text: '受取期間中（12/30〜1/11）｜一部店舗で店頭販売あり', tone: 'open', short: '受取期間中' },
+        { until: null, text: '受付終了', tone: 'end', short: '受付終了' }
+      ],
+      events: [
+        { key: 'reserve', label: '予約締切', when: '2026/12/24(木) 26:00（=12/25 2:00）', sub: 'ネット特別予約 11/25(水)15:00〜12/24(木)26:00', dt: '2026-12-25T02:00:00+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'ネット特別予約の締切', calDesc: '2027モス福袋のネット特別予約締切（11/25 15:00〜12/24 26:00＝12/25 2:00）。店頭での予約販売はなし。お一人様5個まで。' },
+        { key: 'pickup', label: '受取期間', when: '2026/12/30(水)〜2027/1/11(月・祝)', sub: '予約店舗で受取・一部店舗で店頭販売あり', dt: '2026-12-30T00:00:00+09:00', end: '2027-01-11T23:59:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: '福袋の受取期間', calDesc: '2027モス福袋の受取期間（2026/12/30〜2027/1/11）。ネット特別予約の受取のみ。店舗によっては12/30以降店頭販売する場合あり。' },
+        { key: 'expiry', label: '補助券有効期限', when: '2027/3/31(水)', sub: 'お食事補助券 5,000円分（500円×10枚）', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'お食事補助券の有効期限', calDesc: '2027モス福袋のお食事補助券5,000円分（500円×10枚）の有効期限。2026/12/30〜2027/3/31。1会計で複数枚利用可・おつりなし。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['お食事補助券 5,000円分', '500円×10枚（1シート）。1枚で会計金額から500円引き。1会計で複数枚使用可。おつりなし（500円未満はおつりなし）。有効期間 2026/12/30〜2027/3/31'],
+        ['補助券の使えない場面', '全国のモスバーガー（ドーム内・テーマパーク・大学構内等の一部特殊店舗除く）で利用可。モスのネット注文・宅配・出前館・Uber Eats・フルセルフレジ・お席で注文では使えない。他の金券・優待券・クーポン・現金との併用可。福袋・モスカード等の購入には使えない'],
+        ['ハイキュー!!コラボグッズ4点', 'スクエアキルティングポーチ／マルチボウル／木製スプーン／オリジナルジッパーバッグ3枚セット＋描き下ろし専用袋。定価非公表のため0円で計算'],
+        ['販売方式', 'ネット特別予約 11/25 15:00〜12/24 26:00（12/25 2:00）・受取 12/30〜2027/1/11。店頭での予約販売はなし。店舗によっては12/30以降店頭販売あり。お一人様5個まで'],
+        ['価格', '5,000円（税込）']
+      ]
+    },
+    baskin4000: {
+      key: 'baskin4000', kind: '2027', genre: 'food',
+      shortName: 'サーティワン福袋 4,000', voucher: 4000,
+      calName: 'サーティワン福袋2027 4,000円',
+      label: 'サーティワン福袋2027（4,000円）',
+      name: 'サーティワン福袋2027（4,000円）',
+      price: 4000, shipping: 0,
+      items: [
+        ['スマホ限定 電子チケット 500円×8枚（計4,000円分）', 4000, 2, '有効期間 2027/1/1(金)〜6/30(水)｜1枚=500円(税込)までの商品と交換・おつりなし・1会計で複数枚可・500円以上は差額支払い', 8, 500],
+        ['LEDライト（ポッピングシャワーデザイン）', 0, 2, '定価非公表｜直径約8.8×高さ約8.9cm・電池は備付なし'],
+        ['サーティワン×UCHINO ハーフハンカチタオル', 0, 2, '定価非公表｜綿100%・約横10×縦20cm・2種類からランダムで1枚']
+      ],
+      sourceName: 'B-Rサーティワン公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://www.br31.jp/contents/topics/261209_01.html' },
+        { label: 'ニュースリリース(12/2)', url: 'https://www.br31.jp/contents/company/pressrelease/pdf/r261202.pdf' }
+      ],
+      statusRules: [
+        { until: '2026-12-09T10:00:00+09:00', text: 'モバイルオーダー予約開始前（12/9 10:00〜）', tone: 'pre', short: '予約前' },
+        { until: '2026-12-30T20:00:00+09:00', text: '予約受付中｜モバイルオーダー予約（〜12/30 20:00）', tone: 'open', short: '予約受付中' },
+        { until: '2027-01-01T00:00:00+09:00', text: '予約受付終了｜店頭お渡し・店舗販売は2027/1/1〜', tone: 'end', short: '受付終了' },
+        { until: '2027-01-07T23:59:59+09:00', text: '店頭お渡し・店舗販売中（1/1〜1/7・なくなり次第終了）', tone: 'open', short: '販売中' },
+        { until: null, text: '受付終了', tone: 'end', short: '受付終了' }
+      ],
+      events: [
+        { key: 'reserve', label: '予約締切', when: '2026/12/30(水) 20:00', sub: 'モバイルオーダー予約 12/9(水)10:00〜12/30(水)20:00', dt: '2026-12-30T20:00:00+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'モバイルオーダー予約の締切', calDesc: 'サーティワン福袋2027（4,000円）のモバイルオーダー予約締切（12/9 10:00〜12/30 20:00）。なくなり次第終了。一部店舗では取扱いなし。' },
+        { key: 'pickup', label: 'お渡し・店舗販売', when: '2027/1/1(金・元日)〜1/7(木)', sub: 'モバイルオーダー予約の店頭お渡し・店舗販売（なくなり次第終了）', dt: '2027-01-01T00:00:00+09:00', end: '2027-01-07T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '店頭お渡し・店舗販売期間', calDesc: 'サーティワン福袋2027（4,000円）の店頭お渡し・店舗販売期間（2027/1/1〜1/7）。なくなり次第終了。一部店舗では取扱いなし。' },
+        { key: 'expiry', label: '電子チケット期限', when: '2027/6/30(水)', sub: 'スマホ限定 電子チケット 500円×8枚', dt: '2027-06-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '電子チケットの有効期限', calDesc: 'サーティワン福袋2027（4,000円）のスマホ限定電子チケット（500円×8枚）の有効期限。2027/1/1〜6/30。500円(税込)までの商品と交換でき、おつりは出ない。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['電子チケット 500円×8枚', '有効期間 2027/1/1〜6/30。500円(税込)までの商品と交換（おつりなし）。500円以上は差額を支払い。1会計で複数枚使用可。全国のサーティワンで利用可（一部店舗除く）'],
+        ['対象外・注意', '引換時の31Clubアイスマイル・来店ポイント付与なし。お持ち帰り用保冷剤代は有料。換金・再発行不可。電子チケットのQRコードは他人に見せない'],
+        ['グッズ（定価非公表）', 'LEDライト（ポッピングシャワーデザイン・直径約8.8×高さ約8.9cm）／サーティワン×UCHINO ハーフハンカチタオル（綿100%・約10×20cm・2種からランダム1枚）'],
+        ['販売方式', 'モバイルオーダー予約 12/9 10:00〜12/30 20:00 → 店頭お渡し 2027/1/1〜1/7。店舗販売も2027/1/1〜（なくなり次第終了・一部店舗で取扱いなし）'],
+        ['価格', '4,000円（税込）'],
+        ['3,000円版との違い', '3,000円版は電子チケット500円×6枚＋フォンタブ＆スマホロングストラップ＋フラットポーチ']
+      ]
+    },
+    baskin3000: {
+      key: 'baskin3000', kind: '2027', genre: 'food',
+      shortName: 'サーティワン福袋 3,000', voucher: 3000,
+      calName: 'サーティワン福袋2027 3,000円',
+      label: 'サーティワン福袋2027（3,000円）',
+      name: 'サーティワン福袋2027（3,000円）',
+      price: 3000, shipping: 0,
+      items: [
+        ['スマホ限定 電子チケット 500円×6枚（計3,000円分）', 3000, 2, '有効期間 2027/1/1(金)〜6/30(水)｜1枚=500円(税込)までの商品と交換・おつりなし・1会計で複数枚可・500円以上は差額支払い', 6, 500],
+        ['フォンタブ＆スマホロングストラップ', 0, 2, '定価非公表｜フォンタブ全2種・ストラップ全4種から各1つランダム｜ストラップ幅約0.5×長さ約80cm（長さ調整可）'],
+        ['フラットポーチ', 0, 2, '定価非公表｜約横21×縦14.8cm・ポリエステル製・A5サイズ']
+      ],
+      sourceName: 'B-Rサーティワン公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://www.br31.jp/contents/topics/261209_01.html' },
+        { label: 'ニュースリリース(12/2)', url: 'https://www.br31.jp/contents/company/pressrelease/pdf/r261202.pdf' }
+      ],
+      statusRules: [
+        { until: '2026-12-09T10:00:00+09:00', text: 'モバイルオーダー予約開始前（12/9 10:00〜）', tone: 'pre', short: '予約前' },
+        { until: '2026-12-30T20:00:00+09:00', text: '予約受付中｜モバイルオーダー予約（〜12/30 20:00）', tone: 'open', short: '予約受付中' },
+        { until: '2027-01-01T00:00:00+09:00', text: '予約受付終了｜店頭お渡し・店舗販売は2027/1/1〜', tone: 'end', short: '受付終了' },
+        { until: '2027-01-07T23:59:59+09:00', text: '店頭お渡し・店舗販売中（1/1〜1/7・なくなり次第終了）', tone: 'open', short: '販売中' },
+        { until: null, text: '受付終了', tone: 'end', short: '受付終了' }
+      ],
+      events: [
+        { key: 'reserve', label: '予約締切', when: '2026/12/30(水) 20:00', sub: 'モバイルオーダー予約 12/9(水)10:00〜12/30(水)20:00', dt: '2026-12-30T20:00:00+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'モバイルオーダー予約の締切', calDesc: 'サーティワン福袋2027（3,000円）のモバイルオーダー予約締切（12/9 10:00〜12/30 20:00）。なくなり次第終了。一部店舗では取扱いなし。' },
+        { key: 'pickup', label: 'お渡し・店舗販売', when: '2027/1/1(金・元日)〜1/7(木)', sub: 'モバイルオーダー予約の店頭お渡し・店舗販売（なくなり次第終了）', dt: '2027-01-01T00:00:00+09:00', end: '2027-01-07T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '店頭お渡し・店舗販売期間', calDesc: 'サーティワン福袋2027（3,000円）の店頭お渡し・店舗販売期間（2027/1/1〜1/7）。なくなり次第終了。一部店舗では取扱いなし。' },
+        { key: 'expiry', label: '電子チケット期限', when: '2027/6/30(水)', sub: 'スマホ限定 電子チケット 500円×6枚', dt: '2027-06-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '電子チケットの有効期限', calDesc: 'サーティワン福袋2027（3,000円）のスマホ限定電子チケット（500円×6枚）の有効期限。2027/1/1〜6/30。500円(税込)までの商品と交換でき、おつりは出ない。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['電子チケット 500円×6枚', '有効期間 2027/1/1〜6/30。500円(税込)までの商品と交換（おつりなし）。500円以上は差額を支払い。1会計で複数枚使用可。全国のサーティワンで利用可（一部店舗除く）'],
+        ['対象外・注意', '引換時の31Clubアイスマイル・来店ポイント付与なし。お持ち帰り用保冷剤代は有料。換金・再発行不可。電子チケットのQRコードは他人に見せない'],
+        ['グッズ（定価非公表）', 'フォンタブ＆スマホロングストラップ（フォンタブ全2種・ストラップ全4種から各1つランダム・ストラップ約80cm）／フラットポーチ（約横21×縦14.8cm・A5サイズ）'],
+        ['販売方式', 'モバイルオーダー予約 12/9 10:00〜12/30 20:00 → 店頭お渡し 2027/1/1〜1/7。店舗販売も2027/1/1〜（なくなり次第終了・一部店舗で取扱いなし）'],
+        ['価格', '3,000円（税込）'],
+        ['4,000円版との違い', '4,000円版は電子チケット500円×8枚＋LEDライト＋UCHINOハーフハンカチタオル']
+      ]
+    },
+    gindaco1200: {
+      key: 'gindaco1200', kind: '2027', genre: 'food',
+      shortName: '銀だこ ぜったいお得 1,200', voucher: 3296,
+      calName: '築地銀だこ 福袋2027 1,200円',
+      label: '銀だこ「ぜったいお得な!! 福袋」1,200円（2027）',
+      name: '銀だこ「ぜったいお得な!! 福袋」2027（1,200円）',
+      price: 1200, shipping: 0,
+      items: [
+        ['たこ焼1舟引換券（8個入り）×2枚', 1716, 2, '1枚=858円相当（店内飲食価格・税込）｜有効期間 2027/1/1〜6/30｜期間限定商品を含む好きなたこ焼8個入りと引換（店舗限定・コラボ商品等は対象外）', 2, 858],
+        ['銀だこ特製 たこめしの素', 380, 2, '2合〜3合用・380円（税込）相当'],
+        ['100円引きクーポン券×12枚（毎月使える）', 1200, 2, '税込価格から100円引き・12枚（100円×12）｜詳しい利用条件・有効期限は公式ページに記載なし', 12, 100],
+        ['銀だこアプリ デジタルスタンプ 1個プレゼント券', 0, 2, '定価非公表｜有効期限 2027/6/30｜期限内に店舗で銀だこアプリへ合算']
+      ],
+      sourceName: '築地銀だこ公式',
+      links: [{ label: '公式・福袋2027ニュース ↗', url: 'https://www.gindaco.com/news/detail/6967/' }],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜2027/1/1(金)から店頭販売（一部店舗は先行販売）', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（2027/1/1〜・数量限定・なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '販売スタート', when: '2027/1/1(金・元日)〜', sub: '一部店舗で先行販売・施設/店舗で発売日や販売方法が異なる', dt: '2027-01-01T00:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '福袋の販売スタート', calDesc: '築地銀だこ福袋2027（1,200円「ぜったいお得な!! 福袋」）が2027/1/1(金)から全国の築地銀だこ店舗・近隣特設会場（一部店舗除く）で数量限定販売。一部店舗では先行販売。' },
+        { key: 'expiry', label: '引換券・スタンプ期限', when: '2027/6/30(水)', sub: 'たこ焼1舟引換券・デジタルスタンププレゼント券', dt: '2027-06-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'たこ焼引換券・スタンプの有効期限', calDesc: '築地銀だこ福袋2027（1,200円）のたこ焼1舟引換券（2枚）とデジタルスタンプ1個プレゼント券の有効期限。2027/6/30(水)まで・延長なし。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['たこ焼1舟引換券 2枚', '8個入り・1枚858円相当（税込）。期間限定商品を含む好きなたこ焼8個入りと引換。店舗限定商品・コラボ商品等は対象外。有効期間 2027/1/1〜6/30（延長なし）。球場・競馬場等の一部店舗不可。商品引換時のスタンプ付与は対象外'],
+        ['たこめしの素', '銀だこ特製・2〜3合用・380円相当'],
+        ['100円引きクーポン', '毎月使える100円引き（税込価格より）クーポン券×12枚＝1,200円相当。詳細な利用条件・有効期限は公式ページに記載なし'],
+        ['デジタルスタンプ', '1個プレゼント券。有効期限 2027/6/30。期限内に店舗で銀だこアプリへ合算'],
+        ['相当額', '3,296円相当（最大2,096円お得）'],
+        ['販売方式', '2027/1/1(金)から全国の築地銀だこ店舗・近隣特設会場（一部店舗除く）で数量限定販売。一部店舗では先行販売。店舗で発売日・取扱いが異なる'],
+        ['価格', '1,200円（税込）']
+      ]
+    },
+    gindaco3600: {
+      key: 'gindaco3600', kind: '2027', genre: 'food',
+      shortName: '銀だこ とにかくお得 3,600', voucher: 7586,
+      calName: '築地銀だこ 福袋2027 3,600円',
+      label: '銀だこ「とにかくお得な!! 福袋」3,600円（2027）',
+      name: '銀だこ「とにかくお得な!! 福袋」2027（3,600円）',
+      price: 3600, shipping: 0,
+      items: [
+        ['たこ焼1舟引換券（8個入り）×7枚', 6006, 2, '1枚=858円相当（店内飲食価格・税込）｜有効期間 2027/1/1〜6/30｜期間限定商品を含む好きなたこ焼8個入りと引換（店舗限定・コラボ商品等は対象外）', 7, 858],
+        ['銀だこ特製 たこめしの素', 380, 2, '2合〜3合用・380円（税込）相当'],
+        ['100円引きクーポン券×12枚（毎月使える）', 1200, 2, '税込価格から100円引き・12枚（100円×12）｜詳しい利用条件・有効期限は公式ページに記載なし', 12, 100],
+        ['銀だこアプリ デジタルスタンプ 3個プレゼント券', 0, 2, '定価非公表｜有効期限 2027/6/30｜期限内に店舗で銀だこアプリへ合算']
+      ],
+      sourceName: '築地銀だこ公式',
+      links: [{ label: '公式・福袋2027ニュース ↗', url: 'https://www.gindaco.com/news/detail/6967/' }],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜2027/1/1(金)から店頭販売（一部店舗は先行販売）', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（2027/1/1〜・数量限定・なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '販売スタート', when: '2027/1/1(金・元日)〜', sub: '一部店舗で先行販売・施設/店舗で発売日や販売方法が異なる', dt: '2027-01-01T00:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '福袋の販売スタート', calDesc: '築地銀だこ福袋2027（3,600円「とにかくお得な!! 福袋」）が2027/1/1(金)から全国の築地銀だこ店舗・近隣特設会場（一部店舗除く）で数量限定販売。一部店舗では先行販売。' },
+        { key: 'expiry', label: '引換券・スタンプ期限', when: '2027/6/30(水)', sub: 'たこ焼1舟引換券・デジタルスタンププレゼント券', dt: '2027-06-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'たこ焼引換券・スタンプの有効期限', calDesc: '築地銀だこ福袋2027（3,600円）のたこ焼1舟引換券（7枚）とデジタルスタンプ3個プレゼント券の有効期限。2027/6/30(水)まで・延長なし。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['たこ焼1舟引換券 7枚', '8個入り・1枚858円相当（税込）。期間限定商品を含む好きなたこ焼8個入りと引換。店舗限定商品・コラボ商品等は対象外。有効期間 2027/1/1〜6/30（延長なし）。球場・競馬場等の一部店舗不可。商品引換時のスタンプ付与は対象外'],
+        ['たこめしの素', '銀だこ特製・2〜3合用・380円相当'],
+        ['100円引きクーポン', '毎月使える100円引き（税込価格より）クーポン券×12枚＝1,200円相当。詳細な利用条件・有効期限は公式ページに記載なし'],
+        ['デジタルスタンプ', '3個プレゼント券。有効期限 2027/6/30。期限内に店舗で銀だこアプリへ合算'],
+        ['相当額', '7,586円相当（最大3,986円お得）'],
+        ['販売方式', '2027/1/1(金)から全国の築地銀だこ店舗・近隣特設会場（一部店舗除く）で数量限定販売。一部店舗では先行販売。店舗で発売日・取扱いが異なる'],
+        ['価格', '3,600円（税込）']
+      ]
+    },
+    gindaco6000: {
+      key: 'gindaco6000', kind: '2027', genre: 'food',
+      shortName: '銀だこ いちばんお得 6,000', voucher: 11876,
+      calName: '築地銀だこ 福袋2027 6,000円',
+      label: '銀だこ「いちばんお得な!! 福袋」6,000円（2027）',
+      name: '銀だこ「いちばんお得な!! 福袋」2027（6,000円）',
+      price: 6000, shipping: 0,
+      items: [
+        ['たこ焼1舟引換券（8個入り）×12枚', 10296, 2, '1枚=858円相当（店内飲食価格・税込）｜有効期間 2027/1/1〜6/30｜期間限定商品を含む好きなたこ焼8個入りと引換（店舗限定・コラボ商品等は対象外）', 12, 858],
+        ['銀だこ特製 たこめしの素', 380, 2, '2合〜3合用・380円（税込）相当'],
+        ['100円引きクーポン券×12枚（毎月使える）', 1200, 2, '税込価格から100円引き・12枚（100円×12）｜詳しい利用条件・有効期限は公式ページに記載なし', 12, 100],
+        ['銀だこアプリ デジタルスタンプ 5個プレゼント券', 0, 2, '定価非公表｜有効期限 2027/6/30｜期限内に店舗で銀だこアプリへ合算']
+      ],
+      sourceName: '築地銀だこ公式',
+      links: [{ label: '公式・福袋2027ニュース ↗', url: 'https://www.gindaco.com/news/detail/6967/' }],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜2027/1/1(金)から店頭販売（一部店舗は先行販売）', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（2027/1/1〜・数量限定・なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '販売スタート', when: '2027/1/1(金・元日)〜', sub: '一部店舗で先行販売・施設/店舗で発売日や販売方法が異なる', dt: '2027-01-01T00:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '福袋の販売スタート', calDesc: '築地銀だこ福袋2027（6,000円「いちばんお得な!! 福袋」）が2027/1/1(金)から全国の築地銀だこ店舗・近隣特設会場（一部店舗除く）で数量限定販売。一部店舗では先行販売。' },
+        { key: 'expiry', label: '引換券・スタンプ期限', when: '2027/6/30(水)', sub: 'たこ焼1舟引換券・デジタルスタンププレゼント券', dt: '2027-06-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'たこ焼引換券・スタンプの有効期限', calDesc: '築地銀だこ福袋2027（6,000円）のたこ焼1舟引換券（12枚）とデジタルスタンプ5個プレゼント券の有効期限。2027/6/30(水)まで・延長なし。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['たこ焼1舟引換券 12枚', '8個入り・1枚858円相当（税込）。期間限定商品を含む好きなたこ焼8個入りと引換。店舗限定商品・コラボ商品等は対象外。有効期間 2027/1/1〜6/30（延長なし）。球場・競馬場等の一部店舗不可。商品引換時のスタンプ付与は対象外'],
+        ['たこめしの素', '銀だこ特製・2〜3合用・380円相当'],
+        ['100円引きクーポン', '毎月使える100円引き（税込価格より）クーポン券×12枚＝1,200円相当。詳細な利用条件・有効期限は公式ページに記載なし'],
+        ['デジタルスタンプ', '5個プレゼント券。有効期限 2027/6/30。期限内に店舗で銀だこアプリへ合算'],
+        ['相当額', '11,876円相当（最大5,876円お得）'],
+        ['販売方式', '2027/1/1(金)から全国の築地銀だこ店舗・近隣特設会場（一部店舗除く）で数量限定販売。一部店舗では先行販売。店舗で発売日・取扱いが異なる'],
+        ['価格', '6,000円（税込）']
+      ]
+    },
+    saintmarc5000: {
+      key: 'saintmarc5000', kind: '2027', genre: 'cafe',
+      shortName: 'サンマルクカフェ福袋 5,000', voucher: 5000,
+      calName: 'サンマルクカフェ福袋2027 5,000円',
+      label: 'サンマルクカフェ福袋【松】2027（5,000円）',
+      name: 'サンマルクカフェ福袋【松】2027（5,000円）',
+      price: 5000, shipping: 0,
+      items: [
+        ['500円チケット×10枚（計5,000円相当）', 5000, 2, '有効期限 2026/12/26(土)〜2027/3/31(水)｜全国のサンマルクカフェで利用可・500円未満でもおつりなし', 10, 500],
+        ['たっぷりポケット コーデュロイトート', 0, 2, '定価非公表｜約W380×D100×H270mm・内ポケット＆ファスナー付き'],
+        ['ふっくらチョコクロポーチ', 0, 2, '定価非公表｜約W185×D70×H103mm'],
+        ['ほっとチョコ色マグ', 0, 2, '定価非公表｜磁器・約Φ90×H90mm・適正容量約280ml']
+      ],
+      sourceName: 'サンマルクカフェ公式',
+      links: [{ label: '公式・お知らせ(11/12) ↗', url: 'https://www.saint-marc-hd.com/saintmarccafe/news/1612' }],
+      statusRules: [
+        { until: '2026-12-01T10:00:00+09:00', text: 'オンライン先行販売前（12/1 10:00〜）', tone: 'pre', short: '販売前' },
+        { until: '2026-12-26T00:00:00+09:00', text: '予約受付中｜オンライン先行販売（12/1 10:00〜2027/1/11）', tone: 'open', short: '予約受付中' },
+        { until: '2027-01-07T23:59:59+09:00', text: '店頭販売中｜店頭 12/26〜1/7・オンライン 〜1/11', tone: 'open', short: '店頭販売中' },
+        { until: '2027-01-11T23:59:59+09:00', text: 'オンライン販売中（〜1/11・店頭は1/7終了）', tone: 'open', short: '販売中' },
+        { until: null, text: '受付終了', tone: 'end', short: '受付終了' }
+      ],
+      events: [
+        { key: 'online', label: 'オンライン販売', when: '2026/12/1(火)10:00〜2027/1/11(月)', sub: 'オンラインストア先行販売（冬の福袋で初）・一部商品を除く', dt: '2026-12-01T10:00:00+09:00', end: '2027-01-11T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: 'オンラインストア販売期間', calDesc: 'サンマルクカフェ福袋2027（5,000円【松】）のオンラインストア販売期間（12/1 10:00〜2027/1/11）。数量限定・なくなり次第終了。' },
+        { key: 'sale', label: '店頭販売', when: '2026/12/26(土)〜2027/1/7(木)', sub: '全国のサンマルクカフェ（一部店舗除く）・数量限定', dt: '2026-12-26T00:00:00+09:00', end: '2027-01-07T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '店頭販売期間', calDesc: 'サンマルクカフェ福袋2027（5,000円【松】）の店頭販売期間（2026/12/26〜2027/1/7）。一部店舗を除く全国のサンマルクカフェで数量限定販売。' },
+        { key: 'expiry', label: 'チケット有効期限', when: '2027/3/31(水)', sub: '500円チケット10枚（計5,000円相当）', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '500円チケットの有効期限', calDesc: 'サンマルクカフェ福袋2027（5,000円【松】）の500円チケット10枚の有効期限。2026/12/26〜2027/3/31。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['500円チケット 10枚', '計5,000円相当。全国のサンマルクカフェで利用可。500円未満の注文でもおつりなし。換金・払戻・再発行不可。デリバリー不可。福袋・オープン記念セットの購入不可。株主優待カード併用可。有効期限 2026/12/26〜2027/3/31'],
+        ['限定グッズ（定価非公表）', 'たっぷりポケット コーデュロイトート（約W380×D100×H270mm）／ふっくらチョコクロポーチ（約W185×D70×H103mm）／ほっとチョコ色マグ（磁器・約Φ90×H90mm・約280ml）'],
+        ['販売方式', 'オンラインストア先行販売 12/1 10:00〜2027/1/11（冬の福袋で初）／店頭販売 12/26〜2027/1/7。数量限定・なくなり次第終了。渋谷公園通り店・イオンモール多摩平の森店は販売なし'],
+        ['価格', '5,000円（税込）'],
+        ['他の3種', 'チョコクロチケット福袋 3,000円（チョコクロ5枚＋500円チケット6枚）／オリジナルゆず茶福袋 3,000円（ゆず茶500g＋500円チケット6枚）／チョコクロBOX福袋 2,000円（チョコクロ5個BOX＋500円チケット4枚）']
+      ]
+    },
+    sukiya4000: {
+      key: 'sukiya4000', kind: '2027', genre: 'food',
+      shortName: 'すき家 SMILE BOX 4,000', voucher: 4000,
+      calName: 'すき家の福袋 SMILE BOX 2027',
+      label: 'すき家の福袋 SMILE BOX 2027（4,000円）',
+      name: 'すき家の福袋 SMILE BOX 2027（4,000円）',
+      price: 4000, shipping: 0,
+      items: [
+        ['お年玉クーポン 200円×10枚', 2000, 2, '有効期間 2026/12/28(月)〜2027/5/31(月)｜全国のすき家・テイクアウト可（デリバリー/アプリ注文不可）・おつりなし｜メイン商品1点につき1枚まで', 10, 200],
+        ['お年玉クーポン 500円×4枚', 2000, 2, '有効期間 2026/12/28(月)〜2027/5/31(月)｜すべての商品に利用可・1会計につき1枚まで・他のクーポンとも併用可・おつりなし', 4, 500],
+        ['レッキーブランケット', 0, 2, '定価非公表｜約W90×H60cm・巻くとレッキーのぬいぐるみ風'],
+        ['ニットバッグ', 0, 2, '定価非公表｜約W23×H40×D10cm・ブラウン/アイボリーいずれか1種ランダム'],
+        ['持ち手付きプレート', 0, 2, '定価非公表｜本体約Φ20×H2cm・持ち手約6.5cm・磁器'],
+        ['レンゲ', 0, 2, '定価非公表｜約W4.6×L14cm']
+      ],
+      sourceName: 'すき家公式',
+      links: [
+        { label: '公式・SMILE BOX 2027 ↗', url: 'https://www.sukiya.jp/smilebox2027/' },
+        { label: 'ニュースリリース(12/8)', url: 'https://www.sukiya.jp/news/Press_sukiya_20261208_smilebox.pdf' }
+      ],
+      statusRules: [
+        { until: '2026-12-24T10:00:00+09:00', text: '予約開始前（公式通販 12/24 10:00〜）', tone: 'pre', short: '予約前' },
+        { until: '2026-12-28T11:00:00+09:00', text: '予約受付中｜公式通販 12/24 10:00〜（店頭販売は12/28 11:00〜）', tone: 'open', short: '予約受付中' },
+        { until: null, text: '店頭販売中（12/28 11:00〜・数量限定/なくなり次第終了）｜公式通販も受付中', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'onsale', label: '店頭販売', when: '2026/12/28(月) 11:00〜', sub: '一部店舗を除く2,005店舗（12/8時点）・お一人様2個まで・数量限定', dt: '2026-12-28T11:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '店頭販売スタート', calDesc: 'すき家の福袋 SMILE BOX 2027（4,000円）の店頭販売開始（12/28 11:00〜）。一部店舗を除く2,005店舗・お一人様2個まで・数量限定。' },
+        { key: 'ship', label: '通販発送開始', when: '2027/1/5(火)〜順次', sub: '公式通販 ゼンショーネットストアで12/24 10:00より予約受付・送料別', dt: '2027-01-05T09:00:00+09:00', kind: 'start', nowTag: '発送中', calTitle: '公式通販の発送開始', calDesc: 'すき家の福袋 SMILE BOX 2027の公式通販（ゼンショーネットストア）の発送開始（2027/1/5より順次）。12/24 10:00より予約受付・送料別・お一人様1個まで。' },
+        { key: 'expiry', label: 'クーポン有効期限', when: '2027/5/31(月)', sub: 'お年玉クーポン 4,000円分（200円×10枚・500円×4枚）', dt: '2027-05-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'お年玉クーポンの有効期限', calDesc: 'すき家の福袋 SMILE BOX 2027のお年玉クーポン4,000円分の有効期限。2026/12/28〜2027/5/31。全国のすき家で利用可・デリバリー/アプリ注文不可。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['お年玉クーポン 4,000円分', '200円×10枚＋500円×4枚。有効期間 2026/12/28〜2027/5/31。全国のすき家で利用可（デリバリー・アプリ注文不可）。テイクアウト可。おつりなし・換金不可'],
+        ['200円引クーポン', 'メイン商品（牛丼/その他丼/カレー/定食/朝食/お子様/鍋定食）1点につき1枚まで。サイド商品（牛皿等）・カレールー単品・鍋商品単品・スイーツは対象外。株主優待券・お食事券・ZSC特別クーポン・500円券を除くクーポンやSukipassと併用不可'],
+        ['500円引クーポン', 'すべての商品に利用可。1会計につき1枚まで。他のクーポンとも併用可'],
+        ['グッズ4点（定価非公表）', 'レッキーブランケット（約W90×H60cm）／ニットバッグ（約W23×H40×D10cm・ブラウン/アイボリーからランダム1種）／持ち手付きプレート（磁器・Φ20×H2cm・持ち手6.5cm）／レンゲ（約W4.6×L14cm）'],
+        ['販売方式', '店頭 2026/12/28(月)11:00〜 一部店舗を除く2,005店舗・お一人様2個まで／公式通販 12/24(木)10:00より予約受付・2027/1/5(火)より順次発送・送料別・お一人様1個まで。店頭・通販合計55,000個限定'],
+        ['価格', '4,000円（税込）']
+      ]
+    },
+    ringer3500: {
+      key: 'ringer3500', kind: '2027', genre: 'food',
+      shortName: 'リンガーハット福袋 3,500', voucher: 3000,
+      calName: 'リンガーハット 福袋2027',
+      label: 'リンガーハット 福袋 2027（3,500円）',
+      name: 'リンガーハット 福袋 2027（3,500円）',
+      price: 3500, shipping: 0,
+      items: [
+        ['お食事割引券 500円×6枚（総額3,000円分）', 3000, 2, '有効期限 2027/2/28(日)｜1会計で複数枚可・テイクアウト可（容器代別）・おつりなし', 6, 500],
+        ['クーポン付き歳時記カレンダー（2027年）', 0, 2, '定価非公表｜毎月100円割引券×2枚付き・1人1回1枚・お食事割引券と併用可'],
+        ['長崎ちゃんぽん 半生麺', 0, 2, '定価非公表｜国産小麦粉使用'],
+        ['長崎ちゃんぽんスープ（濃縮タイプ）', 0, 2, '定価非公表｜チューブタイプ・とんこつ＋魚介の濃厚スープ'],
+        ['プチポテト（ちゃんぽん風味）', 0, 2, '定価非公表｜ブルボン「プチシリーズ」初コラボ・限定パッケージ'],
+        ['リンガーハット工場名物 かりんとう', 0, 2, '定価非公表｜ぎょうざの皮で作ったかりんとう'],
+        ['杏仁豆腐（常温）', 0, 2, '定価非公表｜福袋限定パッケージ'],
+        ['オリジナルニット トートバッグ（全3色から選択）', 0, 2, '定価非公表｜ダークネイビー/アイボリー/グレーから好きな色を選択']
+      ],
+      sourceName: 'リンガーハット公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://www.ringerhut.jp/happybag2026_2027/' },
+        { label: 'ニュースリリース(11/25)', url: 'https://www.ringerhut.co.jp/info/2026/1125_1/' }
+      ],
+      statusRules: [
+        { until: '2026-12-10T00:00:00+09:00', text: '発売前｜12/10(木)から順次販売', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（12/10〜・数量限定）｜公式に「多くの店舗で完売」とのお知らせあり', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '販売開始', when: '2026/12/10(木)〜順次', sub: '全国のリンガーハット（一部店舗除く）・お一人様5個まで・なくなり次第終了', dt: '2026-12-10T00:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '福袋の販売開始', calDesc: 'リンガーハット 福袋2027（3,500円）の販売開始（12/10〜順次・全国のリンガーハット、一部店舗除く）。数量限定・なくなり次第終了・予約不可。' },
+        { key: 'expiry', label: 'お食事割引券期限', when: '2027/2/28(日)', sub: 'お食事割引券 500円×6枚（総額3,000円分）', dt: '2027-02-28T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'お食事割引券の有効期限', calDesc: 'リンガーハット 福袋2027のお食事割引券（500円×6枚＝3,000円分）の有効期限。2027/2/28(日)まで。1会計で複数枚可・テイクアウト可・おつりなし。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['お食事割引券 6枚', '500円×6枚＝3,000円分。有効期限 2027/2/28(日)。1会計で複数枚使用可。テイクアウト可（容器代別）。おつりなし・現金との引換不可。購入当日から利用可'],
+        ['併用・対象外', '歳時記カレンダーのクーポンとの併用のみ可（他のクーポン・割引券は不可）。自販機・オンラインショップ・モバイルオーダー・デリバリー不可。日本国内のリンガーハットのみ'],
+        ['カレンダー', '2027年カレンダー。毎月「100円割引券」が2枚付き（1人1回につき1枚利用可）'],
+        ['食品・グッズ（定価非公表）', '長崎ちゃんぽん半生麺／長崎ちゃんぽんスープ濃縮タイプ／プチポテト（ちゃんぽん風味）／工場名物かりんとう／杏仁豆腐／オリジナルニットトートバッグ（全3色から選択）。定価非公表のため0円で計算'],
+        ['販売方式', '2026/12/10(木)より順次、全国のリンガーハット（一部店舗除く）で数量限定販売。予約・取り置き不可。お一人様5個まで。公式ページに「現在多くの店舗で完売」の案内あり'],
+        ['価格', '3,500円（税込）']
+      ]
+    },
+    ootoya5000: {
+      key: 'ootoya5000', kind: '2027', genre: 'food',
+      shortName: '大戸屋 特盛まんぷく袋 5,000', voucher: 5400,
+      keywords: 'おおとや とくもり まんぷくぶくろ まんぷくーぽん 七味 ケイコロール 定食',
+      calName: '大戸屋 冬の福袋 特盛まんぷく袋 2027',
+      label: '大戸屋 冬の福袋「特盛 まんぷく袋」2027（5,000円）',
+      name: '大戸屋 冬の福袋「特盛 まんぷく袋」2027（5,000円）',
+      price: 5000, shipping: 0,
+      items: [
+        ['まんぷくーぽん 300円×18枚（5,400円分）', 5400, 2, '有効期間 2026/12/28(月)〜2027/6/28(月)｜1会計税込1,000円ごとに1枚・枚数上限なし・デリバリー/福袋購入/セルフレジ不可・他割引/アプリポイント特典と併用不可・防衛省店/虎の門病院店は対象外', 18, 300],
+        ['八幡屋礒五郎コラボ七味「大戸屋七福味」2027年干支缶（赤・黒2個セット）', 0, 2, '定価非公表｜長野・善光寺名物「八幡屋礒五郎」とのコラボ七味・2027年の干支をあしらった限定缶'],
+        ['しそひじき(50g)', 0, 2, '定価非公表｜1袋'],
+        ['もちもち五穀ご飯(30g)×6袋', 0, 2, '定価非公表｜大麦・とうもろこし・黒米・黒ごま・白ごま'],
+        ['ごまめしお(30g)', 0, 2, '定価非公表｜1袋'],
+        ['大戸屋 生のり佃煮(100g)', 0, 2, '定価非公表｜小豆島の生のり100%使用'],
+        ['大戸屋の旨だし 冬版パッケージ(10g×10袋)', 0, 2, '定価非公表｜いわし・さば・宗田の3種の節＋昆布・荒本鰹節'],
+        ['型友禅テキスタイル ハンドバッグ（ケイコロールコラボ）', 0, 2, '定価非公表｜京都・山元染工場のブランド「ケイコロール」コラボ・内ポケット/ボタン留め付き'],
+        ['型友禅テキスタイル ミトン（ケイコロールコラボ）', 0, 2, '定価非公表｜ミトンと鍋敷きの2WAY仕様']
+      ],
+      sourceName: '大戸屋公式',
+      links: [
+        { label: '公式・ニュース(10/19) ↗', url: 'https://www.ootoya.com/news/292.html' },
+        { label: 'プレスリリース(10/28)', url: 'https://prtimes.jp/main/html/rd/p/000000404.000017712.html' }
+      ],
+      statusRules: [
+        { until: '2026-11-04T14:00:00+09:00', text: '事前予約開始前（11/4 14:00〜）', tone: 'pre', short: '予約前' },
+        { until: '2026-12-01T00:00:00+09:00', text: '事前ネット予約受付中（〜11/30 23:59）', tone: 'open', short: '予約受付中' },
+        { until: '2026-12-28T00:00:00+09:00', text: '発売前｜事前予約は終了・12/28(月)から店頭販売/予約分受取', tone: 'pre', short: '発売前' },
+        { until: '2027-01-14T23:59:59+09:00', text: '店頭販売中（12/28〜2027/1/14・数量限定/なくなり次第終了）', tone: 'open', short: '店頭販売中' },
+        { until: null, text: '販売終了（店頭販売 〜2027/1/14）', tone: 'end', short: '販売終了' }
+      ],
+      events: [
+        { key: 'reserve', label: '予約締切', when: '2026/11/30(月) 23:59', sub: '事前ネット予約 11/4(水)14:00〜11/30(月)23:59（約2.2万袋・終了）', dt: '2026-11-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '事前ネット予約の締切', calDesc: '大戸屋 冬の福袋「特盛まんぷく袋」2027（5,000円）の事前ネット予約締切（11/4 14:00〜11/30 23:59）。予約分の受取は12/28〜2027/1/7。' },
+        { key: 'pickup', label: '予約分受取', when: '2026/12/28(月)〜2027/1/7(木)', sub: '事前ネット予約分の店頭受取（定休日・臨時休業日を除く）', dt: '2026-12-28T00:00:00+09:00', end: '2027-01-07T23:59:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: '予約分の店頭受取期間', calDesc: '大戸屋 冬の福袋「特盛 まんぷく袋」2027の事前予約分の店頭受取期間（2026/12/28〜2027/1/7・定休日/臨時休業日を除く）。' },
+        { key: 'sale', label: '店頭販売', when: '2026/12/28(月)〜2027/1/14(木)', sub: '店頭販売分 約1.3万袋・予約不可・なくなり次第終了・EC販売なし', dt: '2026-12-28T00:00:00+09:00', end: '2027-01-14T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '店頭販売期間', calDesc: '大戸屋 冬の福袋「特盛 まんぷく袋」2027（5,000円）の店頭販売期間（2026/12/28〜2027/1/14）。事前予約分とは別に約1.3万袋・予約不可・なくなり次第終了。' },
+        { key: 'expiry', label: 'クーポン有効期限', when: '2027/6/28(月)', sub: 'まんぷくーぽん 300円×18枚（5,400円分）', dt: '2027-06-28T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'まんぷくーぽんの有効期限', calDesc: '大戸屋 冬の福袋「特盛 まんぷく袋」2027の「まんぷくーぽん」（300円×18枚＝5,400円分）の有効期限。2026/12/28〜2027/6/28。1会計税込1,000円ごとに1枚利用可。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['まんぷくーぽん 5,400円分', '300円クーポン18枚＝5,400円分（販売価格5,000円を400円上回る）。有効期間 2026/12/28〜2027/6/28。全国の大戸屋ごはん処（フードコート含む・一部対象外）で1会計税込1,000円ごとに1枚・枚数上限なし。デリバリー・福袋購入・セルフレジ不可、他割引/サービス特典/アプリポイント特典と併用不可、おつり・換金不可。防衛省店・虎の門病院店は対象外'],
+        ['使い切りの目安', '18枚を使い切るには期限までに合計税込18,000円以上の会計が必要（1,000円ごと1枚・端数は枚数に数えない）。少ない会計なら使う枚数ステッパーで減らして実質価値を調整できる'],
+        ['食品6点＋バッグ・ミトン（定価非公表）', '八幡屋礒五郎コラボ七味「大戸屋七福味」2027年干支缶(赤・黒2個セット)／しそひじき50g／もちもち五穀ご飯30g×6袋／ごまめしお30g／生のり佃煮100g／大戸屋の旨だし冬版10g×10袋／型友禅テキスタイル ハンドバッグ・ミトン（京都・山元染工場のケイコロールコラボ）。定価非公表のため0円で計算'],
+        ['販売方式', '事前ネット予約 2026/11/4 14:00〜11/30 23:59（終了・約2.2万袋）→予約分受取 12/28〜2027/1/7。店頭販売 2026/12/28〜2027/1/14（約1.3万袋・予約不可・なくなり次第終了・EC販売なし）。一度の購入は3個まで。一部店舗で扱いなし'],
+        ['価格', '5,000円（税込）']
+      ]
+    },
+    zetteria3900: {
+      key: 'zetteria3900', kind: '2027', genre: 'food',
+      shortName: 'ゼッテリア HAPPY BAG 3,900', voucher: 3900,
+      keywords: 'ぜってりあ はっぴーばっぐ ハンバーガー クーポン ポーチ コーデュロイ チャーム',
+      calName: 'ゼッテリア HAPPY BAG 2027',
+      label: 'ゼッテリア HAPPY BAG 2027（3,900円）',
+      name: 'ゼッテリア HAPPY BAG 2027（3,900円）',
+      price: 3900, shipping: 0,
+      items: [
+        ['お食事クーポン 300円×13枚（3,900円分）', 3900, 2, '有効期間 2026/12/23(水)〜2027/4/30(金)｜税込300円以上の1会計で複数枚可・一部店舗除く・福袋購入/モバイルオーダー/デリバリー不可・おつりなし', 13, 300],
+        ['コーデュロイバッグ（ネイビー）', 0, 2, '定価非公表｜約H230×W290×D130mm・持ち手全長300mm・内ポケット付き・保温冷ポーチが収納できるサイズ'],
+        ['保温冷ポーチ（ノルディック柄）', 0, 2, '定価非公表｜約H210×W260×D110mm・500mlペットボトル収納可・バーガーセットも入る'],
+        ['ランダム合皮チャーム（全4種から1種）', 0, 2, '定価非公表｜約H40×W40mm・デザインは選べない']
+      ],
+      sourceName: 'ゼッテリア公式',
+      links: [
+        { label: '公式・HAPPY BAG 2027 ↗', url: 'https://www.zetteria.jp/special/fukubukuro_202612/' },
+        { label: 'ニュースリリース(11/19)', url: 'https://www.zetteria.jp/news/press/fukubukuro_202611.pdf' },
+        { label: 'プレスリリース(11/19)', url: 'https://prtimes.jp/main/html/rd/p/000001210.000097263.html' }
+      ],
+      statusRules: [
+        { until: '2026-12-23T09:00:00+09:00', text: '発売前｜12/23(水) 9:00から店頭販売', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（12/23 9:00〜・数量限定/なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '販売スタート', when: '2026/12/23(水) 9:00〜', sub: '一部店舗を除く269店舗（11/19時点）・予約不可・数量限定・お一人様4個まで', dt: '2026-12-23T09:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'HAPPY BAG 2027 販売スタート', calDesc: 'ゼッテリア HAPPY BAG 2027（3,900円）の販売開始（12/23 9:00〜・一部店舗を除く269店舗・予約不可・数量限定・お一人様4個まで）。' },
+        { key: 'expiry', label: 'クーポン期限', when: '2027/4/30(金)', sub: 'お食事クーポン 300円×13枚 ／ 絶品ビーフバーガー商品無料券', dt: '2027-04-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'お食事クーポンの有効期限', calDesc: 'ゼッテリア HAPPY BAG 2027のお食事クーポン（300円×13枚＝3,900円分）と、10個に1個入る絶品ビーフバーガー商品無料券の有効期限。2027/4/30(金)まで。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['お食事クーポン 3,900円分', '300円×13枚＝3,900円分（販売価格と同額）。有効期間 2026/12/23〜2027/4/30。税込300円以上の1会計につき複数枚利用可。全国のゼッテリア（八景島シーサイドオアシスFS店・ZOZOマリンスタジアム店を除く）。福袋購入・モバイルオーダー・デリバリー不可、おつりなし'],
+        ['ラッキーチャンス', '10個につき1個の割合で「絶品ビーフバーガー商品無料券」が入る（有効期限 2027/4/30・一部店舗除く）。確実には入っていないので判定に含めず'],
+        ['グッズ3点（定価非公表）', 'コーデュロイバッグ（約H230×W290×D130mm・持ち手全長300mm）／保温冷ポーチ（約H210×W260×D110mm・バーガー/ポテト/ドリンクが入る）／ランダム合皮チャーム（全4種・約H40×W40mm）。定価非公表のため0円で計算'],
+        ['販売方式', '2026/12/23(水)9:00〜 予約不可・店頭販売のみ。一部店舗を除く269店舗（11/19時点）・数量限定でなくなり次第終了・お一人様4個まで。販売開始時刻は店舗により異なる場合あり'],
+        ['価格', '3,900円（税込）']
+      ]
+    },
+    cocos4840: {
+      key: 'cocos4840', kind: '2027', genre: 'food',
+      shortName: 'ココス 冬の福袋 4,840', voucher: 4400,
+      keywords: 'ここす ふぁみれすとらん りんご ハニーアップルティー お食事券 マグカップ',
+      calName: 'ココス 冬の福袋 2027',
+      label: 'ココス 冬の福袋 2027（4,840円）',
+      name: 'ココス 冬の福袋 2027（4,840円）',
+      price: 4840, shipping: 0,
+      items: [
+        ['ココスのお食事券 500円券×8枚（店内飲食で税込4,400円相当）', 4400, 2, '有効期間 2027/1/1(金)10:00〜2027/6/30(水)｜1枚=税引前金額から500円引き（店内飲食は税込550円・テイクアウトは税込540円）・1会計で複数枚可・他クーポン/優待券併用可・おつりなし・売店商品不可', 8, 550],
+        ['コーデュロイバッグ（アイボリー×ベージュ）', 0, 2, '定価非公表｜約W255×H230×D100mm（持ち手含まず）・ポリエステル・500mlペットボトル/折りたたみ傘が入る'],
+        ['りんご柄マグカップ', 0, 2, '定価非公表｜磁器・約φ78×H90mm・容量約300ml（満水）'],
+        ['ティーストレーナー（りんご型）', 0, 2, '定価非公表｜りんご本体約W50×H46mm・全長約170mm・シリコーンゴム'],
+        ['ハニーアップルティー（25g・福袋限定）', 0, 2, '定価非公表｜ネパール・カンチェンジュンガ茶園のフェアトレード茶葉使用・抽出時間約5分'],
+        ['マグカップカバー', 0, 2, '定価非公表｜約φ100×H30mm・シリコーンゴム'],
+        ['コルクコースター', 0, 2, '定価非公表｜約φ90×H3mm・コルク']
+      ],
+      sourceName: 'ココス公式',
+      links: [
+        { label: '公式・冬の福袋2027 ↗', url: 'https://www.cocos-jpn.co.jp/luckybag2027/' },
+        { label: 'ニュース(11/10)', url: 'https://www.f-star.co.jp/?key=1182&mode=news_view' }
+      ],
+      statusRules: [
+        { until: '2026-11-20T10:00:00+09:00', text: '予約開始前（11/20 10:00〜）', tone: 'pre', short: '予約前' },
+        { until: '2026-12-25T00:00:00+09:00', text: '予約受付中｜店頭予約のみ（お渡し 12/28〜1/7）', tone: 'open', short: '予約受付中' },
+        { until: null, text: '全店で販売終了（ご好評につき完売・公式案内）', tone: 'end', short: '販売終了' }
+      ],
+      events: [
+        { key: 'reserve', label: '予約開始', when: '2026/11/20(金) 10:00〜', sub: '店頭レジのみ・電話/WEB予約なし・お一人様3個まで・全店50,000個限定', dt: '2026-11-20T10:00:00+09:00', kind: 'moment', passedTag: '開始済', calTitle: '冬の福袋2027 予約受付開始', calDesc: 'ココス 冬の福袋 2027（4,840円）の店頭予約受付開始（11/20 10:00〜・全国のココス504店舗、Airport Dining関西国際空港店を除く）。お一人様3個まで。' },
+        { key: 'pickup', label: 'お渡し期間', when: '2026/12/28(月)〜2027/1/7(木)', sub: '予約した店舗で引換券を渡してお渡し', dt: '2026-12-28T00:00:00+09:00', end: '2027-01-07T23:59:00+09:00', kind: 'range', nowTag: 'お渡し期間中', expiredTag: '終了', calTitle: '冬の福袋2027 お渡し期間', calDesc: 'ココス 冬の福袋 2027（4,840円）のお渡し期間（2026/12/28〜2027/1/7・予約店舗）。' },
+        { key: 'expiry', label: 'お食事券期限', when: '2027/6/30(水)', sub: 'ココスのお食事券 500円券×8枚（店内飲食で税込4,400円相当）', dt: '2027-06-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'お食事券の有効期限', calDesc: 'ココス 冬の福袋 2027のココスのお食事券（500円券×8枚）の有効期限。2027/1/1(金)10:00〜2027/6/30(水)。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['お食事券 500円券×8枚', '有効期間 2027/1/1(金)10:00〜2027/6/30(水)（11/12付で12/28開始から変更）。店内飲食は8枚合計で税込4,400円相当（1枚＝税込550円引き）、テイクアウトは税込4,320円相当（1枚＝税込540円）。1枚につきレシートの税引前金額から500円引き。1会計で複数枚可・他クーポン/優待券併用可・おつりなし・売店商品不可'],
+        ['りんごテーマのグッズ・紅茶（定価非公表）', 'コーデュロイバッグ（約W255×H230×D100mm）／りんご柄マグカップ（磁器・約φ78×H90mm・約300ml）／ティーストレーナー（りんご型・全長約170mm）／ハニーアップルティー25g（ネパール・カンチェンジュンガ茶園のフェアトレード茶葉）／マグカップカバー／コルクコースター。定価非公表のため0円で計算'],
+        ['販売方式', '店頭レジでの予約販売のみ（11/20 10:00〜・電話/WEB予約なし・当日販売なし・お一人様3個まで）→お渡し 12/28〜2027/1/7。全店合計50,000個限定。公式ページに「ご好評につき、全店で販売終了いたしました」の案内（2026/12/25時点）。Airport Dining関西国際空港店は対象外'],
+        ['価格', '4,840円（税込）']
+      ]
+    },
+    matsuya6390: {
+      key: 'matsuya6390', kind: '2027', genre: 'food',
+      shortName: '松屋 懸賞付き新春福袋 6,390', voucher: 0,
+      keywords: 'まつや まつやフーズ 牛めしの具 シュクメルリ もつ鍋 福袋 懸賞 冷凍',
+      calName: '松屋 2027年 懸賞付き新春福袋 14種26食',
+      label: '松屋 2027年 懸賞付き新春福袋 14種26食（6,390円）',
+      name: '松屋 2027年 懸賞付き新春福袋 14種26食（6,390円）',
+      price: 6390, shipping: 0,
+      items: [
+        ['松屋牛めしの具（プレミアム仕様）120g×6食', 2880, 2, '公式オンラインショップ単品価格 480円×6食（税込）｜1袋120g'],
+        ['松屋オリジナルカレー×3食', 1350, 2, '公式オンラインショップ単品価格 450円×3食（税込）｜1食180g'],
+        ['マイカリー食堂 欧風カレー×1食', 450, 2, '公式オンラインショップ単品価格 450円（税込）｜1袋180g'],
+        ['マイカリー食堂 プレーンカレー×1食', 450, 2, '公式オンラインショップ単品価格 450円（税込）｜1袋180g'],
+        ['松屋バターチキンカレー×2食', 1700, 2, '公式オンラインショップ単品価格 850円×2食（税込）｜180g'],
+        ['松屋親子丼の具×1食', 650, 2, '公式オンラインショップ単品価格 650円（税込）｜135g'],
+        ['松屋牛めしバーガー×2食', 1000, 2, '公式オンラインショップ単品価格 500円×2食（税込）｜1個130g（ライスバーガー）'],
+        ['松屋シャリアピンハンバーグ×1食', 800, 2, '公式オンラインショップ単品価格 800円（税込）｜85g'],
+        ['松屋チャプチェ×1食', 600, 2, '公式オンラインショップ単品価格 600円（税込）｜180g'],
+        ['松屋シュクメルリ×1食', 850, 2, '公式オンラインショップ単品価格 850円（税込）｜190g'],
+        ['松軒 焼餃子（5個入×2袋）×2食', 1000, 2, '公式オンラインショップ単品価格 500円×2食（税込）｜1袋125g（25g×5個）'],
+        ['松のや ロースとんかつ×1食', 600, 2, '公式オンラインショップ単品価格 600円（税込）｜1個90g'],
+        ['松屋 牛めし味コロッケ 6個入（2人前）', 900, 2, '公式オンラインショップ単品価格 900円（税込）｜360g'],
+        ['松鷹や 博多風もつ鍋 2人前', 3480, 2, '公式オンラインショップ単品価格 3,480円（税込）｜牛もつ200g・濃縮スープ150g・麺150g・薬味']
+      ],
+      sourceName: '松屋フーズ公式',
+      links: [
+        { label: '公式・ニュース(10/1) ↗', url: 'https://www.matsuyafoods.co.jp/whatsnew/topics/181537.html' },
+        { label: 'プレスリリース(10/1)', url: 'https://prtimes.jp/main/html/rd/p/000001020.000047538.html' }
+      ],
+      statusRules: [
+        { until: '2026-10-03T00:00:00+09:00', text: '販売開始前（10/3 0:00〜）', tone: 'pre', short: '販売前' },
+        { until: '2027-03-01T00:00:00+09:00', text: '公式通販 販売中（10/3〜2027/2/28 23:59・売り切れ次第終了）', tone: 'open', short: '販売中' },
+        { until: null, text: '販売終了（2027/2/28まで）', tone: 'end', short: '販売終了' }
+      ],
+      events: [
+        { key: 'sale', label: '販売期間', when: '2026/10/3(土)0:00〜2027/2/28(日)23:59', sub: '松屋公式オンラインショップ等・売り切れ次第終了・送料無料', dt: '2026-10-03T00:00:00+09:00', end: '2027-02-28T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '懸賞付き新春福袋 販売期間', calDesc: '松屋 2027年 懸賞付き新春福袋 14種26食（6,390円・税込・送料無料）の販売期間（2026/10/3 0:00〜2027/2/28 23:59・売り切れ次第終了）。' },
+        { key: 'coupon', label: 'クーポン', when: '2026/12/10(木)12:00〜2027/1/3(日)23:59', sub: 'コード「1210FUKUK210CP0103」で6,390円→6,180円（1食238円）', dt: '2026-12-10T12:00:00+09:00', end: '2027-01-03T23:59:00+09:00', kind: 'range', nowTag: 'クーポン期間中', expiredTag: '終了', calTitle: '期間限定クーポン（6,390→6,180円）', calDesc: '松屋 2027年 懸賞付き新春福袋の期間限定クーポン。コード「1210FUKUK210CP0103」を購入画面で入力すると6,390円→6,180円（1食238円）。後付け不可。2026/12/10 12:00〜2027/1/3 23:59。' },
+        { key: 'end', label: '販売終了', when: '2027/2/28(日) 23:59', sub: '売り切れ次第販売終了', dt: '2027-02-28T23:59:00+09:00', kind: 'deadline', passedTag: '終了', calTitle: '新春福袋の販売終了', calDesc: '松屋 2027年 懸賞付き新春福袋（6,390円）の販売終了（2027/2/28 23:59）。' }
+      ],
+      notes: [
+        ['セット内容（全14種26食）', '牛めしの具120g×6食／オリジナルカレー×3食／欧風カレー1食／プレーンカレー1食／バターチキンカレー2食／親子丼の具1食／牛めしバーガー2食／シャリアピンハンバーグ1食／チャプチェ1食／シュクメルリ1食／焼餃子2食（5個入×2袋）／ロースとんかつ1食／牛肉入りコロッケ6個入（2人前）／博多もつ鍋2人前'],
+        ['単品合計', '公式発表では単品合計16,110円相当（約60%OFF・1食あたり約246円）。各単品価格は2026/12/25時点の松屋公式オンラインショップ単品販売価格（480〜3,480円）で、アプリ内合計は16,710円（公式表記と600円差）'],
+        ['期間限定クーポン', '12/10 12:00〜1/3 23:59にクーポンコード「1210FUKUK210CP0103」で6,390円→6,180円（1食238円）。購入画面で入力・後付け不可'],
+        ['懸賞', '総額100万円相当の景品が100名様に当たる（ルンバ・Apple Watch・高級ドライヤー・ホットプレート等）。当選は抽選'],
+        ['販売方式', '松屋公式オンラインショップ等で2026/10/3 0:00〜2027/2/28 23:59（売り切れ次第終了）。6,390円（税込・全国一律送料無料）。冷凍（-18℃以下）・賞味期限は製造から1年・箱サイズ縦35×横26.5×高さ13.5cm']
+      ]
+    },
+    kaldi3500: {
+      key: 'kaldi3500', kind: '2027', genre: 'cafe',
+      shortName: 'カルディ コーヒー福袋 人気 3,500', voucher: 0,
+      keywords: 'かるでぃ コーヒー 福袋 にんき ニューイヤーブレンド ブルーマウンテン バードフレンドリー',
+      calName: 'カルディ コーヒー福袋 人気セット 2027',
+      label: 'カルディ コーヒー福袋 人気セット 2027（3,500円）',
+      name: 'カルディ コーヒー福袋 人気セット 2027（3,500円）',
+      price: 3500, shipping: 0,
+      items: [
+        ['ニューイヤーブレンド2027（200g）', 1598, 2, 'カルディ公式オンラインストア単品価格 1,598円（税込）'],
+        ['ブルーマウンテンブレンド（200g）', 2786, 2, 'カルディ公式オンラインストア単品価格 2,786円（税込）'],
+        ['バードフレンドリー® ダークロースト（200g）', 1490, 2, 'カルディ公式オンラインストア単品価格 1,490円（税込）'],
+        ['バッグ（外ポケット2つ）', 0, 2, '定価非公表｜約縦26×横30×マチ13cm・持ち手31cm・グレーのラインとロゴ入り']
+      ],
+      sourceName: 'カルディコーヒーファーム公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://www.kaldi.co.jp/news/pickup/fukubukuro.html' }
+      ],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜2027年初売り（店頭）・公式オンラインは1/1 10:00〜', tone: 'pre', short: '発売前' },
+        { until: null, text: '販売中（2027年初売り〜・数量限定/店舗により異なる）', tone: 'open', short: '販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '店頭販売', when: '2027年初売り〜（店舗により異なる）', sub: 'コーヒー福袋3種は抽選なしで店頭販売・なくなり次第終了', dt: '2027-01-01T09:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'コーヒー福袋 店頭販売開始', calDesc: 'カルディ コーヒー福袋 人気セット 2027（3,500円）の店頭販売開始（2027年初売り〜）。各店舗の販売日・取扱い商品は店舗により異なる。' },
+        { key: 'online', label: 'オンライン販売', when: '2027/1/1(金) 10:00〜', sub: 'カルディ公式オンラインストア・数量限定', dt: '2027-01-01T10:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'コーヒー福袋 オンライン販売開始', calDesc: 'カルディ コーヒー福袋 人気セット 2027（3,500円）の公式オンラインストア販売開始（2027/1/1 10:00〜）。' }
+      ],
+      notes: [
+        ['コーヒー福袋 人気セット', 'ニューイヤーブレンド2027・ブルーマウンテンブレンド・バードフレンドリー® ダークロースト各200g＋バッグ。公式オンラインストア単品価格の合計は5,874円（豆3袋のみ・バッグ別）で販売価格3,500円を上回る'],
+        ['販売方式', 'コーヒー福袋3種（人気セット・豪華セット・ドリップコーヒー福袋）は抽選なし。実店舗は2027年初売り〜（販売日・取扱い商品は店舗により異なる・一部店舗で引換券配布）、公式オンラインストアは2027/1/1(金)10:00〜。数量限定・なくなり次第終了'],
+        ['対象外', '食品福袋（6,000円）とオンラインストア限定プレミアムコーヒー福袋（8,500円）は事前抽選販売のため対象外'],
+        ['価格', '3,500円（税込）']
+      ]
+    },
+    kaldi6500: {
+      key: 'kaldi6500', kind: '2027', genre: 'cafe',
+      shortName: 'カルディ コーヒー福袋 豪華 6,500', voucher: 0,
+      keywords: 'かるでぃ コーヒー 福袋 ごうか ブルーマウンテンNo.1 モカマタリ ケニア',
+      calName: 'カルディ コーヒー福袋 豪華セット 2027',
+      label: 'カルディ コーヒー福袋 豪華セット 2027（6,500円）',
+      name: 'カルディ コーヒー福袋 豪華セット 2027（6,500円）',
+      price: 6500, shipping: 0,
+      items: [
+        ['ブルーマウンテン No.1（200g）', 5378, 2, 'カルディ公式オンラインストア単品価格 5,378円（税込）｜ジャマイカ輸出規格の最高等級豆を100%使用'],
+        ['モカマタリ（200g）', 2786, 2, 'カルディ公式オンラインストア単品価格 2,786円（税込）'],
+        ['干支珈琲 ケニア ニエリ地区 ダークロースト（200g）', 0, 2, '定価非公表｜公式オンラインストアに200g単品の掲載価格なし（ドリップ1pは220円）'],
+        ['バッグ（キルティングトート・内ポケット付き）', 0, 2, '定価非公表｜約縦24×横33×マチ13cm・持ち手35cm']
+      ],
+      sourceName: 'カルディコーヒーファーム公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://www.kaldi.co.jp/news/pickup/fukubukuro.html' }
+      ],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜2027年初売り（店頭）・公式オンラインは1/1 10:00〜', tone: 'pre', short: '発売前' },
+        { until: null, text: '販売中（2027年初売り〜・数量限定/店舗により異なる）', tone: 'open', short: '販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '店頭販売', when: '2027年初売り〜（店舗により異なる）', sub: 'コーヒー福袋3種は抽選なしで店頭販売・なくなり次第終了', dt: '2027-01-01T09:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'コーヒー福袋 店頭販売開始', calDesc: 'カルディ コーヒー福袋 豪華セット 2027（6,500円）の店頭販売開始（2027年初売り〜）。各店舗の販売日・取扱い商品は店舗により異なる。' },
+        { key: 'online', label: 'オンライン販売', when: '2027/1/1(金) 10:00〜', sub: 'カルディ公式オンラインストア・数量限定', dt: '2027-01-01T10:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'コーヒー福袋 オンライン販売開始', calDesc: 'カルディ コーヒー福袋 豪華セット 2027（6,500円）の公式オンラインストア販売開始（2027/1/1 10:00〜）。' }
+      ],
+      notes: [
+        ['コーヒー福袋 豪華セット', 'ブルーマウンテンNo.1・モカマタリ・干支珈琲 ケニア ニエリ地区 ダークロースト各200g＋キルティングトートバッグ。公式オンラインストア単品価格がわかる2袋だけで5,378＋2,786＝8,164円（販売価格6,500円を1,664円上回る）'],
+        ['販売方式', 'コーヒー福袋3種は抽選なし。実店舗は2027年初売り〜（店舗により異なる）、公式オンラインストアは2027/1/1(金)10:00〜。数量限定・なくなり次第終了'],
+        ['対象外', '食品福袋（6,000円）とオンラインストア限定プレミアムコーヒー福袋（8,500円）は事前抽選販売のため対象外'],
+        ['価格', '6,500円（税込）']
+      ]
+    },
+    kaldi4000: {
+      key: 'kaldi4000', kind: '2027', genre: 'cafe',
+      shortName: 'カルディ ドリップ福袋 4,000', voucher: 0,
+      keywords: 'かるでぃ ドリップ コーヒー 福袋 28杯 ニューイヤー ゲイシャ ケニア ドイトン',
+      calName: 'カルディ ドリップコーヒー福袋 2027',
+      label: 'カルディ ドリップコーヒー福袋 2027（4,000円）',
+      name: 'カルディ ドリップコーヒー福袋 2027（4,000円）',
+      price: 4000, shipping: 0,
+      items: [
+        ['カフェカルディドリップ ニューイヤーブレンド 6個', 1320, 2, '公式オンラインストア単品価格 220円×6個（税込）', 6, 220, '個'],
+        ['カフェカルディドリップ 干支珈琲 未（ケニア ニエリ地区 ダークロースト）6個', 1320, 2, '公式オンラインストア単品価格 220円×6個（税込）', 6, 220, '個'],
+        ['カフェカルディドリップ ブルーマウンテンブレンド 6個', 1320, 2, '公式オンラインストア単品価格 220円×6個（税込）', 6, 220, '個'],
+        ['カフェカルディドリップ タイ ドイトンコーヒー 6個', 0, 2, '定価非公表｜公式オンラインストアに単品ドリップの掲載なし（公式情報を引用した記事では1個200円）'],
+        ['カフェカルディドリップ パナマ ゲイシャ 4個', 0, 2, '定価非公表｜パナマゲイシャ豆200gは6,458円（在庫なし）'],
+        ['バッグ（約縦35×横42×マチ12cm・持ち手57cm）', 0, 2, '定価非公表｜軽量バッグ・持ち手とフチにロゴ']
+      ],
+      sourceName: 'カルディコーヒーファーム公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://www.kaldi.co.jp/news/pickup/fukubukuro.html' }
+      ],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜2027年初売り（店頭）・公式オンラインは1/1 10:00〜', tone: 'pre', short: '発売前' },
+        { until: null, text: '販売中（2027年初売り〜・数量限定/店舗により異なる）', tone: 'open', short: '販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '店頭販売', when: '2027年初売り〜（店舗により異なる）', sub: 'コーヒー福袋3種は抽選なしで店頭販売・なくなり次第終了', dt: '2027-01-01T09:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'ドリップコーヒー福袋 店頭販売開始', calDesc: 'カルディ ドリップコーヒー福袋 2027（4,000円）の店頭販売開始（2027年初売り〜）。各店舗の販売日・取扱い商品は店舗により異なる。' },
+        { key: 'online', label: 'オンライン販売', when: '2027/1/1(金) 10:00〜', sub: 'カルディ公式オンラインストア・数量限定', dt: '2027-01-01T10:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'ドリップコーヒー福袋 オンライン販売開始', calDesc: 'カルディ ドリップコーヒー福袋 2027（4,000円）の公式オンラインストア販売開始（2027/1/1 10:00〜）。' }
+      ],
+      notes: [
+        ['ドリップコーヒー福袋', '5種28杯分：ニューイヤーブレンド2027／干支珈琲 ケニア ニエリ地区 ダークロースト／ブルーマウンテンブレンド各6個、タイ ドイトンコーヒー6個、パナマ ゲイシャ4個＋バッグ。公式オンラインストア単品価格がわかる3種18個で3,960円（販売価格4,000円にほぼ並ぶ）'],
+        ['販売方式', '抽選なし。実店舗は2027年初売り〜（店舗により異なる）、公式オンラインストアは2027/1/1(金)10:00〜。数量限定・なくなり次第終了'],
+        ['対象外', '食品福袋（6,000円）とオンラインストア限定プレミアムコーヒー福袋（8,500円）は事前抽選販売のため対象外'],
+        ['価格', '4,000円（税込）']
+      ]
+    },
+    gongcha7500: {
+      key: 'gongcha7500', kind: '2027', genre: 'cafe',
+      shortName: 'ゴンチャ HAPPINESS BAG 7,500', voucher: 6000,
+      keywords: 'ごんちゃ 茶 タピオカ ハピネスバッグ マグカップ 阿里山 ドリンクチケット',
+      calName: 'Gong cha original HAPPINESS BAG 2027',
+      label: 'Gong cha original HAPPINESS BAG 2027（7,500円）',
+      name: 'Gong cha original HAPPINESS BAG 2027（7,500円）',
+      price: 7500, shipping: 0,
+      items: [
+        ['My Gong cha デジタルドリンクTicket 6枚（合計約6,000円相当）', 6000, 2, '付与日 2027/1/1(金)・有効期限 2027/6/30(水)｜お好きなドリンク1杯に最大3つまでトッピング・モバイルオーダー/セルフレジ可・家族/友人へプレゼント可', 6, 1000],
+        ['景徳鎮産 茶こし付きマグカップ', 0, 2, '定価非公表｜口径85×高さ90mm・容量200ml・磁器'],
+        ['TEACRAFT ティーバッグアソート 5包', 0, 2, '定価非公表｜ストロベリー＆ローズ ダージリン2包／マスカット＆ピーチ 凍頂烏龍2包／ライチ香るジャスミン【福袋限定】1包'],
+        ['阿里山ウーロンティー 茶葉 20g（5〜6杯分）', 0, 2, '定価非公表｜高級台湾茶'],
+        ['オリジナルトートバッグ', 0, 2, '定価非公表｜高さ39×幅37×マチ12cm・A4サイズ対応・仕切り/内ポケット/ボタン付き'],
+        ['ゴンチャム めじるしチャーム（全5種からランダム1種）', 0, 2, '定価非公表｜2.8cm×2.8cm']
+      ],
+      sourceName: 'ゴンチャ ジャパン公式',
+      links: [
+        { label: '公式・HAPPINESS BAG 2027 ↗', url: 'https://campaign.gongcha.co.jp/happinessbag2027/index.html' },
+        { label: 'プレスリリース(10/29)', url: 'https://prtimes.jp/main/html/rd/p/000000446.000048503.html' }
+      ],
+      statusRules: [
+        { until: '2026-11-10T12:00:00+09:00', text: '先行販売前（11/10 12:00〜）', tone: 'pre', short: '販売前' },
+        { until: '2026-11-11T23:59:59+09:00', text: 'LEGEND/AMBASSADOR 先行販売中（〜11/11）', tone: 'open', short: '先行販売中' },
+        { until: '2026-11-13T12:00:00+09:00', text: '一般販売開始前（11/13 12:00〜）', tone: 'pre', short: '販売前' },
+        { until: '2026-11-26T23:59:59+09:00', text: '一般販売受付中（11/13 12:00〜11/26 23:59）', tone: 'open', short: '販売中' },
+        { until: null, text: '完売（ご好評につき完売・公式ページ掲載）', tone: 'end', short: '完売' }
+      ],
+      events: [
+        { key: 'pre', label: '先行販売', when: '2026/11/10(火)12:00〜11/11(水)23:59', sub: 'My Gong cha LEGEND/AMBASSADORステージ限定', dt: '2026-11-10T12:00:00+09:00', end: '2026-11-11T23:59:00+09:00', kind: 'range', nowTag: '先行販売中', expiredTag: '終了', calTitle: '先行販売期間', calDesc: 'ゴンチャ HAPPINESS BAG 2027のMy Gong cha LEGEND/AMBASSADORステージ限定 先行販売（11/10 12:00〜11/11 23:59）。' },
+        { key: 'sale', label: '一般販売', when: '2026/11/13(金)12:00〜11/26(木)23:59', sub: 'My Gong cha オンライン限定・先着順・お一人様3個まで', dt: '2026-11-13T12:00:00+09:00', end: '2026-11-26T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '一般販売期間', calDesc: 'ゴンチャ HAPPINESS BAG 2027（7,500円・税込送料込）のオンライン一般販売（11/13 12:00〜11/26 23:59・My Gong chaオンライン限定・先着順）。' },
+        { key: 'ship', label: '配送開始', when: '2027/1/1(金)〜順次', sub: '購入時の住所へ配送', dt: '2027-01-01T09:00:00+09:00', kind: 'start', nowTag: '配送中', calTitle: 'HAPPINESS BAG 2027 配送開始', calDesc: 'ゴンチャ HAPPINESS BAG 2027の配送開始（2027/1/1から順次）。ドリンクTicketの付与日も2027/1/1。' },
+        { key: 'expiry', label: 'チケット期限', when: '2027/6/30(水)', sub: 'My Gong cha デジタルドリンクTicket 6枚', dt: '2027-06-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'デジタルドリンクTicketの有効期限', calDesc: 'ゴンチャ HAPPINESS BAG 2027のMy Gong cha デジタルドリンクTicket（6枚）の有効期限。2027/6/30(水)まで。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['デジタルドリンクTicket 6枚', '1枚でお好きなドリンク1杯に最大3つまでトッピング・合計約6,000円相当（販売価格7,500円の約8割）。付与日 2027/1/1(金)・有効期限 2027/6/30(水)。有人レジ・モバイルオーダー・セルフレジで利用可、家族/友人へのプレゼントも可（受取にはMy Gong cha会員登録が必要）'],
+        ['アイテム（定価非公表）', '景徳鎮産 茶こし付きマグカップ（口径85×高さ90mm・200ml・磁器）／TEACRAFT ティーバッグアソート5包（ライチ香るジャスミンは福袋限定）／阿里山ウーロンティー茶葉20g（5〜6杯分）／オリジナルトートバッグ（高さ39×幅37×マチ12cm）／ゴンチャムめじるしチャーム（全5種からランダム1種）。定価非公表のため0円で計算'],
+        ['販売方式', 'My Gong cha オンライン限定。先行 11/10 12:00〜11/11 23:59（LEGEND/AMBASSADOR限定）、一般 11/13 12:00〜11/26 23:59。先着順・数量限定・お一人様3個まで。公式ページに「ご好評につき完売しました」の案内（2026/12/25時点）'],
+        ['価格・送料', '7,500円（税込・送料込）。配送は2027/1/1(金)から順次予定。リーフは2027年1月中旬以降付与予定']
+      ]
+    },
+    nakau3500: {
+      key: 'nakau3500', kind: '2027', genre: 'food',
+      shortName: 'なか卯 福袋 3,500', voucher: 3500,
+      keywords: 'なかう 丼 京風うどん お年玉クーポン 陶磁器 赤さじ 京風旨味だし',
+      calName: 'なか卯の福袋2027',
+      label: 'なか卯の福袋2027（3,500円）',
+      name: 'なか卯の福袋2027（3,500円）',
+      price: 3500, shipping: 0,
+      items: [
+        ['お年玉クーポン 300円×5枚', 1500, 2, '有効期間 2026/12/16(水)〜2027/6/14(月)｜メイン商品1品につき1枚・福袋購入不可・おつりなし・一部店舗除く', 5, 300],
+        ['お年玉クーポン 200円×10枚', 2000, 2, '有効期間 2026/12/16(水)〜2027/6/14(月)｜メイン商品1品につき1枚・福袋購入不可・おつりなし・一部店舗除く', 10, 200],
+        ['保温冷巾着袋（卵ドット柄）', 0, 2, '定価非公表｜約W27×H27.5×D9cm・内側アルミ蒸着'],
+        ['陶磁器碗（十草模様）', 0, 2, '定価非公表｜約φ13.5×H8cm・底に「なか卯」ロゴ'],
+        ['赤さじ・箸', 0, 2, '定価非公表｜赤さじ約19.6cm（持ち手にうさぎロゴ）・箸約21cm'],
+        ['京風旨味だし（10g×5袋入り）', 0, 2, '定価非公表｜宗田鰹節・さば節・いわし節・煮干し・国産昆布']
+      ],
+      sourceName: 'なか卯公式',
+      links: [
+        { label: '公式・なか卯の福袋2027 ↗', url: 'https://www.nakau.co.jp/jp/lp/lucky_bag_202612/' },
+        { label: 'ニュース(12/7)', url: 'https://www.nakau.co.jp/jp/news/upload/lucky_bag_20261207.pdf' },
+        { label: '完売のお知らせ(12/19)', url: 'https://www.nakau.co.jp/jp/news/upload/lucky_bag_20261219.pdf' }
+      ],
+      statusRules: [
+        { until: '2026-12-16T10:00:00+09:00', text: '販売開始前（12/16 10:00〜）', tone: 'pre', short: '販売前' },
+        { until: '2026-12-17T00:00:00+09:00', text: '店頭販売中（12/16 10:00〜・数量限定）', tone: 'open', short: '店頭販売中' },
+        { until: '2026-12-19T00:00:00+09:00', text: '販売終了（完売店舗が多数発生・公式お知らせ 12/17）', tone: 'end', short: '販売終了' },
+        { until: null, text: '完売（12/19 全店で完売・公式お知らせあり）', tone: 'end', short: '完売' }
+      ],
+      events: [
+        { key: 'sale', label: '販売開始', when: '2026/12/16(水) 10:00〜', sub: '一部店舗を除く440店舗・全店合計12,000個限定・お1人様1点限り・店頭のみ', dt: '2026-12-16T10:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'なか卯の福袋2027 販売開始', calDesc: 'なか卯の福袋2027（3,500円）の店頭販売開始（2026/12/16 10:00〜・440店舗・12,000個限定・お1人様1点限り・店内の券売機/注文タブレットで購入）。' },
+        { key: 'soldout', label: '全店完売', when: '2026/12/19(土)', sub: '公式「全店で完売いたしました」', dt: '2026-12-19T00:00:00+09:00', kind: 'moment', passedTag: '完売', calTitle: 'なか卯の福袋2027 全店完売', calDesc: 'なか卯の福袋2027が全店で完売（公式お知らせ 2026/12/19）。' },
+        { key: 'expiry', label: 'クーポン有効期限', when: '2027/6/14(月)', sub: 'お年玉クーポン 500円相当（300円×5枚・200円×10枚）', dt: '2027-06-14T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'お年玉クーポンの有効期限', calDesc: 'なか卯の福袋2027の「お年玉クーポン」3,500円分（300円×5枚・200円×10枚）の有効期限。2026/12/16〜2027/6/14。メイン商品1品につき1枚まで。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['お年玉クーポン 3,500円分', '300円×5枚＋200円×10枚＝計15枚・3,500円分（販売価格と同額）。有効期間 2026/12/16〜2027/6/14。メイン商品1品につき1枚利用可。福袋購入不可・おつりなし・一部店舗を除く全国のなか卯で利用可'],
+        ['グッズ4点（定価非公表）', '保温冷巾着袋（卵ドット柄・約W27×H27.5×D9cm・内側アルミ蒸着）／陶磁器碗（約φ13.5×H8cm）／赤さじ・箸（約19.6cm・約21cm）／京風旨味だし（10g×5袋入り）。定価非公表のため0円で計算'],
+        ['販売方式・完売状況', '2026/12/16(水)10:00から一部店舗を除く440店舗で店頭販売（全店合計12,000個・お1人様1点限り・予約/整理券なし・電話/WEB/アプリ予約なし・券売機/注文タブレットで購入）。12/17に「販売終了」、12/19に「全店で完売」を公式が発表（2026/12/25時点）'],
+        ['販売対象外の店舗', '烏丸今出川店・天童店・四条壬生店・岐阜島店・さくらんぼ東根駅前店では販売なし'],
+        ['価格', '3,500円（税込）']
+      ]
+    },
+    cosme: {
+      kind: 'sample',
+      label: 'コスメ福袋',
+      name: '〇〇 コスメ福袋 2027',
+      price: 5500, shipping: 550,
+      items: [
+        ['リップ', 2200, 2],
+        ['アイシャドウパレット', 3850, 2],
+        ['フェイスマスク5枚入り', 1430, 1],
+        ['ミニネイル', 990, 0],
+        ['ミニポーチ', 1650, 1]
+      ],
+      meta: ''
+    },
+    cafe: {
+      kind: 'sample',
+      label: 'カフェ・食品',
+      name: 'カフェ・食品福袋 2027',
+      price: 3500, shipping: 0,
+      items: [
+        ['ドリップコーヒー 10袋', 2400, 2],
+        ['オリジナルマグカップ', 1800, 1],
+        ['焼き菓子アソート', 2200, 2],
+        ['ドリップバッグ（おまけ）', 600, 0]
+      ],
+      meta: ''
+    },
+    oshi: {
+      kind: 'sample',
+      label: '推し活・アニメ',
+      name: 'アニメ コラボ福袋 2027',
+      price: 4000, shipping: 600,
+      items: [
+        ['描き下ろしアクスタ', 2200, 2],
+        ['まんまるぬいぐるみ', 2800, 2],
+        ['缶バッジ5個セット', 1500, 1],
+        ['トレカ1パック', 550, 1],
+        ['クリアファイル', 330, 0]
+      ],
+      meta: ''
+    },
+    apparel: {
+      kind: 'sample',
+      label: 'アパレル',
+      name: 'セレクトショップ アパレル福袋 2027',
+      price: 10000, shipping: 0,
+      items: [
+        ['ニット', 5500, 2],
+        ['ロングスカート', 4800, 1],
+        ['プリントTシャツ', 2900, 0],
+        ['ミニバッグ', 3200, 1]
+      ],
+      meta: ''
+    }
+  };
+
+  /* ------------------------------------------------------------
+   * Card themes (export PNG)
+   * ------------------------------------------------------------ */
+  var THEMES = {
+    ivory: {
+      label: 'ウォームアイボリー',
+      bg: '#F6F1E6', panel: '#FFFDF8', border: '#E7DDCB', ink: '#241E1A', sub: '#6B6157', muted: '#9B9085',
+      accent: '#1F7A63', chipBg: '#EFE7D8', track: '#EFE7D8',
+      pay: '#2B2620', face: '#C2AE8E',
+      good: { fg: '#13795B', bg: '#E2F3EA' }, mid: { fg: '#9A5B09', bg: '#FBEFD8' },
+      bad: { fg: '#AD3327', bg: '#FBE8E4' }, neutral: { fg: '#6B6157', bg: '#EFE9DC' }
+    },
+    mint: {
+      label: 'クリーンミント',
+      bg: '#E9F6F1', panel: '#FFFFFF', border: '#D2E9E0', ink: '#0F2E27', sub: '#4D6C63', muted: '#7E9D94',
+      accent: '#0C8F71', chipBg: '#DDF2EA', track: '#DDF0E8',
+      pay: '#123A32', face: '#8CC8B5',
+      good: { fg: '#0B8560', bg: '#DDF4EA' }, mid: { fg: '#956408', bg: '#FBEFD8' },
+      bad: { fg: '#AC3A30', bg: '#FBE8E4' }, neutral: { fg: '#4D6C63', bg: '#E4F1EC' }
+    },
+    navy: {
+      label: 'ダークネイビー',
+      bg: '#0E1A2C', panel: '#15243B', border: '#24395A', ink: '#F2F6FC', sub: '#B4C3D8', muted: '#7E92AC',
+      accent: '#6BD5C0', chipBg: '#1E3352', track: '#1E3352',
+      pay: '#E9F0FA', face: '#4E78AF',
+      good: { fg: '#69E2B4', bg: '#103A31' }, mid: { fg: '#F7C36E', bg: '#3B2E14' },
+      bad: { fg: '#FF9C92', bg: '#3E201E' }, neutral: { fg: '#B4C3D8', bg: '#1E3352' }
+    }
+  };
+
+  /* ------------------------------------------------------------
+   * Helpers
+   * ------------------------------------------------------------ */
+  function parseYen(v) {
+    if (v === null || v === undefined) return 0;
+    var s = String(v).replace(/[０-９]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    });
+    s = s.replace(/[^\d]/g, '');
+    if (!s) return 0;
+    var n = parseInt(s, 10);
+    return isFinite(n) ? n : 0;
+  }
+  function fmt(n) {
+    return Math.round(n).toLocaleString('ja-JP') + '円';
+  }
+  function fmtComma(n) {
+    return Math.round(n).toLocaleString('ja-JP');
+  }
+  function fmtSigned(n) {
+    n = Math.round(n);
+    return n > 0 ? '＋' + fmtComma(n) + '円' : n < 0 ? '−' + fmtComma(-n) + '円' : '±0円';
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function allowedRatio(r) {
+    var n = Number(r);
+    for (var i = 0; i < RATIOS.length; i++) if (Math.abs(RATIOS[i] - n) < 1e-6) return n;
+    return 1;
+  }
+
+  /* ------------------------------------------------------------
+   * 2027 preset schedule / calendar (Google Calendar + .ics)
+   * ------------------------------------------------------------ */
+  var AS_OF = '2026年12月25日時点';
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function stampUtc(d) {
+    return d.getUTCFullYear() + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate()) + 'T' +
+      pad2(d.getUTCHours()) + pad2(d.getUTCMinutes()) + pad2(d.getUTCSeconds()) + 'Z';
+  }
+  function statusFor(p, now) {
+    var t = now.getTime(), rules = p.statusRules || [];
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (r.until === null) return r;
+      if (t < new Date(r.until).getTime()) return r;
+    }
+    return { text: '', tone: 'end' };
+  }
+  function eventState(ev, now) {
+    var t = now.getTime(), s = new Date(ev.dt).getTime();
+    if (ev.kind === 'deadline' || ev.kind === 'moment') {
+      if (t > s) return { show: false, tag: ev.passedTag || (ev.kind === 'deadline' ? '終了' : '発表済'), tone: 'end' };
+      return { show: true };
+    }
+    if (ev.end) {
+      var e = new Date(ev.end).getTime();
+      if (t > e) return { show: false, tag: ev.expiredTag || '終了', tone: 'end' };
+      if (t >= s) return { show: false, tag: ev.nowTag || '期間中', tone: 'open' };
+      return { show: true };
+    }
+    if (t >= s) return { show: false, tag: ev.nowTag || '開始済み', tone: 'open' };
+    return { show: true };
+  }
+  function evSpan(ev) {
+    var s = new Date(ev.dt);
+    var e = ev.end ? new Date(ev.end) : new Date(s.getTime() + 30 * 60000);
+    return { s: s, e: e };
+  }
+  function evTitle(p, ev) { return '【' + p.calName + '】' + ev.calTitle; }
+  function evDesc(p, ev) {
+    return ev.calDesc + '\n公式: ' + p.links[0].url + '\n※' + AS_OF + 'の公式発表ベース';
+  }
+  function gcalUrl(p, ev) {
+    var sp = evSpan(ev);
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(evTitle(p, ev))
+      + '&dates=' + stampUtc(sp.s) + '/' + stampUtc(sp.e)
+      + '&details=' + encodeURIComponent(evDesc(p, ev))
+      + '&ctz=Asia/Tokyo';
+  }
+  function alarmStamp(ev, daysBefore, hourJst) {
+    var s = new Date(ev.dt);
+    var jp = new Date(s.getTime() + 9 * 3600000);
+    var t = Date.UTC(jp.getUTCFullYear(), jp.getUTCMonth(), jp.getUTCDate() - daysBefore, hourJst - 9, 0, 0);
+    return stampUtc(new Date(t));
+  }
+  function icsEsc(s) {
+    return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  }
+  function foldIcs(line) {
+    var out = [], cur = '', curLen = 0, limit = 75;
+    for (var i = 0; i < line.length; i++) {
+      var c = line.charCodeAt(i), ch = line.charAt(i), l;
+      if (c < 0x80) l = 1;
+      else if (c < 0x800) l = 2;
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < line.length) { ch += line.charAt(i + 1); i++; l = 4; }
+      else l = 3;
+      if (curLen + l > limit) { out.push(cur); cur = ' '; curLen = 1; }
+      cur += ch; curLen += l;
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+  function buildIcs(p, ev) {
+    var sp = evSpan(ev);
+    var title = evTitle(p, ev);
+    var lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//nedanbu//fukubukuro2027//JA', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:fukubukuro2027-' + p.key + '-' + ev.key + '@nedanbu',
+      'DTSTAMP:' + stampUtc(new Date()),
+      'DTSTART:' + stampUtc(sp.s),
+      'DTEND:' + stampUtc(sp.e),
+      'SUMMARY:' + icsEsc(title),
+      'DESCRIPTION:' + icsEsc(evDesc(p, ev)),
+      'URL:' + p.links[0].url
+    ];
+    var triggers = ev.alarms === 'expiry'
+      ? ['TRIGGER;VALUE=DATE-TIME:' + alarmStamp(ev, 7, 9), 'TRIGGER;VALUE=DATE-TIME:' + alarmStamp(ev, 1, 9)]
+      : ['TRIGGER;VALUE=DATE-TIME:' + alarmStamp(ev, 1, 9), 'TRIGGER:-PT30M'];
+    for (var i = 0; i < triggers.length; i++) {
+      lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(title), triggers[i], 'END:VALARM');
+    }
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    return lines.map(foldIcs).join('\r\n') + '\r\n';
+  }
+  function renderPresetMeta(key) {
+    var p = PRESETS[key];
+    if (!p || p.kind !== '2027') { $presetMeta.hidden = true; $presetMeta.innerHTML = ''; return; }
+    var now = new Date();
+    var st = statusFor(p, now);
+    var h = '';
+    var inCmp = !!(state && state.compare && state.compare.indexOf(key) >= 0);
+    h += '<div class="pm-head">';
+    h += '<span class="pm-status ' + esc(st.tone) + '">' + esc(st.text) + '</span>';
+    h += '<span class="pm-src">2027年 公式発表ベース（' + esc(AS_OF) + '）｜' + esc(p.sourceName) + '</span>';
+    h += '<button type="button" class="pm-cmp-btn' + (inCmp ? ' on' : '') + '" data-cmp-toggle="' + esc(key) + '" aria-pressed="' + (inCmp ? 'true' : 'false') + '">' + (inCmp ? '★ 比較中（押すと外す）' : '☆ 比較に追加') + '</button>';
+    h += '</div>';
+    h += '<div class="pm-sched">';
+    for (var i = 0; i < p.events.length; i++) {
+      var ev = p.events[i];
+      var es = eventState(ev, now);
+      h += '<div class="pm-ev" data-ev="' + esc(ev.key) + '" data-state="' + (es.show ? 'upcoming' : 'passed') + '">';
+      h += '<span class="pm-ev-k">' + esc(ev.label) + '</span>';
+      h += '<span class="pm-ev-v">' + esc(ev.when) + (ev.sub ? '<small>' + esc(ev.sub) + '</small>' : '') + '</span>';
+      if (es.show) {
+        h += '<span class="pm-ev-side">';
+        h += '<a class="cal-btn gcal" href="' + esc(gcalUrl(p, ev)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(ev.label + 'をGoogleカレンダーに追加') + '">📅 Google</a>';
+        h += '<button type="button" class="cal-btn ics" data-ics="' + esc(p.key) + ':' + esc(ev.key) + '" aria-label="' + esc(ev.label + 'を.icsファイルでカレンダーに追加') + '">📅 .ics</button>';
+        h += '</span>';
+      } else {
+        h += '<span class="pm-ev-side"><span class="pm-ev-tag ' + esc(es.tone || 'end') + '">' + esc(es.tag) + '</span></span>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '<p class="pm-calnote">📅 .ics＝通知付きで保存（前日9:00・30分前／期限系は7日前9:00も）｜📅 Google＝予定として追加（通知はGoogleカレンダーの設定による）</p>';
+    if (p.notes && p.notes.length) {
+      h += '<ul class="pm-notes">';
+      for (var j = 0; j < p.notes.length; j++) {
+        h += '<li><b>' + esc(p.notes[j][0]) + '</b>：' + esc(p.notes[j][1]) + '</li>';
+      }
+      h += '</ul>';
+    }
+    h += '<div class="pm-links">';
+    for (var k = 0; k < p.links.length; k++) {
+      h += '<a class="pm-link' + (k > 0 ? ' plain' : '') + '" href="' + esc(p.links[k].url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.links[k].label) + '</a>';
+    }
+    h += '</div>';
+    h += '<p class="pm-asof">※販売価格・中身は' + esc(AS_OF) + 'の公式発表ベース（状況バッジは閲覧時点で自動判定）。※店頭価格・発売状況は要確認。</p>';
+    $presetMeta.innerHTML = h;
+    $presetMeta.hidden = false;
+  }
+  function downloadIcs(key, evKey) {
+    var p = PRESETS[key];
+    if (!p) return;
+    var ev = null;
+    for (var i = 0; i < p.events.length; i++) if (p.events[i].key === evKey) ev = p.events[i];
+    if (!ev) return;
+    var ics = buildIcs(p, ev);
+    var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'fukubukuro2027_' + p.key + '_' + ev.key + '.ics';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    toast('カレンダー用ファイル（.ics）を保存しました');
+  }
+
+  var uidSeq = 0;
+  function newItem(name, price, val, note, qty, unitPrice, unitLabel, maxQty) {
+    var q = (typeof qty === 'number' && isFinite(qty) && qty >= 0) ? Math.round(qty) : null;
+    var u = (typeof unitPrice === 'number' && isFinite(unitPrice) && unitPrice > 0) ? Math.round(unitPrice) : null;
+    var isTicket = (q !== null && u !== null);
+    var m = null;
+    if (isTicket) {
+      m = (typeof maxQty === 'number' && isFinite(maxQty) && maxQty >= q) ? Math.round(maxQty) : q;
+      price = q > 0 ? fmtComma(q * u) : '0';
+    } else { q = null; u = null; }
+    return {
+      id: ++uidSeq,
+      name: name == null ? '' : String(name),
+      price: price == null ? '' : String(price),
+      val: (val === 0 || val === 1 || val === 2) ? val : 1,
+      note: note == null ? '' : String(note),
+      qty: q,
+      unitPrice: u,
+      unitLabel: isTicket ? (unitLabel ? String(unitLabel) : '枚') : null,
+      maxQty: m
+    };
+  }
+  function itemFromPreset(a) {
+    return newItem(a[0], a[1] > 0 ? fmtComma(a[1]) : '', a[2], a[3], (a.length > 4 ? a[4] : null), (a.length > 5 ? a[5] : null), (a.length > 6 ? a[6] : null));
+  }
+  function defaultSecret() {
+    return { name: '', price: '', shipping: '', ticket: '', ratio: 1, points: '', totalValue: '' };
+  }
+  function normalizeCompare(arr) {
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var k = arr[i];
+      if (PRESETS[k] && PRESETS[k].kind === '2027' && out.indexOf(k) < 0) out.push(k);
+      if (out.length >= 4) break;
+    }
+    return out;
+  }
+  function presetState(key) {
+    var p = PRESETS[key];
+    return {
+      tab: 'known',
+      name: p.name,
+      price: fmtComma(p.price),
+      shipping: fmtComma(p.shipping),
+      items: p.items.map(itemFromPreset),
+      theme: 'ivory',
+      presetId: key,
+      compare: [],
+      secret: defaultSecret()
+    };
+  }
+
+  /* ------------------------------------------------------------
+   * State
+   * ------------------------------------------------------------ */
+  var state = null;
+
+  function normalizeSecret(o) {
+    o = o && typeof o === 'object' ? o : {};
+    return {
+      name: typeof o.name === 'string' ? o.name : '',
+      price: o.price == null ? '' : String(o.price),
+      shipping: o.shipping == null ? '' : String(o.shipping),
+      ticket: o.ticket == null ? '' : String(o.ticket),
+      ratio: allowedRatio(o.ratio),
+      points: o.points == null ? '' : String(o.points),
+      totalValue: o.totalValue == null ? '' : String(o.totalValue)
+    };
+  }
+  function normalizeKnown(o) {
+    var items = Array.isArray(o.items) ? o.items.map(function (it) {
+      return newItem(it && it.name, it && it.price, it && it.val, it && it.note, it && it.qty, it && it.unitPrice, it && it.unitLabel, it && it.maxQty);
+    }) : [];
+    return {
+      name: typeof o.name === 'string' ? o.name : '',
+      price: o.price == null ? '' : String(o.price),
+      shipping: o.shipping == null ? '' : String(o.shipping),
+      items: items,
+      theme: (o.theme && THEMES[o.theme]) ? o.theme : 'ivory',
+      presetId: (o.presetId && PRESETS[o.presetId]) ? o.presetId : null,
+      compare: normalizeCompare(o.compare)
+    };
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          var k = normalizeKnown(o);
+          k.tab = o.tab === 'secret' ? 'secret' : 'known';
+          k.secret = normalizeSecret(o.secret);
+          return k;
+        }
+      }
+      // safe migration from v1
+      var raw1 = localStorage.getItem(KEY_V1);
+      if (raw1) {
+        var o1 = JSON.parse(raw1);
+        if (o1 && typeof o1 === 'object') {
+          var k1 = normalizeKnown(o1);
+          k1.tab = 'known';
+          k1.compare = [];
+          k1.secret = defaultSecret();
+          return k1;
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        v: 4,
+        tab: state.tab,
+        name: state.name, price: state.price, shipping: state.shipping,
+        items: state.items.map(function (it) {
+          var o = { name: it.name, price: it.price, val: it.val, note: it.note || '' };
+          if (it.qty !== null && it.qty !== undefined && it.unitPrice) { o.qty = it.qty; o.unitPrice = it.unitPrice; o.unitLabel = it.unitLabel || '枚'; o.maxQty = it.maxQty; }
+          return o;
+        }),
+        theme: state.theme, presetId: state.presetId,
+        compare: state.compare,
+        secret: state.secret
+      }));
+    } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------
+   * Calculation : 中身がわかる
+   * ------------------------------------------------------------ */
+  function calcKnown() {
+    var price = parseYen(state.price), ship = parseYen(state.shipping);
+    var total = price + ship, face = 0, rawReal = 0, partial = 0;
+    var counts = { 2: 0, 1: 0, 0: 0 };
+    state.items.forEach(function (it) {
+      var p = parseYen(it.price);
+      var hasName = String(it.name || '').trim().length > 0;
+      face += p;
+      rawReal += p * (it.val === 2 ? 100 : it.val === 1 ? 50 : 0);
+      if (p > 0 || hasName) counts[it.val] += 1;
+      if (hasName && p <= 0) partial += 1;
+    });
+    var real = Math.round(rawReal / 100);
+    var rateFace = total > 0 ? Math.round(face / total * 100) : null;
+    var rateReal = total > 0 ? Math.round(real / total * 100) : null;
+    var v;
+    if (price <= 0) {
+      v = { key: 'neutral', emoji: '🛒', text: '販売価格を入れると判定するよ', head: '販売価格を入れてね', sub: '価格と中身を入れると判定が出ます' };
+    } else if (face <= 0) {
+      v = { key: 'neutral', emoji: '🧾', text: '中身の定価を入れると判定するよ', head: '中身の定価を入れてね', sub: 'アイテムの定価・相場を入れると判定が出ます' };
+    } else if (real > total) {
+      var d = real - total;
+      v = { key: 'good', emoji: '✨', text: '実質 ＋' + fmt(d) + ' お得！買い！', head: '実質 ＋' + fmt(d) + ' お得！買い！', sub: '実質価値 − 支払総額 ＝ ＋' + fmt(d) };
+    } else if (partial > 0) {
+      var dp = total - real;
+      if (dp === 0) {
+        v = { key: 'neutral', emoji: '🎫', text: 'グッズ定価は非公表（券で支払分は元取れ）', head: 'グッズ定価は非公表', sub: '分かる分：実質 ±0円（額面 ' + fmt(face) + '）' };
+      } else {
+        v = { key: 'neutral', emoji: '🧾', text: 'グッズ定価は非公表（分かる分：実質 −' + fmt(dp) + '）', head: 'グッズの定価は非公表', sub: '分かる分：実質 −' + fmt(dp) + '（額面 ' + fmt(face) + '）' };
+      }
+    } else if (face > total) {
+      var d2 = total - real;
+      v = { key: 'mid', emoji: '🤔', text: '額面は得だけど、バラ買い推奨（実質 −' + fmt(d2) + '）', head: 'バラ買い推奨', sub: '額面は得だけど、実質 −' + fmt(d2) };
+    } else {
+      var d3 = total - face;
+      var realDiff = Math.max(0, total - real);
+      v = { key: 'bad', emoji: '⚠️', text: '損する可能性大（額面 −' + fmt(d3) + '）', head: '損する可能性大', sub: '額面 −' + fmt(d3) + (realDiff !== d3 ? ' ／ 実質 −' + fmt(realDiff) : '') };
+    }
+    return { price: price, ship: ship, total: total, face: face, real: real, diffFace: face - total, partial: partial, verdict: v, counts: counts, rateFace: rateFace, rateReal: rateReal };
+  }
+
+  /* ------------------------------------------------------------
+   * Calculation : 中身が見えない（逆算）
+   * ------------------------------------------------------------ */
+  function calcSecret() {
+    var st = state.secret;
+    var price = parseYen(st.price), ship = parseYen(st.shipping);
+    var total = price + ship;
+    var ticket = parseYen(st.ticket);
+    var ratio = allowedRatio(st.ratio);
+    var ticketUsed = Math.round(ticket * ratio);
+    var burden = total - ticketUsed;
+    var points = parseYen(st.points);
+    var valueTotal = parseYen(st.totalValue);
+    var avg = points > 0 ? valueTotal / points : 0;
+    var need = Math.max(0, burden);
+    var needCount = null;
+    var v, status;
+
+    if (price <= 0) {
+      status = 'idle';
+      v = { key: 'neutral', emoji: '🛍', text: '販売価格を入れると逆算するよ', head: '販売価格を入れてね', sub: '価格・チケット・点数・総額を入れると逆算します' };
+    } else if (burden <= 0) {
+      status = 'win';
+      v = { key: 'good', emoji: '🎉', text: '確定チケットだけで勝利確定🎉', head: '確定チケットだけで勝利確定🎉', sub: '実質負担 ' + (burden < 0 ? '−' + fmt(-burden) : '0円') + ' ／ チケット使用 ' + fmt(ticketUsed) };
+    } else if (points <= 0 || valueTotal <= 0) {
+      status = 'pending';
+      v = { key: 'neutral', emoji: '🎲', text: '点数と総額を入れると逆算できるよ', head: '点数と総額を入れてね', sub: '実質負担 ' + fmt(burden) + ' ／ ランダム1点の平均を出して逆算します' };
+    } else {
+      needCount = Math.ceil(need / avg - 1e-9);
+      if (needCount > points) {
+        status = 'hard';
+        v = { key: 'bad', emoji: '⚠️', text: '実質回収は厳しめ⚠️（全点平均でも届かない）', head: '実質回収は厳しめ⚠️', sub: '全' + points + '点が平均 ' + fmt(avg) + ' でも ' + fmt(valueTotal) + ' ／ 必要 ' + fmt(need) };
+      } else {
+        status = 'target';
+        var key = needCount <= Math.ceil(points / 2) ? 'good' : 'mid';
+        v = { key: key, emoji: '🎯', text: '最低 ' + needCount + '個 当たりを引けば元が取れる！', head: '最低 ' + needCount + '個 当たりを引けば元が取れる！', sub: '必要回収 ' + fmt(need) + ' ÷ 1点平均 ' + fmt(avg) + ' ＝ ' + needCount + '個' };
+      }
+    }
+    return {
+      price: price, ship: ship, total: total, ticket: ticket, ratio: ratio, ticketUsed: ticketUsed,
+      burden: burden, points: points, valueTotal: valueTotal, avg: avg, need: need, needCount: needCount,
+      status: status, verdict: v
+    };
+  }
+
+  /* ------------------------------------------------------------
+   * Canvas helpers (1080 x 1350)
+   * ------------------------------------------------------------ */
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function fontStr(weight, size) { return weight + ' ' + size + 'px ' + FONT; }
+  function fitFont(ctx, text, maxW, start, min, weight) {
+    var s = start;
+    while (s > min) {
+      ctx.font = fontStr(weight, s);
+      if (ctx.measureText(text).width <= maxW) break;
+      s -= 2;
+    }
+    return s;
+  }
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var lines = [], cur = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i), test = cur + ch;
+      if (cur && ctx.measureText(test).width > maxW) { lines.push(cur); cur = ch; }
+      else cur = test;
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 0 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + '…';
+    }
+    if (!lines.length) lines.push('');
+    return lines;
+  }
+  function drawFrame(ctx, T, c) {
+    var W = 1080, H = 1350;
+    ctx.clearRect(0, 0, W, H);
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H);
+    rr(ctx, 44, 44, 992, 1262, 48);
+    ctx.fillStyle = T.panel; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = T.border; ctx.stroke();
+    // brand row
+    ctx.font = fontStr(800, 28); ctx.fillStyle = T.accent; ctx.textAlign = 'left';
+    ctx.fillText('ねだん部 ｜ 福袋損益チェック', 104, 128);
+    ctx.font = fontStr(700, 26); ctx.fillStyle = T.muted; ctx.textAlign = 'right';
+    ctx.fillText('2027 新春', 976, 128);
+    ctx.textAlign = 'left';
+    // footer
+    ctx.strokeStyle = T.border; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(104, 1200); ctx.lineTo(976, 1200); ctx.stroke();
+    ctx.font = fontStr(800, 28); ctx.fillStyle = T.accent; ctx.textAlign = 'left';
+    ctx.fillText('nedanbu.pages.dev', 104, 1256);
+    ctx.font = fontStr(700, 26); ctx.fillStyle = T.muted; ctx.textAlign = 'right';
+    ctx.fillText('#福袋2027', 976, 1256);
+    ctx.textAlign = 'left';
+  }
+
+  function drawRatePill(ctx, T, pal, x1, y, text, h, fs) {
+    if (!text) return;
+    var maxPill = 560;
+    var size = fitFont(ctx, text, maxPill - 36, fs, 14, 800);
+    ctx.font = fontStr(800, size);
+    var tw = ctx.measureText(text).width;
+    var pw = Math.min(maxPill, tw + 34);
+    var px = x1 - pw, py = y;
+    rr(ctx, px, py, pw, h, h / 2);
+    ctx.fillStyle = T.panel; ctx.globalAlpha = 0.72; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = pal.fg; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = pal.fg; ctx.textAlign = 'center';
+    ctx.fillText(text, px + pw / 2, py + h - (h - size) / 2 - 2);
+    ctx.textAlign = 'left';
+  }
+
+  function drawKnownCard(canvas, c) {
+    var T = THEMES[state.theme] || THEMES.ivory;
+    var ctx = canvas.getContext('2d');
+    drawFrame(ctx, T, c);
+    var x0 = 104, x1 = 976, maxW = x1 - x0;
+    var v = c.verdict, pal = T[v.key] || T.neutral;
+
+    // title
+    var title = String(state.name || '').replace(/\s+/g, ' ').trim() || '2027 福袋';
+    ctx.font = fontStr(800, 58); ctx.fillStyle = T.ink;
+    var lines = wrapLines(ctx, title, maxW, 2);
+    var y = 212;
+    for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], x0, y + i * 74);
+    y = y + (lines.length - 1) * 74;
+
+    // verdict box
+    var vTop = y + 26, vH = 224;
+    rr(ctx, x0, vTop, maxW, vH, 32);
+    ctx.fillStyle = pal.bg; ctx.fill();
+    var rateTxt = (c.total > 0 && c.face > 0 && c.rateFace != null) ? ('回収率 ' + c.rateFace + '% ／ 実質回収率 ' + c.rateReal + '%') : '';
+    drawRatePill(ctx, T, pal, x1, vTop + 16, rateTxt, 38, 21);
+    var head = v.emoji + ' ' + v.head;
+    var hSize = fitFont(ctx, head, maxW - 80, 54, 28, 800);
+    ctx.font = fontStr(800, hSize); ctx.fillStyle = pal.fg;
+    ctx.fillText(head, x0 + 40, vTop + 116);
+    var sSize = fitFont(ctx, v.sub, maxW - 80, 29, 18, 700);
+    ctx.font = fontStr(700, sSize); ctx.fillStyle = pal.fg;
+    ctx.fillText(v.sub, x0 + 40, vTop + 174);
+
+    // stat tiles
+    var tTop = vTop + vH + 26, tH = 204, gap = 30, tW = (maxW - gap) / 2;
+    rr(ctx, x0, tTop, tW, tH, 28); ctx.fillStyle = pal.bg; ctx.fill();
+    ctx.font = fontStr(700, 24); ctx.fillStyle = pal.fg;
+    ctx.fillText('実質価値（自分基準）', x0 + 28, tTop + 58);
+    var realStr = fmt(c.real);
+    var rSize = fitFont(ctx, realStr, tW - 56, 62, 34, 800);
+    ctx.font = fontStr(800, rSize); ctx.fillStyle = T.ink;
+    ctx.fillText(realStr, x0 + 28, tTop + 136);
+    ctx.font = fontStr(700, 22); ctx.fillStyle = pal.fg;
+    ctx.fillText('◎100% ・ ◯50% ・ △0%', x0 + 28, tTop + 182);
+
+    var rx = x0 + tW + gap;
+    rr(ctx, rx, tTop, tW, tH, 28); ctx.fillStyle = T.chipBg; ctx.fill();
+    ctx.font = fontStr(700, 24); ctx.fillStyle = T.sub;
+    ctx.fillText('額面合計（定価）', rx + 28, tTop + 58);
+    var faceStr = fmt(c.face);
+    var fSize = fitFont(ctx, faceStr, tW - 56, 62, 34, 800);
+    ctx.font = fontStr(800, fSize); ctx.fillStyle = T.ink;
+    ctx.fillText(faceStr, rx + 28, tTop + 136);
+    if (c.face > 0) {
+      var chipTxt = c.diffFace > 0 ? '定価比 ＋' + fmt(c.diffFace) + 'お得' : c.diffFace < 0 ? '定価比 −' + fmt(-c.diffFace) : '定価比 ±0円';
+      var chipFg = c.diffFace > 0 ? T.good.fg : c.diffFace < 0 ? T.bad.fg : T.sub;
+      var cSize = fitFont(ctx, chipTxt, tW - 56, 25, 18, 800);
+      ctx.font = fontStr(800, cSize); ctx.fillStyle = chipFg;
+      ctx.fillText(chipTxt, rx + 28, tTop + 182);
+    }
+
+    // comparison bars
+    var bTop = tTop + tH + 44;
+    var max = Math.max(c.total, c.face, c.real, 1);
+    var rows = [
+      { label: c.ship > 0 ? '支払総額（販売価格＋送料）' : '支払総額', val: c.total, color: T.pay },
+      { label: '額面合計（定価）', val: c.face, color: T.face },
+      { label: '実質価値（自分基準）', val: c.real, color: pal.fg === T.neutral.fg && v.key === 'neutral' ? T.muted : pal.fg }
+    ];
+    for (var r = 0; r < rows.length; r++) {
+      var ry = bTop + r * 96;
+      ctx.font = fontStr(700, 28); ctx.fillStyle = T.sub; ctx.textAlign = 'left';
+      ctx.fillText(rows[r].label, x0, ry + 30);
+      ctx.font = fontStr(800, 28); ctx.fillStyle = T.ink; ctx.textAlign = 'right';
+      ctx.fillText(fmt(rows[r].val), x1, ry + 30);
+      ctx.textAlign = 'left';
+      rr(ctx, x0, ry + 46, maxW, 24, 12); ctx.fillStyle = T.track; ctx.fill();
+      var bw = rows[r].val > 0 ? Math.max(10, Math.round(maxW * rows[r].val / max)) : 0;
+      if (bw > 0) {
+        rr(ctx, x0, ry + 46, Math.min(bw, maxW), 24, 12);
+        ctx.fillStyle = rows[r].color; ctx.fill();
+      }
+    }
+
+    // legend
+    var lY = bTop + 3 * 96 + 6;
+    var totalItems = c.counts[2] + c.counts[1] + c.counts[0];
+    if (totalItems > 0) {
+      ctx.font = fontStr(700, 22); ctx.fillStyle = T.muted; ctx.textAlign = 'left';
+      var legend = '中身：◎ 絶対欲しい ' + c.counts[2] + '個 ／ ◯ まあ使う ' + c.counts[1] + '個 ／ △ いらない ' + c.counts[0] + '個';
+      fitFont(ctx, legend, maxW, 22, 16, 700);
+      ctx.font = fontStr(700, Math.min(22, fitFont(ctx, legend, maxW, 22, 16, 700))); ctx.fillStyle = T.muted;
+      ctx.fillText(legend, x0, lY + 24);
+    }
+  }
+
+  function drawSecretCard(canvas, s) {
+    var T = THEMES[state.theme] || THEMES.ivory;
+    var ctx = canvas.getContext('2d');
+    drawFrame(ctx, T, s);
+    var x0 = 104, x1 = 976, maxW = x1 - x0;
+    var v = s.verdict, pal = T[v.key] || T.neutral;
+
+    // title
+    var title = String(state.secret.name || '').replace(/\s+/g, ' ').trim() || '中身が見えない福袋';
+    ctx.font = fontStr(800, 58); ctx.fillStyle = T.ink;
+    var lines = wrapLines(ctx, title, maxW, 2);
+    var y = 212;
+    for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], x0, y + i * 74);
+    y = y + (lines.length - 1) * 74;
+
+    // verdict box
+    var vTop = y + 30, vH = 176;
+    rr(ctx, x0, vTop, maxW, vH, 32); ctx.fillStyle = pal.bg; ctx.fill();
+    var secRateTxt = (s.total > 0) ? ('チケット回収率 ' + Math.round(s.ticketUsed / s.total * 100) + '%') : '';
+    drawRatePill(ctx, T, pal, x1, vTop + 8, secRateTxt, 34, 19);
+    var head = v.emoji + ' ' + v.head;
+    var hSize = fitFont(ctx, head, maxW - 80, 54, 28, 800);
+    ctx.font = fontStr(800, hSize); ctx.fillStyle = pal.fg;
+    ctx.fillText(head, x0 + 40, vTop + 86);
+    var sSize = fitFont(ctx, v.sub, maxW - 80, 28, 18, 700);
+    ctx.font = fontStr(700, sSize); ctx.fillStyle = pal.fg;
+    ctx.fillText(v.sub, x0 + 40, vTop + 138);
+
+    // stat tiles
+    var tTop = vTop + vH + 26, tH = 176, gap = 30, tW = (maxW - gap) / 2;
+    rr(ctx, x0, tTop, tW, tH, 28); ctx.fillStyle = pal.bg; ctx.fill();
+    ctx.font = fontStr(700, 26); ctx.fillStyle = pal.fg;
+    ctx.fillText('実質負担額', x0 + 28, tTop + 52);
+    var burdenStr = s.burden < 0 ? '−' + fmt(-s.burden) : fmt(s.burden);
+    var bSize = fitFont(ctx, burdenStr, tW - 56, 60, 32, 800);
+    ctx.font = fontStr(800, bSize); ctx.fillStyle = T.ink;
+    ctx.fillText(burdenStr, x0 + 28, tTop + 124);
+    ctx.font = fontStr(700, 21); ctx.fillStyle = pal.fg;
+    var bc = s.burden <= 0 ? 'チケットだけで元取れ！' : '残り ' + fmt(s.burden) + '分を回収';
+    fitFont(ctx, bc, tW - 56, 21, 15, 700);
+    ctx.font = fontStr(700, fitFont(ctx, bc, tW - 56, 21, 15, 700));
+    ctx.fillText(bc, x0 + 28, tTop + 160);
+
+    var rx = x0 + tW + gap;
+    rr(ctx, rx, tTop, tW, tH, 28); ctx.fillStyle = T.chipBg; ctx.fill();
+    ctx.font = fontStr(700, 26); ctx.fillStyle = T.sub;
+    ctx.fillText('ランダム1点 平均', rx + 28, tTop + 52);
+    var avgStr = s.avg > 0 ? '約' + fmt(Math.round(s.avg)) : '—';
+    var aSize = fitFont(ctx, avgStr, tW - 56, 60, 32, 800);
+    ctx.font = fontStr(800, aSize); ctx.fillStyle = T.ink;
+    ctx.fillText(avgStr, rx + 28, tTop + 124);
+    ctx.font = fontStr(700, 21); ctx.fillStyle = T.sub;
+    var ac = s.points > 0 ? s.points + '点・総額 ' + fmt(s.valueTotal) : '点数・総額を入力';
+    ctx.font = fontStr(700, fitFont(ctx, ac, tW - 56, 21, 15, 700));
+    ctx.fillText(ac, rx + 28, tTop + 160);
+
+    // simulation rows
+    var simTop = tTop + tH + 32;
+    var rowH = 68, rowGap = 6;
+    var maxRows = Math.max(1, Math.min(6, Math.floor((1140 - simTop + rowGap) / (rowH + rowGap))));
+    var rows = [];
+    if (s.avg > 0 && s.points > 0) {
+      var N = s.points, totalRows = N + 1, start = 0;
+      if (totalRows > maxRows) {
+        var nc = s.needCount == null ? 0 : s.needCount;
+        start = Math.max(0, Math.min(nc - 2, totalRows - maxRows));
+      }
+      for (var k = start; k < totalRows && rows.length < maxRows; k++) {
+        rows.push({ k: k, profit: Math.round(k * s.avg) - s.burden });
+      }
+    }
+    for (var r = 0; r < rows.length; r++) {
+      var ry = simTop + r * (rowH + rowGap);
+      var ok = rows[r].profit >= 0;
+      rr(ctx, x0, ry, maxW, rowH, 22);
+      ctx.fillStyle = ok ? pal.bg : T.chipBg; ctx.fill();
+      ctx.font = fontStr(700, 28); ctx.fillStyle = ok ? pal.fg : T.sub; ctx.textAlign = 'left';
+      ctx.fillText('当たり ' + rows[r].k + '個', x0 + 30, ry + 46);
+      var pStr = rows[r].profit > 0 ? '＋' + fmt(rows[r].profit) : rows[r].profit < 0 ? '−' + fmt(-rows[r].profit) : '±0円';
+      ctx.font = fontStr(800, 30); ctx.fillStyle = ok ? pal.fg : T.ink; ctx.textAlign = 'right';
+      ctx.fillText((ok ? '★ ' : '') + pStr, x1 - 30, ry + 47);
+      ctx.textAlign = 'left';
+    }
+    // note
+    ctx.font = fontStr(700, 21); ctx.fillStyle = T.muted;
+    ctx.fillText('※当たり1個＝ランダム1点の平均定価で回収した場合の目安', x0, 1178);
+  }
+
+  /* ------------------------------------------------------------
+   * Share text
+   * ------------------------------------------------------------ */
+  function buildShareKnown(c) {
+    var lines = [];
+    lines.push('【福袋損益チェック 2027】');
+    var nm = String(state.name || '').trim();
+    if (nm) lines.push(nm);
+    lines.push(c.verdict.emoji + ' ' + c.verdict.text);
+    if (c.price > 0 && c.face > 0) {
+      lines.push('支払総額 ' + fmt(c.total) + (c.ship > 0 ? '（販売 ' + fmt(c.price) + '＋送料 ' + fmt(c.ship) + '）' : '') + ' ／ 額面 ' + fmt(c.face) + ' ／ 実質価値 ' + fmt(c.real));
+    }
+    lines.push('#福袋2027 #ねだん部');
+    return lines.join('\n');
+  }
+  function buildShareSecret(s) {
+    var lines = [];
+    lines.push('【福袋損益チェック 2027】');
+    var nm = String(state.secret.name || '').trim();
+    if (nm) lines.push(nm);
+    lines.push(s.verdict.emoji + ' ' + s.verdict.text);
+    if (s.price > 0) {
+      lines.push('実質負担 ' + (s.burden < 0 ? '−' + fmt(-s.burden) : fmt(s.burden)) + '（購入総額 ' + fmt(s.total) + ' − チケット ' + fmt(s.ticketUsed) + '）');
+      if (s.avg > 0) {
+        lines.push('ランダム1点 平均 約' + fmt(Math.round(s.avg)) + '（' + s.points + '点・総額 ' + fmt(s.valueTotal) + '相当）');
+      } else if (s.ticket > 0) {
+        lines.push('確定チケット ' + fmt(s.ticket) + ' × 使用' + Math.round(s.ratio * 100) + '%');
+      }
+    }
+    lines.push('#福袋2027 #ねだん部');
+    return lines.join('\n');
+  }
+
+  /* ------------------------------------------------------------
+   * Update UI : 中身がわかる
+   * ------------------------------------------------------------ */
+  var lastKnown = null;
+  var lastSecret = null;
+
+  function updateKnown() {
+    var c = calcKnown();
+    lastKnown = c;
+
+    $hero.dataset.verdict = c.verdict.key;
+    $vEmoji.textContent = c.verdict.emoji;
+    $vText.textContent = c.verdict.text;
+    $realVal.textContent = fmt(c.real);
+    $faceVal.textContent = fmt(c.face);
+
+    if (c.face > 0) {
+      $faceChip.hidden = false;
+      if (c.diffFace > 0) { $faceChip.textContent = '定価比 ＋' + fmt(c.diffFace) + 'お得'; $faceChip.className = 'stat-chip plus'; }
+      else if (c.diffFace < 0) { $faceChip.textContent = '定価比 −' + fmt(-c.diffFace); $faceChip.className = 'stat-chip minus'; }
+      else { $faceChip.textContent = '定価比 ±0円'; $faceChip.className = 'stat-chip zero'; }
+    } else {
+      $faceChip.hidden = true;
+    }
+
+    if (c.total > 0 && c.face > 0 && c.rateFace != null) {
+      $rateFaceChip.hidden = false;
+      $rateFaceChip.textContent = '回収率 ' + c.rateFace + '%';
+      $rateFaceChip.className = 'rate-chip' + (c.rateFace >= 100 ? ' good' : '');
+      $rateRealChip.hidden = false;
+      $rateRealChip.textContent = '実質回収率 ' + c.rateReal + '%';
+      $rateRealChip.className = 'rate-chip' + (c.rateReal >= 100 ? ' good' : (c.rateReal < 50 ? ' warn' : ''));
+    } else {
+      $rateFaceChip.hidden = true;
+      $rateRealChip.hidden = true;
+    }
+
+    var max = Math.max(c.total, c.face, c.real, 1);
+    $barPayVal.textContent = fmt(c.total);
+    $barFaceVal.textContent = fmt(c.face);
+    $barRealVal.textContent = fmt(c.real);
+    $barPay.style.width = (c.total / max * 100) + '%';
+    $barFace.style.width = (c.face / max * 100) + '%';
+    $barReal.style.width = (c.real / max * 100) + '%';
+
+    if (c.price <= 0) $heroNote.textContent = '販売価格を入れると、その場で判定が出ます。';
+    else if (c.face <= 0) $heroNote.textContent = '中身の定価を入れると、その場で判定が出ます。';
+    else if (c.partial > 0 && c.real <= c.total) $heroNote.textContent = '※ 定価非公表のアイテム' + c.partial + '件は0円で計算中。価格を入れると判定が出ます。';
+    else if (c.ship > 0) $heroNote.textContent = '支払総額 ＝ 販売価格 ' + fmt(c.price) + ' ＋ 送料 ' + fmt(c.ship);
+    else $heroNote.textContent = '送料なし ／ 支払総額 ＝ 販売価格 ' + fmt(c.price);
+
+    $itemCount.textContent = String(state.items.length);
+
+    // preset meta + schedule / calendar
+    var p = state.presetId ? PRESETS[state.presetId] : null;
+    if (p && p.kind === '2027') {
+      renderPresetMeta(state.presetId);
+    } else {
+      $presetMeta.hidden = true;
+      $presetMeta.innerHTML = '';
+    }
+  }
+
+  /* ------------------------------------------------------------
+   * Update UI : 中身が見えない
+   * ------------------------------------------------------------ */
+  function updateSecret() {
+    var s = calcSecret();
+    lastSecret = s;
+    var st = state.secret;
+
+    $hero2.dataset.verdict = s.verdict.key;
+    $secEmoji.textContent = s.verdict.emoji;
+    $secVerdict.textContent = s.verdict.text;
+    $secBurden.textContent = s.burden < 0 ? '−' + fmt(-s.burden) : fmt(s.burden);
+
+    if (s.burden < 0) { $secBurdenChip.textContent = 'チケットだけで元取れ！残りは実質タダ！'; $secBurdenChip.className = 'stat-chip plus'; }
+    else if (s.burden === 0 && s.price > 0) { $secBurdenChip.textContent = 'チケットだけで元取れ！'; $secBurdenChip.className = 'stat-chip plus'; }
+    else if (s.price > 0) { $secBurdenChip.textContent = '残り ' + fmt(s.burden) + '分を回収'; $secBurdenChip.className = 'stat-chip zero'; }
+    else { $secBurdenChip.textContent = '—'; $secBurdenChip.className = 'stat-chip zero'; }
+
+    if (s.avg > 0) {
+      $secAvg.textContent = '約' + fmt(Math.round(s.avg)) + ' / 点';
+      $secAvgChip.textContent = s.points + '点・総額 ' + fmt(s.valueTotal);
+      $secAvgChip.className = 'stat-chip';
+    } else {
+      $secAvg.textContent = '約0円 / 点';
+      $secAvgChip.textContent = s.points > 0 ? s.points + '点（総額を入れてね）' : '点数を入れてね';
+      $secAvgChip.className = 'stat-chip';
+    }
+
+    if (s.price > 0) {
+      $secNote.textContent = '購入総額 ' + fmt(s.total) + '（販売 ' + fmt(s.price) + (s.ship > 0 ? '＋送料 ' + fmt(s.ship) : '') + '）− チケット ' + fmt(s.ticket) + '×' + Math.round(s.ratio * 100) + '%（' + fmt(s.ticketUsed) + '）＝ 実質負担 ' + (s.burden < 0 ? '−' + fmt(-s.burden) : fmt(s.burden));
+    } else {
+      $secNote.textContent = '販売価格・確定チケット・点数・総額を入れると、元が取れる当たり数を逆算します。';
+    }
+
+    $ratioNote.textContent = '実際に使う見込み：' + fmt(s.ticket) + ' × ' + Math.round(s.ratio * 100) + '% ＝ ' + fmt(s.ticketUsed);
+
+    if (s.price > 0 && s.total > 0) {
+      var secPct = Math.round(s.ticketUsed / s.total * 100);
+      $secRateChip.hidden = false;
+      $secRateChip.textContent = 'チケット回収率 ' + secPct + '%';
+      $secRateChip.className = 'rate-chip' + (secPct >= 100 ? ' good' : '');
+    } else {
+      $secRateChip.hidden = true;
+    }
+
+    renderSim(s);
+  }
+
+  function renderSim(s) {
+    $simList.textContent = '';
+    $simMore.hidden = true;
+    $simMore.textContent = '';
+    if (s.price <= 0) {
+      $simEmpty.hidden = false;
+      $simEmpty.textContent = '販売価格・点数・総額を入れると、0個〜全点当たりの損益がここに並びます。';
+      return;
+    }
+    if (s.avg <= 0 || s.points <= 0) {
+      $simEmpty.hidden = false;
+      $simEmpty.textContent = 'ランダムの点数と総額の目安を入れると、当たり数別の損益がここに並びます。';
+      return;
+    }
+    $simEmpty.hidden = true;
+    $simNote.textContent = '当たり1個＝ランダム1点の平均定価（約' + fmt(Math.round(s.avg)) + '）で回収した場合の実質損益。';
+    var MAX = 30;
+    var n = Math.min(s.points, MAX - 1);
+    for (var k = 0; k <= n; k++) {
+      var profit = Math.round(k * s.avg) - s.burden;
+      var row = document.createElement('div');
+      row.className = 'sim-row' + (profit >= 0 ? ' ok' : '');
+      row.dataset.k = String(k);
+      var kk = document.createElement('span');
+      kk.className = 'sim-k';
+      kk.textContent = '当たり ' + k + '個';
+      var vv = document.createElement('span');
+      vv.className = 'sim-val';
+      vv.textContent = fmtSigned(profit);
+      row.appendChild(kk);
+      row.appendChild(vv);
+      if (profit >= 0) {
+        var tg = document.createElement('span');
+        tg.className = 'sim-tag';
+        tg.textContent = '★元取れ';
+        row.appendChild(tg);
+      }
+      $simList.appendChild(row);
+    }
+    if (s.points > n) {
+      $simMore.hidden = false;
+      $simMore.textContent = '… 全' + s.points + '点まで（' + (n + 1) + '行以降は省略）。全点当たり：' + fmtSigned(Math.round(s.points * s.avg) - s.burden);
+    }
+  }
+
+  /* ------------------------------------------------------------
+   * Shared update (card / share / sticky / save)
+   * ------------------------------------------------------------ */
+  function activeVerdictLine() {
+    if (state.tab === 'secret') {
+      return { text: lastSecret.verdict.emoji + ' ' + lastSecret.verdict.text, val: '実質負担 ' + (lastSecret.burden < 0 ? '−' + fmt(-lastSecret.burden) : fmt(lastSecret.burden)) };
+    }
+    return { text: lastKnown.verdict.emoji + ' ' + lastKnown.verdict.text, val: '実質 ' + fmt(lastKnown.real) };
+  }
+
+  function drawActiveCard() {
+    if (state.tab === 'secret') drawSecretCard($cardCanvas, calcSecret());
+    else drawKnownCard($cardCanvas, calcKnown());
+  }
+
+  function update() {
+    if (state.tab === 'secret') updateSecret();
+    else updateKnown();
+
+    drawActiveCard();
+
+    var txt = state.tab === 'secret' ? buildShareSecret(calcSecret()) : buildShareKnown(calcKnown());
+    $shareText.textContent = txt;
+    $xPostBtn.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(txt);
+
+    var sv = activeVerdictLine();
+    $sbVerdict.textContent = sv.text;
+    $sbVal.textContent = sv.val;
+
+    saveState();
+  }
+
+  function setTab(tab) {
+    state.tab = tab === 'secret' ? 'secret' : 'known';
+    var isSecret = state.tab === 'secret';
+    $panelKnown.hidden = isSecret;
+    $panelSecret.hidden = !isSecret;
+    $tabKnown.classList.toggle('active', !isSecret);
+    $tabSecret.classList.toggle('active', isSecret);
+    $tabKnown.setAttribute('aria-selected', isSecret ? 'false' : 'true');
+    $tabSecret.setAttribute('aria-selected', isSecret ? 'true' : 'false');
+    $tabHint.textContent = isSecret
+      ? '中身が見えない福袋用。確定チケットと平均定価から「最低◯個当たり」を逆算。'
+      : '公開済みの2027福袋プリセットか手入力で、定価と自分の価値から判定。';
+    update();
+    autoGrowAll();
+    onScroll();
+  }
+
+  /* ------------------------------------------------------------
+   * Items DOM
+   * ------------------------------------------------------------ */
+  function buildItemEl(it) {
+    var el = document.createElement('div');
+    el.className = 'item';
+    el.dataset.id = String(it.id);
+
+    var top = document.createElement('div');
+    top.className = 'item-top';
+
+    var nameIn = document.createElement('textarea');
+    nameIn.rows = 1;
+    nameIn.className = 'item-name';
+    nameIn.maxLength = 60;
+    nameIn.placeholder = 'アイテム名';
+    nameIn.setAttribute('aria-label', 'アイテム名');
+    nameIn.autocomplete = 'off';
+    nameIn.value = it.name;
+    nameIn.addEventListener('input', function () {
+      if (/[\r\n]/.test(nameIn.value)) nameIn.value = nameIn.value.replace(/[\r\n]+/g, ' ');
+      it.name = nameIn.value;
+      autoGrow(nameIn);
+      clearPreset();
+      update();
+    });
+
+    var isTicket = (it.qty !== null && it.qty !== undefined && it.unitPrice);
+    var wrap = document.createElement('div');
+    wrap.className = 'yen-wrap';
+    var yen = document.createElement('span'); yen.textContent = '¥';
+    var priceIn = document.createElement('input');
+    priceIn.type = 'text';
+    priceIn.inputMode = 'numeric';
+    priceIn.className = 'item-price';
+    priceIn.placeholder = '定価';
+    priceIn.setAttribute('aria-label', '定価・相場');
+    priceIn.autocomplete = 'off';
+    priceIn.value = it.price;
+    if (isTicket) {
+      priceIn.readOnly = true;
+      priceIn.setAttribute('aria-readonly', 'true');
+    } else {
+      priceIn.addEventListener('input', function () {
+        it.price = priceIn.value;
+        priceHint.textContent = parseYen(priceIn.value) > 0 ? '税込・定価目安' : '定価非公表（空欄=0円）';
+        clearPreset();
+        update();
+      });
+      priceIn.addEventListener('blur', function () {
+        var n = parseYen(priceIn.value);
+        priceIn.value = n > 0 ? fmtComma(n) : '';
+        it.price = priceIn.value;
+        priceHint.textContent = n > 0 ? '税込・定価目安' : '定価非公表（空欄=0円）';
+        update();
+      });
+    }
+    wrap.appendChild(yen); wrap.appendChild(priceIn);
+
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'item-del';
+    del.setAttribute('aria-label', 'このアイテムを削除');
+    del.textContent = '×';
+    del.addEventListener('click', function () {
+      state.items = state.items.filter(function (x) { return x.id !== it.id; });
+      clearPreset();
+      renderItems();
+      update();
+    });
+
+    var priceHint = document.createElement('span');
+    priceHint.className = 'item-price-hint';
+    priceHint.textContent = isTicket ? ('1枚¥' + fmtComma(it.unitPrice)) : (parseYen(it.price) > 0 ? '税込・定価目安' : '定価非公表（空欄=0円）');
+
+    top.appendChild(nameIn); top.appendChild(del); top.appendChild(wrap); top.appendChild(priceHint);
+
+    var seg = document.createElement('div');
+    seg.className = 'seg';
+    seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', '自分にとっての価値度');
+    var defs = [['2', '◎ 絶対欲しい'], ['1', '◯ まあ使う'], ['0', '△ いらない']];
+    var btns = [];
+    defs.forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'seg-btn' + (it.val === Number(d[0]) ? ' on' : '');
+      b.dataset.val = d[0];
+      b.textContent = d[1];
+      b.setAttribute('aria-pressed', it.val === Number(d[0]) ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        it.val = Number(d[0]);
+        btns.forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        clearPreset();
+        update();
+      });
+      btns.push(b);
+      seg.appendChild(b);
+    });
+
+    el.appendChild(top);
+    if (isTicket) {
+      var trow = document.createElement('div');
+      trow.className = 'ticket-row';
+      trow.setAttribute('role', 'group');
+      trow.setAttribute('aria-label', '使う枚数の調整');
+      var minus = document.createElement('button');
+      minus.type = 'button'; minus.className = 'step-btn'; minus.dataset.step = '-1';
+      minus.textContent = '−'; minus.setAttribute('aria-label', '使う枚数を1枚減らす');
+      var mid = document.createElement('div'); mid.className = 'step-mid';
+      var stepVal = document.createElement('span'); stepVal.className = 'step-val';
+      var stepSub = document.createElement('span'); stepSub.className = 'step-sub';
+      mid.appendChild(stepVal); mid.appendChild(stepSub);
+      var plus = document.createElement('button');
+      plus.type = 'button'; plus.className = 'step-btn'; plus.dataset.step = '1';
+      plus.textContent = '＋'; plus.setAttribute('aria-label', '使う枚数を1枚増やす');
+      function refreshTicket() {
+        var ul = it.unitLabel || '枚';
+        stepVal.textContent = it.qty + ul;
+        stepSub.textContent = '全' + it.maxQty + ul + '・1' + ul + '¥' + fmtComma(it.unitPrice);
+        minus.disabled = it.qty <= 0;
+        plus.disabled = it.qty >= it.maxQty;
+        priceIn.value = it.qty > 0 ? fmtComma(it.qty * it.unitPrice) : '0';
+      }
+      minus.addEventListener('click', function () {
+        if (it.qty <= 0) return;
+        it.qty -= 1;
+        it.price = it.qty > 0 ? fmtComma(it.qty * it.unitPrice) : '0';
+        refreshTicket();
+        update();
+      });
+      plus.addEventListener('click', function () {
+        if (it.qty >= it.maxQty) return;
+        it.qty += 1;
+        it.price = fmtComma(it.qty * it.unitPrice);
+        refreshTicket();
+        update();
+      });
+      refreshTicket();
+      trow.appendChild(minus); trow.appendChild(mid); trow.appendChild(plus);
+      el.appendChild(trow);
+    } else {
+      el.appendChild(seg);
+    }
+    if (it.note) {
+      var noteEl = document.createElement('div');
+      noteEl.className = 'item-note';
+      noteEl.textContent = it.note;
+      el.appendChild(noteEl);
+    }
+    return el;
+  }
+
+  function autoGrow(el) {
+    if (!el || !el.offsetParent) return;
+    el.style.height = 'auto';
+    el.style.height = Math.max(40, el.scrollHeight) + 'px';
+  }
+  function autoGrowAll() {
+    autoGrow($nameInput);
+    autoGrow($secName);
+    var ns = $itemList.querySelectorAll('.item-name');
+    for (var i = 0; i < ns.length; i++) autoGrow(ns[i]);
+  }
+
+  function renderItems() {
+    $itemList.textContent = '';
+    state.items.forEach(function (it) { $itemList.appendChild(buildItemEl(it)); });
+    $emptyState.hidden = state.items.length > 0;
+    $itemCount.textContent = String(state.items.length);
+    autoGrowAll();
+  }
+
+  function syncKnownInputs() {
+    $nameInput.value = state.name;
+    $priceInput.value = state.price;
+    $shipInput.value = state.shipping;
+    autoGrow($nameInput);
+  }
+  function syncSecretInputs() {
+    var s = state.secret;
+    $secName.value = s.name;
+    $secPrice.value = s.price;
+    $secShip.value = s.shipping;
+    $secTicket.value = s.ticket;
+    $secPoints.value = s.points;
+    $secValue.value = s.totalValue;
+    markRatio();
+    autoGrow($secName);
+  }
+
+  function markPreset() {
+    var btns = document.querySelectorAll('.preset-item[data-preset], .chip[data-preset]');
+    for (var i = 0; i < btns.length; i++) {
+      var isItem = btns[i].classList.contains('preset-item');
+      var on = btns[i].dataset.preset === state.presetId;
+      if (isItem) {
+        btns[i].classList.toggle('active', on);
+        btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      } else {
+        btns[i].classList.toggle('active', on);
+      }
+    }
+  }
+  function clearPreset() {
+    if (state.presetId !== null) { state.presetId = null; markPreset(); }
+  }
+  function markTheme() {
+    var btns = document.querySelectorAll('.theme-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].dataset.theme === state.theme;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function markRatio() {
+    var btns = $ratioRow.querySelectorAll('.ratio-btn');
+    var r = allowedRatio(state.secret.ratio);
+    for (var i = 0; i < btns.length; i++) {
+      var on = Math.abs(Number(btns[i].dataset.ratio) - r) < 1e-6;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  /* ------------------------------------------------------------
+   * Toast / modal / copy / download
+   * ------------------------------------------------------------ */
+  var toastTimer = null;
+  function toast(msg) {
+    $toast.textContent = msg;
+    $toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $toast.classList.remove('show'); }, 1900);
+  }
+
+  function cardFileName() {
+    var nm = String((state.tab === 'secret' ? state.secret.name : state.name) || '').trim().replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 30) || '福袋';
+    var mode = state.tab === 'secret' ? 'secret_' : '';
+    return 'fukubukuro-2027_' + mode + nm + '_' + state.theme + '.png';
+  }
+  function downloadPng() {
+    drawActiveCard();
+    var url = $cardCanvas.toDataURL('image/png');
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = cardFileName();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast('結果カードを保存しました');
+  }
+  function openModal() {
+    drawActiveCard();
+    $modalImg.src = $cardCanvas.toDataURL('image/png');
+    $modal.hidden = false;
+  }
+  function closeModal() {
+    $modal.hidden = true;
+    $modalImg.removeAttribute('src');
+  }
+
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, t.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    toast(ok ? 'コピーしました' : 'コピーできませんでした。文を長押しで選択してね');
+  }
+  function copyShareText() {
+    var t = $shareText.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('コピーしました'); }, function () { fallbackCopy(t); });
+    } else {
+      fallbackCopy(t);
+    }
+  }
+
+  /* ------------------------------------------------------------
+   * Preset actions
+   * ------------------------------------------------------------ */
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) return;
+    state.name = p.name;
+    state.price = fmtComma(p.price);
+    state.shipping = fmtComma(p.shipping);
+    state.items = p.items.map(itemFromPreset);
+    state.presetId = key;
+    syncKnownInputs();
+    renderItems();
+    markPreset();
+    update();
+    toast('「' + p.label + '」を読み込みました');
+  }
+  function clearAll() {
+    state.name = '';
+    state.price = '';
+    state.shipping = '';
+    state.items = [];
+    state.presetId = null;
+    syncKnownInputs();
+    renderItems();
+    markPreset();
+    update();
+    toast('クリアしました');
+  }
+
+  /* ------------------------------------------------------------
+   * v3: preset filter / compact grid ｜ v4: search / compare
+   * ------------------------------------------------------------ */
+  var presetFilter = 'all';
+  var presetSearch = '';
+  var compareOpen = false;
+
+  function normSearch(s) {
+    return String(s || '').toLowerCase().replace(/[\s\u3000]+/g, '');
+  }
+  function presetFace(p) {
+    var sum = 0;
+    for (var i = 0; i < p.items.length; i++) sum += (p.items[i][1] || 0);
+    return sum;
+  }
+  function presetTag(p) {
+    if (p.voucher && p.voucher >= p.price) return { cls: 'payback', text: '🎫券だけで元取れ' };
+    if (p.voucher && p.voucher > 0) return { cls: 'voucher', text: '🎫券' + fmtComma(p.voucher) + '円分' };
+    var face = presetFace(p);
+    if (face > 0) return { cls: 'voucher', text: '🧾定価' + fmtComma(face) + '円分' };
+    return { cls: 'unknown', text: '🧾グッズ定価非公表' };
+  }
+  function presetShortStatus(st) {
+    if (st && st.short) return st.short;
+    return st && st.tone === 'open' ? '販売中' : st && st.tone === 'pre' ? '発売前' : '受付終了';
+  }
+  function isCompared(k) { return !!(state && state.compare && state.compare.indexOf(k) >= 0); }
+
+  function toggleCompare(k) {
+    if (!PRESETS[k] || PRESETS[k].kind !== '2027') return;
+    var i = state.compare.indexOf(k);
+    if (i >= 0) {
+      state.compare.splice(i, 1);
+      toast('比較リストから外しました（' + state.compare.length + '/4）');
+    } else {
+      if (state.compare.length >= 4) { toast('比較は最大4件まで。1件外してから追加してね'); return; }
+      state.compare.push(k);
+      toast('「' + (PRESETS[k].shortName || PRESETS[k].label) + '」を比較に追加（' + state.compare.length + '/4）');
+    }
+    saveState();
+    renderPresetGrid();
+    renderCompare();
+    if (state.presetId) renderPresetMeta(state.presetId);
+  }
+
+  function renderCompare() {
+    var keys = (state.compare || []).filter(function (k) { return PRESETS[k] && PRESETS[k].kind === '2027'; });
+    if (keys.length !== (state.compare || []).length) state.compare = keys.slice();
+    if (!keys.length) {
+      $compareWrap.hidden = true;
+      $comparePanel.hidden = true;
+      $compareBar.className = 'compare-bar';
+      $compareBar.disabled = false;
+      $compareBar.setAttribute('aria-expanded', 'false');
+      $comparePanel.innerHTML = '';
+      compareOpen = false;
+      return;
+    }
+    $compareWrap.hidden = false;
+    if (keys.length < 2) {
+      $compareBar.className = 'compare-bar wait';
+      $compareBar.disabled = true;
+      $compareBar.textContent = '☆ 比較リスト 1件／4件（あと1件選ぶと並べて比較できるよ）';
+      $compareBar.setAttribute('aria-expanded', 'false');
+      $comparePanel.hidden = true;
+      $comparePanel.innerHTML = '';
+      compareOpen = false;
+      return;
+    }
+    $compareBar.disabled = false;
+    $compareBar.className = 'compare-bar';
+    $compareBar.innerHTML = '比較する（' + keys.length + '件）<span class="cb-arrow" aria-hidden="true">' + (compareOpen ? '▲' : '▼') + '</span>';
+    $compareBar.setAttribute('aria-expanded', compareOpen ? 'true' : 'false');
+    $comparePanel.hidden = !compareOpen;
+    if (!compareOpen) return;
+    var now = new Date();
+    var h = '<table class="cmp-table"><thead><tr><th class="cmp-rowh" scope="col">項目</th>';
+    keys.forEach(function (k) {
+      var p = PRESETS[k];
+      h += '<th scope="col"><button type="button" class="cmp-name" data-cmp-apply="' + esc(k) + '">' + esc(p.shortName || p.label) + '</button>';
+      h += '<button type="button" class="cmp-rm" data-cmp-remove="' + esc(k) + '" aria-label="' + esc((p.shortName || p.label) + 'を比較から外す') + '">×</button></th>';
+    });
+    h += '</tr></thead><tbody>';
+    h += '<tr><th class="cmp-rowh" scope="row">価格</th>';
+    keys.forEach(function (k) { h += '<td><span class="cmp-val">' + fmt(PRESETS[k].price) + '</span></td>'; });
+    h += '</tr>';
+    h += '<tr><th class="cmp-rowh" scope="row">確定券額</th>';
+    keys.forEach(function (k) {
+      var p = PRESETS[k];
+      h += '<td><span class="cmp-val">' + (p.voucher > 0 ? fmt(p.voucher) : '—') + '</span></td>';
+    });
+    h += '</tr>';
+    h += '<tr><th class="cmp-rowh" scope="row">実質差額<br><span style="font-weight:600">◎基準</span></th>';
+    keys.forEach(function (k) {
+      var p = PRESETS[k];
+      var diff = presetFace(p) - p.price;
+      var cls = diff > 0 ? 'cmp-plus' : diff < 0 ? 'cmp-minus' : 'cmp-zero';
+      h += '<td><span class="cmp-val ' + cls + '">' + fmtSigned(diff) + '</span></td>';
+    });
+    h += '</tr>';
+    h += '<tr><th class="cmp-rowh" scope="row">状態</th>';
+    keys.forEach(function (k) {
+      var st = statusFor(PRESETS[k], now);
+      var tone = (st.tone === 'open' || st.tone === 'pre') ? st.tone : 'end';
+      h += '<td><span class="cmp-st ' + tone + '">' + esc(presetShortStatus(st)) + '</span></td>';
+    });
+    h += '</tr></tbody></table>';
+    h += '<p class="cmp-note">◎基準＝全アイテムを「絶対欲しい（100%）」で評価した実質差額（額面合計−価格）。定価非公表のグッズは0円で計算。名前を押すとその福袋を開くよ。</p>';
+    $comparePanel.innerHTML = h;
+  }
+
+  function renderPresetGrid() {
+    var now = new Date();
+    var keys = Object.keys(PRESETS).filter(function (k) { return PRESETS[k].kind === '2027'; });
+    var q = normSearch(presetSearch);
+    var rows = keys.map(function (k, i) {
+      return { k: k, p: PRESETS[k], st: statusFor(PRESETS[k], now), i: i };
+    }).filter(function (r) {
+      if (presetFilter === 'buy') { if (r.st.tone === 'end') return false; }
+      else if (presetFilter === 'payback') { if (!(r.p.voucher && r.p.voucher >= r.p.price)) return false; }
+      else if (presetFilter === 'end') { if (r.st.tone !== 'end') return false; }
+      else if (presetFilter === 'cafe') { if (r.p.genre !== 'cafe') return false; }
+      else if (presetFilter === 'food') { if (r.p.genre !== 'food') return false; }
+      if (q) {
+        var hay = normSearch([r.p.shortName, r.p.label, r.p.name, r.p.keywords, r.p.sourceName].join(' '));
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    var rank = { open: 0, pre: 1, end: 2 };
+    rows.sort(function (a, b) {
+      var ra = rank[a.st.tone] != null ? rank[a.st.tone] : 2;
+      var rb = rank[b.st.tone] != null ? rank[b.st.tone] : 2;
+      if (ra !== rb) return ra - rb;
+      return a.i - b.i;
+    });
+    $presetChips.innerHTML = '';
+    rows.forEach(function (r) {
+      var p = r.p, st = r.st, tone = (st.tone === 'open' || st.tone === 'pre') ? st.tone : 'end';
+      var tile = document.createElement('div');
+      tile.className = 'ptile';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'preset-item' + (state && state.presetId === r.k ? ' active' : '') + (tone === 'end' ? ' dim' : '');
+      b.dataset.preset = r.k;
+      b.setAttribute('aria-pressed', state && state.presetId === r.k ? 'true' : 'false');
+      b.title = p.label;
+
+      var top = document.createElement('span'); top.className = 'preset-top';
+      var dot = document.createElement('span'); dot.className = 'pdot ' + tone; dot.setAttribute('aria-hidden', 'true');
+      var s = document.createElement('span'); s.className = 'pst'; s.textContent = presetShortStatus(st);
+      var pr = document.createElement('span'); pr.className = 'pprice'; pr.textContent = '¥' + fmtComma(p.price);
+      top.appendChild(dot); top.appendChild(s); top.appendChild(pr);
+
+      var nm = document.createElement('span'); nm.className = 'pname'; nm.textContent = p.shortName || p.label;
+      var tg = presetTag(p);
+      var tgEl = document.createElement('span'); tgEl.className = 'ptag ' + tg.cls; tgEl.textContent = tg.text;
+
+      b.appendChild(top); b.appendChild(nm); b.appendChild(tgEl);
+
+      var star = document.createElement('button');
+      star.type = 'button';
+      star.className = 'cmp-star' + (isCompared(r.k) ? ' on' : '');
+      star.dataset.cmpStar = r.k;
+      star.textContent = isCompared(r.k) ? '★' : '☆';
+      star.setAttribute('aria-pressed', isCompared(r.k) ? 'true' : 'false');
+      star.setAttribute('aria-label', (isCompared(r.k) ? '比較から外す：' : '比較に追加：') + (p.shortName || p.label));
+
+      tile.appendChild(b); tile.appendChild(star);
+      $presetChips.appendChild(tile);
+    });
+    $presetEmpty.hidden = rows.length > 0;
+    $presetEmpty.textContent = q || presetFilter !== 'all' ? 'この条件のプリセットはありません。検索語やフィルタを変えてみてね。' : 'この条件のプリセットはありません。';
+    $presetCount.textContent = rows.length === keys.length ? String(keys.length) : (rows.length + '/' + keys.length);
+    return rows.length;
+  }
+
+  /* ------------------------------------------------------------
+   * Bindings
+   * ------------------------------------------------------------ */
+  $tabKnown.addEventListener('click', function () { if (state.tab !== 'known') setTab('known'); });
+  $tabSecret.addEventListener('click', function () { if (state.tab !== 'secret') setTab('secret'); });
+
+  function onChipClick(e) {
+    var star = e.target.closest ? e.target.closest('[data-cmp-star]') : null;
+    if (star) {
+      e.preventDefault();
+      toggleCompare(star.getAttribute('data-cmp-star'));
+      return;
+    }
+    var btn = e.target.closest ? e.target.closest('[data-preset]') : null;
+    if (btn) applyPreset(btn.dataset.preset);
+  }
+  $presetChips.addEventListener('click', onChipClick);
+  $sampleChips.addEventListener('click', onChipClick);
+  $presetMeta.addEventListener('click', function (e) {
+    var c = e.target.closest ? e.target.closest('[data-cmp-toggle]') : null;
+    if (c) { toggleCompare(c.getAttribute('data-cmp-toggle')); return; }
+    var b = e.target.closest ? e.target.closest('[data-ics]') : null;
+    if (!b) return;
+    var parts = String(b.getAttribute('data-ics') || '').split(':');
+    downloadIcs(parts[0], parts[1]);
+  });
+  $clearBtn.addEventListener('click', clearAll);
+
+  $compareBar.addEventListener('click', function () {
+    if ($compareBar.disabled) return;
+    compareOpen = !compareOpen;
+    renderCompare();
+  });
+  $comparePanel.addEventListener('click', function (e) {
+    var rm = e.target.closest ? e.target.closest('[data-cmp-remove]') : null;
+    if (rm) { toggleCompare(rm.getAttribute('data-cmp-remove')); return; }
+    var ap = e.target.closest ? e.target.closest('[data-cmp-apply]') : null;
+    if (ap) {
+      applyPreset(ap.getAttribute('data-cmp-apply'));
+      compareOpen = false;
+      renderCompare();
+      window.scrollTo(0, 0);
+    }
+  });
+  $presetSearch.addEventListener('input', function () {
+    presetSearch = $presetSearch.value;
+    $presetSearchClear.hidden = !presetSearch;
+    renderPresetGrid();
+  });
+  $presetSearchClear.addEventListener('click', function () {
+    $presetSearch.value = '';
+    presetSearch = '';
+    $presetSearchClear.hidden = true;
+    renderPresetGrid();
+    $presetSearch.focus();
+  });
+
+  $presetFilters.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.filter-chip') : null;
+    if (!b) return;
+    presetFilter = b.dataset.filter || 'all';
+    var all = $presetFilters.querySelectorAll('.filter-chip');
+    for (var i = 0; i < all.length; i++) {
+      var on = all[i] === b;
+      all[i].classList.toggle('active', on);
+      all[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    renderPresetGrid();
+  });
+
+  $nameInput.addEventListener('input', function () {
+    if (/[\r\n]/.test($nameInput.value)) $nameInput.value = $nameInput.value.replace(/[\r\n]+/g, ' ');
+    state.name = $nameInput.value;
+    autoGrow($nameInput);
+    clearPreset();
+    update();
+  });
+  function bindYen(input, getter, setter, onDone) {
+    input.addEventListener('input', function () {
+      setter(input.value);
+      if (onDone) onDone();
+      update();
+    });
+    input.addEventListener('blur', function () {
+      var n = parseYen(input.value);
+      input.value = n > 0 ? fmtComma(n) : '';
+      setter(input.value);
+      update();
+    });
+  }
+  bindYen($priceInput, null, function (v) { state.price = v; }, clearPreset);
+  bindYen($shipInput, null, function (v) { state.shipping = v; }, clearPreset);
+
+  $addBtn.addEventListener('click', function () {
+    var it = newItem('', '', 1);
+    state.items.push(it);
+    clearPreset();
+    renderItems();
+    update();
+    var last = $itemList.lastElementChild;
+    if (last) {
+      var inp = last.querySelector('.item-name');
+      if (inp) inp.focus();
+      if (last.scrollIntoView) last.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  });
+
+  // secret inputs
+  $secName.addEventListener('input', function () {
+    if (/[\r\n]/.test($secName.value)) $secName.value = $secName.value.replace(/[\r\n]+/g, ' ');
+    state.secret.name = $secName.value;
+    autoGrow($secName);
+    update();
+  });
+  bindYen($secPrice, null, function (v) { state.secret.price = v; });
+  bindYen($secShip, null, function (v) { state.secret.shipping = v; });
+  bindYen($secTicket, null, function (v) { state.secret.ticket = v; });
+  bindYen($secValue, null, function (v) { state.secret.totalValue = v; });
+  $secPoints.addEventListener('input', function () {
+    state.secret.points = $secPoints.value.replace(/[^\d０-９]/g, '');
+    $secPoints.value = state.secret.points;
+    update();
+  });
+  $secPoints.addEventListener('blur', function () {
+    var n = parseYen($secPoints.value);
+    $secPoints.value = n > 0 ? fmtComma(n) : '';
+    state.secret.points = $secPoints.value;
+    update();
+  });
+  $ratioRow.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.ratio-btn') : null;
+    if (!b) return;
+    state.secret.ratio = allowedRatio(b.dataset.ratio);
+    markRatio();
+    update();
+  });
+
+  var themeBtns = document.querySelectorAll('.theme-btn');
+  for (var t = 0; t < themeBtns.length; t++) {
+    themeBtns[t].addEventListener('click', function (e) {
+      var b = e.currentTarget;
+      if (!THEMES[b.dataset.theme]) return;
+      state.theme = b.dataset.theme;
+      markTheme();
+      update();
+    });
+  }
+
+  $saveBtn.addEventListener('click', downloadPng);
+  $modalDownload.addEventListener('click', downloadPng);
+  $longPressBtn.addEventListener('click', openModal);
+  $modalClose.addEventListener('click', closeModal);
+  $modal.addEventListener('click', function (e) { if (e.target === $modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$modal.hidden) closeModal(); });
+
+  $copyBtn.addEventListener('click', copyShareText);
+
+  function onScroll() {
+    var heroEl = state.tab === 'secret' ? $hero2 : $hero;
+    var r = heroEl.getBoundingClientRect();
+    var show = r.bottom < 6 && (window.scrollY || window.pageYOffset || 0) > 30;
+    $stickyBar.classList.toggle('show', !!show);
+    $stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { onScroll(); autoGrowAll(); });
+
+  /* ------------------------------------------------------------
+   * Init
+   * ------------------------------------------------------------ */
+  var saved = loadState();
+  state = saved || presetState('mido3900');
+  syncKnownInputs();
+  syncSecretInputs();
+  renderItems();
+  markTheme();
+  renderPresetGrid();
+  renderCompare();
+  markPreset();
+  markRatio();
+  setTab(state.tab);
+
+  // tiny debug hooks for QA (no effect on normal use)
+  window.__fukubukuro = {
+    calc: calcKnown,
+    calcSecret: calcSecret,
+    state: function () { return state; },
+    presets: function () { return PRESETS; },
+    toggleCompare: toggleCompare,
+    presetFace: presetFace
+  };
+})();
+</script>
+</body>
+</html>
