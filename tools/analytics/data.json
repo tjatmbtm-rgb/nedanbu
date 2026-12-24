@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-24 05:55 JST",
+  "updatedAt": "2026-12-25 05:55 JST",
   "x": {
     "current": {
-      "followers": 1030,
+      "followers": 1037,
       "following": 38,
       "posts": 285,
-      "deltaFollowers": -5,
-      "note": "5時・フォロワー1,030人(-5)・投稿285(+2)。3ツール統合ハブ投稿3,257imp(+53)/2RP(+0)/12いいね(+0)/12BM(+0)。固定スターライトガチャ154RP(-1)/769いいね(+1)/1,174BM(-5)/196,985imp(+3,404)。新規投稿2件（NARUTOカードゲーム告知・AKI到着御礼への引用返信）、新規メンション1件（エルザ御礼）。"
+      "deltaFollowers": 7,
+      "note": "5時・フォロワー1,037人(+7)・投稿285(+0)。過去24時間の新規投稿なし（最終投稿は12/23 17:34のNARUTOカードゲーム告知）。NARUTO動画ポスト 1,734imp→12,240imp／6RP／85いいね／83BM に急伸。固定スターライトガチャ 196,985→199,845imp／154RP／766いいね／1,171BM。レーダー解説X記事 6,002→6,597imp。メダリスト涙腺崩壊 8,865→9,708imp／30RP／257いいね／20BM。新規リプライ要返信2件（きぃ@aikatu_3234 到着御礼・こい。@ai_ka_tsu_11 当選御礼）、新規引用1件（。まる@ggchjbv）。エルザ@berumizukiの当選御礼（12/24 01:38）は未返信のまま。note 28日: 7,587imp／1,910PV（前回7,420／1,870）。"
     },
     "followerHistory": [
       {
@@ -836,6 +836,12 @@
         "followers": 1030,
         "posts": 285,
         "memo": "-5人（5時・3ツール統合ハブ3,257imp・スターライトガチャ19.70万imp・note 7,420imp/1,870PV）"
+      },
+      {
+        "date": "12/25 05:45",
+        "followers": 1037,
+        "posts": 285,
+        "memo": "+7人（5時・NARUTO動画12,240imp/85いいね・スターライトガチャ19.98万imp・note 7,587imp/1,910PV）"
       }
     ],
     "postsLatest": [
@@ -844,12 +850,12 @@
         "label": "NARUTOカードゲーム スマホで遊べる告知（動画0:29）",
         "posted": "12/23 17:34",
         "snippet": "発売前のNARUTOカードゲーム、スマホで今すぐ遊べるようにしました🍥🔥 体験会に行けなかった人も、登録なしでそのままCPU戦もオンライン対戦もできます！…",
-        "impressions": 1734,
-        "prevImpressions": 0,
+        "impressions": 12240,
+        "prevImpressions": 1734,
         "replies": 0,
-        "reposts": 1,
-        "likes": 24,
-        "bookmarks": 9
+        "reposts": 6,
+        "likes": 85,
+        "bookmarks": 83
       },
       {
         "id": "aki_arrival_quote_1223",
@@ -860,7 +866,7 @@
         "prevImpressions": 0,
         "replies": 0,
         "reposts": 0,
-        "likes": 4,
+        "likes": 5,
         "bookmarks": 0
       },
       {
@@ -872,7 +878,7 @@
         "prevImpressions": 211,
         "replies": 1,
         "reposts": 0,
-        "likes": 5,
+        "likes": 6,
         "bookmarks": 0
       },
       {
@@ -916,8 +922,8 @@
         "label": "レーダー引用ポスト（すいてる店）",
         "posted": "12/21 21:28",
         "snippet": "先日のアイカツー！ レーダーですいてるのすぐ分かります👀 どこか分かるかな？…",
-        "impressions": 8571,
-        "prevImpressions": 8482,
+        "impressions": 8606,
+        "prevImpressions": 8571,
         "replies": 0,
         "reposts": 3,
         "likes": 24,
@@ -928,20 +934,20 @@
         "label": "メダリスト展・涙腺崩壊シーン（画像7枚）",
         "posted": "12/21 21:03",
         "snippet": "涙腺崩壊シーン集めてみた アニメだけ見て終わった人 まだ見た事ない人 とにかく素晴らしい漫画なので全人類見て下さい #メダリスト #メダリスト展",
-        "impressions": 8865,
-        "prevImpressions": 6903,
+        "impressions": 9708,
+        "prevImpressions": 8865,
         "replies": 1,
         "reposts": 30,
-        "likes": 255,
-        "bookmarks": 19
+        "likes": 257,
+        "bookmarks": 20
       },
       {
         "id": "winter_anime_post_1221",
         "label": "2027冬アニメ早見表 Xポスト",
         "posted": "12/21 20:01",
         "snippet": "2027冬アニメ「無料で観る・最安で見放題・映画を安く」が1タップでわかる早見表を作りました📺…",
-        "impressions": 330,
-        "prevImpressions": 290,
+        "impressions": 357,
+        "prevImpressions": 330,
         "replies": 0,
         "reposts": 2,
         "likes": 1,
@@ -952,20 +958,20 @@
         "label": "レーダー解説 引用動画ポスト（0:31）",
         "posted": "12/21 19:33",
         "snippet": "大人気ツールを1つに集約🎀 アイカツやりに行く前に要必須✅ 並んでる的は楽しくシミュレーションしよう！",
-        "impressions": 8978,
-        "prevImpressions": 8767,
+        "impressions": 9079,
+        "prevImpressions": 8978,
         "replies": 0,
         "reposts": 2,
         "likes": 15,
-        "bookmarks": 35
+        "bookmarks": 34
       },
       {
         "id": "radar_xarticle_post_1221",
         "label": "レーダー解説 X記事ポスト",
         "posted": "12/21 19:08",
         "snippet": "ゲーセンでカード切れ空振りしない！3ツール統合「稼働＆カード切れレーダー」の見方・使い方",
-        "impressions": 6002,
-        "prevImpressions": 5095,
+        "impressions": 6597,
+        "prevImpressions": 6002,
         "replies": 0,
         "reposts": 1,
         "likes": 6,
@@ -1072,24 +1078,24 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 196985,
-        "prevImpressions": 193581,
+        "impressions": 199845,
+        "prevImpressions": 196985,
         "replies": 1,
         "reposts": 154,
-        "likes": 769,
-        "bookmarks": 1174
+        "likes": 766,
+        "bookmarks": 1171
       },
       {
         "id": "starlight_gacha_teaser_1216",
         "label": "スターライトガチャ夕方公開予告（動画）",
         "posted": "12/16 10:18",
         "snippet": "⚠️音量注意 本日夕方頃公開！ 2弾前のシミュレーションガチャ",
-        "impressions": 196985,
-        "prevImpressions": 193581,
+        "impressions": 199845,
+        "prevImpressions": 196985,
         "replies": 1,
         "reposts": 154,
-        "likes": 769,
-        "bookmarks": 1174
+        "likes": 766,
+        "bookmarks": 1171
       },
       {
         "id": "aikatsu_2nd_buy_timing_1215",
@@ -1322,16 +1328,16 @@
         "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 締切時 33,938imp / 540返信 / 655RP / 944いいね（2026-12-14 00:23 JST時点）"
       }
     ],
-    "followers": 1030,
+    "followers": 1037,
     "following": 38,
     "posts": 285
   },
   "note": {
-    "updatedAt": "2026/12/24 05:37 集計",
-    "period": "2026/11/27〜2026/12/24",
+    "updatedAt": "2026/12/25 05:38 集計",
+    "period": "2026/11/28〜2026/12/25",
     "summary": {
-      "impressions": 7420,
-      "pv": 1870,
+      "impressions": 7587,
+      "pv": 1910,
       "likes": 56,
       "comments": 7,
       "salesYen": 0,
@@ -2240,13 +2246,17 @@
         "likes": 56,
         "comments": 7,
         "memo": "2026/12/24 05:37集計（12/22確定415imp・12/23確定249imp・12/24集計21imp、累計PV1,870、スキ56(+0)、コメント7(+0)）"
+      },
+      {
+        "date": "12/25 05:38",
+        "impressions": 7587,
+        "pv": 1910,
+        "likes": 56,
+        "comments": 7,
+        "memo": "2026/12/25 05:38集計（12/23確定249imp・12/24確定176imp・12/25集計12imp、累計PV1,910、スキ56(+0)、コメント7(+0)）"
       }
     ],
     "dailyImpressions": [
-      {
-        "date": "11/27",
-        "impressions": 0
-      },
       {
         "date": "11/28",
         "impressions": 0
@@ -2353,7 +2363,11 @@
       },
       {
         "date": "12/24",
-        "impressions": 21
+        "impressions": 176
+      },
+      {
+        "date": "12/25",
+        "impressions": 12
       }
     ],
     "articles": [
@@ -2361,55 +2375,55 @@
         "date": "12/21",
         "title": "3ツール統合「稼働＆カード切れレーダー」の見方・使い方",
         "views": 98,
-        "pv": 13,
+        "pv": 14,
         "likes": 2,
         "comments": 2,
-        "impressions": 163
+        "impressions": 182
       },
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
         "views": 386,
-        "pv": 145,
+        "pv": 148,
         "likes": 7,
         "comments": 0,
-        "impressions": 427
+        "impressions": 440
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ🎀",
         "views": 751,
-        "pv": 259,
+        "pv": 267,
         "likes": 5,
         "comments": 1,
-        "impressions": 833
+        "impressions": 868
       },
       {
         "date": "12/09",
         "title": "1,795件の落札データで出した答え",
         "views": 606,
-        "pv": 290,
+        "pv": 312,
         "likes": 4,
         "comments": 0,
-        "impressions": 646
+        "impressions": 673
       },
       {
         "date": "12/07",
         "title": "コミケC109午後入場",
         "views": 1427,
-        "pv": 69,
+        "pv": 70,
         "likes": 5,
         "comments": 0,
-        "impressions": 1504
+        "impressions": 1524
       },
       {
         "date": "12/07",
         "title": "コミケC109巡回",
         "views": 1197,
-        "pv": 29,
+        "pv": 30,
         "likes": 4,
         "comments": 0,
-        "impressions": 1228
+        "impressions": 1246
       },
       {
         "date": "12/06",
@@ -2418,25 +2432,25 @@
         "pv": 62,
         "likes": 4,
         "comments": 0,
-        "impressions": 602
+        "impressions": 609
       },
       {
         "date": "12/03",
         "title": "並んで引く vs フリマ",
         "views": 909,
-        "pv": 972,
+        "pv": 975,
         "likes": 10,
         "comments": 4,
-        "impressions": 946
+        "impressions": 968
       },
       {
         "date": "12/03",
         "title": "送料無料25パターン",
         "views": 549,
-        "pv": 13,
+        "pv": 14,
         "likes": 6,
         "comments": 0,
-        "impressions": 566
+        "impressions": 571
       },
       {
         "date": "12/01",
@@ -2445,24 +2459,24 @@
         "pv": 18,
         "likes": 9,
         "comments": 0,
-        "impressions": 505
+        "impressions": 506
       }
     ],
     "current": {
-      "asOf": "2026/12/24 05:37 集計",
-      "period": "2026/11/27〜2026/12/24",
-      "impressions": 7420,
-      "pv": 1870,
+      "asOf": "2026/12/25 05:38 集計",
+      "period": "2026/11/28〜2026/12/25",
+      "impressions": 7587,
+      "pv": 1910,
       "likes": 56,
       "comments": 7,
       "publishedArticles": 10,
       "followerGain": 2,
-      "updatedAt": "2026/12/24 05:37 集計",
-      "impressions28d": 7420,
-      "pv28d": 1870,
+      "updatedAt": "2026/12/25 05:38 集計",
+      "impressions28d": 7587,
+      "pv28d": 1910,
       "likes28d": 56,
       "comments28d": 7,
-      "todayImpressions": 21
+      "todayImpressions": 12
     }
   }
 }
