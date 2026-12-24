@@ -6,18 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fff9f3">
-<meta name="description" content="Xの交換・譲渡投稿用に、ID透かし（無断転載・なりすまし対策）と「譲」「求」「仮約束」「決まりました」スタンプをスマホですぐ入れられる無料画像メーカー。写真は端末内だけで処理し、サーバーには送信しません。">
+<meta name="description" content="Xの交換・譲渡投稿用に、ID透かし（無断転載・なりすまし対策）とモザイク処理、「譲」「求」「仮約束」「決まりました」スタンプをスマホですぐ入れられる無料画像メーカー。顔や個人情報の隠し加工も。写真は端末内だけで処理し、サーバーには送信しません。">
 <link rel="canonical" href="https://nedanbu.pages.dev/tools/trade-watermark/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ねだん部">
-<meta property="og:title" content="交換・譲渡 ID透かし＆譲・求スタンプメーカー｜ねだん部">
-<meta property="og:description" content="グッズ交換・譲渡の写真に、@ID透かしと「譲」「求」「仮約束」「決まりました」スタンプをスマホですぐ入れられる無料ツール。写真は端末内だけで処理し、送信しません。">
+<meta property="og:title" content="交換・譲渡 ID透かし・モザイク＆譲・求スタンプメーカー｜ねだん部">
+<meta property="og:description" content="グッズ交換・譲渡の写真に、@ID透かし・モザイクと「譲」「求」「仮約束」「決まりました」スタンプをスマホですぐ入れられる無料ツール。写真は端末内だけで処理し、送信しません。">
 <meta property="og:url" content="https://nedanbu.pages.dev/tools/trade-watermark/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="交換・譲渡 ID透かし＆譲・求スタンプメーカー｜ねだん部">
-<meta name="twitter:description" content="グッズ交換・譲渡の写真にID透かしと譲・求スタンプをワンタップ。登録不要・無料・写真は送信されません。">
+<meta name="twitter:title" content="交換・譲渡 ID透かし・モザイク＆譲・求スタンプメーカー｜ねだん部">
+<meta name="twitter:description" content="グッズ交換・譲渡の写真にID透かし・モザイクと譲・求スタンプをワンタップ。登録不要・無料・写真は送信されません。">
 <link rel="icon" href="data:,">
-<title>交換・譲渡 ID透かし＆譲・求スタンプメーカー｜ねだん部</title>
+<title>交換・譲渡 ID透かし・モザイク＆譲・求スタンプメーカー｜ねだん部</title>
 <style>
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -155,7 +155,7 @@
 
   /* ============ タブバー ============ */
   .tabbar {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
     margin-top: 5px; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
   }
   .tab {
@@ -248,6 +248,9 @@
   .seg-btn[aria-pressed="true"] { border-color: var(--mint); background: linear-gradient(135deg, #ecfcf8, #ddf8f1); box-shadow: 0 0 0 2px rgba(35, 183, 155, .16); }
   .seg-btn[aria-pressed="true"] b { color: var(--mint-d); }
   .seg-btn[aria-pressed="true"] small { color: #2f9483; }
+  .tri-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .seg-btn.center { text-align: center; align-items: center; }
+  #outCanvas.mosaic-mode { cursor: crosshair; }
   .sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 7px; }
   .sliders .field-label { margin-bottom: 0; }
   input[type="range"] { width: 100%; min-width: 0; accent-color: var(--pink); height: 28px; margin: 0; }
@@ -430,6 +433,7 @@
     <nav class="tabbar" role="tablist" aria-label="編集メニュー">
       <button type="button" class="tab" role="tab" id="tab-stamp" data-tab="stamp" aria-controls="panel-stamp" aria-selected="true"><span class="ti" aria-hidden="true">🏷️</span>スタンプ</button>
       <button type="button" class="tab" role="tab" id="tab-wm" data-tab="wm" aria-controls="panel-wm" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true">🪪</span>ID透かし</button>
+      <button type="button" class="tab" role="tab" id="tab-mosaic" data-tab="mosaic" aria-controls="panel-mosaic" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true">🔲</span>モザイク</button>
       <button type="button" class="tab" role="tab" id="tab-photo" data-tab="photo" aria-controls="panel-photo" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true">🖼️</span>写真・保存</button>
       <button type="button" class="tab" role="tab" id="tab-post" data-tab="post" aria-controls="panel-post" aria-selected="false" tabindex="-1"><span class="ti" aria-hidden="true">📝</span>募集文</button>
     </nav>
@@ -489,6 +493,34 @@
           <button type="button" class="swatch" data-color="blue" aria-pressed="false"><i style="background:#3d86f5"></i>ブルー</button>
         </div>
       </div>
+    </section>
+
+    <!-- モザイク -->
+    <section class="panel" id="panel-mosaic" role="tabpanel" aria-labelledby="tab-mosaic" hidden>
+      <div class="panel-head"><h2>🔲 モザイク</h2><span class="sub">顔・個人情報を隠す</span></div>
+      <div class="field-label"><span>隠し方</span></div>
+      <div class="seg-grid" id="mosaicToolSeg">
+        <button type="button" class="seg-btn" data-mtool="brush" aria-pressed="true"><b>🖌️ なぞって隠す</b><small>指でなぞった部分をモザイク</small></button>
+        <button type="button" class="seg-btn" data-mtool="rect" aria-pressed="false"><b>▭ 四角で囲む</b><small>ドラッグした四角をモザイク</small></button>
+      </div>
+      <div class="field-label wm-gap"><span>ブラシの太さ</span><span class="val" id="mBrushVal">中</span></div>
+      <div class="tri-seg" id="mosaicBrushSeg">
+        <button type="button" class="seg-btn center" data-mbrush="s" aria-pressed="false"><b>小</b><small>細かい所</small></button>
+        <button type="button" class="seg-btn center" data-mbrush="m" aria-pressed="true"><b>中</b><small>標準</small></button>
+        <button type="button" class="seg-btn center" data-mbrush="l" aria-pressed="false"><b>大</b><small>広く隠す</small></button>
+      </div>
+      <div class="field-label wm-gap"><span>モザイクの粗さ</span><span class="val" id="mCellVal">ふつう</span></div>
+      <div class="seg-grid" id="mosaicCellSeg">
+        <button type="button" class="seg-btn" data-mcell="1" aria-pressed="false"><b>細かめ</b><small>模様が少し残る</small></button>
+        <button type="button" class="seg-btn" data-mcell="2" aria-pressed="true"><b>ふつう</b><small>標準の隠れ具合</small></button>
+        <button type="button" class="seg-btn" data-mcell="3" aria-pressed="false"><b>粗い</b><small>しっかり隠す</small></button>
+        <button type="button" class="seg-btn" data-mcell="4" aria-pressed="false"><b>最強</b><small>原型が分からない</small></button>
+      </div>
+      <div class="ops">
+        <button type="button" class="btn" id="mosaicUndo" disabled>↩ 1つ戻す</button>
+        <button type="button" class="btn" id="mosaicReset" disabled>🧹 モザイクをリセット</button>
+      </div>
+      <p class="mini-note">写真の上をなぞる／四角で囲むとモザイクがかかります。モザイクの上にID透かし・スタンプが乗るので、透かしとスタンプはそのまま残せます。</p>
     </section>
 
     <!-- 写真・保存 -->
@@ -640,6 +672,7 @@
     cur: 0,
     sizeMode: '4:5',
     wm: { id: '', pattern: 'grid', opacity: 0.38, size: 1.0, color: 'white' },
+    mosaic: { tool: 'brush', brush: 'm', cell: 2 },
     selectedId: null,
     tab: 'stamp'
   };
@@ -654,6 +687,9 @@
       if (typeof savedSet.size === 'number') state.wm.size = clamp(savedSet.size, 0.6, 1.6);
       if (['white', 'black', 'pink', 'blue'].indexOf(savedSet.color) >= 0) state.wm.color = savedSet.color;
       if (['orig', '4:5', '1:1'].indexOf(savedSet.sizeMode) >= 0) state.sizeMode = savedSet.sizeMode;
+      if (['brush', 'rect'].indexOf(savedSet.mosaicTool) >= 0) state.mosaic.tool = savedSet.mosaicTool;
+      if (['s', 'm', 'l'].indexOf(savedSet.mosaicBrush) >= 0) state.mosaic.brush = savedSet.mosaicBrush;
+      if ([1, 2, 3, 4].indexOf(savedSet.mosaicCell) >= 0) state.mosaic.cell = savedSet.mosaicCell;
     }
   } catch (err) { /* localStorage unavailable */ }
 
@@ -664,7 +700,8 @@
     try {
       localStorage.setItem(LS_SET, JSON.stringify({
         pattern: state.wm.pattern, opacity: state.wm.opacity, size: state.wm.size,
-        color: state.wm.color, sizeMode: state.sizeMode
+        color: state.wm.color, sizeMode: state.sizeMode,
+        mosaicTool: state.mosaic.tool, mosaicBrush: state.mosaic.brush, mosaicCell: state.mosaic.cell
       }));
     } catch (err) {}
   }
@@ -928,13 +965,20 @@
         g.beginPath(); g.arc(x, y, 2.2, 0, Math.PI * 2); g.fill();
       }
     }
-    return { id: 'sample', name: '無地キャンバス', src: c, w: c.width, h: c.height, stamps: [], history: [], thumbUrl: null };
+    return { id: 'sample', name: '無地キャンバス', src: c, w: c.width, h: c.height, stamps: [], history: [], mosaic: [], mosaicHistory: [], mosaicRev: 0, thumbUrl: null };
   }
 
   /* ================================================================
      写真・サイズ
      ================================================================ */
-  function curPhoto() { return state.photos[state.cur]; }
+  function curPhoto() { return ensureMosaic(state.photos[state.cur]); }
+
+  function ensureMosaic(p) {
+    if (!p.mosaic) p.mosaic = [];
+    if (!p.mosaicHistory) p.mosaicHistory = [];
+    if (typeof p.mosaicRev !== 'number') p.mosaicRev = 0;
+    return p;
+  }
 
   function outSize() {
     var p = curPhoto();
@@ -990,6 +1034,243 @@
     rr(ctx, fx, fy, fw, fh, rad); ctx.clip();
     ctx.drawImage(p.src, fx, fy, fw, fh);
     ctx.restore();
+  }
+
+  /* ================================================================
+     モザイク（写真の上に焼き込み・透かしとスタンプの下のレイヤー）
+     ================================================================ */
+  var MOSAIC_BRUSH = { s: 0.055, m: 0.09, l: 0.14 };
+  var MOSAIC_BRUSH_LABEL = { s: '小', m: '中', l: '大' };
+  var MOSAIC_CELL = { 1: 0.009, 2: 0.015, 3: 0.024, 4: 0.038 };
+  var MOSAIC_CELL_LABEL = { 1: '細かめ', 2: 'ふつう', 3: '粗い', 4: '最強' };
+
+  var mosaicCache = { key: '', canvas: null };
+  var mosaicPreview = null;
+  var mosaicSmall = null;
+  var mosaicMask = null;
+  var mosaicLive = null;   /* 描画中の未確定モザイク（プレビュー用） */
+  var mosaicDrag = null;
+  var sceneBase = null;    /* 現在描画している写真ベース（目隠しシールが参照） */
+
+  /* 1つのモザイク操作（ブラシ or 四角）をキャンバス g に適用する。
+     セルは画像全体のグリッドに揃え、同じ粗さの操作同士が繋がって見えるようにする。 */
+  function applyMosaicOp(g, op, W, H) {
+    if (!op) return;
+    var cell = Math.max(4, op.cell * W);
+    var bx0 = 0, by0 = 0, bx1 = 0, by1 = 0;
+    if (op.t === 'r') {
+      bx0 = Math.min(op.x0, op.x1) * W; bx1 = Math.max(op.x0, op.x1) * W;
+      by0 = Math.min(op.y0, op.y1) * H; by1 = Math.max(op.y0, op.y1) * H;
+    } else {
+      var hw = (op.w * W) / 2;
+      bx0 = W; by0 = H; bx1 = 0; by1 = 0;
+      for (var k = 0; k < op.pts.length; k++) {
+        var px = op.pts[k][0] * W, py = op.pts[k][1] * H;
+        if (px - hw < bx0) bx0 = px - hw;
+        if (px + hw > bx1) bx1 = px + hw;
+        if (py - hw < by0) by0 = py - hw;
+        if (py + hw > by1) by1 = py + hw;
+      }
+    }
+    bx0 = clamp(bx0, 0, W); bx1 = clamp(bx1, 0, W);
+    by0 = clamp(by0, 0, H); by1 = clamp(by1, 0, H);
+    var gx0 = Math.max(0, Math.floor(bx0 / cell) * cell);
+    var gy0 = Math.max(0, Math.floor(by0 / cell) * cell);
+    var gx1 = Math.min(W, Math.ceil(bx1 / cell) * cell);
+    var gy1 = Math.min(H, Math.ceil(by1 / cell) * cell);
+    if (gx1 <= gx0 || gy1 <= gy0) return;
+    var sw = Math.max(1, Math.round((gx1 - gx0) / cell));
+    var sh = Math.max(1, Math.round((gy1 - gy0) / cell));
+    var srcW = gx1 - gx0, srcH = gy1 - gy0;
+    var cw = srcW / sw, ch = srcH / sh;
+
+    /* 1) 縮小して各セルの平均色を作る */
+    if (!mosaicSmall) mosaicSmall = document.createElement('canvas');
+    mosaicSmall.width = sw; mosaicSmall.height = sh;
+    var sg = mosaicSmall.getContext('2d');
+    sg.globalCompositeOperation = 'source-over';
+    sg.clearRect(0, 0, sw, sh);
+    sg.imageSmoothingEnabled = true;
+    if ('imageSmoothingQuality' in sg) sg.imageSmoothingQuality = 'medium';
+    sg.drawImage(g.canvas, gx0, gy0, srcW, srcH, 0, 0, sw, sh);
+
+    /* 2) セル解像度のマスク（ブラシはなぞった線、四角は矩形） */
+    if (!mosaicMask) mosaicMask = document.createElement('canvas');
+    mosaicMask.width = sw; mosaicMask.height = sh;
+    var mg = mosaicMask.getContext('2d');
+    mg.setTransform(1, 0, 0, 1, 0, 0);
+    mg.clearRect(0, 0, sw, sh);
+    mg.fillStyle = '#000';
+    if (op.t === 'r') {
+      var c0 = Math.max(0, Math.floor((Math.min(op.x0, op.x1) * W - gx0) / cw));
+      var c1 = Math.min(sw, Math.ceil((Math.max(op.x0, op.x1) * W - gx0) / cw));
+      var r0 = Math.max(0, Math.floor((Math.min(op.y0, op.y1) * H - gy0) / ch));
+      var r1 = Math.min(sh, Math.ceil((Math.max(op.y0, op.y1) * H - gy0) / ch));
+      if (c1 > c0 && r1 > r0) mg.fillRect(c0, r0, c1 - c0, r1 - r0);
+    } else {
+      mg.save();
+      mg.setTransform(1 / cw, 0, 0, 1 / ch, -gx0 / cw, -gy0 / ch);
+      mg.strokeStyle = '#000';
+      mg.fillStyle = '#000';
+      mg.lineWidth = op.w * W;
+      mg.lineCap = 'round';
+      mg.lineJoin = 'round';
+      var pts = op.pts;
+      if (pts.length === 1) {
+        mg.beginPath();
+        mg.arc(pts[0][0] * W, pts[0][1] * H, (op.w * W) / 2, 0, Math.PI * 2);
+        mg.fill();
+      } else {
+        mg.beginPath();
+        mg.moveTo(pts[0][0] * W, pts[0][1] * H);
+        for (var i = 1; i < pts.length; i++) mg.lineTo(pts[i][0] * W, pts[i][1] * H);
+        mg.stroke();
+      }
+      mg.restore();
+    }
+    sg.imageSmoothingEnabled = false;
+    sg.globalCompositeOperation = 'destination-in';
+    sg.drawImage(mosaicMask, 0, 0);
+    sg.globalCompositeOperation = 'source-over';
+
+    /* 3) くっきり拡大して焼き込む（高解像度キャンバスのまま） */
+    g.save();
+    g.imageSmoothingEnabled = false;
+    g.drawImage(mosaicSmall, 0, 0, sw, sh, gx0, gy0, srcW, srcH);
+    g.restore();
+  }
+
+  /* 確定済みモザイクを焼き込んだ写真ベース（キャッシュ付き） */
+  function getMosaicBase(p) {
+    ensureMosaic(p);
+    var sz = outSize(), W = sz.W, H = sz.H;
+    var key = p.id + '|' + W + 'x' + H + '|' + p.mosaicRev;
+    if (mosaicCache.key === key && mosaicCache.canvas) return mosaicCache.canvas;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var g = c.getContext('2d');
+    g.drawImage(getBase(), 0, 0);
+    for (var i = 0; i < p.mosaic.length; i++) applyMosaicOp(g, p.mosaic[i], W, H);
+    mosaicCache = { key: key, canvas: c };
+    return c;
+  }
+
+  /* 描画用：確定済み＋描画中のモザイクを重ねたベース */
+  function getSceneBase(W, H) {
+    var p = curPhoto();
+    var baked = getMosaicBase(p);
+    if (!mosaicLive) return baked;
+    if (!mosaicPreview) mosaicPreview = document.createElement('canvas');
+    if (mosaicPreview.width !== W || mosaicPreview.height !== H) {
+      mosaicPreview.width = W; mosaicPreview.height = H;
+    }
+    var g = mosaicPreview.getContext('2d');
+    g.clearRect(0, 0, W, H);
+    g.drawImage(baked, 0, 0);
+    applyMosaicOp(g, mosaicLive, W, H);
+    return mosaicPreview;
+  }
+
+  function snapshotMosaic(p) {
+    ensureMosaic(p);
+    p.mosaicHistory.push(JSON.stringify(p.mosaic));
+    if (p.mosaicHistory.length > 40) p.mosaicHistory.shift();
+  }
+  function undoMosaic() {
+    var p = curPhoto(); ensureMosaic(p);
+    if (!p.mosaicHistory.length) return;
+    p.mosaic = JSON.parse(p.mosaicHistory.pop());
+    p.mosaicRev++;
+    scheduleRender();
+    toast('モザイクを1つ戻しました');
+  }
+  function resetMosaic() {
+    var p = curPhoto(); ensureMosaic(p);
+    if (!p.mosaic.length) return;
+    snapshotMosaic(p);
+    p.mosaic = [];
+    p.mosaicRev++;
+    scheduleRender();
+    toast('モザイクを全部消しました（↩1つ戻すで戻せます）');
+  }
+
+  function startMosaic(e) {
+    var pt = canvasPoint(e);
+    var sz = outSize(), W = sz.W, H = sz.H;
+    var nx = clamp(pt.x / W, 0, 1), ny = clamp(pt.y / H, 0, 1);
+    state.selectedId = null;
+    var cellFrac = MOSAIC_CELL[state.mosaic.cell] || MOSAIC_CELL[2];
+    if (state.mosaic.tool === 'rect') {
+      mosaicLive = { t: 'r', x0: nx, y0: ny, x1: nx, y1: ny, cell: cellFrac };
+    } else {
+      var wFrac = MOSAIC_BRUSH[state.mosaic.brush] || MOSAIC_BRUSH.m;
+      mosaicLive = { t: 'b', pts: [[nx, ny]], w: wFrac, cell: cellFrac };
+    }
+    mosaicDrag = { pointerId: e.pointerId };
+    try { outCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+    scheduleRender();
+  }
+
+  function moveMosaic(e) {
+    if (!mosaicDrag || !mosaicLive) return;
+    var pt = canvasPoint(e);
+    var sz = outSize(), W = sz.W, H = sz.H;
+    var nx = clamp(pt.x / W, 0, 1), ny = clamp(pt.y / H, 0, 1);
+    e.preventDefault();
+    if (mosaicLive.t === 'r') {
+      mosaicLive.x1 = nx; mosaicLive.y1 = ny;
+    } else {
+      var pts = mosaicLive.pts, last = pts[pts.length - 1];
+      var th = Math.max(0.0025, mosaicLive.w * 0.09);
+      if (Math.hypot(nx - last[0], ny - last[1]) >= th) pts.push([nx, ny]);
+    }
+    scheduleRender();
+  }
+
+  function endMosaic(e) {
+    if (!mosaicDrag) return;
+    if (e && e.pointerId !== undefined && e.pointerId !== mosaicDrag.pointerId) return;
+    var op = mosaicLive;
+    mosaicDrag = null;
+    mosaicLive = null;
+    if (op) {
+      var accept = true;
+      if (op.t === 'r') {
+        accept = Math.abs(op.x1 - op.x0) > 0.012 && Math.abs(op.y1 - op.y0) > 0.012;
+      }
+      if (accept) {
+        var p = curPhoto();
+        snapshotMosaic(p);
+        p.mosaic.push(op);
+        p.mosaicRev++;
+      }
+    }
+    scheduleRender();
+  }
+
+  function mosaicTouchEnd() {
+    mosaicDrag = null;
+    mosaicLive = null;
+  }
+
+  function syncMosaicUI() {
+    setPressed('#mosaicToolSeg [data-mtool]', 'data-mtool', state.mosaic.tool);
+    setPressed('#mosaicBrushSeg [data-mbrush]', 'data-mbrush', state.mosaic.brush);
+    setPressed('#mosaicCellSeg [data-mcell]', 'data-mcell', String(state.mosaic.cell));
+    $('mBrushVal').textContent = MOSAIC_BRUSH_LABEL[state.mosaic.brush] || '中';
+    $('mCellVal').textContent = MOSAIC_CELL_LABEL[state.mosaic.cell] || 'ふつう';
+  }
+
+  function syncStageHint() {
+    var el = document.querySelector('.stage-meta .hint');
+    if (!el) return;
+    if (state.tab === 'mosaic') {
+      el.textContent = state.mosaic.tool === 'rect'
+        ? '▭ 写真の上をドラッグして四角でモザイク'
+        : '🖌️ 隠したい所をなぞってモザイク';
+    } else {
+      el.textContent = '👆 タップで選択・ドラッグ移動／右下◯で拡大';
+    }
   }
 
   /* ================================================================
@@ -1168,7 +1449,7 @@
     var t = hideTmp.getContext('2d');
     t.imageSmoothingEnabled = true;
     t.fillStyle = '#e7eef4'; t.fillRect(0, 0, sw, sh);
-    var baseC = getBase();
+    var baseC = sceneBase || getBase();
     var sx0 = Math.max(0, x0), sy0 = Math.max(0, y0);
     var sx1 = Math.min(W, x0 + w), sy1 = Math.min(H, y0 + h);
     if (sx1 > sx0 && sy1 > sy0) {
@@ -1368,7 +1649,9 @@
   var outCanvas = $('outCanvas');
 
   function paintScene(ctx, W, H, withSelection) {
-    ctx.drawImage(getBase(), 0, 0);
+    var baseC = getSceneBase(W, H);
+    sceneBase = baseC;
+    ctx.drawImage(baseC, 0, 0);
     drawWatermark(ctx, W, H);
     var p = curPhoto();
     for (var i = 0; i < p.stamps.length; i++) drawStamp(ctx, p.stamps[i], W, H);
@@ -1448,6 +1731,8 @@
     $('undoBtn').disabled = !p.history.length;
     $('clearBtn').disabled = !p.stamps.length;
     $('selUndo').disabled = !p.history.length;
+    $('mosaicUndo').disabled = !p.mosaicHistory.length;
+    $('mosaicReset').disabled = !p.mosaic.length;
   }
 
   function syncSelBar() {
@@ -1573,6 +1858,7 @@
   outCanvas.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.preventDefault();
+    if (state.tab === 'mosaic') { startMosaic(e); return; }
     var sz = outSize(), W = sz.W, H = sz.H;
     var p = curPhoto();
     var pt = canvasPoint(e);
@@ -1617,6 +1903,7 @@
   });
 
   outCanvas.addEventListener('pointermove', function (e) {
+    if (mosaicDrag) { if (e.pointerId === mosaicDrag.pointerId) moveMosaic(e); return; }
     if (!drag || e.pointerId !== drag.pointerId) return;
     var sz = outSize(), W = sz.W, H = sz.H;
     var p = curPhoto();
@@ -1643,6 +1930,7 @@
   });
 
   function endDrag(e) {
+    if (mosaicDrag) { endMosaic(e); return; }
     if (!drag) return;
     if (e && e.pointerId !== undefined && e.pointerId !== drag.pointerId) return;
     drag = null;
@@ -1685,6 +1973,7 @@
       b.addEventListener('click', function () {
         if (state.cur === i) return;
         state.cur = i; state.selectedId = null; base = null;
+        mosaicTouchEnd();
         buildThumbs(); renderAll();
       });
       wrap.appendChild(b);
@@ -1707,7 +1996,7 @@
         var p = {
           id: 'up' + uploadSeq, name: file.name || ('写真' + uploadSeq), src: im,
           w: im.naturalWidth || 1, h: im.naturalHeight || 1,
-          stamps: [], history: [], thumbUrl: url
+          stamps: [], history: [], mosaic: [], mosaicHistory: [], mosaicRev: 0, thumbUrl: url
         };
         state.photos.push(p); added.push(p);
         pending--;
@@ -1727,6 +2016,7 @@
         state.cur = state.photos.indexOf(added[0]);
         state.selectedId = null;
         base = null;
+        mosaicTouchEnd();
         buildThumbs();
         renderAll();
         toast(added.length + '枚読み込みました（端末内だけで処理）' +
@@ -1794,7 +2084,7 @@
 
   /* ---- タブ切替（プレビューは常に見えたまま） ---- */
   function activateTab(name) {
-    if (['stamp', 'wm', 'photo', 'post'].indexOf(name) < 0) return;
+    if (['stamp', 'wm', 'mosaic', 'photo', 'post'].indexOf(name) < 0) return;
     state.tab = name;
     var tabs = document.querySelectorAll('.tabbar .tab');
     for (var i = 0; i < tabs.length; i++) {
@@ -1802,9 +2092,12 @@
       tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
       tabs[i].tabIndex = on ? 0 : -1;
     }
-    ['stamp', 'wm', 'photo', 'post'].forEach(function (n) {
+    ['stamp', 'wm', 'mosaic', 'photo', 'post'].forEach(function (n) {
       $('panel-' + n).hidden = (n !== name);
     });
+    if (name === 'mosaic') { state.selectedId = null; scheduleRender(); }
+    outCanvas.classList.toggle('mosaic-mode', name === 'mosaic');
+    syncStageHint();
     layoutCanvas();
   }
 
@@ -1833,6 +2126,7 @@
   $('sampleBtn').addEventListener('click', function () {
     if (state.cur !== 0) {
       state.cur = 0; state.selectedId = null; base = null;
+      mosaicTouchEnd();
       buildThumbs(); renderAll();
     }
     toast('無地キャンバスを表示しています');
@@ -1865,6 +2159,28 @@
     $('szVal').textContent = Math.round(state.wm.size * 100) + '%';
     saveSettings(); scheduleRender();
   });
+
+  /* ---- モザイク操作 ---- */
+  $('mosaicToolSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mtool]');
+    if (!b) return;
+    state.mosaic.tool = b.getAttribute('data-mtool');
+    saveSettings(); syncMosaicUI(); syncStageHint();
+  });
+  $('mosaicBrushSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mbrush]');
+    if (!b) return;
+    state.mosaic.brush = b.getAttribute('data-mbrush');
+    saveSettings(); syncMosaicUI();
+  });
+  $('mosaicCellSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mcell]');
+    if (!b) return;
+    state.mosaic.cell = Number(b.getAttribute('data-mcell')) || 2;
+    saveSettings(); syncMosaicUI();
+  });
+  $('mosaicUndo').addEventListener('click', undoMosaic);
+  $('mosaicReset').addEventListener('click', resetMosaic);
 
   $('addText').addEventListener('click', addFreeText);
   $('freeText').addEventListener('keydown', function (e) {
@@ -2061,6 +2377,8 @@
   renderQuick();
   syncWatermarkUI();
   syncSizeUI();
+  syncMosaicUI();
+  syncStageHint();
   buildPost();
   buildThumbs();
   renderAll();
@@ -2080,7 +2398,14 @@
     activateTab: activateTab,
     addPreset: addPreset,
     addTextStamp: addTextStamp,
-    duplicateSelected: duplicateSelected
+    duplicateSelected: duplicateSelected,
+    applyMosaicOp: applyMosaicOp,
+    getMosaicBase: getMosaicBase,
+    undoMosaic: undoMosaic,
+    resetMosaic: resetMosaic,
+    snapshotMosaic: snapshotMosaic,
+    syncMosaicUI: syncMosaicUI,
+    syncStageHint: syncStageHint
   };
 })();
 </script>
