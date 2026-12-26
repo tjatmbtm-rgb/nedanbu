@@ -6,12 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAF7F1">
-<meta name="description" content="サブスク・固定費の月額を選ぶだけ。年間・10年でいくら使うか、ポケカ1BOXやアイカツ！1クレへの換算、見直しで浮くお金を年利5%（目安）で10年・20年複利運用した場合の試算まで無料でわかるチェッカー。1080×1350の結果画像つき。入力は端末内に保存、投資助言ではありません。ねだん部。">
+<meta name="description" content="サブスク・固定費の月額を選ぶだけ。年間・10年でいくら使うか、旅行や推し活・生活用品への換算、見直しで浮くお金を年利5%（目安）で10年・20年複利運用した場合の試算まで無料でわかるチェッカー。1080×1350の結果画像つき。入力は端末内に保存、投資助言ではありません。ねだん部。">
 <link rel="canonical" href="https://nedanbu.pages.dev/tools/subsc-check/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ねだん部">
 <meta property="og:title" content="サブスク・固定費「年間いくら？」＆NISA換算チェッカー｜ねだん部">
-<meta property="og:description" content="サブスク・固定費の月額を選ぶだけ。年間・10年の合計、ポケカBOX・アイカツ！クレ数への換算、見直しで浮くお金のNISA複利試算（年利5%は目安）がすぐわかる無料チェッカー。1080×1350の結果画像つき。">
+<meta property="og:description" content="サブスク・固定費の月額を選ぶだけで、年間・10年の合計、旅行・推し活・生活用品への換算、見直しで浮くお金のNISA複利試算（年利5%は目安）がすぐわかる無料チェッカー。1080×1350の結果画像つき。">
 <meta property="og:url" content="https://nedanbu.pages.dev/tools/subsc-check/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="サブスク・固定費「年間いくら？」＆NISA換算チェッカー｜ねだん部">
@@ -117,6 +117,18 @@
   }
   .cat[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 
+  /* ---------- theme tabs（もしもの換算） ---------- */
+  .theme-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .theme-tab {
+    min-width: 0; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 7px 4px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 11.5px; font-weight: 800; color: var(--ink2); line-height: 1.25; text-align: center;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .theme-tab .tt-icon { font-size: 17px; line-height: 1.15; }
+  .theme-tab .tt-label { overflow-wrap: anywhere; }
+  .theme-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(194, 64, 42, .22); }
+
   .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   .preset {
     text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 10px;
@@ -174,6 +186,7 @@
   .oshi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
   .oshi-tile { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #FFFBF6; min-width: 0; }
   .oshi-tile .t-label { font-size: 10.5px; color: var(--ink2); font-weight: 700; line-height: 1.4; }
+  .oshi-tile .t-label .nw { white-space: nowrap; }
   .oshi-tile .t-val { font-size: clamp(17px, 5.4vw, 21px); font-weight: 800; color: var(--accent-d); letter-spacing: -.01em; line-height: 1.3; margin-top: 2px; font-variant-numeric: tabular-nums; word-break: break-word; }
   .oshi-tile .t-val small { font-size: 11.5px; font-weight: 800; margin-left: 2px; }
   .oshi-wide { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; background: #fff; }
@@ -252,6 +265,8 @@
     .hero-month { font-size: 36px; }
     .addgrid { grid-template-columns: 1fr 108px; }
     .card { padding: 14px; }
+    .oshi-tile { padding: 10px 8px; }
+    .oshi-tile .t-label { font-size: 10px; }
   }
 </style>
 </head>
@@ -320,26 +335,14 @@
       </div>
     </section>
 
-    <!-- ===== 3. 推し活換算 ===== -->
-    <section class="card" aria-label="推し活・トレカ換算">
+    <!-- ===== 3. もしもの換算（テーマ別） ===== -->
+    <section class="card" aria-label="もしもの換算（テーマ別）">
       <div class="sec-head">
-        <h2 class="sec-title"><span class="step-no" aria-hidden="true">3</span>推し活・トレカ換算</h2>
+        <h2 class="sec-title"><span class="step-no" aria-hidden="true">3</span>もしもの換算（テーマ別）</h2>
       </div>
-      <p class="sec-note">年間で使っているお金を、推し活の「ものさし」に置き換えると…</p>
-      <div class="oshi-grid">
-        <div class="oshi-tile">
-          <div class="t-label">ポケカ 1BOX（約5,400円）</div>
-          <div class="t-val" id="oshiBoxVal">–</div>
-        </div>
-        <div class="oshi-tile">
-          <div class="t-label">アイカツ！ 1クレ（100円）</div>
-          <div class="t-val" id="oshiKureVal">–</div>
-        </div>
-        <div class="oshi-tile oshi-wide">
-          <div class="t-label">ポケカ 1パック（180円）</div>
-          <div class="t-val" id="oshiPackVal">–</div>
-        </div>
-      </div>
+      <p class="sec-note">年間で使っているお金を、気になるテーマの「ものさし」に置き換えると…タブで切り替えできます。</p>
+      <div class="theme-tabs" id="themeTabs" role="tablist" aria-label="換算テーマ"></div>
+      <div class="oshi-grid" id="themePanel" role="tabpanel" aria-labelledby="themeTab-travel"></div>
       <p class="oshi-note" id="oshiNote">※ 換算は目安の単価（税込）で計算しています。</p>
     </section>
 
@@ -468,9 +471,25 @@
 
   var KEY = 'nedanbu_subsc_check_v1';
   var FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
-  var POKECA_BOX = 5400;
-  var POKECA_PACK = 180;
-  var KURE = 100;
+
+  /* もしもの換算（テーマ別）：先頭が初期タブ */
+  var THEMES = [
+    { id: 'travel', icon: '✈️', label: '旅行・ご褒美', items: [
+      { label: '海外旅行（1回 約50,000円）', short: '海外旅行', price: 50000, unit: '回' },
+      { label: '焼肉・ご褒美ディナー（1回 約5,000円）', short: '焼肉・ご褒美ディナー', price: 5000, unit: '回' },
+      { label: 'カフェのラテ（1杯 約500円）', short: 'カフェのラテ', price: 500, unit: '杯' }
+    ] },
+    { id: 'entertain', icon: '🎟️', label: '推し活・エンタメ', items: [
+      { label: 'ライブ・イベント遠征（1回 約15,000円）', short: 'ライブ・イベント遠征', price: 15000, unit: '回' },
+      { label: '新作ゲームソフト（1本 約7,000円）', short: '新作ゲームソフト', price: 7000, unit: '本' },
+      { label: 'ガチャ10連（1回 3,000円）', short: 'ガチャ10連', price: 3000, unit: '回' }
+    ] },
+    { id: 'life', icon: '🍚', label: '生活・日用品', items: [
+      { label: 'お米 5kg（約3,500円）', short: 'お米5kg', price: 3500, unit: '袋' },
+      { label: 'ガソリン満タン（1回 約7,000円）', short: 'ガソリン満タン', price: 7000, unit: '回' },
+      { label: 'ランチ・お弁当（1食 約700円）', short: 'ランチ・お弁当', price: 700, unit: '食' }
+    ] }
+  ];
 
   function $(id) { return document.getElementById(id); }
   function fmt(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
@@ -543,9 +562,7 @@
     { id: 'news', cat: 'other', name: '新聞（購読）', price: 4000 }
   ];
 
-  var OSHI_STATIC = '※ 換算は目安の単価（税込）で計算しています。';
-
-  var state = { cat: 'video', items: [], rate: 0.05 };
+  var state = { cat: 'video', items: [], rate: 0.05, theme: 'travel' };
 
   function catLabel(id) {
     for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].label;
@@ -580,7 +597,10 @@
       if (s && s.cat) {
         for (var i = 0; i < CATS.length; i++) if (CATS[i].id === s.cat) state.cat = s.cat;
       }
-      if (s && (s.rate === 0.03 || s.rate === 0.05 || s.rate === 0.07)) state.rate = s.rate;
+      if (s && (s.rate === 0.05 || s.rate === 0.03 || s.rate === 0.07)) state.rate = s.rate;
+      if (s && s.theme) {
+        for (var j = 0; j < THEMES.length; j++) if (THEMES[j].id === s.theme) state.theme = s.theme;
+      }
     } catch (e) {}
   }
 
@@ -616,13 +636,21 @@
     };
   }
 
-  function boxCount(annual) { return annual > 0 ? annual / POKECA_BOX : 0; }
-  function fmtBox(annual) {
-    var x = boxCount(annual);
-    if (x <= 0) return null;
-    if (x >= 100) return fmt(Math.round(x));
-    return (Math.round(x * 10) / 10).toFixed(1);
+  function findTheme(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+    return THEMES[0];
   }
+  function currentTheme() { return findTheme(state.theme); }
+  /* 換算の回数：10以上は整数（切り捨て）、1〜9は小数1桁、1未満は小数2桁。0円なら null */
+  function fmtCount(x) {
+    if (!(x > 0)) return null;
+    if (x >= 10) return fmt(Math.floor(x));
+    if (x >= 1) { var a = Math.round(x * 10) / 10; return a >= 10 ? fmt(a) : a.toFixed(1); }
+    var b = Math.round(x * 100) / 100;
+    if (b >= 1) return b.toFixed(1);
+    return b > 0 ? b.toFixed(2) : '0';
+  }
+  function countFor(annual, price) { return annual > 0 ? fmtCount(annual / price) : null; }
 
   /* ------------------------------------------------------------
    * カテゴリ・プリセット描画
@@ -682,6 +710,45 @@
     $('itemCount').textContent = state.items.length + '件';
   }
 
+  /* ------------------------------------------------------------
+   * もしもの換算（テーマ別タブ）
+   * ------------------------------------------------------------ */
+  function renderThemeTabs() {
+    var h = '';
+    THEMES.forEach(function (t) {
+      var sel = t.id === state.theme;
+      h += '<button type="button" class="theme-tab" role="tab" id="themeTab-' + t.id + '" data-theme="' + t.id + '" aria-controls="themePanel" aria-selected="' + (sel ? 'true' : 'false') + '" tabindex="' + (sel ? '0' : '-1') + '" aria-label="' + t.label + '">'
+        + '<span class="tt-icon" aria-hidden="true">' + t.icon + '</span>'
+        + '<span class="tt-label" aria-hidden="true">' + t.label.split('・').join('・<br>') + '</span>'
+        + '</button>';
+    });
+    $('themeTabs').innerHTML = h;
+    $('themePanel').setAttribute('aria-labelledby', 'themeTab-' + state.theme);
+  }
+
+  function renderThemeTiles(st) {
+    var t = currentTheme();
+    var h = '';
+    t.items.forEach(function (it, i) {
+      var c = countFor(st.annual, it.price);
+      var val = c !== null ? ('約 ' + c + ' <small>' + it.unit + '</small>') : '–';
+      h += '<div class="oshi-tile' + (i === 2 ? ' oshi-wide' : '') + '">'
+        + '<div class="t-label">' + it.label.replace(/（[^）]+）/g, function (m) { return '<span class="nw">' + m + '</span>'; }) + '</div>'
+        + '<div class="t-val">' + val + '</div>'
+        + '</div>';
+    });
+    $('themePanel').innerHTML = h;
+  }
+
+  function switchTheme(id, focus) {
+    var t = findTheme(id);
+    if (state.theme === t.id) return;
+    state.theme = t.id;
+    renderThemeTabs();
+    recalc();
+    if (focus) { var b = $('themeTab-' + t.id); if (b) b.focus(); }
+  }
+
   function escapeHtml(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
@@ -706,11 +773,8 @@
       $('heroNote').textContent = '見直したい項目は、リストの「✂️ 見直す」をONにしてね。';
     }
 
-    /* 推し活換算 */
-    var bx = fmtBox(st.annual);
-    $('oshiBoxVal').innerHTML = bx ? ('約 ' + bx + ' <small>BOX</small>') : '–';
-    $('oshiKureVal').innerHTML = st.annual > 0 ? ('約 ' + fmt(Math.floor(st.annual / KURE)) + ' <small>回</small>') : '–';
-    $('oshiPackVal').innerHTML = st.annual > 0 ? ('約 ' + fmt(Math.floor(st.annual / POKECA_PACK)) + ' <small>パック</small>') : '–';
+    /* もしもの換算（テーマ別） */
+    renderThemeTiles(st);
 
     /* 見直し＆NISA */
     $('saveMonth').textContent = '月 ' + yen(st.saving);
@@ -754,8 +818,12 @@
     }
     var lines = [];
     lines.push('私のサブスク・固定費は月' + yen(st.monthly) + '（年間 ' + yen(st.annual) + '）でした');
-    var b = fmtBox(st.annual);
-    lines.push('推し活換算：ポケカ約' + (b || '0') + 'BOX分／アイカツ！約' + fmt(Math.floor(st.annual / KURE)) + 'クレ分');
+    var th = currentTheme();
+    var parts = th.items.map(function (it) {
+      var c = countFor(st.annual, it.price);
+      return it.short + ' 約' + (c === null ? '0' : c) + it.unit;
+    });
+    lines.push(th.icon + ' ' + th.label + '換算：' + parts.join('／'));
     if (st.saving > 0) {
       var rp = Math.round(st.rate * 100);
       lines.push('見直しで浮くお金 月' + yen(st.saving) + ' → 年利' + rp + '%で20年複利なら約' + yen(st.fv20) + '（試算）');
@@ -837,22 +905,25 @@
     ctx.strokeStyle = '#EAE2D3'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(104, 506); ctx.lineTo(976, 506); ctx.stroke();
 
-    /* 推し活・トレカ換算 */
+    /* もしもの換算（テーマ別） */
+    var th = currentTheme();
     ctx.fillStyle = '#C2402A'; rr(ctx, 104, 534, 8, 30, 4); ctx.fill();
     ctx.font = fontStr(800, 32); ctx.fillStyle = '#221E18';
-    ctx.fillText('推し活・トレカ換算', 124, 560);
+    ctx.fillText('もしもの換算：' + th.label, 124, 560);
 
     var oy = 582, oh = 136;
-    var bx = fmtBox(st.annual);
-    drawTile(ctx, 104, oy, tw, oh, 'ポケカ1BOX（約5,400円）', bx ? ('約 ' + bx + ' BOX') : '–', '#FFF7EF', '#6B6457', '#A2321E', true);
-    drawTile(ctx, 104 + tw + 20, oy, tw, oh, 'アイカツ！1クレ（100円）', st.annual > 0 ? ('約 ' + fmt(Math.floor(st.annual / KURE)) + '回') : '–', '#FFF7EF', '#6B6457', '#A2321E', true);
+    var c0 = countFor(st.annual, th.items[0].price);
+    var c1 = countFor(st.annual, th.items[1].price);
+    var c2 = countFor(st.annual, th.items[2].price);
+    drawTile(ctx, 104, oy, tw, oh, th.items[0].label, c0 !== null ? ('約 ' + c0 + ' ' + th.items[0].unit) : '–', '#FFF7EF', '#6B6457', '#A2321E', true);
+    drawTile(ctx, 104 + tw + 20, oy, tw, oh, th.items[1].label, c1 !== null ? ('約 ' + c1 + ' ' + th.items[1].unit) : '–', '#FFF7EF', '#6B6457', '#A2321E', true);
 
-    /* パック換算の帯 */
+    /* 3つ目の換算の帯 */
     rr(ctx, 104, 734, 872, 56, 18); ctx.fillStyle = '#F7F2E8'; ctx.fill();
-    var pkTxt = 'ポケカ1パック（180円）なら 約 ' + (st.annual > 0 ? fmt(Math.floor(st.annual / POKECA_PACK)) : '0') + ' パック';
-    var pkSize = fitFont(ctx, pkTxt, 820, 28, 18, 700);
-    ctx.font = fontStr(700, pkSize); ctx.fillStyle = '#221E18';
-    ctx.fillText(pkTxt, 128, 734 + 38);
+    var bdTxt = th.items[2].label + 'なら ' + (c2 !== null ? ('約 ' + c2 + ' ' + th.items[2].unit) : '–');
+    var bdSize = fitFont(ctx, bdTxt, 820, 28, 16, 700);
+    ctx.font = fontStr(700, bdSize); ctx.fillStyle = '#221E18';
+    ctx.fillText(bdTxt, 128, 734 + 38);
 
     ctx.strokeStyle = '#EAE2D3'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(104, 812); ctx.lineTo(976, 812); ctx.stroke();
@@ -1048,6 +1119,24 @@
    * イベント
    * ------------------------------------------------------------ */
   function bind() {
+    $('themeTabs').addEventListener('click', function (e) {
+      var b = e.target.closest('.theme-tab');
+      if (!b) return;
+      switchTheme(b.dataset.theme, false);
+    });
+    $('themeTabs').addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k !== 'ArrowRight' && k !== 'ArrowLeft' && k !== 'Home' && k !== 'End') return;
+      var idx = 0;
+      for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === state.theme) idx = i;
+      if (k === 'ArrowRight') idx = (idx + 1) % THEMES.length;
+      else if (k === 'ArrowLeft') idx = (idx - 1 + THEMES.length) % THEMES.length;
+      else if (k === 'Home') idx = 0;
+      else idx = THEMES.length - 1;
+      e.preventDefault();
+      switchTheme(THEMES[idx].id, true);
+    });
+
     $('cats').addEventListener('click', function (e) {
       var b = e.target.closest('.cat');
       if (!b) return;
@@ -1158,6 +1247,7 @@
     load();
     renderCats();
     renderPresets();
+    renderThemeTabs();
     renderList();
     bind();
     renderResults();
