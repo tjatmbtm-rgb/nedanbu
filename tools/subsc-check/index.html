@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script src="../../ga4.js" data-tool="subsc-check"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF7F1">
+<meta name="description" content="サブスク・固定費の月額を選ぶだけ。年間・10年でいくら使うか、ポケカ1BOXやアイカツ！1クレへの換算、見直しで浮くお金を年利5%（目安）で10年・20年複利運用した場合の試算まで無料でわかるチェッカー。1080×1350の結果画像つき。入力は端末内に保存、投資助言ではありません。ねだん部。">
+<link rel="canonical" href="https://nedanbu.pages.dev/tools/subsc-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ねだん部">
+<meta property="og:title" content="サブスク・固定費「年間いくら？」＆NISA換算チェッカー｜ねだん部">
+<meta property="og:description" content="サブスク・固定費の月額を選ぶだけ。年間・10年の合計、ポケカBOX・アイカツ！クレ数への換算、見直しで浮くお金のNISA複利試算（年利5%は目安）がすぐわかる無料チェッカー。1080×1350の結果画像つき。">
+<meta property="og:url" content="https://nedanbu.pages.dev/tools/subsc-check/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="サブスク・固定費「年間いくら？」＆NISA換算チェッカー｜ねだん部">
+<meta name="twitter:description" content="サブスク・固定費の月額を選ぶだけで年間・10年の合計と、見直しで浮くお金のNISA複利試算（年利5%は目安）がわかる無料チェッカー。結果画像つき。">
+<link rel="icon" href="data:,">
+<title>サブスク・固定費「年間いくら？」＆NISA換算チェッカー｜ねだん部</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :root {
+    color-scheme: light;
+    --bg: #FAF7F1;
+    --surface: #FFFFFF;
+    --surface-2: #F4EFE5;
+    --ink: #221E18;
+    --ink2: #6B6457;
+    --ink3: #9A9284;
+    --line: #EAE2D3;
+    --accent: #C2402A;
+    --accent-d: #A2321E;
+    --accent-s: #FBEAE3;
+    --teal: #0E7C70;
+    --teal-d: #0B5F55;
+    --teal-s: #E6F4F1;
+    --blue: #3358C4;
+    --blue-s: #E9EEFB;
+    --shadow: 0 1px 2px rgba(34, 30, 24, .04), 0 6px 18px rgba(34, 30, 24, .05);
+    --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, Meiryo, system-ui, -apple-system, sans-serif;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { -webkit-user-select: text; user-select: text; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    line-height: 1.55;
+    background:
+      radial-gradient(680px 320px at 106% -6%, #FBEDE1 0%, rgba(251, 237, 225, 0) 72%),
+      var(--bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font-family: inherit; color: inherit; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid rgba(194, 64, 42, .32); outline-offset: 2px; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: var(--accent-d); }
+
+  .app { max-width: 540px; margin: 0 auto; min-height: 100vh; padding-bottom: 8px; }
+
+  /* ---------- top bar ---------- */
+  .topbar { display: flex; align-items: center; padding: 12px 16px 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    flex: none; width: 27px; height: 27px; border-radius: 8px; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+  .brand-text b { font-size: 10px; color: var(--ink3); letter-spacing: .14em; font-weight: 700; }
+  .brand-text span { font-size: 14.5px; font-weight: 800; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .head { padding: 4px 16px 2px; }
+  .eyebrow { font-size: 11px; font-weight: 700; color: var(--ink3); letter-spacing: .08em; display: flex; align-items: center; gap: 6px; }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .eyebrow .sep { opacity: .5; }
+  h1 { font-size: 21px; font-weight: 800; line-height: 1.35; letter-spacing: .01em; margin-top: 4px; }
+  .lead { font-size: 12.5px; color: var(--ink2); margin-top: 4px; }
+
+  main { padding: 10px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sec-title { font-size: 15.5px; font-weight: 800; line-height: 1.4; display: flex; align-items: center; gap: 8px; }
+  .step-no {
+    flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; line-height: 1;
+  }
+  .count { font-size: 11.5px; font-weight: 700; color: var(--ink2); background: var(--surface-2); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .sec-note { font-size: 12px; color: var(--ink2); margin-top: 4px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: linear-gradient(180deg, #FFF2EA 0%, #FFFFFF 72%);
+    border-color: #F2D3C4;
+    padding-top: 14px;
+  }
+  .hero-label { font-size: 11.5px; font-weight: 800; color: var(--accent-d); letter-spacing: .06em; }
+  .hero-month { font-size: 42px; font-weight: 800; line-height: 1.12; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: 2px; word-break: break-all; }
+  .hero-month small { font-size: 14px; font-weight: 700; color: var(--ink2); margin-left: 4px; letter-spacing: 0; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .hero-cell { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+  .hero-cell span { display: block; font-size: 11px; color: var(--ink2); font-weight: 700; }
+  .hero-cell b { display: block; font-size: clamp(16px, 5.2vw, 20px); font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; word-break: break-all; }
+  .hero-note { font-size: 11.5px; color: var(--ink2); margin-top: 10px; }
+
+  /* ---------- category tabs + presets ---------- */
+  .cats { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0 4px; margin: 0 -2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat {
+    flex: 0 0 auto; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+    font-size: 12.5px; font-weight: 700; color: var(--ink2); white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .cat[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .preset {
+    text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 9px 10px;
+    display: flex; flex-direction: column; gap: 2px; min-height: 68px; min-width: 0;
+  }
+  .preset:active { transform: scale(.99); }
+  .preset .p-name { font-size: 12px; font-weight: 800; line-height: 1.35; word-break: break-word; }
+  .preset .p-price { font-size: 13px; font-weight: 800; color: var(--accent-d); font-variant-numeric: tabular-nums; }
+  .preset .p-price small { font-size: 10px; font-weight: 700; color: var(--ink2); margin-left: 1px; }
+  .preset .p-state { font-size: 10px; font-weight: 700; color: var(--ink3); margin-top: auto; }
+  .preset.added { background: var(--accent-s); border-color: #EFC3B4; }
+  .preset.added .p-state { color: var(--accent-d); }
+  .preset-note { font-size: 11px; color: var(--ink2); margin-top: 10px; }
+
+  /* ---------- custom add ---------- */
+  .addbox { margin-top: 10px; border: 1px dashed #D9D0BF; border-radius: 14px; padding: 10px; background: #FFFDF9; }
+  .addbox-label { font-size: 11.5px; font-weight: 800; color: var(--ink2); }
+  .addgrid { display: grid; grid-template-columns: 1fr 128px; gap: 8px; margin-top: 6px; }
+  .addgrid input {
+    height: 42px; border: 1px solid #D6D0C4; border-radius: 10px; padding: 0 10px; font-size: 16px; background: #fff; min-width: 0; width: 100%;
+  }
+  .addgrid input::placeholder { color: #B3AB9C; font-size: 13px; }
+  .addgrid .price-box { display: flex; align-items: center; gap: 3px; border: 1px solid #D6D0C4; border-radius: 10px; padding: 0 8px; background: #fff; height: 42px; }
+  .addgrid .price-box span { font-size: 13px; font-weight: 700; color: var(--ink2); }
+  .addgrid .price-box input { border: 0; outline: 0; padding: 0; text-align: right; font-weight: 800; background: transparent; }
+  .addbtn {
+    width: 100%; height: 42px; margin-top: 8px; border-radius: 10px; border: 1px solid var(--ink); background: var(--ink); color: #fff;
+    font-size: 13.5px; font-weight: 800;
+  }
+  .addbtn:disabled { opacity: .45; }
+
+  /* ---------- items ---------- */
+  .items { margin-top: 10px; }
+  .item { border: 1px solid var(--line); border-radius: 14px; padding: 10px 10px 10px 12px; background: #fff; }
+  .item + .item { margin-top: 8px; }
+  .item.is-review { background: var(--teal-s); border-color: #BFE3DD; }
+  .item-top { display: flex; align-items: flex-start; gap: 8px; }
+  .item-name { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 800; line-height: 1.4; word-break: break-word; }
+  .item-cat { display: block; font-size: 10.5px; color: var(--ink3); font-weight: 700; margin-top: 1px; }
+  .item-del { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 0; background: var(--surface-2); color: var(--ink2); font-size: 15px; line-height: 1; }
+  .item-bottom { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .price-wrap { display: flex; align-items: center; gap: 4px; border: 1px solid #D6D0C4; border-radius: 10px; padding: 0 8px; background: #fff; height: 38px; flex: 1; min-width: 0; }
+  .price-wrap span { font-size: 13px; font-weight: 700; color: var(--ink2); }
+  .price-wrap input { width: 100%; min-width: 0; border: 0; outline: 0; font-size: 16px; font-weight: 800; text-align: right; background: transparent; padding: 0; font-variant-numeric: tabular-nums; }
+  .price-wrap em { font-style: normal; font-size: 11px; color: var(--ink3); font-weight: 700; white-space: nowrap; }
+  .review-btn { flex: none; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; font-size: 12.5px; font-weight: 800; color: var(--ink2); white-space: nowrap; }
+  .review-btn[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .item-save { font-size: 11.5px; color: var(--teal-d); font-weight: 800; margin-top: 6px; }
+  .empty { border: 1px dashed #D9D0BF; border-radius: 14px; padding: 16px 12px; font-size: 12.5px; color: var(--ink2); text-align: center; margin-top: 10px; }
+  .list-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .linkbtn { border: 0; background: transparent; font-size: 12px; font-weight: 700; color: var(--ink2); text-decoration: underline; padding: 4px 2px; }
+  .hint { font-size: 11.5px; color: var(--ink2); }
+
+  /* ---------- oshi ---------- */
+  .oshi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .oshi-tile { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #FFFBF6; min-width: 0; }
+  .oshi-tile .t-label { font-size: 10.5px; color: var(--ink2); font-weight: 700; line-height: 1.4; }
+  .oshi-tile .t-val { font-size: clamp(17px, 5.4vw, 21px); font-weight: 800; color: var(--accent-d); letter-spacing: -.01em; line-height: 1.3; margin-top: 2px; font-variant-numeric: tabular-nums; word-break: break-word; }
+  .oshi-tile .t-val small { font-size: 11.5px; font-weight: 800; margin-left: 2px; }
+  .oshi-wide { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; background: #fff; }
+  .oshi-wide .t-val { font-size: clamp(15px, 4.6vw, 18px); }
+  .oshi-note { font-size: 11px; color: var(--ink2); margin-top: 8px; }
+
+  /* ---------- NISA ---------- */
+  .nisa-card { border: 1px solid #BFE3DD; background: var(--teal-s); border-radius: 14px; padding: 12px; margin-top: 10px; }
+  .saving-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .saving-label { font-size: 11.5px; font-weight: 800; color: var(--teal-d); letter-spacing: .02em; }
+  .saving-year { font-size: 11.5px; font-weight: 700; color: var(--ink2); }
+  .saving-main { font-size: clamp(22px, 6.8vw, 28px); font-weight: 800; color: var(--teal-d); letter-spacing: -.01em; line-height: 1.25; font-variant-numeric: tabular-nums; word-break: break-word; }
+  .saving-after { font-size: 11.5px; color: var(--ink2); font-weight: 700; margin-top: 2px; }
+  .rate-row { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+  .rate-row .rate-cap { font-size: 11.5px; font-weight: 800; color: var(--ink2); white-space: nowrap; }
+  .rate-btn { flex: 1; height: 34px; border-radius: 10px; border: 1px solid #C9D9D6; background: #fff; font-size: 12.5px; font-weight: 800; color: var(--ink2); }
+  .rate-btn[aria-pressed="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .nisa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .nisa-cell { background: #fff; border: 1px solid #C9E3DE; border-radius: 12px; padding: 9px 10px; min-width: 0; }
+  .nisa-cell .n-year { font-size: 11px; font-weight: 800; color: var(--ink2); }
+  .nisa-cell .n-val { font-size: clamp(15px, 5.3vw, 20px); font-weight: 800; letter-spacing: -.01em; line-height: 1.3; font-variant-numeric: tabular-nums; word-break: break-word; }
+  .nisa-cell .n-sub { font-size: 10px; color: var(--ink2); line-height: 1.45; font-variant-numeric: tabular-nums; }
+  .nisa-note { font-size: 11px; color: var(--ink2); margin-top: 10px; line-height: 1.55; }
+
+  /* ---------- image + share ---------- */
+  .card-preview { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #FAF7F1; }
+  .card-preview canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 800; color: var(--ink); text-decoration: none; text-align: center;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.ghost { background: var(--surface-2); }
+  .btn.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn.flex { flex: 1 1 auto; }
+  .share-text { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; white-space: pre-wrap; word-break: break-word; line-height: 1.6; margin-top: 10px; font-family: inherit; }
+
+  /* ---------- PR ---------- */
+  .pr-section { border-style: solid; border-color: #E4D6C2; }
+  .pr-head { display: flex; align-items: center; gap: 8px; }
+  .pr-badge { display: inline-grid; place-items: center; padding: 1px 7px; border-radius: 6px; background: #E7E1D6; color: var(--ink2); font-size: 10.5px; font-weight: 800; letter-spacing: .06em; line-height: 1.6; }
+  .pr-note { font-size: 11.5px; color: var(--ink2); margin-top: 2px; }
+  .pr-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #FFFDF9; margin-top: 10px; }
+  .pr-item h3 { font-size: 13.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; line-height: 1.4; }
+  .pr-item p { font-size: 12px; color: var(--ink2); margin-top: 4px; }
+  .pr-link { margin-top: 8px; font-size: 14px; font-weight: 800; line-height: 1.5; }
+  .pr-link a { color: var(--accent-d); }
+  .pr-fine { font-size: 10.5px; color: var(--ink3); margin-top: 10px; line-height: 1.5; }
+
+  /* ---------- footer ---------- */
+  .foot { padding: 10px 4px 26px; text-align: center; }
+  .foot-links { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .foot-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 11.5px; font-weight: 700; color: var(--ink2); text-decoration: none; }
+  .foot-note { font-size: 10.5px; color: var(--ink3); margin-top: 10px; line-height: 1.7; text-align: left; }
+
+  /* ---------- modal ---------- */
+  .modal { position: fixed; inset: 0; z-index: 100; background: rgba(24, 19, 12, .74); display: flex; align-items: flex-start; justify-content: center; padding: 14px; overflow-y: auto; }
+  .modal-card { width: 100%; max-width: 440px; margin: auto 0; background: #fff; border-radius: 18px; padding: 16px; }
+  .modal-card h3 { font-size: 16px; font-weight: 800; }
+  .modal-card > p { font-size: 12px; color: var(--ink2); margin-top: 4px; }
+  .modal-card img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); margin-top: 10px; }
+  .modal-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .modal-actions .btn { flex: 1 1 auto; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(10px); z-index: 200;
+    background: #2A251E; color: #fff; font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 999px;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 350px) {
+    .preset-grid { gap: 6px; }
+    .hero-month { font-size: 36px; }
+    .addgrid { grid-template-columns: 1fr 108px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ね</span>
+      <span class="brand-text">
+        <b>ねだん部</b>
+        <span>サブスク・固定費チェッカー</span>
+      </span>
+    </div>
+  </header>
+
+  <header class="head">
+    <div class="eyebrow"><span class="dot"></span>ねだん部 無料ツール<span class="sep">/</span>固定費見直し</div>
+    <h1>サブスク・固定費「年間いくら？」＆NISA換算チェッカー</h1>
+    <p class="lead">月額を選ぶだけで、年間・10年でいくら使うか、見直したらNISAでいくらに育つかを試算。</p>
+  </header>
+
+  <main>
+    <!-- ===== 結果：合計 ===== -->
+    <section class="card hero" aria-live="polite" aria-label="固定費の合計">
+      <div class="hero-label">毎月の固定費 合計</div>
+      <div class="hero-month" id="totalMonth">¥0</div>
+      <div class="hero-grid">
+        <div class="hero-cell"><span>年間（12か月）</span><b id="totalYear">¥0</b></div>
+        <div class="hero-cell"><span>10年累計</span><b id="total10y">¥0</b></div>
+      </div>
+      <p class="hero-note" id="heroNote">下のカテゴリからワンタップで追加してね。</p>
+    </section>
+
+    <!-- ===== 1. プリセット ===== -->
+    <section class="card" aria-label="カテゴリから追加">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="step-no" aria-hidden="true">1</span>カテゴリからワンタップ追加</h2>
+      </div>
+      <div class="cats" id="cats" role="tablist" aria-label="カテゴリ"></div>
+      <div class="preset-grid" id="presetGrid" role="group" aria-label="定番サービスのプリセット"></div>
+      <p class="preset-note">※ 金額は2026年12月時点の代表例（税込・目安）。値上げなどで変わるので、追加後に実際の請求額へ書き換えてね。</p>
+    </section>
+
+    <!-- ===== 2. あなたのリスト ===== -->
+    <section class="card" aria-label="あなたの固定費リスト">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="step-no" aria-hidden="true">2</span>あなたの固定費リスト</h2>
+        <span class="count" id="itemCount">0件</span>
+      </div>
+      <p class="sec-note">金額はその場で編集OK。「見直す」をONにした項目は、浮くお金として下のNISA換算に回ります。</p>
+
+      <div class="addbox">
+        <div class="addbox-label">リストにない固定費を自由に追加</div>
+        <div class="addgrid">
+          <input id="customName" type="text" maxlength="30" placeholder="例：ヨガ教室・サーバー代" autocomplete="off" aria-label="自由追加する固定費の名前">
+          <div class="price-box"><span>¥</span><input id="customPrice" type="text" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="自由追加する固定費の月額"></div>
+        </div>
+        <button type="button" class="addbtn" id="addCustom">＋ リストに追加</button>
+      </div>
+
+      <div class="items" id="itemList"></div>
+      <div class="empty" id="emptyState">まだ固定費がありません。上のカテゴリからワンタップで追加するか、自由追加を使ってね。</div>
+      <div class="list-foot" id="listFoot" hidden>
+        <span class="hint" id="listFootHint">「見直す」＝やめる・プランを下げる想定</span>
+        <button type="button" class="linkbtn" id="clearAll">すべて削除</button>
+      </div>
+    </section>
+
+    <!-- ===== 3. 推し活換算 ===== -->
+    <section class="card" aria-label="推し活・トレカ換算">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="step-no" aria-hidden="true">3</span>推し活・トレカ換算</h2>
+      </div>
+      <p class="sec-note">年間で使っているお金を、推し活の「ものさし」に置き換えると…</p>
+      <div class="oshi-grid">
+        <div class="oshi-tile">
+          <div class="t-label">ポケカ 1BOX（約5,400円）</div>
+          <div class="t-val" id="oshiBoxVal">–</div>
+        </div>
+        <div class="oshi-tile">
+          <div class="t-label">アイカツ！ 1クレ（100円）</div>
+          <div class="t-val" id="oshiKureVal">–</div>
+        </div>
+        <div class="oshi-tile oshi-wide">
+          <div class="t-label">ポケカ 1パック（180円）</div>
+          <div class="t-val" id="oshiPackVal">–</div>
+        </div>
+      </div>
+      <p class="oshi-note" id="oshiNote">※ 換算は目安の単価（税込）で計算しています。</p>
+    </section>
+
+    <!-- ===== 4. 見直し＆NISA ===== -->
+    <section class="card" aria-label="見直しとNISA積立換算">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="step-no" aria-hidden="true">4</span>見直し＆NISA積立換算</h2>
+      </div>
+      <p class="sec-note">リストの「見直す」をONにすると、浮いたお金がここに入ります。</p>
+
+      <div class="nisa-card">
+        <div class="saving-head">
+          <span class="saving-label">見直しで浮くお金</span>
+          <span class="saving-year" id="saveYear">年 ¥0</span>
+        </div>
+        <div class="saving-main" id="saveMonth">月 ¥0</div>
+        <div class="saving-after" id="saveAfter"></div>
+
+        <div class="rate-row" role="group" aria-label="想定年利">
+          <span class="rate-cap">想定年利</span>
+          <button type="button" class="rate-btn" data-rate="3" aria-pressed="false">3%</button>
+          <button type="button" class="rate-btn" data-rate="5" aria-pressed="true">5%</button>
+          <button type="button" class="rate-btn" data-rate="7" aria-pressed="false">7%</button>
+        </div>
+
+        <div class="nisa-grid">
+          <div class="nisa-cell">
+            <div class="n-year">10年後（複利・目安）</div>
+            <div class="n-val" id="nisa10Val">–</div>
+            <div class="n-sub" id="nisa10Sub">元本 – ／ 運用益 –</div>
+          </div>
+          <div class="nisa-cell">
+            <div class="n-year">20年後（複利・目安）</div>
+            <div class="n-val" id="nisa20Val">–</div>
+            <div class="n-sub" id="nisa20Sub">元本 – ／ 運用益 –</div>
+          </div>
+        </div>
+        <p class="nisa-note" id="nisaNote">※ 毎月同額を積み立て、年利を12で割った月利で毎月複利運用したと仮定した一般的な試算です（税金・手数料は考慮していません）。<strong>投資助言ではありません。</strong>年利は固定の目安であり、実際の運用成果は変動し、元本を下回るリスクがあります。</p>
+      </div>
+    </section>
+
+    <!-- ===== 5. 画像 & シェア ===== -->
+    <section class="card" aria-label="結果画像とシェア">
+      <div class="sec-head">
+        <h2 class="sec-title">結果を画像でシェア</h2>
+        <span class="count">4:5 ／ 1080×1350</span>
+      </div>
+      <p class="sec-note">Xにそのまま添付できる4:5の結果画像。下のボタンでモーダルを開いて保存できます。</p>
+      <div class="card-preview"><canvas id="cardCanvas" width="1080" height="1350" role="img" aria-label="診断結果画像のプレビュー"></canvas></div>
+      <div class="btn-row">
+        <button type="button" class="btn primary flex" id="openImageModal" data-nb-action="open_image">📸 診断結果を画像で保存（1080×1350）</button>
+      </div>
+      <div class="share-text" id="shareText"></div>
+      <div class="btn-row">
+        <button type="button" class="btn ghost flex" id="copyBtn">X投稿用テキストをコピー</button>
+        <a class="btn dark flex" id="xIntent" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">𝕏 投稿画面を開く</a>
+      </div>
+    </section>
+
+    <!-- ===== PR ===== -->
+    <section class="card pr-section" aria-label="PR（アフィリエイト広告）" id="prSection">
+      <div class="pr-head">
+        <span class="pr-badge">PR</span>
+        <h2 class="sec-title">見直しのヒント（PR）</h2>
+      </div>
+      <p class="pr-note">※本ページにはアフィリエイト広告（PR）が含まれます。</p>
+
+      <article class="pr-item">
+        <h3><span class="pr-badge">PR</span>動画サブスクを見直すなら</h3>
+        <p>使っていない動画配信が重なっているなら、見たい作品に合わせて1本にまとめるのも見直しのひとつ。</p>
+        <div class="pr-link">
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIV84+FYJBJM+4EKC+60WN6" rel="nofollow">すべての作品が見放題【ABEMA】</a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIV84+FYJBJM+4EKC+60WN6" alt="">
+        </div>
+      </article>
+
+      <article class="pr-item">
+        <h3><span class="pr-badge">PR</span>通信費を見直すなら</h3>
+        <p>自宅のネット環境を、工事不要のWiMAX型（据え置き＋持ち運び）に替える選択肢もあります。</p>
+        <div class="pr-link">
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIV82+ES9JLE+B4+2BD44I" rel="nofollow">BIGLOBE WiMAX +5G ★おトクな申込特典あり★</a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIV82+ES9JLE+B4+2BD44I" alt="">
+        </div>
+      </article>
+
+      <article class="pr-item">
+        <h3><span class="pr-badge">PR</span>NISA・積立を始めるなら</h3>
+        <p>浮いたお金をNISAで積み立てるなら、まずは口座の比較から。投資には元本を下回るリスクがあります。</p>
+        <div class="pr-link">
+<a href="https://px.a8.net/svt/ejp?a8mat=4BIV7X+99ERJM+3XCC+69HAA" rel="nofollow">手数料無料!松井証券のNISA</a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4BIV7X+99ERJM+3XCC+69HAA" alt="">
+        </div>
+      </article>
+
+      <p class="pr-fine">※ 各サービスの料金・条件・キャンペーンは変更されることがあります。お申し込み前に各公式サイトで最新の内容をご確認ください。掲載順・文章はねだん部による独自のもので、A8.netの広告主から提供された文章の転載ではありません。</p>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-links">
+        <a href="https://nedanbu.pages.dev/" target="_blank" rel="noopener noreferrer">ねだん部のトップへ</a>
+        <a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">𝕏 ねだん部（@nedanbu）を見る</a>
+      </div>
+      <p class="foot-note">※ 金額は2026年12月時点の代表例（税込・目安）です。実際の請求額は各サービス・ご契約内容でご確認ください。<br>※ 入力した固定費は、この端末の中（localStorage）にだけ保存されます。外部には送信しません。<br>※ 当ページにはアフィリエイト広告（PR）が含まれます。年利5%等の複利試算は一般的な目安であり、投資助言ではありません。投資には元本を下回るリスクがあります。</p>
+    </footer>
+  </main>
+</div>
+
+<!-- ===== 画像保存モーダル ===== -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h3 id="modalTitle">診断結果を画像で保存（1080×1350）</h3>
+    <p>スマホは下の画像を<strong>長押し →「画像を保存」</strong>。うまくいかないときは下のボタンからダウンロードしてね。</p>
+    <img id="modalImg" alt="診断結果画像（1080×1350）のプレビュー">
+    <div class="modal-actions">
+      <button type="button" class="btn primary" id="dlBtn">⬇ PNGダウンロード</button>
+      <button type="button" class="btn" id="modalClose">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'nedanbu_subsc_check_v1';
+  var FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
+  var POKECA_BOX = 5400;
+  var POKECA_PACK = 180;
+  var KURE = 100;
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function yen(n) { return '¥' + fmt(n); }
+
+  /* 全角数字・記号を半角数字へ（全角数字入力にも対応） */
+  function normDigits(raw) {
+    var s = String(raw == null ? '' : raw);
+    s = s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+    s = s.replace(/[，、,.．・\s¥￥円]/g, '');
+    s = s.replace(/[^0-9]/g, '');
+    return s;
+  }
+  function parseIntSafe(v) { var d = normDigits(v); return d ? parseInt(d, 10) : 0; }
+  /* 入力欄の途中編集を壊さないよう、数字とカンマだけを残して全角数字等を半角化する */
+  function sanitizeMoneyInput(raw) {
+    var s = String(raw == null ? '' : raw);
+    s = s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+    s = s.replace(/[\s¥￥円、．・]/g, '');
+    s = s.replace(/[^0-9,]/g, '');
+    s = s.replace(/,+/g, ',');
+    var digits = s.replace(/[^0-9]/g, '').slice(0, 7);
+    return digits;
+  }
+
+  var CATS = [
+    { id: 'video', label: '動画配信', icon: '🎬' },
+    { id: 'music', label: '音楽', icon: '🎧' },
+    { id: 'net', label: 'スマホ・ネット', icon: '📶' },
+    { id: 'cloud', label: 'クラウド・AI', icon: '☁️' },
+    { id: 'oshi', label: '推し活・ゲーム', icon: '🎴' },
+    { id: 'other', label: 'その他・ジム', icon: '🏋️' }
+  ];
+
+  var PRESETS = [
+    { id: 'netflix', cat: 'video', name: 'Netflix（スタンダード）', price: 1490 },
+    { id: 'prime', cat: 'video', name: 'Amazonプライム（月払い）', price: 600 },
+    { id: 'abema', cat: 'video', name: 'ABEMAプレミアム', price: 1000 },
+    { id: 'unext', cat: 'video', name: 'U-NEXT', price: 2189 },
+    { id: 'danime', cat: 'video', name: 'dアニメストア', price: 550 },
+    { id: 'hulu', cat: 'video', name: 'Hulu', price: 1026 },
+    { id: 'disney', cat: 'video', name: 'Disney+（スタンダード）', price: 990 },
+
+    { id: 'spotify', cat: 'music', name: 'Spotify Premium（個人）', price: 1580 },
+    { id: 'applemusic', cat: 'music', name: 'Apple Music（個人）', price: 1080 },
+    { id: 'ytpremium', cat: 'music', name: 'YouTube Premium（個人）', price: 1280 },
+    { id: 'linemusic', cat: 'music', name: 'LINE MUSIC（個人）', price: 1080 },
+    { id: 'amazonmusic', cat: 'music', name: 'Amazon Music Unlimited（個人）', price: 1080 },
+
+    { id: 'sumaho', cat: 'net', name: 'スマホ基本料（大手）', price: 5000 },
+    { id: 'sumaho-sim', cat: 'net', name: '格安SIM・サブブランド', price: 2000 },
+    { id: 'wifi', cat: 'net', name: '自宅のWi-Fi・光回線', price: 5000 },
+    { id: 'nhk', cat: 'net', name: 'NHK受信料（地上契約・月あたり）', price: 1950 },
+
+    { id: 'icloud50', cat: 'cloud', name: 'iCloud+ 50GB', price: 130 },
+    { id: 'icloud200', cat: 'cloud', name: 'iCloud+ 200GB', price: 400 },
+    { id: 'googleone', cat: 'cloud', name: 'Google One 100GB', price: 250 },
+    { id: 'chatgpt', cat: 'cloud', name: 'ChatGPT Plus', price: 3000 },
+    { id: 'claude', cat: 'cloud', name: 'Claude Pro', price: 3000 },
+
+    { id: 'fc', cat: 'oshi', name: '推しのFC会費（月あたり目安）', price: 550 },
+    { id: 'nso', cat: 'oshi', name: 'Nintendo Switch Online（1か月）', price: 306 },
+    { id: 'psplus', cat: 'oshi', name: 'PlayStation Plus エッセンシャル（1か月）', price: 850 },
+    { id: 'game', cat: 'oshi', name: 'ゲーム課金（月あたり）', price: 1000 },
+    { id: 'aikatsu', cat: 'oshi', name: 'アイカツ！プレイ代（月あたり）', price: 3000 },
+
+    { id: 'gym', cat: 'other', name: 'ジム・フィットネス', price: 8000 },
+    { id: 'lesson', cat: 'other', name: '習い事・スクール', price: 5000 },
+    { id: 'insurance', cat: 'other', name: '保険料（月あたり）', price: 3000 },
+    { id: 'news', cat: 'other', name: '新聞（購読）', price: 4000 }
+  ];
+
+  var OSHI_STATIC = '※ 換算は目安の単価（税込）で計算しています。';
+
+  var state = { cat: 'video', items: [], rate: 0.05 };
+
+  function catLabel(id) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].label;
+    return '自由項目';
+  }
+  function findPreset(id) {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i];
+    return null;
+  }
+  function findItem(id) {
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
+    return null;
+  }
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s && Array.isArray(s.items)) {
+        state.items = s.items.map(function (it) {
+          return {
+            id: String(it.id || ''),
+            name: String(it.name || '').slice(0, 40),
+            price: Math.max(0, Math.min(9999999, parseInt(it.price, 10) || 0)),
+            cat: String(it.cat || ''),
+            review: !!it.review
+          };
+        }).filter(function (it) { return it.id && it.name; }).slice(0, 80);
+      }
+      if (s && s.cat) {
+        for (var i = 0; i < CATS.length; i++) if (CATS[i].id === s.cat) state.cat = s.cat;
+      }
+      if (s && (s.rate === 0.03 || s.rate === 0.05 || s.rate === 0.07)) state.rate = s.rate;
+    } catch (e) {}
+  }
+
+  function toast(msg) {
+    var t = $('toast'); if (!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ------------------------------------------------------------
+   * 計算
+   * ------------------------------------------------------------ */
+  function computeStats() {
+    var monthly = 0, saving = 0;
+    state.items.forEach(function (it) {
+      monthly += it.price;
+      if (it.review) saving += it.price;
+    });
+    var annual = monthly * 12;
+    var ten = monthly * 120;
+    var afterMonthly = Math.max(0, monthly - saving);
+    var r = state.rate, k = r / 12;
+    function fv(months) {
+      if (saving <= 0) return 0;
+      return k === 0 ? saving * months : saving * (Math.pow(1 + k, months) - 1) / k;
+    }
+    var fv10 = Math.round(fv(120)), fv20 = Math.round(fv(240));
+    return {
+      monthly: monthly, annual: annual, ten: ten,
+      saving: saving, afterMonthly: afterMonthly, afterAnnual: afterMonthly * 12,
+      rate: r, fv10: fv10, fv20: fv20, p10: saving * 120, p20: saving * 240
+    };
+  }
+
+  function boxCount(annual) { return annual > 0 ? annual / POKECA_BOX : 0; }
+  function fmtBox(annual) {
+    var x = boxCount(annual);
+    if (x <= 0) return null;
+    if (x >= 100) return fmt(Math.round(x));
+    return (Math.round(x * 10) / 10).toFixed(1);
+  }
+
+  /* ------------------------------------------------------------
+   * カテゴリ・プリセット描画
+   * ------------------------------------------------------------ */
+  function renderCats() {
+    var h = '';
+    CATS.forEach(function (c) {
+      h += '<button type="button" class="cat" role="tab" data-cat="' + c.id + '" aria-selected="' + (state.cat === c.id ? 'true' : 'false') + '">'
+        + '<span aria-hidden="true">' + c.icon + '</span>' + c.label + '</button>';
+    });
+    $('cats').innerHTML = h;
+  }
+
+  function renderPresets() {
+    var h = '', any = false;
+    PRESETS.forEach(function (p) {
+      if (p.cat !== state.cat) return;
+      any = true;
+      var added = !!findItem(p.id);
+      h += '<button type="button" class="preset' + (added ? ' added' : '') + '" data-pid="' + p.id + '" aria-pressed="' + (added ? 'true' : 'false') + '" data-nb-action="add_preset">'
+        + '<span class="p-name">' + p.name + '</span>'
+        + '<span class="p-price">' + yen(p.price) + '<small>/月</small></span>'
+        + '<span class="p-state">' + (added ? '✓ 追加済み' : '＋ 追加する') + '</span>'
+        + '</button>';
+    });
+    $('presetGrid').innerHTML = any ? h : '<p class="preset-note">このカテゴリのプリセットはありません。下の自由追加から入れてね。</p>';
+  }
+
+  /* ------------------------------------------------------------
+   * リスト描画
+   * ------------------------------------------------------------ */
+  function renderList() {
+    var list = $('itemList');
+    if (!state.items.length) {
+      list.innerHTML = '';
+      $('emptyState').hidden = false;
+      $('listFoot').hidden = true;
+    } else {
+      var h = '';
+      state.items.forEach(function (it) {
+        h += '<div class="item' + (it.review ? ' is-review' : '') + '" data-id="' + escapeHtml(it.id) + '">'
+          + '<div class="item-top">'
+          + '<div class="item-name">' + escapeHtml(it.name) + '<span class="item-cat">' + escapeHtml(catLabel(it.cat)) + '</span></div>'
+          + '<button type="button" class="item-del" aria-label="' + escapeHtml(it.name) + ' を削除">×</button>'
+          + '</div>'
+          + '<div class="item-bottom">'
+          + '<label class="price-wrap"><span>¥</span><input class="price-in" type="text" inputmode="numeric" value="' + fmt(it.price) + '" maxlength="11" autocomplete="off" aria-label="' + escapeHtml(it.name) + ' の月額"><em>/月</em></label>'
+          + '<button type="button" class="review-btn" aria-pressed="' + (it.review ? 'true' : 'false') + '" data-nb-action="toggle_review">' + (it.review ? '見直し中 ✓' : '✂️ 見直す') + '</button>'
+          + '</div>'
+          + '<div class="item-save"' + (it.review ? '' : ' hidden') + '>見直しで月 ' + yen(it.price) + ' 浮く計算</div>'
+          + '</div>';
+      });
+      list.innerHTML = h;
+      $('emptyState').hidden = true;
+      $('listFoot').hidden = false;
+    }
+    $('itemCount').textContent = state.items.length + '件';
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function clearPresetMark() { /* プリセット追加状態は renderPresets で同期 */ }
+
+  /* ------------------------------------------------------------
+   * 結果の描画
+   * ------------------------------------------------------------ */
+  function renderResults() {
+    var st = computeStats();
+
+    $('totalMonth').textContent = yen(st.monthly);
+    $('totalYear').textContent = yen(st.annual);
+    $('total10y').textContent = yen(st.ten);
+
+    if (!state.items.length) {
+      $('heroNote').textContent = '下のカテゴリからワンタップで追加してね。';
+    } else if (st.saving > 0) {
+      $('heroNote').textContent = '見直しで月 ' + yen(st.saving) + '（年 ' + yen(st.saving * 12) + '）浮く計算。';
+    } else {
+      $('heroNote').textContent = '見直したい項目は、リストの「✂️ 見直す」をONにしてね。';
+    }
+
+    /* 推し活換算 */
+    var bx = fmtBox(st.annual);
+    $('oshiBoxVal').innerHTML = bx ? ('約 ' + bx + ' <small>BOX</small>') : '–';
+    $('oshiKureVal').innerHTML = st.annual > 0 ? ('約 ' + fmt(Math.floor(st.annual / KURE)) + ' <small>回</small>') : '–';
+    $('oshiPackVal').innerHTML = st.annual > 0 ? ('約 ' + fmt(Math.floor(st.annual / POKECA_PACK)) + ' <small>パック</small>') : '–';
+
+    /* 見直し＆NISA */
+    $('saveMonth').textContent = '月 ' + yen(st.saving);
+    $('saveYear').textContent = '年 ' + yen(st.saving * 12);
+    if (st.saving > 0 && st.monthly > 0) {
+      var pct = Math.round(st.saving / st.monthly * 100);
+      $('saveAfter').textContent = '見直し後の年間：' + yen(st.afterAnnual) + '（−' + pct + '%）';
+    } else {
+      $('saveAfter').textContent = '';
+    }
+
+    var rp = Math.round(st.rate * 100);
+    var btns = document.querySelectorAll('.rate-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', (parseInt(btns[i].dataset.rate, 10) === rp) ? 'true' : 'false');
+    }
+
+    if (st.saving > 0) {
+      $('nisa10Val').textContent = '約' + yen(st.fv10);
+      $('nisa20Val').textContent = '約' + yen(st.fv20);
+      $('nisa10Sub').textContent = '元本 ' + yen(st.p10) + ' ／ 運用益 +' + yen(st.fv10 - st.p10);
+      $('nisa20Sub').textContent = '元本 ' + yen(st.p20) + ' ／ 運用益 +' + yen(st.fv20 - st.p20);
+    } else {
+      $('nisa10Val').textContent = '–';
+      $('nisa20Val').textContent = '–';
+      $('nisa10Sub').textContent = '「見直す」をONにすると試算します';
+      $('nisa20Sub').textContent = '「見直す」をONにすると試算します';
+    }
+
+    /* シェア文 */
+    var txt = buildShareText(st);
+    $('shareText').textContent = txt;
+    $('xIntent').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(txt);
+
+    drawCard(st);
+  }
+
+  function buildShareText(st) {
+    if (st.monthly <= 0) {
+      return 'サブスク・固定費「年間いくら？」＆NISA換算チェッカー｜ねだん部\n#サブスク見直し #ねだん部';
+    }
+    var lines = [];
+    lines.push('私のサブスク・固定費は月' + yen(st.monthly) + '（年間 ' + yen(st.annual) + '）でした');
+    var b = fmtBox(st.annual);
+    lines.push('推し活換算：ポケカ約' + (b || '0') + 'BOX分／アイカツ！約' + fmt(Math.floor(st.annual / KURE)) + 'クレ分');
+    if (st.saving > 0) {
+      var rp = Math.round(st.rate * 100);
+      lines.push('見直しで浮くお金 月' + yen(st.saving) + ' → 年利' + rp + '%で20年複利なら約' + yen(st.fv20) + '（試算）');
+    }
+    lines.push('#サブスク見直し #ねだん部');
+    return lines.join('\n');
+  }
+
+  /* ------------------------------------------------------------
+   * Canvas（1080 x 1350）
+   * ------------------------------------------------------------ */
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function fontStr(weight, size) { return weight + ' ' + size + 'px ' + FONT; }
+  function fitFont(ctx, text, maxW, start, min, weight) {
+    var s = start;
+    ctx.font = fontStr(weight, s);
+    while (s > min && ctx.measureText(text).width > maxW) {
+      s -= 2;
+      ctx.font = fontStr(weight, s);
+    }
+    return s;
+  }
+
+  var lastStats = null;
+  function drawCard(st) {
+    st = st || computeStats();
+    lastStats = st;
+    var canvas = $('cardCanvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W = 1080, H = 1350;
+    ctx.clearRect(0, 0, W, H);
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+
+    /* 背景・パネル */
+    ctx.fillStyle = '#FAF7F1'; ctx.fillRect(0, 0, W, H);
+    rr(ctx, 44, 44, 992, 1262, 48);
+    ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#EAE2D3'; ctx.stroke();
+
+    /* ブランド行 */
+    ctx.font = fontStr(800, 28); ctx.fillStyle = '#C2402A'; ctx.textAlign = 'left';
+    ctx.fillText('ねだん部｜サブスク・固定費チェッカー', 104, 120);
+    ctx.font = fontStr(700, 24); ctx.fillStyle = '#9A9284'; ctx.textAlign = 'right';
+    ctx.fillText('2026.12', 976, 120);
+    ctx.textAlign = 'left';
+    ctx.strokeStyle = '#EAE2D3'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(104, 148); ctx.lineTo(976, 148); ctx.stroke();
+
+    /* 見出し + 月額 */
+    ctx.font = fontStr(800, 34); ctx.fillStyle = '#221E18';
+    ctx.fillText('私のサブスク・固定費', 104, 200);
+    ctx.font = fontStr(700, 26); ctx.fillStyle = '#6B6457';
+    ctx.fillText('月額', 104, 244);
+
+    var mTxt = yen(st.monthly);
+    var mSize = fitFont(ctx, mTxt, 872, 96, 46, 800);
+    ctx.font = fontStr(800, mSize); ctx.fillStyle = '#221E18';
+    ctx.fillText(mTxt, 104, 344);
+
+    /* 年間・10年累計タイル */
+    var tw = 426, th = 112, ty = 366;
+    drawTile(ctx, 104, ty, tw, th, '年間（12か月）', yen(st.annual), '#F7F2E8', '#6B6457', '#221E18');
+    drawTile(ctx, 104 + tw + 20, ty, tw, th, '10年累計', yen(st.ten), '#F7F2E8', '#6B6457', '#221E18');
+
+    ctx.strokeStyle = '#EAE2D3'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(104, 506); ctx.lineTo(976, 506); ctx.stroke();
+
+    /* 推し活・トレカ換算 */
+    ctx.fillStyle = '#C2402A'; rr(ctx, 104, 534, 8, 30, 4); ctx.fill();
+    ctx.font = fontStr(800, 32); ctx.fillStyle = '#221E18';
+    ctx.fillText('推し活・トレカ換算', 124, 560);
+
+    var oy = 582, oh = 136;
+    var bx = fmtBox(st.annual);
+    drawTile(ctx, 104, oy, tw, oh, 'ポケカ1BOX（約5,400円）', bx ? ('約 ' + bx + ' BOX') : '–', '#FFF7EF', '#6B6457', '#A2321E', true);
+    drawTile(ctx, 104 + tw + 20, oy, tw, oh, 'アイカツ！1クレ（100円）', st.annual > 0 ? ('約 ' + fmt(Math.floor(st.annual / KURE)) + '回') : '–', '#FFF7EF', '#6B6457', '#A2321E', true);
+
+    /* パック換算の帯 */
+    rr(ctx, 104, 734, 872, 56, 18); ctx.fillStyle = '#F7F2E8'; ctx.fill();
+    var pkTxt = 'ポケカ1パック（180円）なら 約 ' + (st.annual > 0 ? fmt(Math.floor(st.annual / POKECA_PACK)) : '0') + ' パック';
+    var pkSize = fitFont(ctx, pkTxt, 820, 28, 18, 700);
+    ctx.font = fontStr(700, pkSize); ctx.fillStyle = '#221E18';
+    ctx.fillText(pkTxt, 128, 734 + 38);
+
+    ctx.strokeStyle = '#EAE2D3'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(104, 812); ctx.lineTo(976, 812); ctx.stroke();
+
+    /* 見直し＆NISA */
+    ctx.fillStyle = '#0E7C70'; rr(ctx, 104, 840, 8, 30, 4); ctx.fill();
+    ctx.font = fontStr(800, 32); ctx.fillStyle = '#221E18';
+    ctx.fillText('見直し＆NISA積立換算', 124, 866);
+
+    var nx = 104, ny = 884, nw = 872, nh = 294;
+    rr(ctx, nx, ny, nw, nh, 28); ctx.fillStyle = '#E6F4F1'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#BFE3DD'; ctx.stroke();
+
+    if (st.saving > 0) {
+      ctx.font = fontStr(800, 26); ctx.fillStyle = '#0B5F55'; ctx.textAlign = 'left';
+      ctx.fillText('見直しで浮くお金', nx + 32, ny + 52);
+
+      var svTxt = '月' + yen(st.saving) + ' ／ 年' + yen(st.saving * 12);
+      var svSize = fitFont(ctx, svTxt, nw - 64, 46, 24, 800);
+      ctx.font = fontStr(800, svSize); ctx.fillStyle = '#0B5F55';
+      ctx.fillText(svTxt, nx + 32, ny + 52 + 52 + (46 - svSize) / 2);
+
+      ctx.strokeStyle = '#BFE3DD'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(nx + 32, ny + 120); ctx.lineTo(nx + nw - 32, ny + 120); ctx.stroke();
+
+      var rp = Math.round(st.rate * 100);
+      ctx.font = fontStr(700, 26); ctx.fillStyle = '#454D4A';
+      ctx.fillText('年利' + rp + '%で複利運用した場合（目安）', nx + 32, ny + 158);
+
+      drawNisaCol(ctx, nx + 32, ny + 170, '10年後', yen(st.fv10), '元本 ' + yen(st.p10), 410);
+      drawNisaCol(ctx, nx + 32 + 420, ny + 170, '20年後', yen(st.fv20), '元本 ' + yen(st.p20), 410);
+    } else {
+      ctx.textAlign = 'center';
+      ctx.font = fontStr(800, 32); ctx.fillStyle = '#0B5F55';
+      ctx.fillText('「見直す」をONにすると', nx + nw / 2, ny + 112);
+      ctx.font = fontStr(800, 32); ctx.fillStyle = '#0B5F55';
+      ctx.fillText('NISA積立換算が出ます', nx + nw / 2, ny + 156);
+      ctx.font = fontStr(700, 24); ctx.fillStyle = '#454D4A';
+      ctx.fillText('年利5%で10年・20年 複利の目安', nx + nw / 2, ny + 220);
+      ctx.textAlign = 'left';
+    }
+
+    /* フッター */
+    ctx.strokeStyle = '#EAE2D3'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(104, 1198); ctx.lineTo(976, 1198); ctx.stroke();
+    ctx.font = fontStr(800, 24); ctx.fillStyle = '#C2402A'; ctx.textAlign = 'left';
+    ctx.fillText('nedanbu.pages.dev/tools/subsc-check', 104, 1244);
+    ctx.font = fontStr(700, 24); ctx.fillStyle = '#9A9284'; ctx.textAlign = 'right';
+    ctx.fillText('#サブスク見直し', 976, 1244);
+    ctx.textAlign = 'center';
+    ctx.font = fontStr(700, 21); ctx.fillStyle = '#9A9284';
+    ctx.fillText('※年利は目安の複利試算。投資助言ではありません。', 540, 1284);
+    ctx.textAlign = 'left';
+  }
+
+  function drawTile(ctx, x, y, w, h, label, value, bg, labelColor, valueColor, isOshi) {
+    rr(ctx, x, y, w, h, 22); ctx.fillStyle = bg; ctx.fill();
+    ctx.textAlign = 'left';
+    var lSize = fitFont(ctx, label, w - 44, isOshi ? 24 : 26, 14, 700);
+    ctx.font = fontStr(700, lSize); ctx.fillStyle = labelColor;
+    ctx.fillText(label, x + 22, y + 44);
+    var vSize = fitFont(ctx, value, w - 44, isOshi ? 44 : 48, 20, 800);
+    ctx.font = fontStr(800, vSize); ctx.fillStyle = valueColor;
+    ctx.fillText(value, x + 22, y + h - 24 - (isOshi ? 0 : 4));
+  }
+
+  function drawNisaCol(ctx, x, y, label, valueTxt, subTxt, w) {
+    ctx.textAlign = 'left';
+    ctx.font = fontStr(800, 24); ctx.fillStyle = '#0B5F55';
+    ctx.fillText(label, x, y + 26);
+    var vt = '約' + valueTxt;
+    var vSize = fitFont(ctx, vt, w, 38, 18, 800);
+    ctx.font = fontStr(800, vSize); ctx.fillStyle = '#221E18';
+    ctx.fillText(vt, x, y + 74);
+    ctx.font = fontStr(700, 21); ctx.fillStyle = '#454D4A';
+    ctx.fillText(subTxt, x, y + 104);
+  }
+
+  /* ------------------------------------------------------------
+   * 更新
+   * ------------------------------------------------------------ */
+  var rafPending = false;
+  function scheduleDraw() {
+    if (rafPending) return;
+    rafPending = true;
+    var run = function () {
+      rafPending = false;
+      renderResults();
+    };
+    if (window.requestAnimationFrame) requestAnimationFrame(run); else setTimeout(run, 16);
+  }
+
+  function recalc() {
+    renderResults();
+    save();
+  }
+
+  /* ------------------------------------------------------------
+   * アクション
+   * ------------------------------------------------------------ */
+  function addPreset(pid) {
+    var p = findPreset(pid);
+    if (!p) return;
+    if (findItem(pid)) {
+      toast('「' + p.name + '」はすでにリストにあります');
+      var row = document.querySelector('.item[data-id="' + pid + '"]');
+      if (row && row.scrollIntoView) row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
+    state.items.push({ id: p.id, name: p.name, price: p.price, cat: p.cat, review: false });
+    renderList();
+    renderPresets();
+    recalc();
+    toast('「' + p.name + '」を追加しました');
+  }
+
+  function addCustom() {
+    var nameIn = $('customName'), priceIn = $('customPrice');
+    var name = nameIn.value.trim();
+    var price = parseIntSafe(priceIn.value);
+    if (!name && price <= 0) {
+      toast('名前か金額を入れてね');
+      nameIn.focus();
+      return;
+    }
+    if (!name) name = '自由項目';
+    if (price > 9999999) price = 9999999;
+    state.items.push({
+      id: 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1000),
+      name: name.slice(0, 30), price: price, cat: 'custom', review: false
+    });
+    nameIn.value = ''; priceIn.value = '';
+    renderList();
+    recalc();
+    toast('「' + name.slice(0, 30) + '」を追加しました');
+    nameIn.focus();
+  }
+
+  /* ------------------------------------------------------------
+   * 画像保存・コピー
+   * ------------------------------------------------------------ */
+  function dataUrlPng() {
+    drawCard(computeStats());
+    return $('cardCanvas').toDataURL('image/png');
+  }
+  function openImageModal() {
+    var url = dataUrlPng();
+    $('modalImg').src = url;
+    $('modal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('modalClose').focus();
+  }
+  function closeImageModal() {
+    $('modal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function downloadPng() {
+    var url = dataUrlPng();
+    var d = new Date();
+    var stamp = d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2);
+    var a = document.createElement('a');
+    a.download = 'subsc-check-' + stamp + '.png';
+    a.href = url;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast('PNGを保存しました（1080×1350）');
+  }
+
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, t.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    toast(ok ? 'コピーしました' : 'コピーできませんでした。文を長押しで選択してね');
+  }
+  function copyShareText() {
+    var t = $('shareText').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('コピーしました'); }, function () { fallbackCopy(t); });
+    } else {
+      fallbackCopy(t);
+    }
+  }
+
+  /* ------------------------------------------------------------
+   * イベント
+   * ------------------------------------------------------------ */
+  function bind() {
+    $('cats').addEventListener('click', function (e) {
+      var b = e.target.closest('.cat');
+      if (!b) return;
+      state.cat = b.dataset.cat;
+      renderCats();
+      renderPresets();
+      save();
+    });
+
+    $('presetGrid').addEventListener('click', function (e) {
+      var b = e.target.closest('.preset');
+      if (!b) return;
+      addPreset(b.dataset.pid);
+    });
+
+    $('addCustom').addEventListener('click', addCustom);
+    $('customPrice').addEventListener('input', function () {
+      var d = sanitizeMoneyInput(this.value);
+      if (this.value !== d) this.value = d;
+    });
+    $('customName').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); $('customPrice').focus(); }
+    });
+    $('customPrice').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addCustom(); }
+    });
+
+    $('itemList').addEventListener('click', function (e) {
+      var row = e.target.closest('.item');
+      if (!row) return;
+      var it = findItem(row.dataset.id);
+      if (!it) return;
+      if (e.target.closest('.item-del')) {
+        state.items = state.items.filter(function (x) { return x !== it; });
+        renderList();
+        if (findPreset(it.id)) renderPresets();
+        recalc();
+        toast('削除しました');
+        return;
+      }
+      var rb = e.target.closest('.review-btn');
+      if (rb) {
+        it.review = !it.review;
+        row.classList.toggle('is-review', it.review);
+        rb.setAttribute('aria-pressed', it.review ? 'true' : 'false');
+        rb.textContent = it.review ? '見直し中 ✓' : '✂️ 見直す';
+        var sv = row.querySelector('.item-save');
+        if (sv) {
+          sv.hidden = !it.review;
+          sv.textContent = '見直しで月 ' + yen(it.price) + ' 浮く計算';
+        }
+        recalc();
+      }
+    });
+
+    $('itemList').addEventListener('input', function (e) {
+      var inp = e.target.closest ? e.target.closest('.price-in') : null;
+      if (!inp) return;
+      var row = inp.closest('.item');
+      var it = row && findItem(row.dataset.id);
+      if (!it) return;
+      var d = sanitizeMoneyInput(inp.value);
+      if (inp.value !== d) inp.value = d;
+      it.price = parseInt(d || '0', 10);
+      var sv = row.querySelector('.item-save');
+      if (sv) sv.textContent = '見直しで月 ' + yen(it.price) + ' 浮く計算';
+      recalc();
+    });
+    $('itemList').addEventListener('focusout', function (e) {
+      var inp = e.target.closest ? e.target.closest('.price-in') : null;
+      if (!inp) return;
+      var row = inp.closest('.item');
+      var it = row && findItem(row.dataset.id);
+      var d = normDigits(inp.value);
+      inp.value = fmt(d ? parseInt(d, 10) : 0);
+      if (it) { it.price = parseInt(d || '0', 10); recalc(); }
+    });
+
+    $('clearAll').addEventListener('click', function () {
+      if (!state.items.length) return;
+      state.items = [];
+      renderList();
+      renderPresets();
+      recalc();
+      toast('リストを空にしました');
+    });
+
+    var rateRow = document.querySelector('.rate-row');
+    rateRow.addEventListener('click', function (e) {
+      var b = e.target.closest('.rate-btn');
+      if (!b) return;
+      state.rate = parseInt(b.dataset.rate, 10) / 100;
+      recalc();
+    });
+
+    $('openImageModal').addEventListener('click', openImageModal);
+    $('modalClose').addEventListener('click', closeImageModal);
+    $('dlBtn').addEventListener('click', downloadPng);
+    $('modal').addEventListener('click', function (e) { if (e.target === this) closeImageModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('modal').hidden) closeImageModal();
+    });
+
+    $('copyBtn').addEventListener('click', copyShareText);
+  }
+
+  function init() {
+    load();
+    renderCats();
+    renderPresets();
+    renderList();
+    bind();
+    renderResults();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>
+/* 内部計測: 表示数・滞在時間・UU（1訪問1回だけ送る。画面には出さない・失敗しても動作に影響しない） */
+(function(t){
+  try{
+    var u='https://aikatsu-shopguide.pages.dev/api/ping';
+    /* 匿名の来訪者ID。個人情報は含まず、この端末の中だけに保存する。
+       localStorage → cookie → この画面の中だけのID、の順で使う。 */
+    var CK='ndb_uid', uid='';
+    function makeId(){
+      try{
+        var c=self.crypto||self.msCrypto;
+        if(c&&c.getRandomValues){
+          var a=new Uint8Array(12);c.getRandomValues(a);
+          var s='';for(var i=0;i<a.length;i++)s+=('0'+a[i].toString(16)).slice(-2);
+          return s;
+        }
+      }catch(_){}
+      return 'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+    }
+    try{var v=localStorage.getItem(CK);if(v&&/^[A-Za-z0-9_-]{8,64}$/.test(v))uid=v;}catch(_){}
+    if(!uid){try{var m=document.cookie.match(/(?:^|;\s*)ndb_uid=([A-Za-z0-9_-]{8,64})/);if(m)uid=m[1];}catch(_){}}
+    if(!uid)uid=makeId();
+    try{localStorage.setItem(CK,uid);}catch(_){
+      try{document.cookie=CK+'='+uid+'; max-age=34560000; path=/; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');}catch(__){}
+    }
+    /* 送信は1ページ表示につき1回が基本。表示回数・滞在秒・UU をまとめて送る。
+       アプリ切替で隠れたときにも送り、戻って再度隠れたときは増えた滞在秒だけを送る（最大3回）。 */
+    var viewsLeft=1, acc=0, sends=0, st=document.visibilityState==='visible'?Date.now():0;
+    function flush(){
+      if(sends>=3)return;
+      if(st){acc+=Date.now()-st;st=0;}
+      var sec=Math.round(acc/1000);
+      if(!viewsLeft&&sec<1)return;
+      var p={tool:t,uid:uid,v:viewsLeft,d:sec};
+      viewsLeft=0;acc=0;sends++;
+      var b=JSON.stringify(p);
+      try{
+        if(navigator.sendBeacon){navigator.sendBeacon(u,new Blob([b],{type:'text/plain'}));}
+        else{fetch(u,{method:'POST',body:b,keepalive:true,mode:'cors'}).catch(function(){});}
+      }catch(_){}
+    }
+    document.addEventListener('visibilitychange',function(){
+      if(document.visibilityState==='hidden'){flush();}
+      else if(!st){st=Date.now();}
+    });
+    window.addEventListener('pagehide',flush);
+  }catch(_){}
+})('subsc-check');
+</script>
+</body>
+</html>
