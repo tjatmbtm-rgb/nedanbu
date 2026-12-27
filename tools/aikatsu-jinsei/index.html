@@ -601,6 +601,36 @@ button{font-family:inherit;}
    ============================================================ */
 .ver-chip{display:inline-block;padding:1px 7px;border-radius:999px;background:rgba(255,216,107,.22);border:1px solid rgba(255,216,107,.6);color:#ffd86b;font-weight:900;margin-right:4px;letter-spacing:.02em;}
 .result-rule-note{font-size:10.5px;line-height:1.5;text-align:center;opacity:.82;margin:0 2px;}
+
+/* ===== ねだん部 共通導線: オプチャ＋Amazon PR枠（アイカツ関連商品のみ） ===== */
+.nbpr-wrap{width:100%;max-width:820px;margin:16px auto 0;padding:0 12px;box-sizing:border-box;position:relative;z-index:2;font-family:inherit;text-align:left;line-height:1.5;}
+.nbpr-wrap *{box-sizing:border-box;}
+.nbpr-inner{display:flex;flex-direction:column;gap:10px;}
+.nbpr-oc{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 12px;border-radius:16px;text-decoration:none;background:linear-gradient(135deg,#06c755,#04a94a);color:#fff;border:1.5px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(6,199,85,.22);}
+.nbpr-oc:active{transform:scale(.99);}
+.nbpr-oc-ico{flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;}
+.nbpr-oc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left;}
+.nbpr-oc-t{font-size:13px;font-weight:900;line-height:1.4;color:#fff;letter-spacing:.01em;}
+.nbpr-oc-s{font-size:10.5px;font-weight:700;line-height:1.45;color:#fff;opacity:.95;}
+.nbpr-oc-arrow{flex:none;font-size:11.5px;font-weight:900;color:#fff;white-space:nowrap;}
+.nbpr-ad{position:relative;overflow:hidden;border-radius:16px;padding:12px 12px 11px 15px;background:var(--nbpr-bg,rgba(255,255,255,.08));border:1.5px solid var(--nbpr-bd,rgba(255,255,255,.22));box-shadow:var(--nbpr-sh,0 8px 20px rgba(0,0,0,.18));}
+.nbpr-ad::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#f2903a,#e5447e);}
+.nbpr-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.nbpr-pr{flex:none;background:#e5488a;color:#fff;font-size:9px;font-weight:900;letter-spacing:.1em;line-height:1.7;border-radius:4px;padding:0 5px;}
+.nbpr-kick{font-size:11px;font-weight:900;line-height:1.45;color:var(--nbpr-ink,#fff);}
+.nbpr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;}
+.nbpr-card{display:flex;flex-direction:column;min-width:0;border-radius:12px;overflow:hidden;text-decoration:none;color:var(--nbpr-ink,#fff);background:var(--nbpr-card,rgba(255,255,255,.08));border:1px solid var(--nbpr-bd,rgba(255,255,255,.22));}
+.nbpr-card:active{transform:scale(.99);}
+.nbpr-img{display:block;aspect-ratio:1/1;background:#fff;padding:6px;overflow:hidden;}
+.nbpr-img img{width:100%;height:100%;object-fit:contain;display:block;max-width:100%;}
+.nbpr-t{margin:0;padding:7px 8px 0;font-size:10.5px;font-weight:900;line-height:1.45;color:var(--nbpr-ink,#fff);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;}
+.nbpr-m{display:flex;align-items:center;gap:5px;margin-top:auto;padding:6px 8px 7px;}
+.nbpr-pr2{flex:none;font-size:8px;font-weight:900;letter-spacing:.08em;line-height:1.6;color:var(--nbpr-sub,#ddd);border:1px solid var(--nbpr-bd,rgba(255,255,255,.22));border-radius:4px;padding:0 4px;}
+.nbpr-st{flex:1;min-width:0;font-size:9.5px;font-weight:800;color:var(--nbpr-accent,#ffd86b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nbpr-note{margin:8px 0 0;font-size:9.5px;line-height:1.65;color:var(--nbpr-sub,#ccc);}
+
+/* ねだん部共通導線: アイカツ人生ゲーム（タイトル画面下部） */
+#screen-title .nbpr-wrap{max-width:100%;margin:2px 0 0;padding:0;--nbpr-bg:rgba(255,255,255,.07);--nbpr-card:rgba(255,255,255,.08);--nbpr-ink:#fff8f4;--nbpr-sub:#d9c8ff;--nbpr-accent:#ffd86b;--nbpr-bd:rgba(255,255,255,.22);--nbpr-sh:0 10px 26px rgba(6,4,40,.32);}
 </style>
 </head>
 <body>
@@ -639,6 +669,40 @@ button{font-family:inherit;}
         <button id="btnSoundTitle" class="ghost-btn sound-toggle" type="button">🔊 サウンド ON</button>
       </div>
       <p class="title-note"><span class="ver-chip">v3</span>※公式のロゴ・画像・音声は使用していません（CSS/SVGの演出で再現）</p>
+
+      <!-- ねだん部 共通導線: オプチャ＋Amazon PR（アイカツ関連商品のみ） -->
+      <div class="nbpr-wrap" id="nbpr-zone">
+        <div class="nbpr-inner">
+          <a class="nbpr-oc" id="nbpr-opchat" href="https://line.me/ti/g2/Ey5GIqdRx4IdjAmuQbyVXHcnWGVGLrJ3MwDk6g" target="_blank" rel="noopener" aria-label="全国・愛知・名古屋のアイカツ好きが集まる無料オープンチャットに参加する">
+            <span class="nbpr-oc-ico" aria-hidden="true">💬</span>
+            <span class="nbpr-oc-tx">
+              <span class="nbpr-oc-t">全国・愛知・名古屋のアイカツ好きが集まる無料オプチャ</span>
+              <span class="nbpr-oc-s">全国のアイカツ好きとの語り部屋｜情報交換・雑談・交換募集など</span>
+            </span>
+            <span class="nbpr-oc-arrow" aria-hidden="true">参加する ›</span>
+          </a>
+
+          <section class="nbpr-ad" id="nbpr-amz" aria-label="広告（PR）: Amazon アイカツ！アンコール関連商品">
+            <div class="nbpr-head">
+              <span class="nbpr-pr">PR</span>
+              <span class="nbpr-kick">広告｜アイカツ！アンコール関連の人気2商品（Amazon）</span>
+            </div>
+            <div class="nbpr-grid">
+              <a class="nbpr-card" href="https://www.amazon.co.jp/dp/B0HNJ5QK3D?tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer" data-nb-label="aikatsu-pr:アイカツフォン アンコール" title="[バンダイ(BANDAI)] アイカツフォン アンコール（特典：『たまごっちパラダイス カチューシャのアイカツ！カード』付き） 対象年齢 6 才以上（Amazonで見る）">
+                <span class="nbpr-img"><img src="https://m.media-amazon.com/images/I/81b2u8HqU1L._AC_SX355_.jpg" alt="アイカツフォン アンコール" loading="lazy" decoding="async" onerror="this.remove()"></span>
+                <span class="nbpr-t">[バンダイ(BANDAI)] アイカツフォン アンコール（特典：『たまごっちパラダイス カチューシャのアイカツ！カード』付き） 対象年齢 6 才以上</span>
+                <span class="nbpr-m"><span class="nbpr-pr2">PR</span><span class="nbpr-st">在庫あり・Amazon</span></span>
+              </a>
+              <a class="nbpr-card" href="https://www.amazon.co.jp/dp/B0HSB21WS6?tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer" data-nb-label="aikatsu-pr:カードホルダー" title="バンダイ(BANDAI) アイカツ！アンコール カードホルダー（Amazonで見る）">
+                <span class="nbpr-img"><img src="https://m.media-amazon.com/images/I/51aHIbuTe3L._AC_SX355_.jpg" alt="アイカツ！アンコール カードホルダー" loading="lazy" decoding="async" onerror="this.remove()"></span>
+                <span class="nbpr-t">バンダイ(BANDAI) アイカツ！アンコール カードホルダー</span>
+                <span class="nbpr-m"><span class="nbpr-pr2">PR</span><span class="nbpr-st">予約受付中・Amazon</span></span>
+              </a>
+            </div>
+            <p class="nbpr-note">※本ページにはプロモーション（アフィリエイト広告）が含まれます。価格・在庫・特典はリンク先のAmazonでご確認ください。<br>Amazonのアソシエイトとして、ねだん部は適格販売により収入を得ています。</p>
+          </section>
+        </div>
+      </div>
     </div>
   </section>
 
