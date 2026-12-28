@@ -1,0 +1,2062 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script src="../../ga4.js" data-tool="x-year-12"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF7F1">
+<meta name="description" content="2026年、Xでよく絡んだ12人を発表する授賞式カードを作れる無料ツール。Xのアーカイブ（tweets.js）を読み込むと返信・引用・メンション・リポストから上位12人を自動集計。手動入力にも対応。授賞式デザイン画像3種（1080×1350 PNG）と音つき15秒授賞式動画、メンション付きX投稿文をブラウザだけで作成。データは外部送信しません。ねだん部。">
+<link rel="canonical" href="https://nedanbu.pages.dev/tools/x-year-12/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ねだん部">
+<meta property="og:title" content="2026年 Xでよく絡んだ12人メーカー｜ねだん部">
+<meta property="og:description" content="Xのアーカイブ（tweets.js）から2026年よく絡んだ12人を自動集計。授賞式デザインの画像3種・音つき15秒授賞式動画・メンション付きX投稿文を無料で作成。ブラウザだけで完結、データは外部に送信しません。">
+<meta property="og:url" content="https://nedanbu.pages.dev/tools/x-year-12/">
+<meta property="og:image" content="https://nedanbu.pages.dev/tools/x-year-12/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026年 Xでよく絡んだ12人メーカー｜ねだん部">
+<meta name="twitter:description" content="Xのアーカイブ（tweets.js）から2026年よく絡んだ12人を自動集計。授賞式デザイン画像3種・音つき15秒授賞式動画・X投稿文を無料作成。">
+<meta name="twitter:image" content="https://nedanbu.pages.dev/tools/x-year-12/ogp.png">
+<link rel="icon" href="data:,">
+<title>2026年 Xでよく絡んだ12人メーカー｜ねだん部</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :root {
+    color-scheme: light;
+    --bg: #FAF7F1;
+    --surface: #FFFFFF;
+    --surface-2: #F4EFE5;
+    --ink: #221E18;
+    --ink2: #6B6457;
+    --ink3: #9A9284;
+    --line: #EAE2D3;
+    --accent: #C2402A;
+    --accent-d: #A2321E;
+    --accent-s: #FBEAE3;
+    --gold: #B8860B;
+    --gold-s: #FFF6DC;
+    --blue: #3358C4;
+    --blue-s: #E9EEFB;
+    --shadow: 0 1px 2px rgba(34, 30, 24, .04), 0 6px 18px rgba(34, 30, 24, .05);
+    --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", YuGothic, Meiryo, system-ui, -apple-system, sans-serif;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  html, body { -webkit-user-select: text; user-select: text; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: var(--ink);
+    line-height: 1.55;
+    background:
+      radial-gradient(680px 320px at 106% -6%, #FBEDE1 0%, rgba(251, 237, 225, 0) 72%),
+      var(--bg);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, input:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid rgba(194, 64, 42, .32); outline-offset: 2px; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: var(--accent-d); }
+
+  .app { max-width: 540px; margin: 0 auto; min-height: 100vh; padding-bottom: 8px; }
+
+  /* ---------- top bar ---------- */
+  .topbar { display: flex; align-items: center; padding: 12px 16px 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-mark {
+    flex: none; width: 27px; height: 27px; border-radius: 8px; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+  .brand-text b { font-size: 10px; color: var(--ink3); letter-spacing: .14em; font-weight: 700; }
+  .brand-text span { font-size: 14.5px; font-weight: 800; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .head { padding: 4px 16px 2px; }
+  .eyebrow { font-size: 11px; font-weight: 700; color: var(--ink3); letter-spacing: .08em; display: flex; align-items: center; gap: 6px; }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .eyebrow .sep { opacity: .5; }
+  h1 { font-size: 21px; font-weight: 800; line-height: 1.35; letter-spacing: .01em; margin-top: 4px; }
+  .lead { font-size: 12.5px; color: var(--ink2); margin-top: 4px; }
+
+  main { padding: 10px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+
+  .hero { background: linear-gradient(180deg, #FFF6E6 0%, #FFFFFF 78%); border-color: #F1DFC0; padding: 14px 16px; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hero-chip { font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid #EBD9B8; color: #7A5A10; }
+  .hero p { font-size: 12px; color: var(--ink2); margin-top: 8px; line-height: 1.6; }
+  .hero p b { color: var(--ink); }
+
+  .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sec-title { font-size: 15.5px; font-weight: 800; line-height: 1.4; display: flex; align-items: center; gap: 8px; }
+  .step-no {
+    flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; line-height: 1;
+  }
+  .count { font-size: 11.5px; font-weight: 700; color: var(--ink2); background: var(--surface-2); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .sec-note { font-size: 12px; color: var(--ink2); margin-top: 4px; line-height: 1.6; }
+
+  /* ---------- tabs ---------- */
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+  .tab {
+    min-width: 0; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    font-size: 12.5px; font-weight: 800; color: var(--ink2); line-height: 1.3; text-align: center;
+  }
+  .tab small { font-size: 10px; font-weight: 700; color: var(--ink3); }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(194, 64, 42, .22); }
+  .tab[aria-selected="true"] small { color: rgba(255, 255, 255, .82); }
+
+  /* ---------- form basics ---------- */
+  .field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .field label, .flabel { font-size: 11px; font-weight: 800; color: var(--ink2); }
+  .inp {
+    width: 100%; height: 40px; border: 1px solid #D6D0C4; border-radius: 10px; padding: 0 10px;
+    font-size: 16px; background: #fff; min-width: 0;
+  }
+  .inp::placeholder { color: #B3AB9C; font-size: 13px; }
+
+  .self-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .self-row { display: flex; align-items: flex-end; gap: 10px; margin-top: 10px; }
+  .self-row .self-grid { flex: 1; margin-top: 0; }
+  .self-av { position: relative; flex: none; }
+
+  .av-btn {
+    display: grid; place-items: center; border: 0; padding: 0; background: transparent; border-radius: 50%;
+  }
+  .av-circle {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    color: #fff; font-weight: 800; font-size: 18px; background: #C9C2B5; background-size: cover; background-position: center;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #E5DCCB; overflow: hidden; line-height: 1;
+  }
+  .av-btn small { display: block; text-align: center; font-size: 9px; font-weight: 700; color: var(--ink3); margin-top: 3px; }
+  .av-btn[data-has="1"] .av-circle { font-size: 0; }
+
+  .sample-row { display: flex; gap: 8px; margin-top: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: #fff; font-size: 13px; font-weight: 800; color: var(--ink); text-decoration: none; text-align: center;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.gold { background: #C9971C; border-color: #C9971C; color: #fff; }
+  .btn.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn.ghost { background: var(--surface-2); }
+  .btn.flex { flex: 1 1 auto; }
+  .btn:disabled { opacity: .45; }
+  .btn.sm { min-height: 36px; font-size: 12px; padding: 0 10px; border-radius: 10px; }
+
+  /* ---------- people list ---------- */
+  .people { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .person { border: 1px solid var(--line); border-radius: 14px; padding: 9px 10px 10px; background: #fff; }
+  .person.r1 { background: linear-gradient(180deg, #FFF8E1 0%, #FFFFFF 70%); border-color: #EAD59B; }
+  .person.r2, .person.r3 { background: #FFFCF6; }
+  .p-top { display: flex; align-items: center; gap: 8px; }
+  .p-rank { font-size: 15px; font-weight: 900; color: var(--accent-d); line-height: 1; white-space: nowrap; }
+  .p-rank small { font-size: 10px; font-weight: 800; margin-left: 1px; }
+  .person.r1 .p-rank { color: #A26E00; }
+  .p-crown { font-size: 10.5px; font-weight: 800; color: #8A5D00; background: #FFE9A8; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+  .p-top .av-btn { margin-left: auto; }
+  .p-top .av-circle { width: 34px; height: 34px; font-size: 14px; }
+  .p-top .av-btn small { display: none; }
+  .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .p-memo { margin-top: 6px; }
+  .p-grid .inp, .p-memo { height: 38px; font-size: 16px; border-radius: 9px; }
+
+  /* ---------- archive ---------- */
+  .drop {
+    margin-top: 10px; border: 2px dashed #D6C4A6; border-radius: 16px; padding: 16px 12px; text-align: center;
+    background: #FFFDF8; transition: background .15s, border-color .15s;
+  }
+  .drop.over { background: #FFF3DC; border-color: #C9971C; }
+  .drop-ico { font-size: 26px; line-height: 1.2; }
+  .drop b { display: block; font-size: 13.5px; font-weight: 800; margin-top: 4px; }
+  .drop p { font-size: 11.5px; color: var(--ink2); margin-top: 3px; line-height: 1.6; }
+  .drop .btn { margin-top: 10px; }
+  .drop input[type="file"] { display: none; }
+  .how { margin-top: 10px; font-size: 11.5px; color: var(--ink2); line-height: 1.75; background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+  .how b { color: var(--ink); }
+  .how code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; background: #fff; border: 1px solid var(--line); border-radius: 5px; padding: 0 4px; }
+  .privacy-note { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: #0B5F55; background: #E6F4F1; border-radius: 10px; padding: 7px 10px; line-height: 1.6; }
+  .arch-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; border-radius: 12px; padding: 10px 12px; line-height: 1.6; background: var(--surface-2); color: var(--ink2); }
+  .arch-msg.err { background: #FBE9E4; color: #9C2E16; }
+  .arch-msg.ok { background: #E6F4F1; color: #0B5F55; }
+  .rank-table { margin-top: 10px; width: 100%; border-collapse: collapse; font-size: 12px; }
+  .rank-table th { text-align: left; font-size: 10.5px; color: var(--ink3); font-weight: 700; padding: 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .rank-table td { padding: 6px 6px; border-bottom: 1px solid #F1EADF; vertical-align: middle; }
+  .rank-table td.n { font-weight: 900; color: var(--accent-d); white-space: nowrap; }
+  .rank-table td.h { font-weight: 800; word-break: break-all; }
+  .rank-table td.s { font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .rank-table td.b { color: var(--ink2); font-size: 10.5px; line-height: 1.4; }
+  .rank-wrap { overflow-x: auto; }
+
+  /* ---------- design tabs ---------- */
+  .dtabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  .dtab {
+    min-width: 0; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 6px 4px 7px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 800; color: var(--ink2); line-height: 1.25; text-align: center;
+  }
+  .dtab .sw { width: 100%; height: 22px; border-radius: 6px; display: block; }
+  .dtab .sw.a { background: linear-gradient(135deg, #17120a, #3a2a0c 55%, #c9971c); }
+  .dtab .sw.b { background: linear-gradient(135deg, #0a1132, #3b2b8f 50%, #ff3dbe); }
+  .dtab .sw.c { background: linear-gradient(135deg, #ffe3f0, #d9ecff 50%, #fff1c9); }
+  .dtab[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(194, 64, 42, .28); color: var(--accent-d); background: #FFF9F5; }
+
+  .card-preview { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #1a150e; }
+  .card-preview canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+  .pill-note { display: inline-block; font-size: 10.5px; font-weight: 800; color: #7A5A10; background: var(--gold-s); border: 1px solid #EAD59B; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+
+  /* ---------- video ---------- */
+  .video-box { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #0b0b14; }
+  .video-box canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; margin: 0 auto; max-width: 420px; }
+  .video-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: #16141f; color: #EDE6D6; font-size: 12px; font-weight: 700; }
+  .video-bar .vt { font-variant-numeric: tabular-nums; }
+  .video-dl { display: block; text-align: center; margin-top: 10px; }
+  .video-note { font-size: 11.5px; color: var(--ink2); margin-top: 8px; line-height: 1.6; }
+  .video-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .mute-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ---------- post text ---------- */
+  .mention-row { display: flex; gap: 6px; margin-top: 10px; }
+  .mention-btn {
+    flex: 1; min-height: 40px; border: 1px solid var(--line); background: #fff; border-radius: 10px;
+    font-size: 12.5px; font-weight: 800; color: var(--ink2); padding: 0 8px;
+  }
+  .mention-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .post-text {
+    width: 100%; min-height: 190px; margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; background: var(--surface-2); color: var(--ink);
+    resize: vertical;
+  }
+  .char-count { font-size: 11.5px; font-weight: 700; color: var(--ink2); margin-top: 6px; text-align: right; font-variant-numeric: tabular-nums; }
+  .char-count.over { color: #B3261E; }
+
+  /* ---------- PR ---------- */
+  .pr-section { border-style: solid; border-color: #E4D6C2; }
+  .pr-head { display: flex; align-items: center; gap: 8px; }
+  .pr-badge { display: inline-grid; place-items: center; padding: 1px 7px; border-radius: 6px; background: #E7E1D6; color: var(--ink2); font-size: 10.5px; font-weight: 800; letter-spacing: .06em; line-height: 1.6; }
+  .pr-note { font-size: 11.5px; color: var(--ink2); margin-top: 2px; }
+  .pr-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #FFFDF9; margin-top: 10px; }
+  .pr-item h3 { font-size: 13.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; line-height: 1.4; }
+  .pr-item p { font-size: 12px; color: var(--ink2); margin-top: 4px; }
+  .pr-link { margin-top: 8px; font-size: 14px; font-weight: 800; line-height: 1.5; }
+  .pr-link a { color: var(--accent-d); }
+  .pr-fine { font-size: 10.5px; color: var(--ink3); margin-top: 10px; line-height: 1.5; }
+
+  /* ---------- footer ---------- */
+  .foot { padding: 10px 4px 26px; text-align: center; }
+  .foot-links { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .foot-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 11.5px; font-weight: 700; color: var(--ink2); text-decoration: none; }
+  .foot-note { font-size: 10.5px; color: var(--ink3); margin-top: 10px; line-height: 1.7; text-align: left; }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(10px); z-index: 200;
+    background: #2A251E; color: #fff; font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 999px;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: 90vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (min-width: 700px) {
+    .app { max-width: 600px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ね</span>
+      <span class="brand-text">
+        <b>ねだん部</b>
+        <span>2026年 Xでよく絡んだ12人メーカー</span>
+      </span>
+    </div>
+  </header>
+
+  <header class="head">
+    <div class="eyebrow"><span class="dot"></span>ねだん部 無料ツール<span class="sep">/</span>2026年ふり返り</div>
+    <h1>2026年 Xでよく絡んだ12人メーカー</h1>
+    <p class="lead">今年いちばん絡んだ12人を、授賞式カードと音つき15秒動画で発表しよう。</p>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="このツールについて">
+      <div class="hero-chips">
+        <span class="hero-chip">完全無料</span>
+        <span class="hero-chip">登録不要</span>
+        <span class="hero-chip">ブラウザだけで完結</span>
+        <span class="hero-chip">データは外部送信なし</span>
+      </div>
+      <p><b>Xのアーカイブ（tweets.js）</b>を読み込むと、2026年の返信（3点）・引用/メンション（2点）・リポスト（1点）から上位12人を自動集計。IDを手で入力して作ることもできます。</p>
+    </section>
+
+    <!-- ===== 1. あなたの情報 ===== -->
+    <section class="card" aria-label="あなた（主催者）の情報">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="step-no" aria-hidden="true">1</span>あなた（主催者）の情報</h2>
+      </div>
+      <p class="sec-note">カードの「by」に入るよ。アイコン画像は任意で、未指定なら名前の頭文字＋グラデーションの丸アイコンを自動生成します。</p>
+      <div class="self-row">
+        <div class="field self-av">
+          <button type="button" class="av-btn" id="selfAvBtn" data-has="0" aria-label="あなたのアイコン画像を選ぶ（任意）" title="アイコン画像（任意）">
+            <span class="av-circle" id="selfAvCircle">？</span>
+            <small>画像</small>
+          </button>
+          <input type="file" id="selfIcon" accept="image/*" hidden>
+        </div>
+        <div class="self-grid">
+          <div class="field">
+            <label for="selfHandle">あなたの@ユーザー名</label>
+            <input class="inp" id="selfHandle" type="text" maxlength="15" placeholder="例：nedanbu" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="selfName">表示名</label>
+            <input class="inp" id="selfName" type="text" maxlength="30" placeholder="例：ねだん部" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. 作り方 ===== -->
+    <section class="card" aria-label="12人のリストの作り方">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="step-no" aria-hidden="true">2</span>12人のリストを作る</h2>
+        <span class="count" id="filledCount">0 / 12人</span>
+      </div>
+      <p class="sec-note">下の「できあがり」は、入力に合わせてその場で更新されます。</p>
+
+      <div class="tabs" role="tablist" aria-label="作成モード">
+        <button type="button" class="tab" id="tabManual" role="tab" aria-selected="true" aria-controls="panelManual">✍️ かんたん手動<small>すぐ試せる</small></button>
+        <button type="button" class="tab" id="tabArchive" role="tab" aria-selected="false" aria-controls="panelArchive">📂 Xアーカイブ<small>tweets.jsで自動集計</small></button>
+      </div>
+
+      <!-- 手動 -->
+      <div id="panelManual" role="tabpanel" aria-labelledby="tabManual">
+        <div class="sample-row">
+          <button type="button" class="btn gold flex" id="sampleBtn" data-nb-action="sample_fill">✨ サンプルで試す</button>
+          <button type="button" class="btn ghost" id="clearBtn" data-nb-action="clear">クリア</button>
+        </div>
+        <p class="sec-note" style="margin-top:8px">1位は「👑 今年の人」。丸アイコンをタップすると画像を設定できます（任意）。</p>
+        <div class="people" id="peopleList"></div>
+      </div>
+
+      <!-- アーカイブ -->
+      <div id="panelArchive" role="tabpanel" aria-labelledby="tabArchive" hidden>
+        <div class="drop" id="dropZone">
+          <div class="drop-ico" aria-hidden="true">📂</div>
+          <b>tweets.js をここにドロップ</b>
+          <p>または下のボタンからファイルを選択（.js / .json）</p>
+          <button type="button" class="btn dark" id="archivePickBtn" data-nb-action="pick_archive">tweets.js を選ぶ</button>
+          <input type="file" id="archiveFile" accept=".js,.json,text/javascript,application/json">
+        </div>
+        <p class="privacy-note">🔒 解析はすべてこの端末のブラウザ内で行います。ファイルの中身を外部へ送信・保存することはありません。</p>
+        <div class="how">
+          <b>アーカイブの入手方法：</b>Xの設定 →「あなたのアカウント」→「データのアーカイブ」→ ダウンロード → 解凍したフォルダの <code>data/tweets.js</code> を選ぶだけ。<br>
+          <b>集計ルール（2026年のポストのみ）：</b>返信 <b>3点</b> ／ 引用・メンション <b>2点</b> ／ リポスト <b>1点</b>。自分自身は除外。1つのポストで同じ相手に複数該当したときは高い方の点数だけ数えます。
+        </div>
+        <div class="arch-msg" id="archMsg">まだファイルが読み込まれていません。</div>
+        <div class="rank-wrap" id="archResultWrap" hidden></div>
+      </div>
+    </section>
+
+    <!-- ===== 3. ランキング画像 ===== -->
+    <section class="card" aria-label="ランキング画像">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="step-no" aria-hidden="true">3</span>授賞式ランキング画像</h2>
+        <span class="pill-note">1080×1350 ／ 4:5</span>
+      </div>
+      <p class="sec-note">デザインは3種類。Xにそのまま添付できる4:5のPNG画像として保存できます。</p>
+      <div class="dtabs" role="tablist" aria-label="デザイン">
+        <button type="button" class="dtab" role="tab" data-design="A" aria-selected="true"><span class="sw a" aria-hidden="true"></span>👑 授賞式ゴールド</button>
+        <button type="button" class="dtab" role="tab" data-design="B" aria-selected="false"><span class="sw b" aria-hidden="true"></span>✨ ネオン・ナイト</button>
+        <button type="button" class="dtab" role="tab" data-design="C" aria-selected="false"><span class="sw c" aria-hidden="true"></span>🎀 ポップ＆パステル</button>
+      </div>
+      <div class="card-preview"><canvas id="previewCanvas" width="1080" height="1350" role="img" aria-label="授賞式ランキング画像のプレビュー"></canvas></div>
+      <div class="sample-row">
+        <button type="button" class="btn primary flex" id="dlBtn" data-nb-action="download">⬇ PNG画像を保存（1080×1350）</button>
+      </div>
+    </section>
+
+    <!-- ===== 4. 15秒動画 ===== -->
+    <section class="card" aria-label="音つき15秒授賞式動画">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="step-no" aria-hidden="true">4</span>音つき15秒授賞式動画</h2>
+        <span class="pill-note">12位 → 1位</span>
+      </div>
+      <p class="sec-note">ドラムロールに合わせて12位から1位までカウントダウン発表。1位はファンファーレと紙吹雪つき（選んでいるデザインの色で再生）。</p>
+      <div class="video-box" id="videoBox" hidden>
+        <canvas id="videoCanvas" width="1080" height="1350" role="img" aria-label="15秒授賞式動画のプレビュー"></canvas>
+        <div class="video-bar"><span class="vt" id="videoTime">0:00 / 0:15</span><span id="videoState">待機中</span></div>
+      </div>
+      <div class="video-actions">
+        <button type="button" class="btn primary flex" id="playVideoBtn" data-nb-action="play_video">▶ 15秒授賞式動画を再生</button>
+        <button type="button" class="btn mute-btn" id="muteBtn" aria-pressed="false" data-nb-action="mute">🔊 音 ON</button>
+      </div>
+      <div class="video-actions">
+        <button type="button" class="btn dark flex" id="recordBtn" data-nb-action="record_video">⏺ 15秒動画を録画して保存</button>
+      </div>
+      <a class="btn gold video-dl" id="videoDownload" href="#" hidden>⬇ 録画した動画を保存</a>
+      <p class="video-note" id="videoNote">※ 録画は15秒そのまま再生して保存します（保存形式はブラウザによりMP4またはWebM。Xに添付するならMP4がおすすめです）。録画中はこの画面を開いたままにしてね。再生中は音が出ます。</p>
+    </section>
+
+    <!-- ===== 5. X投稿文 ===== -->
+    <section class="card" aria-label="X投稿文">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="step-no" aria-hidden="true">5</span>メンション付きX投稿文</h2>
+      </div>
+      <p class="sec-note">1位〜12位の@ユーザー名とツールURL入りの投稿文を自動生成。下のボタンでメンションの有無を切り替えできます。</p>
+      <div class="mention-row" role="group" aria-label="メンション切替">
+        <button type="button" class="mention-btn" id="mentionOn" aria-pressed="true">@メンションあり</button>
+        <button type="button" class="mention-btn" id="mentionOff" aria-pressed="false">@なし（通知を飛ばさない）</button>
+      </div>
+      <textarea class="post-text" id="postText" readonly aria-label="生成されたX投稿文"></textarea>
+      <div class="char-count" id="charCount">X換算 0 / 280</div>
+      <div class="sample-row">
+        <button type="button" class="btn primary flex" id="copyBtn" data-nb-action="copy">📋 投稿文をコピー</button>
+        <a class="btn dark flex" id="xIntent" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">𝕏 投稿画面を開く</a>
+      </div>
+    </section>
+
+    <!-- ===== PR ===== -->
+    <section class="card pr-section" aria-label="PR（アフィリエイト広告）" id="prSection">
+      <div class="pr-head">
+        <span class="pr-badge">PR</span>
+        <h2 class="sec-title">動画・画像づくりのお供に（PR）</h2>
+      </div>
+      <p class="pr-note">※本ページにはアフィリエイト広告（PR）が含まれます。</p>
+
+      <article class="pr-item">
+        <h3><span class="pr-badge">PR</span>授賞式動画を撮るときに</h3>
+        <p>画面を固定して撮るなら、スマホ用の三脚や自撮り棒があるとブレずに撮れます。</p>
+        <div class="pr-link">
+          <a href="https://www.amazon.co.jp/s?k=%E3%82%B9%E3%83%9E%E3%83%9B%E3%80%80%E4%B8%89%E8%84%9A%E3%80%80%E3%83%9F%E3%83%8B%E3%83%88%E3%83%AA%E3%83%9D%E3%83%83%E3%83%89&tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer" data-nb-label="x-year-12-amazon-tripod">Amazonで「スマホ三脚・ミニ三脚」を見る</a>
+        </div>
+      </article>
+
+      <article class="pr-item">
+        <h3><span class="pr-badge">PR</span>手元を明るく撮るなら</h3>
+        <p>夜の部屋でも画面やカードがきれいに映る、卓上リングライトもおすすめ。</p>
+        <div class="pr-link">
+          <a href="https://www.amazon.co.jp/s?k=%E5%8D%93%E4%B8%8A%E3%80%80%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%A9%E3%82%A4%E3%83%88&tag=nedanbu-22" target="_blank" rel="sponsored noopener noreferrer" data-nb-label="x-year-12-amazon-ringlight">Amazonで「卓上リングライト」を見る</a>
+        </div>
+      </article>
+
+      <p class="pr-fine">Amazonのアソシエイトとして、ねだん部は適格販売により収入を得ています。<br>※ 各商品の価格・在庫・仕様は変更されることがあります。お申し込み・ご購入前にAmazonの商品ページで最新の内容をご確認ください。</p>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-links">
+        <a href="https://nedanbu.pages.dev/" target="_blank" rel="noopener noreferrer">ねだん部のトップへ</a>
+        <a href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">𝕏 ねだん部（@nedanbu）を見る</a>
+      </div>
+      <p class="foot-note">※ このツールはX（旧Twitter）とは無関係の非公式ファンツールです。XCircle等のサービスとも関係ありません。<br>※ 入力したユーザー名・メモ・画像、読み込んだtweets.jsは、この端末のブラウザ内だけで処理されます（画像・文面はこの端末のlocalStorageにのみ保存、アーカイブの中身は保存も送信もしません）。<br>※ ランキングは入力内容またはアーカイブから計算した独自の集計結果です。公式の「親密度」等とは異なります。<br>※ 当ページにはアフィリエイト広告（PR）が含まれます。</p>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     定数・状態
+     ========================================================= */
+  var W = 1080, H = 1350;
+  var RANKS = 12;
+  var URL_TOOL = 'https://nedanbu.pages.dev/tools/x-year-12/';
+  var STORE_KEY = 'nedanbu_xyear12_v1';
+  var FONT_STACK = '"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,Meiryo,system-ui,-apple-system,sans-serif';
+  var EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+  var state = {
+    self: { handle: '', name: '', icon: null },
+    people: [],
+    design: 'A',
+    mode: 'manual',
+    mention: true,
+    muted: false
+  };
+  for (var i = 0; i < RANKS; i++) state.people.push({ handle: '', name: '', memo: '', icon: null });
+
+  var SAMPLE = {
+    self: { handle: 'nedanbu', name: 'ねだん部' },
+    people: [
+      { handle: 'sakura_card', name: 'さくら', memo: '毎日いいね＆リプくれてる推し活仲間' },
+      { handle: 'neko_tech', name: 'ねこ先輩', memo: '引用で何度も話題にしてくれた' },
+      { handle: 'kabu_no_oni', name: '株の鬼', memo: 'お金の話題でよく絡みました' },
+      { handle: 'aikatsu_love', name: 'あいかち', memo: 'アイカツ話で盛り上がった' },
+      { handle: 'mochi_gohan', name: 'もちごはん', memo: '深夜の飯テロ常連' },
+      { handle: 'gacha_master', name: 'ガチャ師匠', memo: 'ガチャ報告リプ多め' },
+      { handle: 'travel_bird', name: 'たびどり', memo: '遠征情報ありがとう' },
+      { handle: 'note_writer_k', name: 'Kさん', memo: 'noteの感想をくれた' },
+      { handle: 'camp_life', name: 'キャンプ民', memo: 'アウトドア談義' },
+      { handle: 'todo_list5', name: 'たすく', memo: '朝のポストにリプくれた' },
+      { handle: 'coffee_break', name: 'コーヒー休憩', memo: '引用リポスト3回' },
+      { handle: 'nazotoki_daily', name: '謎解き', memo: '今年知り合ったばかり' }
+    ]
+  };
+
+  /* =========================================================
+     補助
+     ========================================================= */
+  function $(id) { return document.getElementById(id); }
+  function normHandle(s) {
+    return String(s == null ? '' : s).replace(/^[\s@＠]+/, '').replace(/\s+/g, '').replace(/[^A-Za-z0-9_]/g, '').slice(0, 15);
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; });
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var toastTimer = 0;
+  function toast(msg) {
+    var el = $('toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  /* =========================================================
+     入力 <-> 状態
+     ========================================================= */
+  function hText(p) { return p && p.handle ? '@' + p.handle : ''; }
+  function nText(p) { return (p && (p.name || (p.handle ? '@' + p.handle : ''))) || '—'; }
+  function selfLabel(d) {
+    var parts = [];
+    if (d.self.handle) parts.push('@' + d.self.handle);
+    if (d.self.name) parts.push(d.self.name);
+    return 'by ' + (parts.length ? parts.join(' ・ ') : 'あなた');
+  }
+  function buildData() {
+    return {
+      self: { handle: state.self.handle, name: state.self.name, icon: state.self.icon },
+      people: state.people.map(function (p) { return { handle: p.handle, name: p.name, memo: p.memo, icon: p.icon }; })
+    };
+  }
+
+  var AV_PALETTE = [
+    ['#FF9A8B', '#FF6A88'], ['#5BC0EB', '#3A7BD5'], ['#F8B500', '#F15A24'], ['#7F7FD5', '#86A8E7'],
+    ['#43CEA2', '#185A9D'], ['#F093FB', '#F5576C'], ['#4FACFE', '#00F2FE'], ['#FA709A', '#FEE140'],
+    ['#A18CD1', '#FBC2EB'], ['#30CFD0', '#330867']
+  ];
+  function hashStr(s) { var h = 0; s = String(s || ''); for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; } return h; }
+  function avatarColors(p) {
+    var key = String((p && (p.handle || p.name)) || 'x').toLowerCase();
+    return AV_PALETTE[hashStr(key) % AV_PALETTE.length];
+  }
+  function initialOf(p) {
+    var n = String((p && p.name) || '').trim();
+    if (n) return Array.from(n)[0];
+    var h = String((p && p.handle) || '').trim();
+    if (h) return h[0].toUpperCase();
+    return '？';
+  }
+
+  /* =========================================================
+     Canvas 共通
+     ========================================================= */
+  function setFont(ctx, size, weight, family) {
+    ctx.font = (weight || 700) + ' ' + size + 'px ' + (family || FONT_STACK);
+  }
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawFit(ctx, text, x, y, maxW, size, minSize, weight, color, align, family) {
+    text = String(text == null ? '' : text);
+    var s = size;
+    setFont(ctx, s, weight, family);
+    while (s > minSize && ctx.measureText(text).width > maxW) { s = Math.max(minSize, s - 1); setFont(ctx, s, weight, family); }
+    if (ctx.measureText(text).width > maxW) {
+      var t = text;
+      while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+      text = t + '…';
+    }
+    ctx.fillStyle = color; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(text, x, y);
+    return { size: s, text: text, width: ctx.measureText(text).width };
+  }
+  function wrapLines(ctx, text, maxW) {
+    var lines = [], cur = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      var test = cur + ch;
+      if (cur && ctx.measureText(test).width > maxW) { lines.push(cur); cur = ch; } else { cur = test; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function drawWrap(ctx, text, x, y, maxW, lineH, maxLines, size, minSize, weight, color, align) {
+    text = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    var s = size, lines;
+    setFont(ctx, s, weight);
+    lines = wrapLines(ctx, text, maxW);
+    while (s > minSize && lines.length > maxLines) { s--; setFont(ctx, s, weight); lines = wrapLines(ctx, text, maxW); }
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + '…';
+    }
+    ctx.fillStyle = color; ctx.textAlign = align || 'left'; ctx.textBaseline = 'alphabetic';
+    for (var k = 0; k < lines.length; k++) ctx.fillText(lines[k], x, y + k * lineH);
+  }
+  function drawAvatar(ctx, cx, cy, r, p, ringColor, ringW) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath();
+    var img = p && p.icon && p.icon.el;
+    if (img && img.complete && img.naturalWidth) {
+      ctx.save(); ctx.clip();
+      var s = Math.max((2 * r) / img.naturalWidth, (2 * r) / img.naturalHeight);
+      var dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+      ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+      ctx.restore();
+    } else {
+      var c = avatarColors(p);
+      var g = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+      g.addColorStop(0, c[0]); g.addColorStop(1, c[1]);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      setFont(ctx, Math.round(r * 0.92), 800);
+      ctx.fillText(initialOf(p || {}), cx, cy + r * 0.04);
+    }
+    if (ringColor) {
+      ctx.beginPath(); ctx.arc(cx, cy, r + ringW / 2, 0, Math.PI * 2);
+      ctx.strokeStyle = ringColor; ctx.lineWidth = ringW; ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawPill(ctx, text, x, cy, size, bg, fg, padX, h, stroke, align) {
+    setFont(ctx, size, 800);
+    var tw = ctx.measureText(text).width;
+    var w = tw + padX * 2;
+    var left = (align === 'left') ? x : x - w / 2;
+    rr(ctx, left, cy - h / 2, w, h, h / 2);
+    if (bg) { ctx.fillStyle = bg; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, left + w / 2, cy + 1);
+    ctx.textBaseline = 'alphabetic';
+    return w;
+  }
+  function drawEmoji(ctx, emoji, x, y, size) {
+    ctx.save();
+    ctx.font = size + 'px ' + EMOJI_FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff';
+    ctx.fillText(emoji, x, y);
+    ctx.restore();
+  }
+  function goldGrad(ctx, y0, y1) {
+    var g = ctx.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, '#FFF6D8'); g.addColorStop(0.45, '#FFD96B'); g.addColorStop(1, '#D99A26');
+    return g;
+  }
+  function neonGrad(ctx, x0, x1) {
+    var g = ctx.createLinearGradient(x0, 0, x1, 0);
+    g.addColorStop(0, '#35E7FF'); g.addColorStop(0.5, '#8A5CFF'); g.addColorStop(1, '#FF3DBE');
+    return g;
+  }
+
+  /* =========================================================
+     背景
+     ========================================================= */
+  function bgGold(ctx) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#08060c'); g.addColorStop(0.5, '#140e06'); g.addColorStop(1, '#1d1406');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(540, 330, 20, 540, 330, 600);
+    rg.addColorStop(0, 'rgba(255,208,96,0.40)'); rg.addColorStop(0.45, 'rgba(226,160,40,0.12)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(540, 300);
+    for (var i = 0; i < 16; i++) {
+      ctx.save(); ctx.rotate(i / 16 * Math.PI * 2 + 0.2);
+      var lg = ctx.createLinearGradient(0, 0, 0, 820);
+      lg.addColorStop(0, 'rgba(255,218,130,0.16)'); lg.addColorStop(1, 'rgba(255,218,130,0)');
+      ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-38, 820); ctx.lineTo(38, 820); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+    var rnd = mulberry32(1128);
+    for (var s = 0; s < 140; s++) {
+      var sx = rnd() * W, sy = rnd() * H, sr = rnd() * 1.7 + 0.4, sa = rnd() * 0.5 + 0.08;
+      ctx.fillStyle = 'rgba(255,226,150,' + sa.toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function bgNeon(ctx) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#05071a'); g.addColorStop(0.55, '#0a1132'); g.addColorStop(1, '#050817');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var rg1 = ctx.createRadialGradient(120, 120, 10, 120, 120, 540);
+    rg1.addColorStop(0, 'rgba(53,231,255,0.30)'); rg1.addColorStop(1, 'rgba(53,231,255,0)');
+    ctx.fillStyle = rg1; ctx.fillRect(0, 0, W, H);
+    var rg2 = ctx.createRadialGradient(980, 260, 10, 980, 260, 540);
+    rg2.addColorStop(0, 'rgba(255,61,190,0.26)'); rg2.addColorStop(1, 'rgba(255,61,190,0)');
+    ctx.fillStyle = rg2; ctx.fillRect(0, 0, W, H);
+    // floor grid
+    ctx.save();
+    ctx.strokeStyle = 'rgba(60,220,255,0.20)'; ctx.lineWidth = 1.5;
+    for (var i = 0; i <= 18; i++) {
+      var x = i / 18 * W;
+      ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(540 + (x - 540) * 0.22, 1150); ctx.stroke();
+    }
+    var ys = [1150, 1172, 1202, 1242, 1292, 1340];
+    for (var j = 0; j < ys.length; j++) {
+      ctx.strokeStyle = 'rgba(60,220,255,' + (0.10 + j * 0.035).toFixed(2) + ')';
+      ctx.beginPath(); ctx.moveTo(0, ys[j]); ctx.lineTo(W, ys[j]); ctx.stroke();
+    }
+    ctx.restore();
+    // subtle dots
+    var rnd = mulberry32(777);
+    for (var s = 0; s < 70; s++) {
+      var sx = rnd() * W, sy = rnd() * 1100, sr = rnd() * 1.4 + 0.4;
+      ctx.fillStyle = 'rgba(140,230,255,' + (rnd() * 0.4 + 0.08).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function bgPastel(ctx) {
+    ctx.fillStyle = '#FFF8F2'; ctx.fillRect(0, 0, W, H);
+    function blob(x, y, r, col) {
+      var g = ctx.createRadialGradient(x, y, 10, x, y, r);
+      g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    blob(60, 110, 420, 'rgba(255,205,228,0.80)');
+    blob(1030, 230, 420, 'rgba(200,228,255,0.80)');
+    blob(120, 1220, 420, 'rgba(255,238,190,0.80)');
+    blob(980, 1240, 380, 'rgba(214,240,225,0.72)');
+    // small cute marks
+    var rnd = mulberry32(4242);
+    for (var s = 0; s < 26; s++) {
+      var sx = rnd() * W, sy = rnd() * H, sr = rnd() * 5 + 2.5;
+      ctx.fillStyle = ['rgba(255,160,200,0.35)', 'rgba(130,190,255,0.35)', 'rgba(255,200,110,0.38)'][s % 3];
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function frameGold(ctx) {
+    ctx.strokeStyle = 'rgba(236,196,96,0.85)'; ctx.lineWidth = 3; rr(ctx, 20, 20, W - 40, H - 40, 26); ctx.stroke();
+    ctx.strokeStyle = 'rgba(236,196,96,0.30)'; ctx.lineWidth = 1.5; rr(ctx, 32, 32, W - 64, H - 64, 20); ctx.stroke();
+    [[20, 20], [W - 20, 20], [20, H - 20], [W - 20, H - 20]].forEach(function (c) {
+      ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#F2C65C'; ctx.fillRect(-7, -7, 14, 14); ctx.restore();
+    });
+  }
+  function frameNeon(ctx) {
+    var L = 64, M = 22, T = 5;
+    ctx.save();
+    ctx.strokeStyle = '#35E7FF'; ctx.lineWidth = T; ctx.shadowColor = 'rgba(53,231,255,0.85)'; ctx.shadowBlur = 18;
+    [[M, M, 1, 1], [W - M, M, -1, 1], [M, H - M, 1, -1], [W - M, H - M, -1, -1]].forEach(function (c) {
+      ctx.beginPath(); ctx.moveTo(c[0] + c[2] * L, c[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0], c[1] + c[3] * L); ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  /* =========================================================
+     デザインA：授賞式ゴールド
+     ========================================================= */
+  function goldCell(ctx, x, y, w, h, rank, p) {
+    rr(ctx, x, y, w, h, 18); ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(232,190,96,0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+    setFont(ctx, 38, 900); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = goldGrad(ctx, y + 16, y + 58);
+    ctx.fillText(String(rank), x + 14, y + 52);
+    drawAvatar(ctx, x + 90, y + 44, 28, p, 'rgba(240,205,120,0.9)', 2.5);
+    drawFit(ctx, nText(p), x + 128, y + 40, w - 140, 24, 14, 800, '#FFF4DA', 'left');
+    if (hText(p)) drawFit(ctx, hText(p), x + 128, y + 66, w - 140, 16, 10, 600, '#E9C26E', 'left');
+    ctx.fillStyle = 'rgba(232,190,96,0.28)'; ctx.fillRect(x + 16, y + 84, w - 32, 1.2);
+    if (p.memo) drawWrap(ctx, p.memo, x + 16, y + 112, w - 32, 23, 2, 17, 11, 600, '#EADBB7', 'left');
+  }
+  function drawDesignA(ctx, d) {
+    bgGold(ctx);
+    frameGold(ctx);
+    var p = d.people;
+    var p1 = p[0] || {}, p2 = p[1] || {}, p3 = p[2] || {};
+
+    // header
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    setFont(ctx, 20, 700); ctx.fillStyle = 'rgba(240,205,120,0.82)';
+    ctx.fillText('N E D A N B U   P R E S E N T S', 540, 72);
+    setFont(ctx, 54, 900); ctx.fillStyle = goldGrad(ctx, 84, 132);
+    ctx.fillText('2026年 Xでよく絡んだ12人', 540, 128);
+    var ug = ctx.createLinearGradient(220, 0, 860, 0);
+    ug.addColorStop(0, 'rgba(236,196,96,0)'); ug.addColorStop(0.5, 'rgba(255,220,130,0.9)'); ug.addColorStop(1, 'rgba(236,196,96,0)');
+    ctx.fillStyle = ug; ctx.fillRect(200, 144, 680, 2.5);
+    drawFit(ctx, selfLabel(d), 540, 178, 760, 23, 14, 700, '#D8BE86', 'center');
+
+    // champion
+    ctx.save(); ctx.beginPath(); ctx.arc(540, 344, 128, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,205,90,0.10)'; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.strokeStyle = 'rgba(255,215,110,0.55)'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.arc(540, 344, 124, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    drawAvatar(ctx, 540, 344, 94, p1, goldGrad(ctx, 248, 440), 7);
+    drawEmoji(ctx, '👑', 540, 250, 56);
+    drawPill(ctx, '1位・今年の人', 540, 470, 23, 'rgba(255,211,100,0.95)', '#2A1B03', 22, 40);
+    drawFit(ctx, nText(p1), 540, 542, 720, 46, 24, 900, '#FFF7E2', 'center');
+    if (hText(p1)) drawFit(ctx, hText(p1), 540, 580, 680, 25, 16, 700, '#F0CB74', 'center');
+    if (p1.memo) drawFit(ctx, p1.memo, 540, 614, 660, 22, 14, 600, '#E9D9B4', 'center');
+
+    // runners-up (2位 / 3位)
+    [[150, '2位', p2], [930, '3位', p3]].forEach(function (row) {
+      var cx = row[0], pp = row[2];
+      drawPill(ctx, row[1], cx, 250, 22, 'rgba(232,196,112,0.18)', '#F5D78A', 16, 36, 'rgba(232,196,112,0.55)');
+      drawAvatar(ctx, cx, 340, 56, pp, 'rgba(240,205,120,0.9)', 4);
+      drawFit(ctx, nText(pp), cx, 436, 200, 28, 15, 800, '#FFF4DA', 'center');
+      if (hText(pp)) drawFit(ctx, hText(pp), cx, 466, 200, 17, 10, 600, '#E9C26E', 'center');
+      if (pp.memo) drawFit(ctx, pp.memo, cx, 494, 196, 16, 10, 600, '#D9C69C', 'center');
+    });
+
+    // divider
+    var dg = ctx.createLinearGradient(60, 0, 1020, 0);
+    dg.addColorStop(0, 'rgba(232,190,96,0)'); dg.addColorStop(0.5, 'rgba(232,190,96,0.65)'); dg.addColorStop(1, 'rgba(232,190,96,0)');
+    ctx.fillStyle = dg; ctx.fillRect(60, 640, 960, 2);
+    ctx.save(); ctx.translate(540, 641); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#F2C65C'; ctx.fillRect(-6, -6, 12, 12); ctx.restore();
+
+    // grid 4-12
+    var gx = 44, gy = 662, gw = (992 - 24) / 3, gh = 178, gap = 12;
+    for (var k = 3; k < 12; k++) {
+      var idx = k - 3; var col = idx % 3, rowI = Math.floor(idx / 3);
+      goldCell(ctx, gx + col * (gw + gap), gy + rowI * (gh + gap), gw, gh, k + 1, p[k] || {});
+    }
+
+    // footer
+    drawFit(ctx, '2026年 Xでよく絡んだ12人メーカー｜ねだん部', 540, 1274, 900, 20, 13, 700, '#C9AE72', 'center');
+    drawFit(ctx, 'nedanbu.pages.dev/tools/x-year-12', 540, 1302, 900, 17, 11, 600, 'rgba(201,174,114,0.72)', 'center');
+  }
+
+  /* =========================================================
+     デザインB：ネオン・ナイト
+     ========================================================= */
+  function neonCell(ctx, x, y, w, h, rank, p) {
+    rr(ctx, x, y, w, h, 18); ctx.fillStyle = 'rgba(12,22,60,0.80)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(90,200,255,0.55)'; ctx.lineWidth = 1.6; ctx.stroke();
+    setFont(ctx, 38, 900); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = neonGrad(ctx, x, x + w); ctx.fillText(String(rank), x + 14, y + 50);
+    drawAvatar(ctx, x + 90, y + 44, 28, p, 'rgba(53,231,255,0.95)', 2.5);
+    drawFit(ctx, nText(p), x + 128, y + 40, w - 140, 24, 14, 800, '#EAF6FF', 'left');
+    if (hText(p)) drawFit(ctx, hText(p), x + 128, y + 66, w - 140, 16, 10, 600, '#59D8F5', 'left');
+    ctx.fillStyle = 'rgba(90,200,255,0.25)'; ctx.fillRect(x + 16, y + 86, w - 32, 1.2);
+    if (p.memo) drawWrap(ctx, p.memo, x + 16, y + 114, w - 32, 24, 2, 17, 11, 600, '#A9C4EC', 'left');
+  }
+  function neonWideCell(ctx, x, y, w, h, rank, p) {
+    rr(ctx, x, y, w, h, 16); ctx.fillStyle = 'rgba(10,18,54,0.80)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(100,180,255,0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    var g = ctx.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#35E7FF'); g.addColorStop(1, '#FF3DBE');
+    setFont(ctx, 30, 900); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = g;
+    ctx.fillText(String(rank), x + 14, y + 46);
+    drawAvatar(ctx, x + 80, y + 50, 28, p, 'rgba(53,231,255,0.95)', 2.5);
+    drawFit(ctx, nText(p), x + 118, y + 40, w - 134, 23, 14, 800, '#EAF6FF', 'left');
+    var sec = (hText(p) ? hText(p) : '') + (p.memo ? (hText(p) ? ' ・ ' : '') + p.memo : '');
+    if (sec) drawFit(ctx, sec, x + 118, y + 66, w - 134, 15, 10, 600, '#8FD4F0', 'left');
+  }
+  function drawDesignB(ctx, d) {
+    bgNeon(ctx);
+    frameNeon(ctx);
+    var p = d.people;
+    var p1 = p[0] || {};
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    setFont(ctx, 19, 700); ctx.fillStyle = '#59D8F5';
+    ctx.fillText('X  Y E A R  I N  R E V I E W  2 0 2 6', 540, 62);
+    setFont(ctx, 56, 900); ctx.fillStyle = neonGrad(ctx, 140, 940);
+    ctx.save(); ctx.shadowColor = 'rgba(53,231,255,0.35)'; ctx.shadowBlur = 18;
+    ctx.fillText('Xでよく絡んだ12人', 540, 126); ctx.restore();
+    drawFit(ctx, selfLabel(d), 540, 170, 760, 23, 14, 700, '#9FB6E6', 'center');
+
+    // #1 big card
+    var x = 44, y = 196, cw = 992, ch = 316;
+    ctx.save();
+    rr(ctx, x, y, cw, ch, 28);
+    var cg = ctx.createLinearGradient(x, y, x + cw, y + ch); cg.addColorStop(0, 'rgba(16,28,80,0.92)'); cg.addColorStop(1, 'rgba(36,16,74,0.92)');
+    ctx.fillStyle = cg; ctx.fill();
+    ctx.save(); ctx.shadowColor = 'rgba(53,231,255,0.55)'; ctx.shadowBlur = 24;
+    ctx.strokeStyle = neonGrad(ctx, x, x + cw); ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+    ctx.restore();
+
+    drawAvatar(ctx, 186, 354, 90, p1, '#35E7FF', 6);
+    drawPill(ctx, '1位・今年の人 👑', 328, 278, 22, 'rgba(53,231,255,0.14)', '#7DEBFF', 18, 38, 'rgba(53,231,255,0.7)', 'left');
+    drawFit(ctx, nText(p1), 328, 358, 660, 48, 24, 900, '#EAF6FF', 'left');
+    if (hText(p1)) drawFit(ctx, hText(p1), 328, 402, 640, 26, 15, 700, '#59D8F5', 'left');
+    if (p1.memo) drawWrap(ctx, p1.memo, 328, 444, 640, 28, 2, 22, 13, 600, '#A9C4EC', 'left');
+
+    // 2-4 cards
+    var gy = 530, gw = (992 - 24) / 3, gh = 176, gap = 12;
+    for (var k = 1; k <= 3; k++) {
+      neonCell(ctx, 44 + (k - 1) * (gw + gap), gy, gw, gh, k + 1, p[k] || {});
+    }
+    // 5-12 wide 2col
+    var wy = 726, ww = (992 - 12) / 2, wh = 104, wgap = 12, vgap = 10;
+    for (var k2 = 4; k2 < 12; k2++) {
+      var idx = k2 - 4; var col = idx % 2, rowI = Math.floor(idx / 2);
+      neonWideCell(ctx, 44 + col * (ww + wgap), wy + rowI * (wh + vgap), ww, wh, k2 + 1, p[k2] || {});
+    }
+
+    ctx.textAlign = 'center';
+    drawFit(ctx, '2026年 Xでよく絡んだ12人メーカー｜ねだん部', 540, 1276, 900, 20, 13, 700, '#7FA8D8', 'center');
+    drawFit(ctx, 'nedanbu.pages.dev/tools/x-year-12', 540, 1304, 900, 17, 11, 600, 'rgba(127,168,216,0.7)', 'center');
+  }
+
+  /* =========================================================
+     デザインC：ポップ＆パステル
+     ========================================================= */
+  var PASTEL_COLORS = ['#FF7DB0', '#65B5FF', '#FFB84D', '#9B8CFF'];
+  function pastelCell(ctx, x, y, w, h, rank, p) {
+    ctx.save(); ctx.shadowColor = 'rgba(255,141,180,0.22)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+    rr(ctx, x, y, w, h, 22); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
+    rr(ctx, x, y, w, h, 22); ctx.strokeStyle = '#FFD9E9'; ctx.lineWidth = 2; ctx.stroke();
+    var col = PASTEL_COLORS[(rank - 1) % PASTEL_COLORS.length];
+    ctx.beginPath(); ctx.arc(x + 30, y + 32, 18, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+    setFont(ctx, rank >= 10 ? 15 : 18, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+    ctx.fillText(String(rank), x + 30, y + 33);
+    ctx.textBaseline = 'alphabetic';
+    drawAvatar(ctx, x + 84, y + 34, 26, p, '#FFE3EF', 3);
+    drawFit(ctx, nText(p), x + 118, y + 30, w - 130, 23, 13, 800, '#3A3145', 'left');
+    if (hText(p)) drawFit(ctx, hText(p), x + 118, y + 54, w - 130, 15, 10, 600, '#C2417C', 'left');
+    ctx.fillStyle = '#FFE2EF'; ctx.fillRect(x + 14, y + 74, w - 28, 1.5);
+    if (p.memo) drawWrap(ctx, p.memo, x + 14, y + 104, w - 28, 23, 2, 17, 11, 600, '#6E5F80', 'left');
+  }
+  function drawDesignC(ctx, d) {
+    bgPastel(ctx);
+    var p = d.people;
+    var p1 = p[0] || {}, p2 = p[1] || {}, p3 = p[2] || {};
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    drawPill(ctx, '🎀 2026年 ふり返り', 540, 74, 22, '#FF7DB0', '#FFFFFF', 22, 40);
+    setFont(ctx, 56, 900); ctx.fillStyle = '#3A3145';
+    ctx.fillText('Xでよく絡んだ12人', 540, 150);
+    // underline squiggle
+    ctx.save(); ctx.strokeStyle = '#FFB3D1'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(300, 168); ctx.quadraticCurveTo(420, 180, 540, 168); ctx.quadraticCurveTo(660, 156, 780, 168); ctx.stroke(); ctx.restore();
+    drawFit(ctx, selfLabel(d), 540, 200, 760, 22, 13, 700, '#7A6E8A', 'center');
+
+    // #1 card
+    var x = 44, y = 220, cw = 992, ch = 296;
+    ctx.save(); ctx.shadowColor = 'rgba(255,141,180,0.35)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+    rr(ctx, x, y, cw, ch, 36);
+    var cg = ctx.createLinearGradient(x, y, x + cw, y + ch); cg.addColorStop(0, '#FFE6F2'); cg.addColorStop(1, '#FFD1E6');
+    ctx.fillStyle = cg; ctx.fill(); ctx.restore();
+    rr(ctx, x, y, cw, ch, 36); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.stroke();
+    drawPill(ctx, '👑 1位・今年の人', x + 30, y + 40, 21, '#FFFFFF', '#C2417C', 18, 38, null, 'left');
+    drawAvatar(ctx, 170, 372, 86, p1, '#FFFFFF', 7);
+    drawFit(ctx, nText(p1), 300, 344, 700, 48, 24, 900, '#3A3145', 'left');
+    if (hText(p1)) drawFit(ctx, hText(p1), 300, 388, 700, 26, 15, 700, '#C2417C', 'left');
+    if (p1.memo) drawWrap(ctx, p1.memo, 300, 432, 690, 30, 2, 23, 13, 600, '#6E5F80', 'left');
+
+    // 2-3 cards
+    [[44, '2位', p2, '#FF7DB0'], [540, '3位', p3, '#65B5FF']].forEach(function (row) {
+      var rx = row[0], pp = row[2];
+      ctx.save(); ctx.shadowColor = 'rgba(255,141,180,0.20)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+      rr(ctx, rx, 530, 496, 132, 26); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
+      rr(ctx, rx, 530, 496, 132, 26); ctx.strokeStyle = '#FFD9E9'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(rx + 36, 570, 18, 0, Math.PI * 2); ctx.fillStyle = row[3]; ctx.fill();
+      setFont(ctx, 18, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+      ctx.fillText(String(row[1].replace('位', '')), rx + 36, 571);
+      ctx.textBaseline = 'alphabetic';
+      drawAvatar(ctx, rx + 96, 596, 40, pp, '#FFE3EF', 4);
+      drawFit(ctx, nText(pp), rx + 152, 586, 330, 28, 15, 800, '#3A3145', 'left');
+      if (hText(pp)) drawFit(ctx, hText(pp), rx + 152, 614, 330, 18, 10, 600, '#C2417C', 'left');
+      if (pp.memo) drawFit(ctx, pp.memo, rx + 152, 642, 330, 16, 10, 600, '#6E5F80', 'left');
+    });
+
+    // 4-12 grid
+    var gx = 44, gy = 678, gw = (992 - 24) / 3, gh = 162, gap = 12;
+    for (var k = 3; k < 12; k++) {
+      var idx = k - 3; var col = idx % 3, rowI = Math.floor(idx / 3);
+      pastelCell(ctx, gx + col * (gw + gap), gy + rowI * (gh + gap), gw, gh, k + 1, p[k] || {});
+    }
+
+    ctx.textAlign = 'center';
+    drawFit(ctx, '2026年 Xでよく絡んだ12人メーカー｜ねだん部', 540, 1274, 900, 20, 13, 700, '#7A6E8A', 'center');
+    drawFit(ctx, 'nedanbu.pages.dev/tools/x-year-12', 540, 1302, 900, 17, 11, 600, 'rgba(122,110,138,0.72)', 'center');
+  }
+
+  function drawDesign(ctx, design, d) {
+    if (design === 'B') drawDesignB(ctx, d);
+    else if (design === 'C') drawDesignC(ctx, d);
+    else drawDesignA(ctx, d);
+  }
+
+  /* =========================================================
+     15秒授賞式動画（Canvasアニメーション）
+     ========================================================= */
+  var TL = { intro: 0, first: 1.0, slot: 0.82, suspense: 10.35, champ: 11.9, end: 15.0 };
+  var THEMES = {
+    A: { bg: 'A', accent: '#F5C955', accent2: '#E8A52C', ink: '#FFF7E2', sub: '#D8BE86', card: 'rgba(255,255,255,0.05)', cardLine: 'rgba(236,196,96,0.75)', light: false },
+    B: { bg: 'B', accent: '#35E7FF', accent2: '#FF3DBE', ink: '#EAF6FF', sub: '#9FB6E6', card: 'rgba(10,18,54,0.82)', cardLine: '#35E7FF', light: false },
+    C: { bg: 'C', accent: '#FF7DB0', accent2: '#65B5FF', ink: '#3A3145', sub: '#7A6E8A', card: '#FFFFFF', cardLine: '#FFD0E4', light: true }
+  };
+  var confetti = (function () {
+    var rnd = mulberry32(20261231), arr = [];
+    var cols = ['#FFD96B', '#FF6B9E', '#5BE7FF', '#9B8CFF', '#7BE495', '#FF9F43'];
+    for (var i = 0; i < 130; i++) {
+      arr.push({
+        x0: rnd() * W, delay: rnd() * 0.9, speed: 360 + rnd() * 440, size: 10 + rnd() * 14,
+        col: cols[i % cols.length], ph: rnd() * 6.28, sw: 2 + rnd() * 3, r0: rnd() * 6.28, vr: (rnd() - 0.5) * 10
+      });
+    }
+    return arr;
+  })();
+  function easeOutBack(t) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  function easeOut(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
+
+  function revealedAt(rank) {
+    if (rank === 1) return TL.champ;
+    return TL.first + (12 - rank) * TL.slot;
+  }
+  function drawStageBg(ctx, th) {
+    if (th.bg === 'B') bgNeon(ctx); else if (th.bg === 'C') bgPastel(ctx); else bgGold(ctx);
+  }
+  function drawStageCard(ctx, th) {
+    var x = 64, y = 168, w = 952, h = 800;
+    if (th.bg === 'A') {
+      rr(ctx, x, y, w, h, 34); ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(236,196,96,0.75)'; ctx.lineWidth = 3; ctx.stroke();
+    } else if (th.bg === 'B') {
+      rr(ctx, x, y, w, h, 34); ctx.fillStyle = 'rgba(10,18,54,0.82)'; ctx.fill();
+      ctx.save(); ctx.shadowColor = 'rgba(53,231,255,0.5)'; ctx.shadowBlur = 22;
+      ctx.strokeStyle = neonGrad(ctx, x, x + w); ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+    } else {
+      ctx.save(); ctx.shadowColor = 'rgba(255,141,180,0.28)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+      rr(ctx, x, y, w, h, 40); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
+      rr(ctx, x, y, w, h, 40); ctx.strokeStyle = '#FFD0E4'; ctx.lineWidth = 3; ctx.stroke();
+    }
+  }
+  function drawStageHeader(ctx, th, d) {
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    if (th.bg === 'A') {
+      setFont(ctx, 38, 900); ctx.fillStyle = goldGrad(ctx, 42, 84);
+      ctx.fillText('2026年 Xでよく絡んだ12人', 540, 82);
+      drawFit(ctx, selfLabel(d), 540, 120, 700, 21, 13, 700, '#D8BE86', 'center');
+    } else if (th.bg === 'B') {
+      setFont(ctx, 38, 900); ctx.fillStyle = neonGrad(ctx, 260, 820);
+      ctx.fillText('2026年 Xでよく絡んだ12人', 540, 82);
+      drawFit(ctx, selfLabel(d), 540, 120, 700, 21, 13, 700, '#9FB6E6', 'center');
+    } else {
+      drawPill(ctx, '🎀 2026年 ふり返り', 540, 54, 20, '#FF7DB0', '#FFFFFF', 20, 36);
+      setFont(ctx, 38, 900); ctx.fillStyle = '#3A3145';
+      ctx.fillText('Xでよく絡んだ12人', 540, 112);
+    }
+  }
+  function drawStageItem(ctx, th, d, rank, pop, t, isChamp) {
+    var p = d.people[rank - 1] || {};
+    var a = clamp(pop, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = 0.15 + 0.85 * a;
+    var cx = 540, cy = 468;
+    ctx.translate(cx, cy); ctx.scale(0.82 + 0.18 * pop, 0.82 + 0.18 * pop); ctx.translate(-cx, -cy + (1 - a) * 36);
+
+    // backdrop ring
+    ctx.save();
+    ctx.beginPath(); ctx.arc(540, 468, 196, 0, Math.PI * 2);
+    if (th.bg === 'C') ctx.fillStyle = 'rgba(255,214,232,0.55)';
+    else if (th.bg === 'B') ctx.fillStyle = 'rgba(53,231,255,0.08)';
+    else ctx.fillStyle = 'rgba(255,205,90,0.10)';
+    ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(540, 468, 188, 0, Math.PI * 2);
+    if (th.bg === 'B') ctx.strokeStyle = 'rgba(53,231,255,0.55)'; else if (th.bg === 'C') ctx.strokeStyle = '#FFB3D1'; else ctx.strokeStyle = 'rgba(255,215,110,0.55)';
+    ctx.lineWidth = 3; ctx.setLineDash([10, 10]); ctx.stroke(); ctx.restore();
+
+    drawAvatar(ctx, 540, 468, 150, p, (th.bg === 'A') ? goldGrad(ctx, 314, 622) : (th.bg === 'B' ? '#35E7FF' : '#FF8BB8'), 8);
+
+    if (isChamp) {
+      drawEmoji(ctx, '👑', 540, 320, 82);
+      setFont(ctx, 48, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = (th.bg === 'A') ? goldGrad(ctx, 216, 266) : (th.bg === 'B' ? bidNeon(ctx) : '#C2417C');
+      ctx.fillText('第1位', 540, 266);
+      drawPill(ctx, '🎉 今年の人 🎉', 540, 656, 27, (th.bg === 'C' ? '#FF7DB0' : (th.bg === 'B' ? 'rgba(53,231,255,0.16)' : 'rgba(255,211,100,0.95)')),
+        (th.bg === 'C' ? '#FFFFFF' : (th.bg === 'B' ? '#7DEBFF' : '#2A1B03')), 24, 44);
+    } else {
+      setFont(ctx, 44, 900); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      if (th.bg === 'A') ctx.fillStyle = goldGrad(ctx, 222, 268);
+      else if (th.bg === 'B') ctx.fillStyle = bidNeon(ctx);
+      else ctx.fillStyle = '#C2417C';
+      ctx.fillText('第' + rank + '位', 540, 266);
+    }
+    drawFit(ctx, nText(p), 540, 820, 820, 62, 30, 900, th.ink, 'center');
+    if (hText(p)) drawFit(ctx, hText(p), 540, 872, 780, 34, 18, 700, (th.bg === 'C' ? '#C2417C' : th.accent), 'center');
+    if (p.memo) drawWrap(ctx, p.memo, 540, 916, 800, 36, 1, 29, 14, 600, th.sub, 'center');
+    ctx.restore();
+  }
+  function bidNeon(ctx) { var g = ctx.createLinearGradient(300, 0, 780, 0); g.addColorStop(0, '#35E7FF'); g.addColorStop(1, '#FF3DBE'); return g; }
+
+  function drawStageIntro(ctx, th, t, d) {
+    var a = clamp(t / 0.35, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = a;
+    var sc = 0.94 + 0.06 * easeOut(clamp(t / 0.7, 0, 1));
+    ctx.translate(540, 600); ctx.scale(sc, sc); ctx.translate(-540, -600);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    if (th.bg === 'A') { setFont(ctx, 108, 900); ctx.fillStyle = goldGrad(ctx, 430, 540); ctx.fillText('2026年', 540, 540); }
+    else if (th.bg === 'B') { setFont(ctx, 108, 900); ctx.fillStyle = neonGrad(ctx, 320, 760); ctx.fillText('2026年', 540, 540); }
+    else { setFont(ctx, 108, 900); ctx.fillStyle = '#C2417C'; ctx.fillText('2026年', 540, 540); }
+    drawFit(ctx, 'Xでよく絡んだ12人', 540, 652, 900, 76, 40, 900, th.ink, 'center');
+    drawFit(ctx, '🎉 12位から順に発表します！', 540, 742, 860, 40, 22, 800, th.accent, 'center');
+    ctx.restore();
+  }
+  function drawStageSuspense(ctx, th, t) {
+    var pulse = 1 + 0.05 * Math.sin(t * 20);
+    ctx.save();
+    ctx.translate(540, 540); ctx.scale(pulse, pulse); ctx.translate(-540, -540);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    drawEmoji(ctx, '🥁', 540, 384, 96);
+    drawFit(ctx, '…そして', 540, 500, 700, 46, 24, 800, th.sub, 'center');
+    drawFit(ctx, '第1位は…？', 540, 618, 880, 96, 44, 900, th.accent, 'center');
+    ctx.restore();
+    var dots = Math.floor((t - TL.suspense) * 4) % 4;
+    var str = ''; for (var i = 0; i < dots; i++) str += '●';
+    drawFit(ctx, str, 540, 730, 400, 42, 20, 800, th.accent, 'center');
+  }
+  function drawConfetti(ctx, tt) {
+    if (tt < 0) return;
+    ctx.save();
+    for (var i = 0; i < confetti.length; i++) {
+      var c = confetti[i]; var t2 = tt - c.delay; if (t2 < 0) continue;
+      var y = -30 + t2 * c.speed; if (y > H + 30) continue;
+      var x = c.x0 + Math.sin(t2 * c.sw + c.ph) * 46;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(c.r0 + t2 * c.vr);
+      ctx.fillStyle = c.col; ctx.globalAlpha = 0.92;
+      ctx.fillRect(-c.size / 2, -c.size / 4, c.size, c.size / 2);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  function drawStageStrip(ctx, th, d, t) {
+    var curRank = 0;
+    if (t >= TL.first && t < TL.suspense) curRank = 12 - Math.min(10, Math.floor((t - TL.first) / TL.slot));
+    if (t >= TL.champ) curRank = 1;
+    for (var i = 0; i < 12; i++) {
+      var rank = 12 - i;
+      var cx = 96 + i * (W - 192) / 11, cy = 1122, r = 27;
+      var rv = revealedAt(rank);
+      var on = t >= rv;
+      if (on) {
+        var isCur = (rank === curRank);
+        var pop = clamp((t - rv) / 0.22, 0, 1);
+        var sc = isCur ? (1 + 0.22 * pop) : 1;
+        ctx.save();
+        if (isCur) { ctx.beginPath(); ctx.arc(cx, cy, r * sc + 8, 0, Math.PI * 2); ctx.fillStyle = (th.bg === 'C' ? 'rgba(255,125,176,0.25)' : (th.bg === 'B' ? 'rgba(53,231,255,0.22)' : 'rgba(245,201,85,0.25)')); ctx.fill(); }
+        drawAvatar(ctx, cx, cy, r * sc, d.people[rank - 1] || {}, (isCur ? th.accent : 'rgba(255,255,255,0.35)'), isCur ? 4 : 2);
+        ctx.restore();
+      } else {
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fillStyle = (th.bg === 'C' ? 'rgba(255,209,230,0.35)' : (th.bg === 'B' ? 'rgba(53,231,255,0.08)' : 'rgba(255,215,110,0.08)')); ctx.fill();
+        ctx.strokeStyle = (th.bg === 'C' ? 'rgba(255,125,176,0.4)' : (th.bg === 'B' ? 'rgba(53,231,255,0.35)' : 'rgba(245,201,85,0.35)'));
+        ctx.lineWidth = 2; ctx.setLineDash([5, 5]); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      setFont(ctx, 16, 800); ctx.fillStyle = (rank === curRank && on) ? th.accent : th.sub;
+      ctx.fillText(rank + '位', cx, cy + r + 26);
+    }
+  }
+  function drawStageProgress(ctx, th, t) {
+    var x = 64, w = W - 128, y = 1300, h = 6;
+    rr(ctx, x, y, w, h, 3); ctx.fillStyle = (th.bg === 'C' ? 'rgba(255,125,176,0.18)' : 'rgba(255,255,255,0.14)'); ctx.fill();
+    rr(ctx, x, y, Math.max(6, w * clamp(t / TL.end, 0, 1)), h, 3); ctx.fillStyle = th.accent; ctx.fill();
+  }
+  function drawStage(ctx, d, t, design) {
+    var th = THEMES[design] || THEMES.A;
+    drawStageBg(ctx, th);
+    if (th.bg === 'A') frameGold(ctx); else if (th.bg === 'B') frameNeon(ctx);
+    drawStageHeader(ctx, th, d);
+    drawStageCard(ctx, th);
+    if (t < TL.first) {
+      drawStageIntro(ctx, th, t, d);
+    } else if (t < TL.suspense) {
+      var idx = Math.min(10, Math.floor((t - TL.first) / TL.slot));
+      var rank = 12 - idx;
+      var slotStart = TL.first + idx * TL.slot;
+      var pop = clamp((t - slotStart) / 0.22, 0, 1);
+      drawStageItem(ctx, th, d, rank, easeOutBack(pop), t, false);
+    } else if (t < TL.champ) {
+      drawStageSuspense(ctx, th, t);
+    } else {
+      var pop1 = clamp((t - TL.champ) / 0.3, 0, 1);
+      drawStageItem(ctx, th, d, 1, easeOutBack(pop1), t, true);
+      drawConfetti(ctx, t - TL.champ);
+    }
+    drawStageStrip(ctx, th, d, t);
+    drawStageProgress(ctx, th, t);
+  }
+
+  /* =========================================================
+     Web Audio（効果音・ファンファーレ）
+     ========================================================= */
+  var audio = { ctx: null, master: null, dest: null, noiseBuf: null };
+  function initAudio() {
+    if (audio.ctx) { try { if (audio.ctx.state === 'suspended') audio.ctx.resume(); } catch (e) {} return audio.ctx; }
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    var ctx = new C();
+    var master = ctx.createGain(); master.gain.value = state.muted ? 0 : 0.85; master.connect(ctx.destination);
+    var dest = null;
+    try { dest = ctx.createMediaStreamDestination(); master.connect(dest); } catch (e) { dest = null; }
+    var buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 1), ctx.sampleRate);
+    var ch = buf.getChannelData(0);
+    for (var i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    audio.ctx = ctx; audio.master = master; audio.dest = dest; audio.noiseBuf = buf;
+    return ctx;
+  }
+  function setMute(m) {
+    state.muted = !!m;
+    if (audio.master) audio.master.gain.value = state.muted ? 0 : 0.85;
+    var b = $('muteBtn');
+    if (b) { b.setAttribute('aria-pressed', state.muted ? 'true' : 'false'); b.textContent = state.muted ? '🔇 ミュート中' : '🔊 音 ON'; }
+  }
+  function tone(ctx, out, type, freq, t, dur, peak, attack, slideTo) {
+    var o = ctx.createOscillator(); o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + (attack || 0.01));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(dur, (attack || 0.01) + 0.02));
+    o.connect(g); g.connect(out);
+    o.start(t); o.stop(t + dur + 0.06);
+  }
+  function noiseHit(ctx, out, t, dur, peak, filterType, f0, f1, q) {
+    var src = ctx.createBufferSource(); src.buffer = audio.noiseBuf; src.loop = true;
+    var f = ctx.createBiquadFilter(); f.type = filterType || 'bandpass'; f.frequency.setValueAtTime(f0 || 1000, t);
+    if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    f.Q.value = q || 0.8;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + Math.min(0.02, dur * 0.3));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(out);
+    src.start(t); src.stop(t + dur + 0.06);
+  }
+  function kick(ctx, out, t, peak) { tone(ctx, out, 'sine', 150, t, 0.3, peak || 0.5, 0.004, 42); }
+  function snare(ctx, out, t, peak) {
+    noiseHit(ctx, out, t, 0.16, peak || 0.32, 'highpass', 1200);
+    tone(ctx, out, 'triangle', 190, t, 0.12, (peak || 0.32) * 0.5, 0.002, 140);
+  }
+  function bell(ctx, out, t, freq, peak) {
+    tone(ctx, out, 'sine', freq, t, 0.7, peak || 0.22, 0.005);
+    tone(ctx, out, 'sine', freq * 2.01, t, 0.35, (peak || 0.22) * 0.32, 0.005);
+    tone(ctx, out, 'triangle', freq * 3.0, t, 0.18, (peak || 0.22) * 0.1, 0.005);
+  }
+  function brass(ctx, out, t, freq, dur, peak) {
+    peak = peak || 0.14;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + 0.03);
+    g.gain.linearRampToValueAtTime(peak * 0.62, t + 0.2);
+    g.gain.setValueAtTime(peak * 0.62, Math.max(t + 0.21, t + dur - 0.12));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    g.connect(out);
+    var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(2600, t); f.connect(g);
+    [0, -8].forEach(function (det, i) {
+      var o = ctx.createOscillator(); o.type = i ? 'sawtooth' : 'square'; o.frequency.value = freq; o.detune.value = det;
+      o.connect(f); o.start(t); o.stop(t + dur + 0.06);
+    });
+  }
+  function scheduleShowSound(ctx, out, t0) {
+    try {
+      // intro
+      noiseHit(ctx, out, t0, 0.9, 0.13, 'bandpass', 300, 3500, 1.2);
+      kick(ctx, out, t0 + 0.02, 0.5);
+      bell(ctx, out, t0 + 0.45, 523.25, 0.15);
+      // drumroll (accelerating) 0.3 → 10.25
+      var t = t0 + 0.3, iv = 0.16;
+      while (t < t0 + 10.25) {
+        var prog = (t - t0) / 10.3;
+        noiseHit(ctx, out, t, 0.03, 0.045 + 0.12 * prog, 'bandpass', 1800, null, 1.0);
+        t += iv; iv = Math.max(0.055, 0.16 - 0.10 * prog);
+      }
+      // reveals 12→2
+      var scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5, 1174.66, 1318.51, 1567.98];
+      for (var k = 0; k < 11; k++) {
+        var tr = t0 + TL.first + k * TL.slot;
+        bell(ctx, out, tr, scale[k], 0.2);
+        snare(ctx, out, tr, 0.22);
+        if (k % 2 === 0) kick(ctx, out, tr, 0.3);
+      }
+      // suspense riser
+      noiseHit(ctx, out, t0 + TL.suspense, 1.45, 0.18, 'bandpass', 400, 5000, 1.4);
+      tone(ctx, out, 'sawtooth', 220, t0 + TL.suspense, 1.45, 0.07, 0.2, 880);
+      var t2 = t0 + TL.suspense, iv2 = 0.07;
+      while (t2 < t0 + TL.champ - 0.05) {
+        var pr = (t2 - t0 - TL.suspense) / (TL.champ - TL.suspense);
+        noiseHit(ctx, out, t2, 0.03, 0.07 + 0.18 * pr, 'bandpass', 2000, null, 1.0);
+        t2 += iv2; iv2 = Math.max(0.035, 0.07 - 0.03 * pr);
+      }
+      // champion fanfare at 11.9
+      var tc = t0 + TL.champ;
+      kick(ctx, out, tc, 0.62);
+      noiseHit(ctx, out, tc, 1.3, 0.26, 'highpass', 5000);
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { brass(ctx, out, tc + 0.06 + i * 0.085, f, 0.42, 0.15); });
+      brass(ctx, out, tc + 0.42, 523.25, 0.7, 0.14); brass(ctx, out, tc + 0.42, 659.25, 0.7, 0.12);
+      brass(ctx, out, tc + 0.42, 783.99, 0.7, 0.12); brass(ctx, out, tc + 0.42, 1046.5, 0.7, 0.13);
+      // second phrase
+      var tb = t0 + 13.0;
+      [783.99, 783.99, 880.0, 987.77].forEach(function (f, i) { brass(ctx, out, tb + i * 0.16, f, 0.2, 0.14); });
+      var te = t0 + 13.85;
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach(function (f, i) { brass(ctx, out, te, f, 1.0, i === 4 ? 0.09 : 0.13); });
+      kick(ctx, out, te, 0.5);
+      noiseHit(ctx, out, te, 1.1, 0.2, 'highpass', 4500);
+    } catch (e) { /* 音声が使えなくても映像は動かす */ }
+  }
+
+  /* =========================================================
+     動画の再生・録画
+     ========================================================= */
+  var show = { playing: false, recording: false, raf: 0, t0: 0, gain: null, rec: null, chunks: [], mime: '', camCanvas: null, vctx: null };
+  function canRecord() {
+    var c = $('videoCanvas');
+    return !!(c && typeof c.captureStream === 'function' && window.MediaRecorder);
+  }
+  function pickMime() {
+    if (!window.MediaRecorder) return '';
+    // H.264+AAC のMP4が使えるブラウザ（Safari等）を最優先。次に標準のWebM。
+    // ※音声を載せるので、映像だけの「video/mp4（avc1のみ）」は選ばない（中身がVP9/OpusのMP4になるのを避ける）
+    var list = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1.4D401E,mp4a.40.2', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+    if (!MediaRecorder.isTypeSupported) return '';
+    for (var i = 0; i < list.length; i++) { try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {} }
+    return '';
+  }
+  function setVideoState(txt) { var el = $('videoState'); if (el) el.textContent = txt; }
+  function updateVideoUI() {
+    var play = $('playVideoBtn'), rec = $('recordBtn');
+    if (show.playing) {
+      play.textContent = '■ 停止'; play.disabled = false;
+      rec.disabled = true; rec.textContent = show.recording ? '⏺ 録画中…（15秒）' : '⏺ 15秒動画を録画して保存';
+    } else {
+      play.textContent = '▶ 15秒授賞式動画を再生'; play.disabled = show.recording;
+      rec.disabled = show.recording; rec.textContent = show.recording ? '⏺ 録画を保存中…' : '⏺ 15秒動画を録画して保存';
+    }
+  }
+  function startRecorder() {
+    if (!canRecord()) return false;
+    var canvas = $('videoCanvas');
+    var stream;
+    try { stream = canvas.captureStream(30); } catch (e) { return false; }
+    if (audio.dest && audio.dest.stream) {
+      try {
+        var at = audio.dest.stream.getAudioTracks();
+        if (at && at[0]) stream.addTrack(at[0]);
+      } catch (e) {}
+    }
+    var mime = pickMime();
+    var rec;
+    try {
+      rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 }) : new MediaRecorder(stream);
+    } catch (e) {
+      try { rec = new MediaRecorder(stream); mime = ''; } catch (e2) { return false; }
+    }
+    show.rec = rec; show.chunks = []; show.mime = rec.mimeType || mime || 'video/webm';
+    rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) show.chunks.push(ev.data); };
+    rec.onstop = function () {
+      try {
+        var type = show.mime || 'video/webm';
+        var blob = new Blob(show.chunks, { type: type });
+        var ext = type.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
+        var url = URL.createObjectURL(blob);
+        var a = $('videoDownload');
+        a.href = url; a.download = 'x-year-12-award-2026.' + ext;
+        a.textContent = '⬇ 録画した動画を保存（.' + ext + '・' + (blob.size / 1024 / 1024).toFixed(1) + 'MB）';
+        a.hidden = false;
+        $('videoNote').textContent = '録画完了！上のボタンから保存して、Xにそのまま動画を添付できます。';
+      } catch (e) {}
+      show.recording = false; show.rec = null; updateVideoUI(); setVideoState('録画完了');
+    };
+    try { rec.start(200); } catch (e) { return false; }
+    show.recording = true;
+    return true;
+  }
+  function startShow(record) {
+    if (show.playing) return;
+    var canvas = $('videoCanvas');
+    if (!canvas) return;
+    var vctx = canvas.getContext('2d');
+    $('videoBox').hidden = false;
+    $('videoDownload').hidden = true;
+    show.playing = true; show.recording = false;
+    updateVideoUI();
+    var ctx = initAudio();
+    if (ctx) {
+      try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+      try {
+        show.gain = ctx.createGain(); show.gain.gain.value = 1; show.gain.connect(audio.master);
+        var t0a = ctx.currentTime + 0.16;
+        scheduleShowSound(ctx, show.gain, t0a);
+      } catch (e) { show.gain = null; }
+    }
+    if (record) {
+      var ok = startRecorder();
+      if (!ok) { $('videoNote').textContent = 'このブラウザは動画の録画に対応していないみたい。再生はできるので、画面録画などで保存してね。'; }
+    }
+    setVideoState(show.recording ? '録画中…' : '再生中');
+    var startPerf = performance.now() + 160;
+    var data = buildData();
+    var design = state.design;
+    var lastSec = -1;
+    function frame(now) {
+      if (!show.playing) return;
+      var t = (now - startPerf) / 1000; if (t < 0) t = 0;
+      var tc = Math.min(t, TL.end);
+      drawStage(vctx, data, tc, design);
+      var sec = Math.floor(tc);
+      if (sec !== lastSec) {
+        lastSec = sec;
+        var vt = $('videoTime'); if (vt) vt.textContent = '0:' + pad2(Math.min(15, sec)) + ' / 0:15';
+      }
+      if (t >= TL.end) { finishShow(); return; }
+      show.raf = requestAnimationFrame(frame);
+    }
+    show.raf = requestAnimationFrame(frame);
+  }
+  function finishShow() {
+    if (!show.playing && !show.recording) return;
+    show.playing = false;
+    cancelAnimationFrame(show.raf);
+    if (show.gain && audio.ctx) { try { show.gain.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.02); } catch (e) {} }
+    try { if (show.gain) show.gain.disconnect(); } catch (e) {}
+    show.gain = null;
+    var vt = $('videoTime'); if (vt) vt.textContent = '0:15 / 0:15';
+    if (show.rec && show.rec.state !== 'inactive') { try { show.rec.stop(); } catch (e) {} }
+    else { show.recording = false; setVideoState('完了'); updateVideoUI(); }
+  }
+  function stopShow() {
+    show.playing = false;
+    cancelAnimationFrame(show.raf);
+    try { if (show.gain) show.gain.disconnect(); } catch (e) {}
+    show.gain = null;
+    if (show.rec && show.rec.state !== 'inactive') { try { show.rec.stop(); } catch (e) {} }
+    show.recording = false; setVideoState('停止'); updateVideoUI();
+    var vt = $('videoTime'); if (vt) vt.textContent = '0:00 / 0:15';
+  }
+
+  /* =========================================================
+     PNG保存
+     ========================================================= */
+  function downloadPng() {
+    var c = $('previewCanvas');
+    renderPreview();
+    var name = 'x-year-12-' + state.design + '-2026.png';
+    function save(url, revoke) {
+      var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      if (revoke) setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+    }
+    if (c.toBlob) {
+      c.toBlob(function (blob) { if (blob) { save(URL.createObjectURL(blob), true); toast('PNG画像を保存しました'); } else { save(c.toDataURL('image/png')); } }, 'image/png');
+    } else { save(c.toDataURL('image/png')); }
+  }
+
+  /* =========================================================
+     プレビュー描画
+     ========================================================= */
+  var previewQueued = false;
+  function renderPreview() {
+    var c = $('previewCanvas'); if (!c) return;
+    var ctx = c.getContext('2d');
+    try { drawDesign(ctx, state.design, buildData()); } catch (e) { /* noop */ }
+  }
+  function schedulePreview() {
+    if (previewQueued) return;
+    previewQueued = true;
+    requestAnimationFrame(function () { previewQueued = false; renderPreview(); });
+  }
+
+  /* =========================================================
+     UI：あなたの情報
+     ========================================================= */
+  function updateSelfAvatar() {
+    var btn = $('selfAvBtn'), circ = $('selfAvCircle');
+    if (!btn || !circ) return;
+    var p = { handle: state.self.handle, name: state.self.name, icon: state.self.icon };
+    if (state.self.icon && state.self.icon.url) {
+      circ.style.backgroundImage = 'url("' + state.self.icon.url + '")';
+      circ.textContent = ''; btn.setAttribute('data-has', '1');
+    } else {
+      circ.style.backgroundImage = 'none';
+      var c = avatarColors(p);
+      circ.style.background = 'linear-gradient(135deg,' + c[0] + ',' + c[1] + ')';
+      circ.textContent = (state.self.name || state.self.handle || '？').trim().slice(0, 1).toUpperCase() || '？';
+      btn.setAttribute('data-has', '0');
+    }
+  }
+  function fileToIcon(file, cb) {
+    if (!file || !/^image\//.test(file.type || '')) { cb(null); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var S = 512, c = document.createElement('canvas'); c.width = S; c.height = S;
+        var x = c.getContext('2d');
+        var s = Math.max(S / im.naturalWidth, S / im.naturalHeight);
+        var w = im.naturalWidth * s, h = im.naturalHeight * s;
+        x.drawImage(im, (S - w) / 2, (S - h) / 2, w, h);
+        var url = c.toDataURL('image/jpeg', 0.88);
+        var el = new Image();
+        el.onload = function () { cb({ el: el, url: url }); };
+        el.onerror = function () { cb(null); };
+        el.src = url;
+      };
+      im.onerror = function () { cb(null); };
+      im.src = fr.result;
+    };
+    fr.onerror = function () { cb(null); };
+    fr.readAsDataURL(file);
+  }
+
+  /* =========================================================
+     UI：12人リスト
+     ========================================================= */
+  function buildPeopleList() {
+    var wrap = $('peopleList'); if (!wrap) return;
+    wrap.innerHTML = '';
+    for (var i = 0; i < RANKS; i++) {
+      var rank = i + 1;
+      var row = document.createElement('div');
+      row.className = 'person' + (rank <= 3 ? ' r' + rank : '');
+      row.setAttribute('data-rank', String(rank));
+      row.innerHTML =
+        '<div class="p-top">' +
+          '<span class="p-rank">' + rank + '<small>位</small></span>' +
+          (rank === 1 ? '<span class="p-crown">👑 今年の人</span>' : '') +
+          '<button type="button" class="av-btn" data-has="0" data-rank="' + i + '" aria-label="' + rank + '位のアイコン画像を選ぶ（任意）" title="アイコン画像（任意）">' +
+            '<span class="av-circle">＋</span>' +
+          '</button>' +
+          '<input type="file" accept="image/*" hidden data-icon-rank="' + i + '">' +
+        '</div>' +
+        '<div class="p-grid">' +
+          '<input class="inp p-handle" type="text" maxlength="16" placeholder="@ユーザー名" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + rank + '位の@ユーザー名">' +
+          '<input class="inp p-name" type="text" maxlength="30" placeholder="表示名" autocomplete="off" aria-label="' + rank + '位の表示名">' +
+        '</div>' +
+        '<input class="inp p-memo" type="text" maxlength="40" placeholder="一言メモ（例：毎日いいねくれてる）" autocomplete="off" aria-label="' + rank + '位の一言メモ">';
+      wrap.appendChild(row);
+      bindPersonRow(row, i);
+      syncPersonRow(i);
+    }
+  }
+  function bindPersonRow(row, i) {
+    var handle = row.querySelector('.p-handle');
+    var name = row.querySelector('.p-name');
+    var memo = row.querySelector('.p-memo');
+    var avBtn = row.querySelector('.av-btn');
+    var fileInp = row.querySelector('input[type="file"]');
+    handle.addEventListener('input', function () { state.people[i].handle = normHandle(handle.value); onInputsChanged(); });
+    handle.addEventListener('blur', function () { handle.value = state.people[i].handle; });
+    name.addEventListener('input', function () { state.people[i].name = name.value.slice(0, 30); onInputsChanged(); });
+    memo.addEventListener('input', function () { state.people[i].memo = memo.value.slice(0, 40); onInputsChanged(); });
+    avBtn.addEventListener('click', function () { fileInp.click(); });
+    fileInp.addEventListener('change', function () {
+      var f = fileInp.files && fileInp.files[0];
+      fileInp.value = '';
+      if (!f) return;
+      fileToIcon(f, function (ic) {
+        if (!ic) { toast('画像を読み込めませんでした'); return; }
+        state.people[i].icon = ic;
+        syncPersonRow(i); onInputsChanged();
+        toast((i + 1) + '位のアイコンを設定しました');
+      });
+    });
+  }
+  function syncPersonRow(i) {
+    var row = $('peopleList').querySelector('.person[data-rank="' + (i + 1) + '"]');
+    if (!row) return;
+    var p = state.people[i];
+    if (document.activeElement !== row.querySelector('.p-handle')) row.querySelector('.p-handle').value = p.handle || '';
+    row.querySelector('.p-name').value = p.name || '';
+    row.querySelector('.p-memo').value = p.memo || '';
+    var btn = row.querySelector('.av-btn'), circ = row.querySelector('.av-circle');
+    if (p.icon && p.icon.url) {
+      circ.style.backgroundImage = 'url("' + p.icon.url + '")'; circ.textContent = ''; btn.setAttribute('data-has', '1');
+    } else {
+      circ.style.backgroundImage = 'none';
+      var c = avatarColors(p);
+      circ.style.background = 'linear-gradient(135deg,' + c[0] + ',' + c[1] + ')';
+      circ.textContent = (p.name || p.handle || '＋').trim().slice(0, 1).toUpperCase() || '＋';
+      btn.setAttribute('data-has', '0');
+    }
+  }
+  function updateFilledCount() {
+    var n = 0;
+    for (var i = 0; i < RANKS; i++) { if (state.people[i].handle || state.people[i].name) n++; }
+    var el = $('filledCount'); if (el) el.textContent = n + ' / 12人';
+  }
+
+  /* =========================================================
+     入力の保存・復元
+     ========================================================= */
+  var saveTimer = 0;
+  function saveInputs() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        var o = {
+          self: { handle: state.self.handle, name: state.self.name },
+          people: state.people.map(function (p) { return { handle: p.handle, name: p.name, memo: p.memo }; }),
+          design: state.design, mention: state.mention
+        };
+        localStorage.setItem(STORE_KEY, JSON.stringify(o));
+      } catch (e) {}
+    }, 250);
+  }
+  function loadInputs() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY); if (!raw) return;
+      var o = JSON.parse(raw); if (!o) return;
+      if (o.self) { state.self.handle = normHandle(o.self.handle || ''); state.self.name = String(o.self.name || '').slice(0, 30); }
+      if (Array.isArray(o.people)) {
+        for (var i = 0; i < RANKS; i++) {
+          var p = o.people[i]; if (!p) continue;
+          state.people[i].handle = normHandle(p.handle || '');
+          state.people[i].name = String(p.name || '').slice(0, 30);
+          state.people[i].memo = String(p.memo || '').slice(0, 40);
+        }
+      }
+      if (o.design === 'A' || o.design === 'B' || o.design === 'C') state.design = o.design;
+      if (typeof o.mention === 'boolean') state.mention = o.mention;
+    } catch (e) {}
+  }
+  function onInputsChanged() {
+    schedulePreview(); updateFilledCount(); saveInputs(); renderPostText();
+    updateSelfAvatar();
+  }
+  function refreshAllUI() {
+    $('selfHandle').value = state.self.handle;
+    $('selfName').value = state.self.name;
+    updateSelfAvatar();
+    for (var i = 0; i < RANKS; i++) syncPersonRow(i);
+    document.querySelectorAll('.dtab').forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-design') === state.design ? 'true' : 'false');
+    });
+    $('mentionOn').setAttribute('aria-pressed', state.mention ? 'true' : 'false');
+    $('mentionOff').setAttribute('aria-pressed', state.mention ? 'false' : 'true');
+    updateFilledCount(); renderPreview(); renderPostText();
+  }
+
+  /* =========================================================
+     サンプル・クリア
+     ========================================================= */
+  function fillSample() {
+    state.self.handle = SAMPLE.self.handle; state.self.name = SAMPLE.self.name; state.self.icon = null;
+    for (var i = 0; i < RANKS; i++) {
+      state.people[i] = { handle: SAMPLE.people[i].handle, name: SAMPLE.people[i].name, memo: SAMPLE.people[i].memo, icon: null };
+    }
+    refreshAllUI(); saveInputs();
+    toast('サンプルの12人を入れました');
+  }
+  function clearAll() {
+    state.self.handle = ''; state.self.name = ''; state.self.icon = null;
+    for (var i = 0; i < RANKS; i++) state.people[i] = { handle: '', name: '', memo: '', icon: null };
+    var msg = $('archMsg'); if (msg) { msg.className = 'arch-msg'; msg.textContent = 'まだファイルが読み込まれていません。'; }
+    var rw = $('archResultWrap'); if (rw) { rw.hidden = true; rw.innerHTML = ''; }
+    refreshAllUI(); saveInputs();
+    toast('リストをクリアしました');
+  }
+
+  /* =========================================================
+     モード切替
+     ========================================================= */
+  function setMode(m) {
+    state.mode = m;
+    var man = m === 'manual';
+    $('tabManual').setAttribute('aria-selected', man ? 'true' : 'false');
+    $('tabArchive').setAttribute('aria-selected', man ? 'false' : 'true');
+    $('panelManual').hidden = !man;
+    $('panelArchive').hidden = man;
+  }
+  function setDesign(d) {
+    state.design = d;
+    document.querySelectorAll('.dtab').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-design') === d ? 'true' : 'false'); });
+    renderPreview(); saveInputs();
+  }
+
+  /* =========================================================
+     tweets.js パーサー＆集計
+     ========================================================= */
+  function parseArchiveText(text) {
+    if (typeof text !== 'string') throw new Error('テキストが読み込めませんでした');
+    var s = text.replace(/^\uFEFF/, '').trim();
+    s = s.replace(/^window\.YTD\.[A-Za-z0-9_.]+\s*=\s*/, '');
+    if (s.charAt(s.length - 1) === ';') s = s.slice(0, -1);
+    var data;
+    try { data = JSON.parse(s); }
+    catch (e) {
+      var a = s.indexOf('['), b = s.lastIndexOf(']');
+      if (a >= 0 && b > a) {
+        try { data = JSON.parse(s.slice(a, b + 1)); }
+        catch (e2) { throw new Error('tweets.js の形式を読み取れませんでした'); }
+      } else throw new Error('tweets.js の形式を読み取れませんでした');
+    }
+    if (data && !Array.isArray(data) && Array.isArray(data.tweets)) data = data.tweets;
+    if (!Array.isArray(data)) throw new Error('ポストの配列が見つかりませんでした');
+    return data;
+  }
+  function extractStatusAuthor(url) {
+    var m = String(url || '').match(/(?:^|\/\/|\.)(?:twitter\.com|x\.com)\/([A-Za-z0-9_]{1,15})\/status\//);
+    return m ? m[1] : '';
+  }
+  function aggregateTweets(items, opts) {
+    opts = opts || {};
+    var self = normHandle(opts.self || '').toLowerCase();
+    var year = opts.year || 2026;
+    var map = {};
+    var scanned = 0, inYear = 0;
+    function offer(tw, handle, name, w, kind) {
+      handle = String(handle || '').replace(/^@/, '').trim();
+      if (!handle) return;
+      var key = handle.toLowerCase();
+      if (self && key === self) return;
+      var cur = tw[key];
+      if (cur) {
+        if (w > cur.w) { cur.w = w; cur.kind = kind; }
+        if (name && (!cur.name || cur.name === cur.handle)) cur.name = name;
+      } else {
+        tw[key] = { handle: handle, name: name || handle, w: w, kind: kind };
+      }
+    }
+    for (var i = 0; i < items.length; i++) {
+      var raw = items[i];
+      var t = (raw && raw.tweet) ? raw.tweet : raw;
+      if (!t || typeof t !== 'object') continue;
+      scanned++;
+      var ca = t.created_at || t.createdAt || '';
+      var dt = new Date(ca);
+      if (isNaN(dt.getTime())) continue;
+      var yJst = new Date(dt.getTime() + 9 * 3600 * 1000).getUTCFullYear();
+      if (yJst !== year) continue;
+      inYear++;
+      var text = String(t.full_text || t.text || '');
+      var tw = {};
+      // リポスト
+      var rtM = text.match(/^RT @([A-Za-z0-9_]{1,15}):/);
+      if (t.retweeted === true || rtM) {
+        if (rtM) offer(tw, rtM[1], '', 1, 'rt');
+        else if (t.retweeted_status && t.retweeted_status.user && t.retweeted_status.user.screen_name) offer(tw, t.retweeted_status.user.screen_name, t.retweeted_status.user.name || '', 1, 'rt');
+        commit(tw);
+        continue;
+      }
+      // 返信
+      if (t.in_reply_to_screen_name) offer(tw, t.in_reply_to_screen_name, '', 3, 'reply');
+      // 引用
+      var qh = '';
+      try {
+        var urls = (t.entities && t.entities.urls) || [];
+        for (var u = 0; u < urls.length; u++) {
+          var ex = urls[u].expanded_url || urls[u].url || '';
+          var cand = extractStatusAuthor(ex);
+          if (cand && cand.toLowerCase() !== self) { qh = cand; break; }
+        }
+        if (!qh) { cand = extractStatusAuthor(text); if (cand && cand.toLowerCase() !== self) qh = cand; }
+        if (!qh && t.quoted_status_permalink) { cand = extractStatusAuthor(t.quoted_status_permalink.expanded || t.quoted_status_permalink.url || ''); if (cand) qh = cand; }
+      } catch (e) {}
+      if (qh) offer(tw, qh, '', 2, 'quote');
+      // メンション
+      var mentions = (t.entities && t.entities.user_mentions) || [];
+      for (var k = 0; k < mentions.length; k++) {
+        var mn = mentions[k];
+        offer(tw, mn.screen_name || mn.handle || '', mn.name || '', 2, 'mention');
+      }
+      commit(tw);
+    }
+    function commit(tw) {
+      for (var key in tw) {
+        if (!Object.prototype.hasOwnProperty.call(tw, key)) continue;
+        var o = tw[key];
+        var e = map[key];
+        if (!e) {
+          e = map[key] = { handle: o.handle, name: o.name || o.handle, score: 0, reply: 0, quote: 0, mention: 0, rt: 0 };
+        } else if (o.name && (!e.name || e.name === e.handle)) e.name = o.name;
+        e.score += o.w;
+        e[o.kind]++;
+      }
+    }
+    var ranking = [];
+    for (var ky in map) { if (Object.prototype.hasOwnProperty.call(map, ky)) ranking.push(map[ky]); }
+    ranking.sort(function (a, b) {
+      if (b.score !== a.score) return b.score - a.score;
+      var ac = a.reply + a.quote + a.mention + a.rt, bc = b.reply + b.quote + b.mention + b.rt;
+      if (bc !== ac) return bc - ac;
+      return a.handle.toLowerCase() < b.handle.toLowerCase() ? -1 : 1;
+    });
+    for (var r = 0; r < ranking.length; r++) ranking[r].rank = r + 1;
+    return { ranking: ranking, scanned: scanned, inYear: inYear, targets: ranking.length, year: year };
+  }
+
+  function setArchMsg(text, kind) {
+    var el = $('archMsg'); if (!el) return;
+    el.className = 'arch-msg' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+  function renderArchiveResult(res) {
+    var wrap = $('archResultWrap'); if (!wrap) return;
+    var rows = res.ranking.slice(0, 12).map(function (r) {
+      return '<tr>' +
+        '<td class="n">' + r.rank + '位</td>' +
+        '<td class="h">' + esc(r.handle) + '<br><span style="font-weight:600;color:var(--ink2);font-size:11px">' + esc(r.name && r.name !== r.handle ? r.name : '') + '</span></td>' +
+        '<td class="s">' + r.score + 'pt</td>' +
+        '<td class="b">返信' + r.reply + '・引用' + r.quote + '・メンション' + r.mention + '・RP' + r.rt + '</td>' +
+      '</tr>';
+    }).join('');
+    wrap.innerHTML = '<table class="rank-table" aria-label="2026年の集計上位12人"><thead><tr><th>順位</th><th>相手</th><th>点数</th><th>内訳</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    wrap.hidden = !rows;
+  }
+  function runArchive(text) {
+    var items = parseArchiveText(text);
+    var res = aggregateTweets(items, { self: state.self.handle, year: 2026 });
+    if (!res.inYear) {
+      setArchMsg('2026年のポストが見つかりませんでした（読めたポスト ' + res.scanned + '件）。2026年のアーカイブか確認してね。', 'err');
+      renderArchiveResult(res);
+      return res;
+    }
+    if (!res.ranking.length) {
+      setArchMsg('2026年のポスト ' + res.inYear + '件を解析しましたが、絡んだ相手が見つかりませんでした。返信・引用・メンション・リポストがあるか確認してね。', 'err');
+      renderArchiveResult(res);
+      return res;
+    }
+    var top = res.ranking.slice(0, 12);
+    for (var i = 0; i < RANKS; i++) {
+      var r = top[i];
+      if (r) {
+        state.people[i] = {
+          handle: normHandle(r.handle), name: String(r.name || r.handle).slice(0, 30),
+          memo: ('返信' + r.reply + '・引用' + r.quote + '・メンション' + r.mention + '・RP' + r.rt).slice(0, 40),
+          icon: null
+        };
+      } else {
+        state.people[i] = { handle: '', name: '', memo: '', icon: null };
+      }
+    }
+    setArchMsg('2026年のポスト ' + res.inYear + '件（全' + res.scanned + '件中）を解析し、' + res.targets + '人から上位12人をリストにセットしました。一言メモには内訳が入っています（手動タブで編集できます）。' + (state.self.handle ? '' : '※「あなたの@ユーザー名」が空なので、自分自身への返信も集計に含まれている可能性があります。入れておくと自分を除外できます。'), 'ok');
+    renderArchiveResult(res);
+    refreshAllUI(); saveInputs();
+    setMode('manual');
+    toast('上位12人をリストに入れました');
+    return res;
+  }
+  function handleArchiveFile(file) {
+    if (!file) return;
+    if (!/\.(js|json)$/i.test(file.name || '')) {
+      setArchMsg('tweets.js（または .json）ファイルを選んでね。', 'err');
+      return;
+    }
+    var fr = new FileReader();
+    fr.onload = function () {
+      try { runArchive(String(fr.result || '')); }
+      catch (e) { setArchMsg(e && e.message ? e.message : 'ファイルを読み込めませんでした', 'err'); }
+    };
+    fr.onerror = function () { setArchMsg('ファイルを読み込めませんでした', 'err'); };
+    fr.readAsText(file);
+  }
+
+  /* =========================================================
+     投稿文
+     ========================================================= */
+  function weightedLen(s) {
+    s = String(s || '').replace(/https?:\/\/\S+/g, '00000000000000000000000');
+    var n = 0;
+    for (var i = 0; i < s.length; i++) {
+      var code = s.codePointAt(i);
+      if (code > 0xFFFF) i++;
+      n += code <= 0x7F ? 1 : 2;
+    }
+    return n;
+  }
+  function buildPostText(mention) {
+    if (mention == null) mention = state.mention;
+    var head = '🎉2026年 Xでよく絡んだ12人';
+    var body = [];
+    var any = false;
+    for (var i = 0; i < RANKS; i++) {
+      var p = state.people[i];
+      var h = p.handle, nm = (p.name || '').trim();
+      if (!h && !nm) continue;
+      any = true;
+      var label = h ? (mention ? '@' + h : h) : nm;
+      body.push((i === 0 ? '👑' : '') + (i + 1) + '位 ' + label);
+    }
+    if (!any) body.push('（まだ誰も入っていません。2のリストに@ユーザー名を入れてね）');
+    var full = head + '\n\n' + body.join('\n') + '\n\nあなたは誰？👇\n' + URL_TOOL;
+    if (weightedLen(full) <= 280) return full;
+    var noTail = head + '\n\n' + body.join('\n') + '\n' + URL_TOOL;
+    if (weightedLen(noTail) <= 280) return noTail;
+    return full;
+  }
+  function renderPostText() {
+    var ta = $('postText'); if (!ta) return;
+    var text = buildPostText(state.mention);
+    ta.value = text;
+    var n = weightedLen(text);
+    var cc = $('charCount');
+    if (cc) {
+      cc.textContent = 'X換算 ' + n + ' / 280' + (n > 280 ? '（超えています。@なしにすると減ります）' : '');
+      cc.className = 'char-count' + (n > 280 ? ' over' : '');
+    }
+    var xi = $('xIntent');
+    if (xi) xi.href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text);
+  }
+  function copyPostText() {
+    var ta = $('postText');
+    var text = ta ? ta.value : buildPostText();
+    function done() { toast('投稿文をコピーしました'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('コピーできませんでした。長押しで選択してコピーしてね'); }
+    ta.remove();
+  }
+
+  /* =========================================================
+     イベント登録
+     ========================================================= */
+  function bindEvents() {
+    // self
+    $('selfHandle').addEventListener('input', function () {
+      state.self.handle = normHandle(this.value); onInputsChanged();
+    });
+    $('selfHandle').addEventListener('blur', function () { this.value = state.self.handle; });
+    $('selfName').addEventListener('input', function () { state.self.name = this.value.slice(0, 30); onInputsChanged(); });
+    $('selfAvBtn').addEventListener('click', function () { $('selfIcon').click(); });
+    $('selfIcon').addEventListener('change', function () {
+      var f = this.files && this.files[0]; this.value = '';
+      if (!f) return;
+      fileToIcon(f, function (ic) {
+        if (!ic) { toast('画像を読み込めませんでした'); return; }
+        state.self.icon = ic; updateSelfAvatar(); schedulePreview(); saveInputs();
+        toast('アイコンを設定しました');
+      });
+    });
+
+    // mode tabs
+    $('tabManual').addEventListener('click', function () { setMode('manual'); });
+    $('tabArchive').addEventListener('click', function () { setMode('archive'); });
+
+    // sample / clear
+    $('sampleBtn').addEventListener('click', fillSample);
+    $('clearBtn').addEventListener('click', clearAll);
+
+    // archive
+    var dz = $('dropZone'), af = $('archiveFile');
+    $('archivePickBtn').addEventListener('click', function (e) { e.stopPropagation(); af.click(); });
+    dz.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('button')) return; af.click(); });
+    af.addEventListener('change', function () {
+      var f = this.files && this.files[0]; this.value = '';
+      handleArchiveFile(f);
+    });
+    dz.addEventListener('dragover', function (e) { e.preventDefault(); dz.classList.add('over'); });
+    dz.addEventListener('dragleave', function () { dz.classList.remove('over'); });
+    dz.addEventListener('drop', function (e) {
+      e.preventDefault(); dz.classList.remove('over');
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      handleArchiveFile(f);
+    });
+    $('panelArchive').addEventListener('dragover', function (e) { e.preventDefault(); });
+    $('panelArchive').addEventListener('drop', function (e) {
+      e.preventDefault();
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleArchiveFile(f);
+    });
+
+    // design tabs
+    document.querySelectorAll('.dtab').forEach(function (b) {
+      b.addEventListener('click', function () { setDesign(b.getAttribute('data-design')); });
+    });
+
+    // png
+    $('dlBtn').addEventListener('click', downloadPng);
+
+    // video
+    $('playVideoBtn').addEventListener('click', function () {
+      if (show.playing) { stopShow(); return; }
+      startShow(false);
+    });
+    $('muteBtn').addEventListener('click', function () { setMute(!state.muted); });
+    $('recordBtn').addEventListener('click', function () {
+      if (show.playing || show.recording) return;
+      if (!canRecord()) {
+        $('videoNote').textContent = 'このブラウザは動画の録画に対応していないみたい。再生はできるので、画面録画などで保存してね。';
+        return;
+      }
+      $('videoNote').textContent = '録画中です。15秒そのまま待ってね（画面を閉じないでね）。';
+      startShow(true);
+    });
+
+    // mention toggle
+    $('mentionOn').addEventListener('click', function () { state.mention = true; $('mentionOn').setAttribute('aria-pressed', 'true'); $('mentionOff').setAttribute('aria-pressed', 'false'); renderPostText(); saveInputs(); });
+    $('mentionOff').addEventListener('click', function () { state.mention = false; $('mentionOn').setAttribute('aria-pressed', 'false'); $('mentionOff').setAttribute('aria-pressed', 'true'); renderPostText(); saveInputs(); });
+
+    // copy
+    $('copyBtn').addEventListener('click', copyPostText);
+
+    // keyboard arrows for tabs (simple left/right inside groups)
+    document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+      list.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+        var idx = tabs.indexOf(document.activeElement); if (idx < 0) return;
+        e.preventDefault();
+        var next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus(); next.click();
+      });
+    });
+  }
+
+  /* =========================================================
+     初期化
+     ========================================================= */
+  function init() {
+    loadInputs();
+    buildPeopleList();
+    bindEvents();
+    setMute(false);
+    if (!canRecord()) {
+      var rb = $('recordBtn'); if (rb) rb.disabled = true;
+      $('videoNote').textContent = '※ このブラウザは動画の録画（MediaRecorder）に対応していないため、録画ボタンは使えません。再生はできます。';
+    }
+    refreshAllUI();
+    setMode('manual');
+  }
+
+  // テスト・再利用用に公開
+  window.XYear12 = {
+    parseArchiveText: parseArchiveText,
+    aggregateTweets: aggregateTweets,
+    buildPostText: buildPostText,
+    weightedLen: weightedLen,
+    drawDesign: drawDesign,
+    drawStage: drawStage,
+    drawPreview: renderPreview,
+    buildData: buildData,
+    fillSample: fillSample,
+    state: state,
+    TL: TL
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
