@@ -1560,7 +1560,7 @@
     var avBtn = row.querySelector('.av-btn');
     var fileInp = row.querySelector('input[type="file"]');
     handle.addEventListener('input', function () { state.people[i].handle = normHandle(handle.value); onInputsChanged(); });
-    handle.addEventListener('blur', function () { handle.value = state.people[i].handle; });
+    handle.addEventListener('blur', function () { handle.value = state.people[i].handle ? '@' + state.people[i].handle : ''; });
     name.addEventListener('input', function () { state.people[i].name = name.value.slice(0, 30); onInputsChanged(); });
     memo.addEventListener('input', function () { state.people[i].memo = memo.value.slice(0, 40); onInputsChanged(); });
     avBtn.addEventListener('click', function () { fileInp.click(); });
@@ -1580,7 +1580,7 @@
     var row = $('peopleList').querySelector('.person[data-rank="' + (i + 1) + '"]');
     if (!row) return;
     var p = state.people[i];
-    if (document.activeElement !== row.querySelector('.p-handle')) row.querySelector('.p-handle').value = p.handle || '';
+    if (document.activeElement !== row.querySelector('.p-handle')) row.querySelector('.p-handle').value = p.handle ? '@' + p.handle : '';
     row.querySelector('.p-name').value = p.name || '';
     row.querySelector('.p-memo').value = p.memo || '';
     var btn = row.querySelector('.av-btn'), circ = row.querySelector('.av-circle');
