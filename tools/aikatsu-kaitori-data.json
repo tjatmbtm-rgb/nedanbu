@@ -2,11 +2,11 @@
  "title": "アイカツ! 買取表",
  "sourceUrl": "https://www.ryuunoshippo-buy.com/product-group/297",
  "sourceName": "竜のしっぽ宅配買取店",
- "sourceUpdatedAt": "2026/12/27 12:40",
- "updatedAt": "2026-12-28T13:06:08+09:00",
+ "sourceUpdatedAt": "2026/12/28 15:03",
+ "updatedAt": "2026-12-29T13:12:47+09:00",
  "discountRate": 0.05,
  "discountNote": "基準価格の5%OFF・1円未満切り捨て",
- "totalCount": 198,
+ "totalCount": 171,
  "items": [
   {
    "id": "E2-40|ER★|パラレル|e2",
@@ -15,8 +15,8 @@
    "series": "第2弾",
    "name": "スノープリンセス",
    "variant": "パラレル",
-   "sourcePrice": 40000,
-   "price": 38000,
+   "sourcePrice": 35000,
+   "price": 33250,
    "img": "img/aikatsu-kaitori/E2-40_ER_p1.webp"
   },
   {
@@ -26,8 +26,8 @@
    "series": "第2弾",
    "name": "エンジェルアリス",
    "variant": "パラレル",
-   "sourcePrice": 28000,
-   "price": 26600,
+   "sourcePrice": 25000,
+   "price": 23750,
    "img": "img/aikatsu-kaitori/E2-18_ER_p1.webp"
   },
   {
@@ -37,8 +37,8 @@
    "series": "第2弾",
    "name": "羽衣プリンセス",
    "variant": "パラレル",
-   "sourcePrice": 20000,
-   "price": 19000,
+   "sourcePrice": 15000,
+   "price": 14250,
    "img": "img/aikatsu-kaitori/E2-65_ER_p1.webp"
   },
   {
@@ -48,8 +48,8 @@
    "series": "第2弾",
    "name": "ローズガラスプリンセス",
    "variant": "パラレル",
-   "sourcePrice": 12000,
-   "price": 11400,
+   "sourcePrice": 10000,
+   "price": 9500,
    "img": "img/aikatsu-kaitori/E2-64_ER_p1.webp"
   },
   {
@@ -59,8 +59,8 @@
    "series": "第2弾",
    "name": "クララキャロル",
    "variant": "パラレル",
-   "sourcePrice": 11000,
-   "price": 10450,
+   "sourcePrice": 9000,
+   "price": 8550,
    "img": "img/aikatsu-kaitori/E2-85_ER_p1.webp"
   },
   {
@@ -70,8 +70,8 @@
    "series": "第2弾",
    "name": "ソウルマリオネット",
    "variant": "パラレル",
-   "sourcePrice": 10000,
-   "price": 9500,
+   "sourcePrice": 9000,
+   "price": 8550,
    "img": "img/aikatsu-kaitori/E2-41_ER_p1.webp"
   },
   {
@@ -81,8 +81,8 @@
    "series": "第2弾",
    "name": "ローズボンボントップス",
    "variant": "パラレル",
-   "sourcePrice": 7500,
-   "price": 7125,
+   "sourcePrice": 5000,
+   "price": 4750,
    "img": "img/aikatsu-kaitori/E2-42_PR_p1.webp"
   },
   {
@@ -92,8 +92,8 @@
    "series": "第2弾",
    "name": "ローズボンボンヘアコサージュ",
    "variant": "パラレル",
-   "sourcePrice": 7000,
-   "price": 6650,
+   "sourcePrice": 5000,
+   "price": 4750,
    "img": "img/aikatsu-kaitori/E2-45_PR_p1.webp"
   },
   {
@@ -103,8 +103,8 @@
    "series": "第2弾",
    "name": "ローズボンボンスカート",
    "variant": "パラレル",
-   "sourcePrice": 5500,
-   "price": 5225,
+   "sourcePrice": 5000,
+   "price": 4750,
    "img": "img/aikatsu-kaitori/E2-43_PR_p1.webp"
   },
   {
@@ -114,8 +114,8 @@
    "series": "第2弾",
    "name": "ローズボンボンブーツ",
    "variant": "パラレル",
-   "sourcePrice": 5500,
-   "price": 5225,
+   "sourcePrice": 5000,
+   "price": 4750,
    "img": "img/aikatsu-kaitori/E2-44_PR_p1.webp"
   },
   {
@@ -125,8 +125,8 @@
    "series": "第2弾",
    "name": "トロピカルバスケットカチューシャ",
    "variant": "パラレル",
-   "sourcePrice": 4800,
-   "price": 4560,
+   "sourcePrice": 3500,
+   "price": 3325,
    "img": "img/aikatsu-kaitori/E2-69_PR_p1.webp"
   },
   {
@@ -136,8 +136,8 @@
    "series": "第2弾",
    "name": "トロピカルバスケットワンショールダー",
    "variant": "パラレル",
-   "sourcePrice": 4000,
-   "price": 3800,
+   "sourcePrice": 3500,
+   "price": 3325,
    "img": "img/aikatsu-kaitori/E2-66_PR_p1.webp"
   },
   {
@@ -147,8 +147,8 @@
    "series": "第2弾",
    "name": "トロピカルバスケットスカート",
    "variant": "パラレル",
-   "sourcePrice": 4000,
-   "price": 3800,
+   "sourcePrice": 3500,
+   "price": 3325,
    "img": "img/aikatsu-kaitori/E2-67_PR_p1.webp"
   },
   {
@@ -158,8 +158,8 @@
    "series": "第2弾",
    "name": "トロピカルバスケットシューズ",
    "variant": "パラレル",
-   "sourcePrice": 4000,
-   "price": 3800,
+   "sourcePrice": 3500,
+   "price": 3325,
    "img": "img/aikatsu-kaitori/E2-68_PR_p1.webp"
   },
   {
@@ -169,8 +169,8 @@
    "series": "第2弾",
    "name": "ローズボンボントップス",
    "variant": "",
-   "sourcePrice": 800,
-   "price": 760,
+   "sourcePrice": 600,
+   "price": 570,
    "img": "img/aikatsu-kaitori/E2-42_PR.webp"
   },
   {
@@ -180,8 +180,8 @@
    "series": "第2弾",
    "name": "ローズボンボンヘアコサージュ",
    "variant": "",
-   "sourcePrice": 800,
-   "price": 760,
+   "sourcePrice": 500,
+   "price": 475,
    "img": "img/aikatsu-kaitori/E2-45_PR.webp"
   },
   {
@@ -191,8 +191,8 @@
    "series": "第2弾",
    "name": "ローズボンボンスカート",
    "variant": "",
-   "sourcePrice": 700,
-   "price": 665,
+   "sourcePrice": 600,
+   "price": 570,
    "img": "img/aikatsu-kaitori/E2-43_PR.webp"
   },
   {
@@ -202,8 +202,8 @@
    "series": "第2弾",
    "name": "ローズボンボンブーツ",
    "variant": "",
-   "sourcePrice": 650,
-   "price": 617,
+   "sourcePrice": 500,
+   "price": 475,
    "img": "img/aikatsu-kaitori/E2-44_PR.webp"
   },
   {
@@ -213,8 +213,8 @@
    "series": "第2弾",
    "name": "スノープリンセス",
    "variant": "",
-   "sourcePrice": 600,
-   "price": 570,
+   "sourcePrice": 400,
+   "price": 380,
    "img": "img/aikatsu-kaitori/E2-40_ER.webp"
   },
   {
@@ -224,8 +224,8 @@
    "series": "第2弾",
    "name": "エンジェルアリス",
    "variant": "",
-   "sourcePrice": 500,
-   "price": 475,
+   "sourcePrice": 400,
+   "price": 380,
    "img": "img/aikatsu-kaitori/E2-18_ER.webp"
   },
   {
@@ -235,8 +235,8 @@
    "series": "第2弾",
    "name": "羽衣プリンセス",
    "variant": "",
-   "sourcePrice": 500,
-   "price": 475,
+   "sourcePrice": 300,
+   "price": 285,
    "img": "img/aikatsu-kaitori/E2-65_ER.webp"
   },
   {
@@ -246,8 +246,8 @@
    "series": "第2弾",
    "name": "トロピカルバスケットカチューシャ",
    "variant": "",
-   "sourcePrice": 500,
-   "price": 475,
+   "sourcePrice": 300,
+   "price": 285,
    "img": "img/aikatsu-kaitori/E2-69_PR.webp"
   },
   {
@@ -257,8 +257,8 @@
    "series": "第2弾",
    "name": "トロピカルバスケットワンショールダー",
    "variant": "",
-   "sourcePrice": 450,
-   "price": 427,
+   "sourcePrice": 300,
+   "price": 285,
    "img": "img/aikatsu-kaitori/E2-66_PR.webp"
   },
   {
@@ -268,8 +268,8 @@
    "series": "第2弾",
    "name": "トロピカルバスケットスカート",
    "variant": "",
-   "sourcePrice": 450,
-   "price": 427,
+   "sourcePrice": 300,
+   "price": 285,
    "img": "img/aikatsu-kaitori/E2-67_PR.webp"
   },
   {
@@ -279,8 +279,8 @@
    "series": "第2弾",
    "name": "トロピカルバスケットシューズ",
    "variant": "",
-   "sourcePrice": 450,
-   "price": 427,
+   "sourcePrice": 300,
+   "price": 285,
    "img": "img/aikatsu-kaitori/E2-68_PR.webp"
   },
   {
@@ -290,8 +290,8 @@
    "series": "第2弾",
    "name": "ソウルマリオネット",
    "variant": "",
-   "sourcePrice": 300,
-   "price": 285,
+   "sourcePrice": 200,
+   "price": 190,
    "img": "img/aikatsu-kaitori/E2-41_ER.webp"
   },
   {
@@ -301,8 +301,8 @@
    "series": "第2弾",
    "name": "ローズガラスプリンセス",
    "variant": "",
-   "sourcePrice": 300,
-   "price": 285,
+   "sourcePrice": 200,
+   "price": 190,
    "img": "img/aikatsu-kaitori/E2-64_ER.webp"
   },
   {
@@ -312,8 +312,8 @@
    "series": "第2弾",
    "name": "たまごっちスカイトップス",
    "variant": "",
-   "sourcePrice": 250,
-   "price": 237,
+   "sourcePrice": 100,
+   "price": 95,
    "img": "img/aikatsu-kaitori/E2-01_PR.webp"
   },
   {
@@ -323,8 +323,8 @@
    "series": "第2弾",
    "name": "たまごっちスカイスカート",
    "variant": "",
-   "sourcePrice": 250,
-   "price": 237,
+   "sourcePrice": 100,
+   "price": 95,
    "img": "img/aikatsu-kaitori/E2-02_PR.webp"
   },
   {
@@ -334,8 +334,8 @@
    "series": "第2弾",
    "name": "たまごっちスカイサンダル",
    "variant": "",
-   "sourcePrice": 250,
-   "price": 237,
+   "sourcePrice": 100,
+   "price": 95,
    "img": "img/aikatsu-kaitori/E2-03_PR.webp"
   },
   {
@@ -345,8 +345,8 @@
    "series": "第2弾",
    "name": "たまごっちパラダイスカチューシャ",
    "variant": "",
-   "sourcePrice": 250,
-   "price": 237,
+   "sourcePrice": 200,
+   "price": 190,
    "img": "img/aikatsu-kaitori/E2-72_PR.webp"
   },
   {
@@ -356,8 +356,8 @@
    "series": "第2弾",
    "name": "クララキャロル",
    "variant": "",
-   "sourcePrice": 250,
-   "price": 237,
+   "sourcePrice": 100,
+   "price": 95,
    "img": "img/aikatsu-kaitori/E2-85_ER.webp"
   },
   {
@@ -367,8 +367,8 @@
    "series": "第2弾",
    "name": "たまごっちウォーターワンピース",
    "variant": "",
-   "sourcePrice": 200,
-   "price": 190,
+   "sourcePrice": 100,
+   "price": 95,
    "img": "img/aikatsu-kaitori/E2-19_PR.webp"
   },
   {
@@ -378,8 +378,8 @@
    "series": "第2弾",
    "name": "たまごっちウォーターパンプス",
    "variant": "",
-   "sourcePrice": 200,
-   "price": 190,
+   "sourcePrice": 100,
+   "price": 95,
    "img": "img/aikatsu-kaitori/E2-20_PR.webp"
   },
   {
@@ -389,8 +389,8 @@
    "series": "第2弾",
    "name": "たまごっちランドワンピース",
    "variant": "",
-   "sourcePrice": 200,
-   "price": 190,
+   "sourcePrice": 50,
+   "price": 47,
    "img": "img/aikatsu-kaitori/E2-70_PR.webp"
   },
   {
@@ -400,8 +400,8 @@
    "series": "第2弾",
    "name": "たまごっちランドブーツ",
    "variant": "",
-   "sourcePrice": 200,
-   "price": 190,
+   "sourcePrice": 50,
+   "price": 47,
    "img": "img/aikatsu-kaitori/E2-71_PR.webp"
   },
   {
@@ -411,8 +411,8 @@
    "series": "第2弾",
    "name": "たまごっちプラネッツワンショルダー",
    "variant": "",
-   "sourcePrice": 150,
-   "price": 142,
+   "sourcePrice": 50,
+   "price": 47,
    "img": "img/aikatsu-kaitori/E2-46_PR.webp"
   },
   {
@@ -422,8 +422,8 @@
    "series": "第2弾",
    "name": "たまごっちプラネッツスカート",
    "variant": "",
-   "sourcePrice": 150,
-   "price": 142,
+   "sourcePrice": 50,
+   "price": 47,
    "img": "img/aikatsu-kaitori/E2-47_PR.webp"
   },
   {
@@ -433,8 +433,8 @@
    "series": "第2弾",
    "name": "たまごっちプラネッツサンダル",
    "variant": "",
-   "sourcePrice": 150,
-   "price": 142,
+   "sourcePrice": 50,
+   "price": 47,
    "img": "img/aikatsu-kaitori/E2-48_PR.webp"
   },
   {
@@ -455,8 +455,8 @@
    "series": "第2弾",
    "name": "スイートレストランシャツ",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-04_R.webp"
   },
   {
@@ -466,8 +466,8 @@
    "series": "第2弾",
    "name": "スイートレストランスカート",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-05_R.webp"
   },
   {
@@ -477,8 +477,8 @@
    "series": "第2弾",
    "name": "スイートレストランシューズ",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-06_R.webp"
   },
   {
@@ -488,8 +488,8 @@
    "series": "第2弾",
    "name": "スイートレストランリボン",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-07_R.webp"
   },
   {
@@ -499,8 +499,8 @@
    "series": "第2弾",
    "name": "エンジェリースタートップス",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-08_R.webp"
   },
   {
@@ -510,8 +510,8 @@
    "series": "第2弾",
    "name": "エンジェリースタースカート",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-09_R.webp"
   },
   {
@@ -521,8 +521,8 @@
    "series": "第2弾",
    "name": "エンジェリースターパンプス",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-10_R.webp"
   },
   {
@@ -532,8 +532,8 @@
    "series": "第2弾",
    "name": "レジェンダリーチェックセットアップ",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-11_R.webp"
   },
   {
@@ -543,8 +543,8 @@
    "series": "第2弾",
    "name": "レジェンダリーチェックローファー",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-12_R.webp"
   },
   {
@@ -554,8 +554,8 @@
    "series": "第2弾",
    "name": "パイロットガールジャケット",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-21_R.webp"
   },
   {
@@ -565,8 +565,8 @@
    "series": "第2弾",
    "name": "パイロットガールスカート",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-22_R.webp"
   },
   {
@@ -576,8 +576,8 @@
    "series": "第2弾",
    "name": "パイロットガールブーツ",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-23_R.webp"
   },
   {
@@ -587,8 +587,8 @@
    "series": "第2弾",
    "name": "パイロットガールアクセサリー",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-24_R.webp"
   },
   {
@@ -598,8 +598,8 @@
    "series": "第2弾",
    "name": "ゴシックスターフリルスカート",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-26_R.webp"
   },
   {
@@ -609,8 +609,8 @@
    "series": "第2弾",
    "name": "ゴシックスターシューズ",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-27_R.webp"
   },
   {
@@ -620,8 +620,8 @@
    "series": "第2弾",
    "name": "ダンススタートップス",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-28_R.webp"
   },
   {
@@ -631,8 +631,8 @@
    "series": "第2弾",
    "name": "ダンススターショーパン",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-29_R.webp"
   },
   {
@@ -642,8 +642,8 @@
    "series": "第2弾",
    "name": "ダンススターブーツ",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-30_R.webp"
   },
   {
@@ -653,8 +653,8 @@
    "series": "第2弾",
    "name": "グリッターバイオレットコルセット",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-49_R.webp"
   },
   {
@@ -664,8 +664,8 @@
    "series": "第2弾",
    "name": "グリッターバイオレットスカート",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-50_R.webp"
   },
   {
@@ -675,8 +675,8 @@
    "series": "第2弾",
    "name": "グリッターバイオレットサンダル",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-51_R.webp"
   },
   {
@@ -686,8 +686,8 @@
    "series": "第2弾",
    "name": "サングリアスタートップス",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-52_R.webp"
   },
   {
@@ -697,8 +697,8 @@
    "series": "第2弾",
    "name": "サングリアスタースカート",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-53_R.webp"
   },
   {
@@ -708,8 +708,8 @@
    "series": "第2弾",
    "name": "サングリアスターブーツ",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-54_R.webp"
   },
   {
@@ -719,8 +719,8 @@
    "series": "第2弾",
    "name": "ハッピーファンキーベスト",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-73_R.webp"
   },
   {
@@ -730,8 +730,8 @@
    "series": "第2弾",
    "name": "ハッピーファンキースカート",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-74_R.webp"
   },
   {
@@ -741,8 +741,8 @@
    "series": "第2弾",
    "name": "ハッピーファンキーブーツ",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-75_R.webp"
   },
   {
@@ -752,8 +752,8 @@
    "series": "第2弾",
    "name": "ヴィヴィッドスタートップス",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-76_R.webp"
   },
   {
@@ -763,8 +763,8 @@
    "series": "第2弾",
    "name": "ヴィヴィッドスタースカート",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-77_R.webp"
   },
   {
@@ -774,8 +774,8 @@
    "series": "第2弾",
    "name": "ヴィヴィッドスターサンダル",
    "variant": "",
-   "sourcePrice": 10,
-   "price": 9,
+   "sourcePrice": null,
+   "price": 0,
    "img": "img/aikatsu-kaitori/E2-78_R.webp"
   },
   {
@@ -1195,303 +1195,6 @@
    "sourcePrice": 30,
    "price": 28,
    "img": "img/aikatsu-kaitori/E1-50_ER.webp"
-  },
-  {
-   "id": "E1-05|R||39",
-   "rarity": "R",
-   "code": "E1-05",
-   "series": "第1弾",
-   "name": "アイスブルーフリルキャミソール",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-05_R.webp"
-  },
-  {
-   "id": "E1-06|R||40",
-   "rarity": "R",
-   "code": "E1-06",
-   "series": "第1弾",
-   "name": "アイスブルーフリルパニエ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-06_R.webp"
-  },
-  {
-   "id": "E1-07|R||41",
-   "rarity": "R",
-   "code": "E1-07",
-   "series": "第1弾",
-   "name": "アイスブルーシューズ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-07_R.webp"
-  },
-  {
-   "id": "E1-08|R||42",
-   "rarity": "R",
-   "code": "E1-08",
-   "series": "第1弾",
-   "name": "ジュエルつきパープルリボン",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-08_R.webp"
-  },
-  {
-   "id": "E1-09|R||43",
-   "rarity": "R",
-   "code": "E1-09",
-   "series": "第1弾",
-   "name": "小花柄イエローワンピ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-09_R.webp"
-  },
-  {
-   "id": "E1-10|R||44",
-   "rarity": "R",
-   "code": "E1-10",
-   "series": "第1弾",
-   "name": "ドリーミースタートップス",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-10_R.webp"
-  },
-  {
-   "id": "E1-11|R||45",
-   "rarity": "R",
-   "code": "E1-11",
-   "series": "第1弾",
-   "name": "ドリーミースタースカート",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-11_R.webp"
-  },
-  {
-   "id": "E1-12|R||46",
-   "rarity": "R",
-   "code": "E1-12",
-   "series": "第1弾",
-   "name": "ドリーミースターパンプス",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-12_R.webp"
-  },
-  {
-   "id": "E1-13|R||47",
-   "rarity": "R",
-   "code": "E1-13",
-   "series": "第1弾",
-   "name": "チャーミーリボントップス",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-13_R.webp"
-  },
-  {
-   "id": "E1-14|R||48",
-   "rarity": "R",
-   "code": "E1-14",
-   "series": "第1弾",
-   "name": "チャーミーリボンスカート",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-14_R.webp"
-  },
-  {
-   "id": "E1-15|R||49",
-   "rarity": "R",
-   "code": "E1-15",
-   "series": "第1弾",
-   "name": "チャーミーリボンサンダル",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-15_R.webp"
-  },
-  {
-   "id": "E1-16|R||50",
-   "rarity": "R",
-   "code": "E1-16",
-   "series": "第1弾",
-   "name": "チャーミーリボンアクセ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-16_R.webp"
-  },
-  {
-   "id": "E1-17|R||51",
-   "rarity": "R",
-   "code": "E1-17",
-   "series": "第1弾",
-   "name": "クリアネスイエロートップス",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-17_R.webp"
-  },
-  {
-   "id": "E1-18|R||52",
-   "rarity": "R",
-   "code": "E1-18",
-   "series": "第1弾",
-   "name": "クリアネスイエロースカート",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-18_R.webp"
-  },
-  {
-   "id": "E1-19|R||53",
-   "rarity": "R",
-   "code": "E1-19",
-   "series": "第1弾",
-   "name": "クリアネスイエローパンプス",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-19_R.webp"
-  },
-  {
-   "id": "E1-20|R||54",
-   "rarity": "R",
-   "code": "E1-20",
-   "series": "第1弾",
-   "name": "クリアネスイエローアクセ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-20_R.webp"
-  },
-  {
-   "id": "E1-37|R||38",
-   "rarity": "R",
-   "code": "E1-37",
-   "series": "第1弾",
-   "name": "プリズムサイバーグラフィックワンピ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-37_R.webp"
-  },
-  {
-   "id": "E1-38|R||55",
-   "rarity": "R",
-   "code": "E1-38",
-   "series": "第1弾",
-   "name": "ブラックモダンボレロ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-38_R.webp"
-  },
-  {
-   "id": "E1-39|R||56",
-   "rarity": "R",
-   "code": "E1-39",
-   "series": "第1弾",
-   "name": "ブラックフューチャーエナメルショートパンツ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-39_R.webp"
-  },
-  {
-   "id": "E1-40|R||57",
-   "rarity": "R",
-   "code": "E1-40",
-   "series": "第1弾",
-   "name": "ブラックフューチャーブーツ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-40_R.webp"
-  },
-  {
-   "id": "E1-53|R||58",
-   "rarity": "R",
-   "code": "E1-53",
-   "series": "第1弾",
-   "name": "アゲハレッドコクーンワンピ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-53_R.webp"
-  },
-  {
-   "id": "E1-54|R||59",
-   "rarity": "R",
-   "code": "E1-54",
-   "series": "第1弾",
-   "name": "アゲハレッドミュール",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-54_R.webp"
-  },
-  {
-   "id": "E1-55|R||60",
-   "rarity": "R",
-   "code": "E1-55",
-   "series": "第1弾",
-   "name": "パープルジュエリーワンピ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-55_R.webp"
-  },
-  {
-   "id": "E1-56|R||61",
-   "rarity": "R",
-   "code": "E1-56",
-   "series": "第1弾",
-   "name": "ゴールドチェーングラディエーター",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-56_R.webp"
-  },
-  {
-   "id": "E1-57|R||62",
-   "rarity": "R",
-   "code": "E1-57",
-   "series": "第1弾",
-   "name": "アゲハロゴフリルトップス",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-57_R.webp"
-  },
-  {
-   "id": "E1-58|R||63",
-   "rarity": "R",
-   "code": "E1-58",
-   "series": "第1弾",
-   "name": "アゲハファーつきスカート",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-58_R.webp"
-  },
-  {
-   "id": "E1-59|R||64",
-   "rarity": "R",
-   "code": "E1-59",
-   "series": "第1弾",
-   "name": "ブラックシフォンカチューシャ",
-   "variant": "",
-   "sourcePrice": 5,
-   "price": 4,
-   "img": "img/aikatsu-kaitori/E1-59_R.webp"
   },
   {
    "id": "EP-010|N||97",
