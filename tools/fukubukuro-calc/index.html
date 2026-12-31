@@ -497,7 +497,7 @@
   .pm-more .pm-sched{margin-top:5px}
 
   /* ---------- v7: URL・文章から自動読み込み ---------- */
-  .card-import{margin-top:10px;padding:10px 12px 11px;order:1}
+  .card-import{margin-top:10px;padding:9px 12px 10px;order:1}
   .imp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
   .imp-tabs{display:inline-flex;background:#EFEDE7;border-radius:10px;padding:2px;gap:2px}
   .imp-tab{appearance:none;border:none;background:transparent;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:800;color:#6E7572;line-height:1.2;white-space:nowrap}
@@ -656,7 +656,7 @@
           <button type="button" class="imp-clear" id="importTextClear">クリア</button>
         </div>
       </div>
-      <p class="imp-note" id="importNote">URLのページから価格・中身を読み取って電卓に入れます。取れないページは「文章コピペ」へ（自動抽出なので要確認）。</p>
+      <p class="imp-note" id="importNote">URLのページから価格・中身を読み取って電卓へ（自動抽出・要確認）。</p>
       <div class="imp-msg" id="importMsg" hidden role="status" aria-live="polite"></div>
       <div class="imp-preview" id="importPreview" hidden></div>
     </section>
@@ -3924,8 +3924,8 @@
     $impPaneUrl.hidden = isText;
     $impPaneText.hidden = !isText;
     $importNote.textContent = isText
-      ? 'Xポストや公式ページの告知文を貼ると、価格・中身・期限を読み取って電卓に入れます（自動抽出なので要確認）。'
-      : 'URLのページから価格・中身を読み取って電卓に入れます。取れないページは「文章コピペ」へ（自動抽出なので要確認）。';
+      ? '告知文やXポストを貼って価格・中身・期限を電卓へ（自動抽出・要確認）。'
+      : 'URLのページから価格・中身を読み取って電卓へ。取れないページは「文章コピペ」へ（自動抽出・要確認）。';
     if (focus) {
       try { (isText ? $importText : $importUrl).focus(); } catch (e) {}
     }
@@ -4046,7 +4046,7 @@
     addRow('福袋名', data.title ? String(data.title) : '取得できず（手入力でお願いします）', !data.title);
     addRow('販売価格', hasPrice ? fmt(data.price) + (data.priceCandidates && data.priceCandidates.length > 1 ? '（候補' + data.priceCandidates.length + '件・要確認）' : '（要確認）') : '取得できず（手入力でお願いします）', !hasPrice);
     addRow('送料', (typeof data.shipping === 'number') ? (data.shipping === 0 ? '無料' : fmt(data.shipping)) : '未取得（手入力でお願いします）', !(typeof data.shipping === 'number'));
-    if (data.voucher > 0) addRow('商品券・クーポン', fmt(data.voucher) + (data.voucherLabel ? '（' + data.voucherLabel + '）' : '') + '分', false);
+    if (data.voucher > 0) addRow('商品券・クーポン', fmt(data.voucher) + '分' + (data.voucherLabel ? '（' + data.voucherLabel + '）' : ''), false);
     addRow('期限', data.deadline ? String(data.deadline) : '取得できず（要確認）', !data.deadline);
     if (data.saleDate) addRow('販売日', String(data.saleDate), false);
     box.appendChild(dl);
