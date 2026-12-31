@@ -267,22 +267,22 @@
   /* ---------- items ---------- */
   .add-btn{appearance:none;border:1px solid #B7E0CF;background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:800;line-height:1.2}
   .add-btn:active{transform:scale(.97)}
-  .items{display:flex;flex-direction:column;gap:8px;margin-top:11px}
-  .item{background:var(--soft);border:1px solid var(--line2);border-radius:15px;padding:9px}
-  .item-top{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
-  .item-top .item-name{flex:1 1 calc(100% - 36px);min-width:0;min-height:40px;font-size:14.5px;padding:9px 10px;line-height:1.38}
-  .item-top .item-del{order:2;flex:0 0 30px;width:30px;height:40px;appearance:none;border:none;background:transparent;color:#9AA09D;font-size:19px;font-weight:700;line-height:1;border-radius:9px}
-  .item-top .yen-wrap{order:3;flex:0 0 132px}
-  .item-top .yen-wrap input{height:38px;padding-left:24px;font-size:15px;text-align:right;padding-right:10px}
+  .items{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+  .item{background:var(--soft);border:1px solid var(--line2);border-radius:14px;padding:7px 8px 8px}
+  .item-top{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start}
+  .item-top .item-name{flex:1 1 calc(100% - 34px);min-width:0;min-height:36px;font-size:14px;padding:7px 9px;line-height:1.32}
+  .item-top .item-del{order:2;flex:0 0 30px;width:30px;height:36px;appearance:none;border:none;background:transparent;color:#9AA09D;font-size:19px;font-weight:700;line-height:1;border-radius:9px}
+  .item-top .yen-wrap{order:3;flex:0 0 128px}
+  .item-top .yen-wrap input{height:34px;padding-left:24px;font-size:14.5px;text-align:right;padding-right:10px}
   .item-top .yen-wrap > span{left:9px;font-size:12.5px}
   .item-top .item-price-hint{order:4;flex:1 1 auto;align-self:center;font-size:10.5px;font-weight:700;color:var(--muted);padding-left:2px}
   .item-del:active{background:var(--line2)}
-  .seg{display:flex;gap:3px;margin-top:7px;background:#EFEDE7;border-radius:11px;padding:3px}
-  .seg-btn{flex:1 1 0;appearance:none;border:none;background:transparent;border-radius:9px;padding:8px 0;font-size:12px;font-weight:700;color:#6E7572;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
+  .seg{display:flex;gap:3px;margin-top:5px;background:#EFEDE7;border-radius:10px;padding:2px}
+  .seg-btn{flex:1 1 0;appearance:none;border:none;background:transparent;border-radius:8px;padding:6px 0;font-size:11.5px;font-weight:700;color:#6E7572;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
   .seg-btn.on[data-val="2"]{background:var(--tab-2-bg);color:var(--tab-2);font-weight:800;box-shadow:0 1px 2px rgba(12,122,91,.14)}
   .seg-btn.on[data-val="1"]{background:var(--tab-1-bg);color:var(--tab-1);font-weight:800;box-shadow:0 1px 2px rgba(47,93,140,.14)}
   .seg-btn.on[data-val="0"]{background:var(--tab-0-bg);color:var(--tab-0);font-weight:800;box-shadow:0 1px 2px rgba(154,69,54,.14)}
-  .item-note{margin:6px 2px 0;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+  .item-note{margin:4px 2px 0;font-size:10px;font-weight:600;color:var(--muted);line-height:1.45;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .empty{margin-top:11px;padding:18px 12px;border:1px dashed var(--line);border-radius:14px;text-align:center;font-size:12px;font-weight:600;color:var(--muted);line-height:1.7}
 
   /* ---------- card export ---------- */
@@ -290,7 +290,7 @@
   .theme-btn{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:9px 3px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.3;letter-spacing:0}
   .theme-btn .swatch{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--sw1) 0 50%,var(--sw2) 50% 100%);border:1px solid rgba(0,0,0,.14);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
   .theme-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:800}
-  .card-preview{margin-top:12px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#E9E6DD;line-height:0}
+  .card-preview{margin:10px auto 0;max-width:232px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#E9E6DD;line-height:0}
   .card-preview canvas{display:block;width:100%;height:auto;aspect-ratio:4/5}
   .btn-row{display:flex;gap:8px;margin-top:12px}
   .btn{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink2);border-radius:13px;height:47px;padding:0 10px;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;line-height:1.2;letter-spacing:.01em}
@@ -309,10 +309,14 @@
   .foot-note{margin:11px 0 0;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.75}
 
   /* ---------- sticky mini bar ---------- */
-  .sticky-bar{position:fixed;top:0;left:50%;transform:translate(-50%,-110%);width:100%;max-width:480px;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 6px 18px -14px rgba(27,33,31,.35);transition:transform .2s ease;pointer-events:none}
-  .sticky-bar.show{transform:translate(-50%,0)}
-  .sb-verdict{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
-  .sb-val{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--ink2);white-space:nowrap}
+  .sticky-bar{position:fixed;top:0;left:50%;transform:translate(-50%,-110%);width:100%;max-width:480px;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 14px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 6px 18px -14px rgba(27,33,31,.35);transition:transform .2s ease,visibility 0s linear .2s;pointer-events:none;visibility:hidden}
+  .sticky-bar.show{transform:translate(-50%,0);visibility:visible;pointer-events:auto;transition:transform .2s ease,visibility 0s}
+  .sb-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.3}
+  .sb-verdict{min-width:0;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+  .sb-val{font-size:11px;font-weight:800;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sb-jump{flex:0 0 auto;display:flex;gap:4px}
+  .sb-jump-btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--accent-ink);border-radius:9px;height:34px;padding:0 9px;font-size:11.5px;font-weight:800;line-height:1.2;white-space:nowrap}
+  .sb-jump-btn:active{transform:scale(.96);background:var(--accent-soft)}
 
   /* ---------- modal ---------- */
   .modal{position:fixed;inset:0;z-index:100;background:rgba(20,25,23,.58);display:flex;align-items:center;justify-content:center;padding:14px}
@@ -382,12 +386,12 @@
   .rate-chip{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;background:var(--line2);color:var(--ink2);line-height:1.55;white-space:nowrap}
   .rate-chip.good{background:var(--good-bg);color:var(--good)}
   .rate-chip.warn{background:var(--bad-bg);color:var(--bad)}
-  .ticket-row{margin-top:7px;background:#EFEDE7;border-radius:11px;padding:4px;display:flex;align-items:center;gap:6px}
-  .step-btn{flex:0 0 42px;width:42px;height:40px;appearance:none;border:none;border-radius:9px;background:#fff;color:var(--accent-ink);font-size:20px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(27,33,31,.08)}
+  .ticket-row{margin-top:5px;background:#EFEDE7;border-radius:10px;padding:3px;display:flex;align-items:center;gap:6px}
+  .step-btn{flex:0 0 40px;width:40px;height:34px;appearance:none;border:none;border-radius:8px;background:#fff;color:var(--accent-ink);font-size:19px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(27,33,31,.08)}
   .step-btn:disabled{opacity:.35}
   .step-btn:active:not(:disabled){transform:scale(.95)}
   .step-mid{flex:1 1 auto;min-width:0;text-align:center;line-height:1.25}
-  .step-val{display:block;font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .step-val{display:block;font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap}
   .step-sub{display:block;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .item-price[readonly]{background:var(--line2);color:var(--ink2)}
   @media (max-width:360px){
@@ -472,6 +476,26 @@
   .cmp-star{bottom:5px;right:5px;width:30px;height:30px}
   .sel-flag{position:absolute;top:-8px;right:7px;z-index:3;background:var(--accent);color:#fff;font-size:9.5px;font-weight:800;line-height:1.5;padding:1px 7px;border-radius:999px;box-shadow:0 1px 3px rgba(15,123,99,.35);pointer-events:none;white-space:nowrap}
 
+  /* ---------- v6: プリセット折りたたみ / 詳細アコーディオン ---------- */
+  .preset-toggle{width:100%;margin-top:8px;min-height:44px;appearance:none;border:1.5px solid var(--field-line);background:#fff;color:var(--accent-ink);border-radius:13px;padding:6px 12px;font-size:12.5px;font-weight:800;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:5px}
+  .preset-toggle:after{content:"▾";font-size:10px;line-height:1}
+  .preset-toggle[aria-expanded="true"]:after{content:"▴"}
+  .preset-toggle:active{transform:scale(.99);background:var(--accent-soft)}
+  .pm-head{display:flex;flex-direction:column;gap:7px}
+  .pm-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .pm-row .pm-status{align-self:center}
+  .pm-row .pm-cmp-btn{margin-left:auto;min-height:36px}
+  .pm-sum{display:flex;flex-wrap:nowrap;gap:5px;min-width:0}
+  .pm-chip{display:inline-flex;align-items:baseline;gap:4px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-size:10.5px;font-weight:700;color:var(--ink);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pm-chip b{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--ink2)}
+  .pm-more summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:1.5px solid var(--accent);background:#fff;color:var(--accent-ink);border-radius:11px;font-size:12px;font-weight:800;line-height:1.3;cursor:pointer;padding:4px 10px;text-align:center}
+  .pm-more summary::-webkit-details-marker{display:none}
+  .pm-more summary:after{content:"▾";font-size:10px;line-height:1}
+  .pm-more[open] summary:after{content:"▴"}
+  .pm-more[open] summary{margin-bottom:7px}
+  .pm-more .pm-src{display:block;line-height:1.5}
+  .pm-more .pm-sched{margin-top:5px}
+
   @media (min-width: 1000px){
     .wrap{max-width:1140px;padding:26px 24px 44px}
     .head h1{font-size:32px}
@@ -493,9 +517,16 @@
 </style>
 </head>
 <body>
-<div class="sticky-bar" id="stickyBar" aria-hidden="true">
-  <div class="sb-verdict" id="sbVerdict">—</div>
-  <div class="sb-val" id="sbVal">実質 0円</div>
+<div class="sticky-bar" id="stickyBar" aria-hidden="true" role="region" aria-label="判定とページ内ジャンプ">
+  <div class="sb-info">
+    <div class="sb-verdict" id="sbVerdict">—</div>
+    <div class="sb-val" id="sbVal">実質 0円</div>
+  </div>
+  <div class="sb-jump" role="group" aria-label="ページ内ジャンプ">
+    <button type="button" class="sb-jump-btn" data-jump="result">結果</button>
+    <button type="button" class="sb-jump-btn" data-jump="list">一覧</button>
+    <button type="button" class="sb-jump-btn" data-jump="items">調整</button>
+  </div>
 </div>
 
 <div class="wrap">
@@ -591,6 +622,7 @@
         <button type="button" class="filter-chip" data-filter="end" role="tab" aria-selected="false">受付終了</button>
       </div>
       <div class="preset-grid" id="presetChips" role="group" aria-label="2027公式福袋プリセット"></div>
+      <button type="button" class="preset-toggle" id="presetToggle" aria-expanded="false" aria-controls="presetChips" hidden>もっと見る</button>
       <p class="preset-empty" id="presetEmpty" hidden>この条件のプリセットはありません。</p>
       <p class="preset-legend">🟢 販売中・受付中 ／ 🟠 発売前・元日から ／ ⚪ 終了・完売 ／ ＋緑バッジ＝券だけで元取れる差額 ／ ☆＝比較に追加（最大4件）</p>
       <div class="compare-wrap" id="compareWrap" hidden>
@@ -631,7 +663,7 @@
         <h2 class="sec-title">中身アイテム <span class="count" id="itemCount">0</span></h2>
         <button class="add-btn" id="addBtn" type="button">＋ 追加</button>
       </div>
-      <p class="sec-note">◎ 絶対欲しい＝100% ／ ◯ まあ使う＝50% ／ △ いらない＝0% で「実質価値」を計算。チケットは使う枚数に合わせて調整してね。</p>
+      <p class="sec-note">◎ 絶対欲しい＝100% ／ ◯ まあ使う＝50% ／ △ いらない＝0% で「実質価値」を計算。チケットは枚数で調整。</p>
       <div class="items" id="itemList"></div>
       <div class="empty" id="emptyState" hidden>まだ中身がありません。「＋ 追加」か上のプリセットから入れてね。</div>
     </section>
@@ -801,7 +833,7 @@
     $heroNote = $('heroNote'), $stickyBar = $('stickyBar'), $sbVerdict = $('sbVerdict'), $sbVal = $('sbVal'),
     $presetChips = $('presetChips'), $sampleChips = $('sampleChips'), $clearBtn = $('clearBtn'),
     $presetFilters = $('presetFilters'), $presetEmpty = $('presetEmpty'), $presetCount = $('presetCount'),
-    $presetMeta = $('presetMeta'),
+    $presetMeta = $('presetMeta'), $presetToggle = $('presetToggle'),
     $nameInput = $('nameInput'), $priceInput = $('priceInput'), $shipInput = $('shipInput'),
     $itemList = $('itemList'), $emptyState = $('emptyState'), $itemCount = $('itemCount'), $addBtn = $('addBtn'),
     $hero2 = $('hero2'), $secEmoji = $('secEmoji'), $secVerdict = $('secVerdict'),
@@ -2094,18 +2126,72 @@
     lines.push('END:VEVENT', 'END:VCALENDAR');
     return lines.map(foldIcs).join('\r\n') + '\r\n';
   }
-  function renderPresetMeta(key) {
+  var metaRenderedKey = null;
+  var metaOpenState = false;
+
+  function pickMetaEvents(p, now) {
+    var sale = null, saleOpen = null, saleFallback = null, dead = null;
+    for (var i = 0; i < p.events.length; i++) {
+      var ev = p.events[i];
+      var isDead = ev.kind === 'deadline' || ev.key === 'expiry' || /期限|締切|締め切/.test(ev.label || '');
+      if (isDead) { if (!dead) dead = ev; continue; }
+      if (!saleFallback) saleFallback = ev;
+      var es = eventState(ev, now);
+      if (es.show) { if (!sale) sale = ev; }
+      else if (es.tone === 'open') {
+        // 期間中が複数あるときは、いちばん最近始まったもの（例：予約受付より店頭販売）を主役に
+        if (!saleOpen || new Date(ev.dt).getTime() >= new Date(saleOpen.dt).getTime()) saleOpen = ev;
+      }
+    }
+    return { sale: sale || saleOpen || saleFallback, dead: dead };
+  }
+  function metaChipLabel(label, isDead) {
+    var s = String(label || '');
+    if (isDead) return '期限';
+    if (/予約/.test(s)) return '予約';
+    if (/販売|発売|スタート|開始/.test(s)) return '販売';
+    return s.length > 5 ? s.slice(0, 5) : s;
+  }
+
+  function syncMetaCompare(key) {
+    var cb = $presetMeta.querySelector('[data-cmp-toggle]');
+    if (!cb) return;
+    var inCmp = !!(state && state.compare && state.compare.indexOf(key) >= 0);
+    cb.className = 'pm-cmp-btn' + (inCmp ? ' on' : '');
+    cb.textContent = inCmp ? '★ 比較中（押すと外す）' : '☆ 比較に追加';
+    cb.setAttribute('aria-pressed', inCmp ? 'true' : 'false');
+  }
+
+  function renderPresetMeta(key, force) {
     var p = PRESETS[key];
-    if (!p || p.kind !== '2027') { $presetMeta.hidden = true; $presetMeta.innerHTML = ''; return; }
+    if (!p || p.kind !== '2027') {
+      $presetMeta.hidden = true;
+      $presetMeta.innerHTML = '';
+      metaRenderedKey = null;
+      return;
+    }
+    // 同じ福袋のままなら作り直さない（入力のたびに高さが揺れる・開閉が閉じるのを防ぐ）
+    if (!force && metaRenderedKey === key && !$presetMeta.hidden && $presetMeta.querySelector('#pmMore')) {
+      syncMetaCompare(key);
+      return;
+    }
+    if (metaRenderedKey !== key) metaOpenState = false; // 別の福袋を選んだら詳細は閉じた状態から
     var now = new Date();
     var st = statusFor(p, now);
-    var h = '';
     var inCmp = !!(state && state.compare && state.compare.indexOf(key) >= 0);
+    var pick = pickMetaEvents(p, now);
+    var h = '';
     h += '<div class="pm-head">';
+    h += '<div class="pm-row">';
     h += '<span class="pm-status ' + esc(st.tone) + '">' + esc(st.text) + '</span>';
-    h += '<span class="pm-src">2027年 公式発表ベース（' + esc(AS_OF) + '）｜' + esc(p.sourceName) + '</span>';
     h += '<button type="button" class="pm-cmp-btn' + (inCmp ? ' on' : '') + '" data-cmp-toggle="' + esc(key) + '" aria-pressed="' + (inCmp ? 'true' : 'false') + '">' + (inCmp ? '★ 比較中（押すと外す）' : '☆ 比較に追加') + '</button>';
     h += '</div>';
+    h += '<div class="pm-sum" aria-label="販売日・期限の要約">';
+    if (pick.sale) h += '<span class="pm-chip" title="' + esc(pick.sale.label + '：' + pick.sale.when) + '"><b>' + esc(metaChipLabel(pick.sale.label, false)) + '</b>' + esc(pick.sale.when) + '</span>';
+    if (pick.dead) h += '<span class="pm-chip" title="' + esc(pick.dead.label + '：' + pick.dead.when) + '"><b>' + esc(metaChipLabel(pick.dead.label, true)) + '</b>' + esc(pick.dead.when) + '</span>';
+    h += '</div>';
+    h += '<details class="pm-more" id="pmMore"' + (metaOpenState ? ' open' : '') + '><summary>販売日程・条件・公式リンクを見る</summary>';
+    h += '<span class="pm-src">2027年 公式発表ベース（' + esc(AS_OF) + '）｜' + esc(p.sourceName) + '</span>';
     h += '<div class="pm-sched">';
     for (var i = 0; i < p.events.length; i++) {
       var ev = p.events[i];
@@ -2138,8 +2224,15 @@
     }
     h += '</div>';
     h += '<p class="pm-asof">※販売価格・中身は' + esc(AS_OF) + 'の公式発表ベース（状況バッジは閲覧時点で自動判定）。※店頭価格・発売状況は要確認。</p>';
+    h += '</details>';
+    h += '</div>';
     $presetMeta.innerHTML = h;
     $presetMeta.hidden = false;
+    metaRenderedKey = key;
+    var dt = $presetMeta.querySelector('#pmMore');
+    if (dt) {
+      dt.addEventListener('toggle', function () { metaOpenState = !!dt.open; });
+    }
   }
   function downloadIcs(key, evKey) {
     var p = PRESETS[key];
@@ -2801,9 +2894,19 @@
     var p = state.presetId ? PRESETS[state.presetId] : null;
     if (p && p.kind === '2027') {
       renderPresetMeta(state.presetId);
-    } else {
+    } else if (!$presetMeta.hidden || metaRenderedKey !== null) {
+      // 詳細が画面より上で消えると下の内容が上へ飛ぶので、見ていた位置を保つ（ブラウザ自身が補正する分は二重に補正しない）
+      var mRect = $presetMeta.hidden ? null : $presetMeta.getBoundingClientRect();
+      var needFix = !!mRect && mRect.bottom <= 0;
+      var anchorEl = needFix ? document.querySelector('.card-items') : null;
+      var anchorTop0 = anchorEl ? anchorEl.getBoundingClientRect().top : 0;
       $presetMeta.hidden = true;
       $presetMeta.innerHTML = '';
+      metaRenderedKey = null;
+      if (anchorEl) {
+        var shift = anchorEl.getBoundingClientRect().top - anchorTop0;
+        if (Math.abs(shift) > 1) window.scrollTo(0, Math.max(0, (window.scrollY || window.pageYOffset || 0) + shift));
+      }
     }
   }
 
@@ -3102,6 +3205,7 @@
       var noteEl = document.createElement('div');
       noteEl.className = 'item-note';
       noteEl.textContent = it.note;
+      noteEl.title = it.note;
       el.appendChild(noteEl);
     }
     return el;
@@ -3110,7 +3214,7 @@
   function autoGrow(el) {
     if (!el || !el.offsetParent) return;
     el.style.height = 'auto';
-    el.style.height = Math.max(40, el.scrollHeight) + 'px';
+    el.style.height = Math.max(36, el.scrollHeight) + 'px';
   }
   function autoGrowAll() {
     autoGrow($nameInput);
@@ -3170,7 +3274,7 @@
     }
   }
   function clearPreset() {
-    if (state.presetId !== null) { state.presetId = null; markPreset(); }
+    if (state.presetId !== null) { state.presetId = null; markPreset(); renderPresetGrid(); }
   }
   function markTheme() {
     var btns = document.querySelectorAll('.theme-btn');
@@ -3255,15 +3359,19 @@
   function applyPreset(key) {
     var p = PRESETS[key];
     if (!p) return;
+    var keepY = window.scrollY || window.pageYOffset || 0;
     state.name = p.name;
     state.price = fmtComma(p.price);
     state.shipping = fmtComma(p.shipping);
     state.items = p.items.map(itemFromPreset);
     state.presetId = key;
+    renderPresetGrid();
     syncKnownInputs();
     renderItems();
     markPreset();
     update();
+    // 選んだだけで画面が大きく飛ばないよう、スクロール位置はそのまま保つ
+    if (Math.abs((window.scrollY || window.pageYOffset || 0) - keepY) > 0) window.scrollTo(0, keepY);
     toast('「' + p.label + '」を読み込みました');
   }
   function clearAll() {
@@ -3274,6 +3382,7 @@
     state.presetId = null;
     syncKnownInputs();
     renderItems();
+    renderPresetGrid();
     markPreset();
     update();
     toast('クリアしました');
@@ -3286,6 +3395,8 @@
   var presetSearch = '';
   var compareOpen = false;
   var presetSort = 'recommend';
+  var PRESET_PREVIEW = 6;
+  var presetExpanded = false;
   try {
     var savedSort = localStorage.getItem('nedanbu_fukubukuro_sort_v1');
     if (savedSort === 'recommend' || savedSort === 'value' || savedSort === 'rate' || savedSort === 'cheap') presetSort = savedSort;
@@ -3441,8 +3552,22 @@
       if (rk(a) !== rk(b)) return rk(a) - rk(b);
       return a.i - b.i;
     });
+    var qActive = !!q || presetFilter !== 'all';
+    var showAllRows = qActive || presetExpanded;
+    var visible = rows;
+    if (!showAllRows && rows.length > PRESET_PREVIEW) {
+      visible = rows.slice(0, PRESET_PREVIEW);
+      // 選択中のプリセットが6件の外にあっても見えなくならないよう、6枠目に差し込む
+      if (state && state.presetId) {
+        var selExtra = null;
+        for (var si = PRESET_PREVIEW; si < rows.length; si++) {
+          if (rows[si].k === state.presetId) { selExtra = rows[si]; break; }
+        }
+        if (selExtra) visible = visible.slice(0, PRESET_PREVIEW - 1).concat([selExtra]);
+      }
+    }
     $presetChips.innerHTML = '';
-    rows.forEach(function (r) {
+    visible.forEach(function (r) {
       var p = r.p, st = r.st, tone = (st.tone === 'open' || st.tone === 'pre') ? st.tone : 'end';
       var selected = !!(state && state.presetId === r.k);
       var tile = document.createElement('div');
@@ -3490,6 +3615,17 @@
     $presetEmpty.hidden = rows.length > 0;
     $presetEmpty.textContent = q || presetFilter !== 'all' ? 'この条件のプリセットはありません。検索語やフィルタを変えてみてね。' : 'この条件のプリセットはありません。';
     $presetCount.textContent = rows.length === keys.length ? String(keys.length) : (rows.length + '/' + keys.length);
+    if ($presetToggle) {
+      var moreCount = rows.length - PRESET_PREVIEW;
+      if (!qActive && moreCount > 0) {
+        $presetToggle.hidden = false;
+        $presetToggle.textContent = presetExpanded ? ('上位' + PRESET_PREVIEW + '件だけ表示（閉じる）') : ('他' + moreCount + '件を表示（全' + rows.length + '件）');
+        $presetToggle.setAttribute('aria-expanded', presetExpanded ? 'true' : 'false');
+      } else {
+        $presetToggle.hidden = true;
+        $presetToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
     return rows.length;
   }
 
@@ -3572,6 +3708,35 @@
     }
     renderPresetGrid();
   });
+
+  if ($presetToggle) {
+    $presetToggle.addEventListener('click', function () {
+      presetExpanded = !presetExpanded;
+      renderPresetGrid();
+      var r = $presetToggle.getBoundingClientRect();
+      if (r.top < 8 || r.bottom > window.innerHeight - 8) {
+        try { $presetToggle.scrollIntoView({ block: 'nearest' }); } catch (err) {}
+      }
+    });
+  }
+
+  // スティッキーバーのミニジャンプ（結果へ／一覧へ／調整へ）
+  var jumpBtns = document.querySelectorAll('.sb-jump-btn[data-jump]');
+  function jumpTo(j) {
+    var target = null;
+    if (j === 'result') target = state.tab === 'secret' ? $hero2 : $hero;
+    else if (j === 'list') target = document.querySelector(state.tab === 'secret' ? '.card-info2' : '.presets');
+    else if (j === 'items') target = document.querySelector(state.tab === 'secret' ? '.card-ticket' : '.card-items');
+    if (!target) return;
+    var y = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 8;
+    y = Math.max(0, Math.round(y));
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, y); }
+  }
+  for (var jb = 0; jb < jumpBtns.length; jb++) {
+    jumpBtns[jb].addEventListener('click', function (e) {
+      jumpTo(e.currentTarget.getAttribute('data-jump'));
+    });
+  }
 
   $nameInput.addEventListener('input', function () {
     if (/[\r\n]/.test($nameInput.value)) $nameInput.value = $nameInput.value.replace(/[\r\n]+/g, ' ');
