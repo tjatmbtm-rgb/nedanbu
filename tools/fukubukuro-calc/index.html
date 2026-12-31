@@ -497,10 +497,10 @@
   .pm-more .pm-sched{margin-top:5px}
 
   /* ---------- v7: URL・文章から自動読み込み ---------- */
-  .card-import{margin-top:10px;padding:9px 12px 10px;order:1}
+  .card-import{margin-top:8px;padding:9px 12px 10px}
   .imp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-  .imp-tabs{display:inline-flex;background:#EFEDE7;border-radius:10px;padding:2px;gap:2px}
-  .imp-tab{appearance:none;border:none;background:transparent;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:800;color:#6E7572;line-height:1.2;white-space:nowrap}
+  .imp-tabs{display:flex;flex:1 1 auto;min-width:0;background:#EFEDE7;border-radius:10px;padding:2px;gap:2px}
+  .imp-tab{flex:1 1 0;min-width:0;appearance:none;border:none;background:transparent;border-radius:8px;padding:5px 4px;font-size:11px;font-weight:800;color:#6E7572;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
   .imp-tab.active{background:#fff;color:var(--accent-ink);box-shadow:0 1px 2px rgba(27,33,31,.10)}
   .imp-free{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.04em}
   .imp-row{display:flex;gap:6px;align-items:stretch}
@@ -535,12 +535,54 @@
   .imp-pv-note{flex:1 1 100%;margin:0;font-size:9.5px;font-weight:700;color:var(--bad);line-height:1.5}
   .imp-pv-src{font-size:10.5px;font-weight:800;color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
 
+  .imp-note.is-warn{color:var(--mid);font-weight:700}
+
+  /* ---------- v8: 写真・スクショから読み取り（端末内OCR） ---------- */
+  .imp-photo-drop{position:relative;display:flex;align-items:center;gap:9px;min-height:52px;border:1.5px dashed #A9CFC0;background:var(--accent-soft);border-radius:12px;padding:6px 10px;cursor:pointer;transition:background .15s,border-color .15s}
+  .imp-photo-drop:active,.imp-photo-drop.drag{background:#D3EDE2;border-color:var(--accent)}
+  .imp-photo-drop.busy{opacity:.7}
+  .imp-photo-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
+  .imp-photo-ico{flex:0 0 auto;font-size:22px;line-height:1}
+  .imp-photo-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .imp-photo-txt b{font-size:12.5px;font-weight:800;color:var(--accent-ink);line-height:1.3}
+  .imp-photo-txt em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.4}
+  .imp-ocr{margin-top:7px}
+  .imp-ocr-top{display:flex;align-items:center;gap:8px}
+  .imp-ocr-thumb{flex:0 0 auto;width:42px;height:42px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:#fff}
+  .imp-ocr-meta{flex:1 1 auto;min-width:0}
+  .imp-ocr-status{font-size:10.5px;font-weight:800;color:var(--accent-ink);line-height:1.4;overflow-wrap:anywhere}
+  .imp-ocr-status.err{color:var(--bad)}
+  .imp-ocr-track{margin-top:4px;height:6px;border-radius:999px;background:#E3E9E5;overflow:hidden}
+  .imp-ocr-fill{width:0;height:100%;border-radius:999px;background:var(--accent);transition:width .18s ease}
+  .imp-ocr-track.done .imp-ocr-fill{background:var(--good)}
+  .imp-ocr-textbox{margin-top:7px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:0 9px}
+  .imp-ocr-textbox summary{list-style:none;display:flex;align-items:center;gap:4px;min-height:36px;font-size:11px;font-weight:800;color:var(--accent-ink);cursor:pointer}
+  .imp-ocr-textbox summary::-webkit-details-marker{display:none}
+  .imp-ocr-textbox summary:after{content:"▾";font-size:10px;margin-left:auto}
+  .imp-ocr-textbox[open] summary:after{content:"▴"}
+  .imp-ocr-textbox textarea{display:block;width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 8px;font-size:12px;line-height:1.55;color:var(--ink);background:#fff;resize:vertical;min-height:84px;margin:0 0 6px;outline:none;font-family:inherit}
+  .imp-ocr-textbox textarea:focus{border-color:var(--accent)}
+  .imp-ocr-textbox .imp-row{margin-bottom:8px}
+
+  /* ---------- v8: スマホのファーストビューをコンパクトに（読み込み枠を結果の上へ） ---------- */
+  @media (max-width: 999px){
+    .wrap{padding-top:12px}
+    .head{padding:2px 2px 10px}
+    .head h1{margin:8px 0 3px}
+    .head .lead{font-size:12px;letter-spacing:-.02em}
+    .tabs{margin:0 0 8px}
+    .tab-hint{margin:-3px 2px 8px}
+  }
+
   @media (min-width: 1000px){
     .wrap{max-width:1140px;padding:26px 24px 44px}
     .head h1{font-size:32px}
     .head .lead{font-size:14px}
     .tabs{max-width:520px}
     .tab-hint{max-width:640px}
+    .card-import{max-width:660px}
+    .imp-tabs{flex:0 1 auto}
+    .imp-tab{flex:0 1 auto;padding:5px 12px;font-size:11.5px}
     .layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:24px;align-items:start}
     .col-left{display:block;min-width:0}
     .col-right{display:flex;flex-direction:column;min-width:0}
@@ -580,6 +622,59 @@
     <button type="button" class="tab-btn" id="tabSecret" role="tab" aria-selected="false" aria-controls="panelSecret" data-tab="secret"><span class="t-ico" aria-hidden="true">🎁</span>中身が見えない</button>
   </div>
   <p class="tab-hint" id="tabHint">公開済みの2027福袋プリセットか手入力で、定価と自分の価値から判定。</p>
+
+  <!-- =========================================================
+       v8 : URL・文章・写真から自動読み込み（コンパクト・上部配置）
+  ========================================================= -->
+  <section class="card card-import" id="importCard" aria-label="URL・文章・写真から自動読み込み">
+    <div class="imp-head">
+      <div class="imp-tabs" role="tablist" aria-label="読み込み方法">
+        <button type="button" class="imp-tab active" id="impTabUrl" role="tab" aria-selected="true" aria-controls="impPaneUrl">🔗 URLから</button>
+        <button type="button" class="imp-tab" id="impTabText" role="tab" aria-selected="false" aria-controls="impPaneText">📋 文章コピペ</button>
+        <button type="button" class="imp-tab" id="impTabPhoto" role="tab" aria-selected="false" aria-controls="impPanePhoto">📷 写真から</button>
+      </div>
+      <span class="imp-free">自動読み取り</span>
+    </div>
+    <div id="impPaneUrl" role="tabpanel" aria-labelledby="impTabUrl">
+      <div class="imp-row">
+        <input id="importUrl" type="url" inputmode="url" placeholder="福袋ページのURLを貼る" autocomplete="off" aria-label="福袋ページのURL">
+        <button type="button" class="imp-go" id="importUrlBtn">読み込む</button>
+      </div>
+    </div>
+    <div id="impPaneText" role="tabpanel" aria-labelledby="impTabText" hidden>
+      <textarea id="importText" rows="3" placeholder="福袋の告知文やXポストを貼り付け（例：福袋 3,900円 内容：ドリンクチケット5枚…）" aria-label="福袋の文章"></textarea>
+      <div class="imp-row">
+        <button type="button" class="imp-go" id="importTextBtn">自動で読み取る</button>
+        <button type="button" class="imp-clear" id="importTextClear">クリア</button>
+      </div>
+    </div>
+    <div id="impPanePhoto" role="tabpanel" aria-labelledby="impTabPhoto" hidden>
+      <label class="imp-photo-drop" id="impPhotoDrop" for="importPhotoInput">
+        <input id="importPhotoInput" class="imp-photo-input" type="file" accept="image/*" aria-label="写真・スクリーンショットを選ぶ">
+        <span class="imp-photo-ico" aria-hidden="true">📷</span>
+        <span class="imp-photo-txt"><b>写真・スクショを選ぶ / 撮る</b><em>端末内で文字を読み取ります（画像は送信しません）</em></span>
+      </label>
+      <div class="imp-ocr" id="impOcrBox" hidden>
+        <div class="imp-ocr-top">
+          <img id="impOcrThumb" class="imp-ocr-thumb" alt="選んだ画像のサムネイル" hidden>
+          <div class="imp-ocr-meta">
+            <div class="imp-ocr-status" id="impOcrStatus" role="status" aria-live="polite"></div>
+            <div class="imp-ocr-track" id="impOcrTrack" role="progressbar" aria-label="文字読み取りの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="imp-ocr-fill" id="impOcrFill"></div></div>
+          </div>
+        </div>
+      </div>
+      <details class="imp-ocr-textbox" id="impOcrTextBox" hidden>
+        <summary>読み取ったテキストを表示・修正</summary>
+        <textarea id="impOcrText" rows="4" aria-label="読み取ったテキスト（修正できます）"></textarea>
+        <div class="imp-row">
+          <button type="button" class="imp-go" id="impOcrReRun">このテキストで再解析</button>
+        </div>
+      </details>
+    </div>
+    <p class="imp-note" id="importNote">URLのページから価格・中身を読み取って電卓へ（自動抽出・要確認）。</p>
+    <div class="imp-msg" id="importMsg" hidden role="status" aria-live="polite"></div>
+    <div class="imp-preview" id="importPreview" hidden></div>
+  </section>
 
   <!-- =========================================================
        TAB 1 : 中身がわかる
@@ -632,34 +727,6 @@
       <p class="hero-note" id="heroNote">販売価格を入れると、その場で判定が出ます。</p>
     </section>
 
-    <!-- =========================================================
-         v7 : URL・文章から自動読み込み（コンパクト）
-    ========================================================= -->
-    <section class="card card-import" id="importCard" aria-label="URL・文章から自動読み込み">
-      <div class="imp-head">
-        <div class="imp-tabs" role="tablist" aria-label="読み込み方法">
-          <button type="button" class="imp-tab active" id="impTabUrl" role="tab" aria-selected="true" aria-controls="impPaneUrl">🔗 URLから</button>
-          <button type="button" class="imp-tab" id="impTabText" role="tab" aria-selected="false" aria-controls="impPaneText">📋 文章コピペ</button>
-        </div>
-        <span class="imp-free">自動読み取り</span>
-      </div>
-      <div id="impPaneUrl" role="tabpanel" aria-labelledby="impTabUrl">
-        <div class="imp-row">
-          <input id="importUrl" type="url" inputmode="url" placeholder="福袋ページのURLを貼る" autocomplete="off" aria-label="福袋ページのURL">
-          <button type="button" class="imp-go" id="importUrlBtn">読み込む</button>
-        </div>
-      </div>
-      <div id="impPaneText" role="tabpanel" aria-labelledby="impTabText" hidden>
-        <textarea id="importText" rows="3" placeholder="福袋の告知文やXポストを貼り付け（例：福袋 3,900円 内容：ドリンクチケット5枚…）" aria-label="福袋の文章"></textarea>
-        <div class="imp-row">
-          <button type="button" class="imp-go" id="importTextBtn">自動で読み取る</button>
-          <button type="button" class="imp-clear" id="importTextClear">クリア</button>
-        </div>
-      </div>
-      <p class="imp-note" id="importNote">URLのページから価格・中身を読み取って電卓へ（自動抽出・要確認）。</p>
-      <div class="imp-msg" id="importMsg" hidden role="status" aria-live="polite"></div>
-      <div class="imp-preview" id="importPreview" hidden></div>
-    </section>
 
     <section class="presets" aria-label="2027公式プリセット">
       <div class="preset-head">
@@ -883,6 +950,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="./fukubukuro-parse.js"></script>
+<script src="./fukubukuro-ocr.js"></script>
 <script>
 (function () {
   'use strict';
@@ -922,7 +990,12 @@
     $compareWrap = $('compareWrap'), $compareBar = $('compareBar'), $comparePanel = $('comparePanel'),
     $importUrl = $('importUrl'), $importUrlBtn = $('importUrlBtn'),
     $importText = $('importText'), $importTextBtn = $('importTextBtn'), $importTextClear = $('importTextClear'),
-    $impTabUrl = $('impTabUrl'), $impTabText = $('impTabText'), $impPaneUrl = $('impPaneUrl'), $impPaneText = $('impPaneText'),
+    $impTabUrl = $('impTabUrl'), $impTabText = $('impTabText'), $impTabPhoto = $('impTabPhoto'),
+    $impPaneUrl = $('impPaneUrl'), $impPaneText = $('impPaneText'), $impPanePhoto = $('impPanePhoto'),
+    $importPhotoInput = $('importPhotoInput'), $impPhotoDrop = $('impPhotoDrop'),
+    $impOcrBox = $('impOcrBox'), $impOcrThumb = $('impOcrThumb'), $impOcrStatus = $('impOcrStatus'),
+    $impOcrTrack = $('impOcrTrack'), $impOcrFill = $('impOcrFill'),
+    $impOcrTextBox = $('impOcrTextBox'), $impOcrText = $('impOcrText'), $impOcrReRun = $('impOcrReRun'),
     $importNote = $('importNote'), $importMsg = $('importMsg'), $importPreview = $('importPreview');
 
   /* ------------------------------------------------------------
@@ -3915,19 +3988,26 @@
   var importBusy = false;
 
   function setImportTab(tab, focus) {
-    importTab = tab === 'text' ? 'text' : 'url';
-    var isText = importTab === 'text';
-    $impTabUrl.classList.toggle('active', !isText);
+    importTab = (tab === 'text' || tab === 'photo') ? tab : 'url';
+    var isUrl = importTab === 'url', isText = importTab === 'text', isPhoto = importTab === 'photo';
+    $impTabUrl.classList.toggle('active', isUrl);
     $impTabText.classList.toggle('active', isText);
-    $impTabUrl.setAttribute('aria-selected', isText ? 'false' : 'true');
+    $impTabPhoto.classList.toggle('active', isPhoto);
+    $impTabUrl.setAttribute('aria-selected', isUrl ? 'true' : 'false');
     $impTabText.setAttribute('aria-selected', isText ? 'true' : 'false');
-    $impPaneUrl.hidden = isText;
+    $impTabPhoto.setAttribute('aria-selected', isPhoto ? 'true' : 'false');
+    $impPaneUrl.hidden = !isUrl;
     $impPaneText.hidden = !isText;
-    $importNote.textContent = isText
-      ? '告知文やXポストを貼って価格・中身・期限を電卓へ（自動抽出・要確認）。'
-      : 'URLのページから価格・中身を読み取って電卓へ。取れないページは「文章コピペ」へ（自動抽出・要確認）。';
+    $impPanePhoto.hidden = !isPhoto;
+    $importNote.classList.toggle('is-warn', isPhoto);
+    $importNote.textContent = isPhoto
+      ? '※画像からの自動読み取りは誤認識が起きやすいです。金額・枚数・期限を必ずご確認ください。'
+      : (isText
+        ? '告知文やXポストを貼って価格・中身・期限を電卓へ（自動抽出・要確認）。'
+        : 'URLのページから価格・中身を読み取って電卓へ。取れないページは「文章コピペ」へ（自動抽出・要確認）。');
+    if (isPhoto) preloadOcrEngine();
     if (focus) {
-      try { (isText ? $importText : $importUrl).focus(); } catch (e) {}
+      try { (isText ? $importText : (isUrl ? $importUrl : $importPhotoInput)).focus(); } catch (e) {}
     }
   }
 
@@ -4026,7 +4106,8 @@
 
     var head = document.createElement('div');
     head.className = 'imp-pv-head';
-    var hb = document.createElement('b'); hb.textContent = '📥 読み取った内容';
+    var isPhotoSrc = !!(data && data.source === 'photo');
+    var hb = document.createElement('b'); hb.textContent = isPhotoSrc ? '📷 読み取った内容（写真）' : '📥 読み取った内容';
     var badge = document.createElement('span'); badge.className = 'imp-badge'; badge.textContent = '要確認';
     var close = document.createElement('button');
     close.type = 'button'; close.className = 'imp-pv-close'; close.setAttribute('aria-label', '読み取り結果を閉じる'); close.textContent = '×';
@@ -4082,7 +4163,9 @@
 
     var foot = document.createElement('div'); foot.className = 'imp-pv-foot';
     var note = document.createElement('p'); note.className = 'imp-pv-note';
-    note.textContent = '※ 自動抽出のため、必ず内容・価格・期限をご確認・修正してください（◎◯△は仮に「◎」です）。';
+    note.textContent = isPhotoSrc
+      ? '※ 画像からの自動読み取りは誤認識が起きやすいです。金額・枚数・期限を必ずご確認ください。'
+      : '※ 自動抽出のため、必ず内容・価格・期限をご確認・修正してください（◎◯△は仮に「◎」です）。';
     foot.appendChild(note);
     var safe = safeHttpUrl(sourceUrl || data.finalUrl || data.url || '');
     if (safe) {
@@ -4164,8 +4247,204 @@
     applyImportData(r, '');
   }
 
+  /* ------------------------------------------------------------
+   * v8: 写真・スクショから文字読み取り（端末内OCR / 遅延読み込み）
+   * ------------------------------------------------------------ */
+  var ocrBusy = false;
+  var ocrToken = 0;
+  var ocrEngineLoading = false;
+  var ocrEngineReady = false;
+  var ocrThumbUrl = '';
+
+  function ocrSetBusy(busy) {
+    ocrBusy = !!busy;
+    $importPhotoInput.disabled = ocrBusy;
+    $impPhotoDrop.classList.toggle('busy', ocrBusy);
+    $impOcrReRun.disabled = ocrBusy;
+  }
+
+  function ocrRenderProgress(percent, label, stateName) {
+    var pct = Math.max(0, Math.min(100, Math.round(percent || 0)));
+    $impOcrBox.hidden = false;
+    $impOcrStatus.classList.toggle('err', stateName === 'err');
+    $impOcrStatus.textContent = label + (stateName === 'done' || stateName === 'err' ? '' : ' ' + pct + '%');
+    $impOcrFill.style.width = pct + '%';
+    $impOcrTrack.setAttribute('aria-valuenow', String(pct));
+    $impOcrTrack.classList.toggle('done', stateName === 'done');
+  }
+
+  function ocrEngineFailMsg(err) {
+    var code = err && err.code;
+    var msg = '読み取りエンジンを読み込めませんでした（通信環境をご確認ください）。「📋 文章コピペ」か手入力でどうぞ。';
+    if (code === 'timeout') msg = '読み取りエンジンの準備に時間がかかりすぎました（タイムアウト）。通信環境をご確認のうえ、もう一度お試しください。';
+    showImportMsg('error', '⚠ ' + msg, '📋 文章コピペに切り替える');
+  }
+
+  // 「📷 写真から」タブを開いたときだけ、エンジン（Tesseract.js）をCDNから遅延読み込み
+  function preloadOcrEngine() {
+    var O = window.FukubukuroOcr;
+    if (!O || ocrEngineReady || ocrEngineLoading || ocrBusy) return;
+    ocrEngineLoading = true;
+    O.setProgressHandler(function (st) {
+      if (ocrBusy) return;
+      if (st.phase === 'done') return;
+      $impOcrThumb.hidden = true;
+      ocrRenderProgress(st.percent, st.label, 'run');
+    });
+    O.ensureEngine().then(function () {
+      ocrEngineLoading = false;
+      ocrEngineReady = true;
+      if (!ocrBusy) { $impOcrBox.hidden = true; $impOcrStatus.classList.remove('err'); $impOcrStatus.textContent = ''; }
+    }).catch(function (err) {
+      ocrEngineLoading = false;
+      if (ocrBusy) return;
+      $impOcrBox.hidden = true;
+      ocrEngineFailMsg(err);
+    });
+  }
+
+  function revokeThumb() {
+    if (ocrThumbUrl) { try { URL.revokeObjectURL(ocrThumbUrl); } catch (e) {} ocrThumbUrl = ''; }
+  }
+
+  function ocrUsable(r) {
+    return !!r && ((typeof r.price === 'number' && r.price > 0) || (r.items && r.items.length > 0) || (r.voucher > 0));
+  }
+
+  function runPhotoImport(file) {
+    if (ocrBusy) return;
+    if (!file) return;
+    var typeOk = /^image\//i.test(file.type || '') || /\.(png|jpe?g|webp|gif|bmp|heic|heif)$/i.test(file.name || '');
+    if (!typeOk) {
+      showImportMsg('error', '⚠ 画像ファイルを選んでください（JPG・PNG・スクリーンショットなど）。', '');
+      return;
+    }
+    var O = window.FukubukuroOcr;
+    if (!O) {
+      showImportMsg('error', '⚠ 読み取り機能を読み込めませんでした。ページを再読み込みしてください。', '');
+      return;
+    }
+    hideImportMsg();
+    $importPreview.hidden = true; $importPreview.textContent = '';
+    $impOcrTextBox.hidden = true; $impOcrTextBox.open = false; $impOcrText.value = '';
+    revokeThumb();
+    try { ocrThumbUrl = URL.createObjectURL(file); $impOcrThumb.src = ocrThumbUrl; } catch (e) {}
+    $impOcrThumb.hidden = false;
+    ocrSetBusy(true);
+    var myToken = ++ocrToken;
+    $impOcrTrack.classList.remove('done');
+    ocrRenderProgress(2, '画像を準備中', 'run');
+    O.setProgressHandler(function (st) {
+      if (myToken !== ocrToken) return;
+      if (st.phase === 'done') return;
+      ocrRenderProgress(st.percent, st.label, 'run');
+    });
+    O.recognize(file).then(function (res) {
+      if (myToken !== ocrToken) return;
+      ocrSetBusy(false);
+      ocrEngineReady = true;
+      var sec = ((res.ms || 0) / 1000).toFixed(1);
+      var txt = res.text || '';
+      var confTxt = (res.confidence != null) ? ('・確信度' + res.confidence + '%') : '';
+      $impOcrText.value = txt;
+      if (!txt || txt.replace(/\s/g, '').length < 2) {
+        ocrRenderProgress(100, '文字が見つかりませんでした（' + sec + '秒）', 'err');
+        $impOcrTextBox.hidden = true;
+        showImportMsg('error', '⚠ 画像から文字を読み取れませんでした。文字がはっきり写った写真・スクショで試すか、「📋 文章コピペ」・手入力でどうぞ。', '📋 文章コピペに切り替える');
+        return;
+      }
+      var P = window.FukubukuroParse;
+      if (!P) {
+        ocrRenderProgress(100, '読み取り機能を読み込めませんでした', 'err');
+        showImportMsg('error', '⚠ 読み取り機能を読み込めませんでした。ページを再読み込みしてください。', '');
+        return;
+      }
+      var r;
+      try { r = P.extractFromText(txt, { source: 'photo' }); }
+      catch (e) {
+        ocrRenderProgress(100, '読み取り完了（' + sec + '秒）／解析できませんでした', 'err');
+        showImportMsg('error', '⚠ 読み取ったテキストを解析できませんでした。手入力で入れてください。', '');
+        return;
+      }
+      $impOcrTextBox.hidden = false;
+      if (!ocrUsable(r)) {
+        ocrRenderProgress(100, '読み取り完了（' + sec + '秒）／価格・中身は見つかりませんでした', 'err');
+        $impOcrTextBox.open = true;
+        showImportMsg('error', '⚠ 価格や中身を自動で読み取れませんでした。下の「読み取ったテキスト」を直して「再解析」するか、手入力してください。', '');
+        try { $impOcrTextBox.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+        return;
+      }
+      ocrRenderProgress(100, '読み取り完了（' + sec + '秒' + confTxt + '）', 'done');
+      applyImportData(r, '');
+    }).catch(function (err) {
+      if (myToken !== ocrToken) return;
+      ocrSetBusy(false);
+      ocrRenderProgress(100, '読み取れませんでした', 'err');
+      var code = err && err.code;
+      if (code === 'decode') {
+        showImportMsg('error', '⚠ 画像を読み込めませんでした。JPG・PNGの写真かスクリーンショットを選んでください。', '');
+      } else if (code === 'timeout') {
+        showImportMsg('error', '⚠ 文字の読み取りに時間がかかりすぎました（タイムアウト）。もう一度お試しいただくか、「📋 文章コピペ」か手入力でどうぞ。', '📋 文章コピペに切り替える');
+      } else if (code === 'network' || code === 'engine' || code === 'recognize') {
+        showImportMsg('error', '⚠ 読み取りエンジンを読み込めませんでした（通信環境をご確認ください）。「📋 文章コピペ」か手入力でどうぞ。', '📋 文章コピペに切り替える');
+      } else {
+        showImportMsg('error', '⚠ 写真からの読み取りに失敗しました。「📋 文章コピペ」か手入力でどうぞ。', '📋 文章コピペに切り替える');
+      }
+    });
+  }
+
+  function runOcrReparse() {
+    if (ocrBusy) return;
+    var txt = $impOcrText.value;
+    if (!txt || txt.trim().length < 2) {
+      showImportMsg('error', 'テキストを入力してから「再解析」を押してください。', '');
+      return;
+    }
+    var P = window.FukubukuroParse;
+    if (!P) {
+      showImportMsg('error', '読み取り機能を読み込めませんでした。ページを再読み込みしてください。', '');
+      return;
+    }
+    hideImportMsg();
+    var r;
+    try { r = P.extractFromText(txt, { source: 'photo' }); }
+    catch (e) { showImportMsg('error', 'テキストを読み取れませんでした。もう一度お試しください。', ''); return; }
+    if (!ocrUsable(r)) {
+      showImportMsg('error', '⚠ 価格や中身を読み取れませんでした。金額（例：3,900円）や中身が分かるように直してみてください。', '');
+      return;
+    }
+    $impOcrTrack.classList.add('done');
+    $impOcrStatus.classList.remove('err');
+    $impOcrStatus.textContent = '修正したテキストで再解析しました';
+    applyImportData(r, '');
+  }
+
   $impTabUrl.addEventListener('click', function () { setImportTab('url'); });
   $impTabText.addEventListener('click', function () { setImportTab('text'); });
+  $impTabPhoto.addEventListener('click', function () { setImportTab('photo'); });
+  $importPhotoInput.addEventListener('change', function () {
+    var f = $importPhotoInput.files && $importPhotoInput.files[0];
+    if (f) runPhotoImport(f);
+    try { $importPhotoInput.value = ''; } catch (e) {}
+  });
+  $impOcrReRun.addEventListener('click', runOcrReparse);
+  (function () {
+    var drop = $impPhotoDrop;
+    if (!drop) return;
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('drag'); });
+    });
+    ['dragleave', 'dragend'].forEach(function (ev) {
+      drop.addEventListener(ev, function () { drop.classList.remove('drag'); });
+    });
+    drop.addEventListener('drop', function (e) {
+      e.preventDefault();
+      drop.classList.remove('drag');
+      var dt = e.dataTransfer;
+      var f = dt && dt.files && dt.files[0];
+      if (f) { setImportTab('photo'); runPhotoImport(f); }
+    });
+  })();
   $importUrlBtn.addEventListener('click', runUrlImport);
   $importUrl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runUrlImport(); } });
   $importTextBtn.addEventListener('click', runTextImport);
@@ -4202,7 +4481,10 @@
     presetFace: presetFace,
     applyImportData: applyImportData,
     setImportTab: setImportTab,
-    runTextImport: runTextImport
+    runTextImport: runTextImport,
+    runPhotoImport: runPhotoImport,
+    runOcrReparse: runOcrReparse,
+    importTab: function () { return importTab; }
   };
 })();
 </script>
