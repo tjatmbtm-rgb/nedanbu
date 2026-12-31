@@ -609,7 +609,7 @@
           var cb = line.replace(/^[・●○◎•◦▸▶►◆■□★☆]\s*/, '');
           var cchunks = splitChunks(cb);
           if (!isNoteLine(cb)) {
-            for (var cc = 0; cc < cchunks.length; cc++) rawChunks.push({ txt: cchunks[cc], src: 'bullet' });
+            for (var cc = 0; cc < cchunks.length; cc++) rawChunks.push({ txt: cchunks[cc], src: 'content' });
           }
           continue;
         } else if (line.length <= 50 && looksLikeItemWord(toHalf(line))) {

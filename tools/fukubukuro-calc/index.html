@@ -4082,7 +4082,7 @@
 
     var foot = document.createElement('div'); foot.className = 'imp-pv-foot';
     var note = document.createElement('p'); note.className = 'imp-pv-note';
-    note.textContent = '※ 自動抽出のため、必ず内容・価格・期限をご確認・修正してください。';
+    note.textContent = '※ 自動抽出のため、必ず内容・価格・期限をご確認・修正してください（◎◯△は仮に「◎」です）。';
     foot.appendChild(note);
     var safe = safeHttpUrl(sourceUrl || data.finalUrl || data.url || '');
     if (safe) {
