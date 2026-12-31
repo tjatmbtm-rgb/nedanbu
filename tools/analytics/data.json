@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-31 05:55 JST",
+  "updatedAt": "2027-01-01 05:55 JST",
   "x": {
     "current": {
-      "followers": 1042,
-      "following": 42,
-      "posts": 299,
-      "deltaFollowers": 11,
-      "note": "5時・フォロワー1,042人(+11)・投稿299(+7)・フォロー中42(+2)。過去24時間の新規投稿7件＝12/30 09:17【譲渡】C109リストバンド（965imp／3返信・3いいね）、12/30 10:19「コミケ 2日目 今日はアイカツの日なので頑張ってGETしてきます⛰️」（画像1枚・327imp／1RP／5いいね／1BM）、12/30 22:07 スコアタnote告知（図解4枚・13,844imp／10RP／132いいね／95BM／0返信）、ほかは譲渡ポストへの返信4件（9:23・9:26・11:02・11:37）。固定スターライトガチャ 205,662→206,201imp／152RP／766いいね／BM1,153。NARUTO動画 13,268→13,347imp／87いいね／86BM。アイカツ人生ゲーム 5,860→5,988imp／2RP／47いいね／50BM。メダリスト涙腺崩壊 11,261→11,317imp／265いいね／29RP。レーダー解説X記事 8,379→8,550imp／いいね7／BM21。レーダー引用動画 9,415→9,466imp。すいてる店引用 8,698→8,714imp。冬アニメ早見表 462→469imp。モザイク＆透かし動画 529→575imp／3いいね。3ツールハブ 3,402→3,426imp。コミケ1日目終電 104→149imp、12/29 10:19 188→309imp、12/29 19:23 133→273imp。新規リプ・メンション4件はすべて譲渡ポスト関連で本人返信済み。未返信4件継続（。まる@ggchjbv 12/24・12/27、こい。@ai_ka_tsu_11、エルザ@berumizuki）。note 31日: 8,580imp／1,792PV／スキ48／コメント8／9本公開（12/30確定233imp・12/31速報38imp）。12/30 21:36にスコアタnote新規公開、配列ナビさんから新コメント1件（未返信）。店舗ガイド officialTotal 1,323→1,329／withCards 583。冬コミC109は本日3日目（最終日）。"
+      "followers": 1054,
+      "following": 44,
+      "posts": 300,
+      "deltaFollowers": 12,
+      "note": "5時・フォロワー1,054人(+12)・投稿300(+1)・フォロー中44(+2)。過去24時間の新規投稿1件＝12/31 22:43 X記事『【累計10万人・9.6万回超】2026年ねだん部でつくった無料ツール全部まとめ！2027年もこんな感じで作ります』（編集済・2,072views／0RP／0いいね／1BM・カバー見切れなし）。スコアタ告知 13,844→33,558imp／25RP／315いいね／225BM。固定スターライトガチャ 206,201→206,593imp／152RP／768いいね／BM1,151。NARUTO動画 13,347→13,394imp／86いいね／85BM。アイカツ人生ゲーム 5,988→6,060imp／2RP／47いいね／49BM。モザイク＆透かし動画 575→628imp／3いいね。新規引用1件＝。まる@ggchjbv 12/31 10:56『来年はスコアタ頑張ろ こうゆうのめちゃくちゃありがたし』（76views／1いいね・未返信）。新規メンション1件＝AKI@LemresLove 12/31 23:31『ねだん部さん､来年もよろしくお願いします♡ たくさんお話してくれたら嬉しいです( ˇωˇ )』（47views／1いいね・いいね済・未返信）。未返信4件継続（。まる@ggchjbv 12/24・12/27、こい。@ai_ka_tsu_11、エルザ@berumizuki）。note 28日(12/5〜1/1 05:38集計): 8,584imp／1,514PV／スキ54／コメント8／10本／フォロワー+3（12/31確定352imp・1/1速報36imp）。12/31 23:56公開の年まとめnoteは16imp・2PV・スキ0・コメント0。店舗ガイド officialTotal 1,329→1,330／total 1,379／withCards 282（1/1 01:26同期・夜間）。LINE通知は1/1 01:25同期で line_notified 2／line_errors 0（月次無料枠リセット後はじめての送信成功）。"
     },
     "followerHistory": [
       {
@@ -878,20 +878,38 @@
         "followers": 1042,
         "posts": 299,
         "memo": "+11人（5時・新規投稿7件＝12/30 09:17 譲渡リストバンド965imp・10:19 コミケ2日目327imp・22:07 スコアタnote告知13,844imp／10RP・132いいね・95BM・返信4件。スターライトガチャ20.62万imp・人生ゲーム5,988imp・note 8,580imp/1,792PV・スキ48）"
+      },
+      {
+        "date": "01/01 05:50",
+        "followers": 1054,
+        "posts": 300,
+        "memo": "+12人（5時・新規投稿1件＝12/31 22:43 X記事『2026年 無料ツール全部まとめ』2,072views/1BM。スコアタ告知33,558imp/25RP・315いいね・225BM。固定ガチャ20.66万imp/768いいね・1151BM。人生ゲーム6,060imp・モザイク628imp。note 8,584imp/1,514PV・スキ54・コメント8）"
       }
     ],
     "postsLatest": [
+      {
+        "id": "year_tools_article_1231",
+        "label": "2026年 無料ツール全部まとめ（X記事・固定外）",
+        "posted": "12/31 22:43",
+        "snippet": "【累計10万人・9.6万回超】2026年ねだん部でつくった無料ツール全部まとめ！2027年もこんな感じで作ります",
+        "impressions": 2072,
+        "prevImpressions": 0,
+        "replies": 0,
+        "reposts": 0,
+        "likes": 0,
+        "bookmarks": 1
+      },
       {
         "id": "scoreta_note_1230",
         "label": "スコアタnote告知（図解4枚・PR）",
         "posted": "12/30 22:07",
         "snippet": "年始のアイカツ2弾スコアタ、12/29時点の最新数字はこうなってます。",
-        "impressions": 13844,
-        "prevImpressions": 0,
+        "impressions": 33558,
+        "prevImpressions": 13844,
         "replies": 0,
-        "reposts": 10,
-        "likes": 132,
-        "bookmarks": 95
+        "reposts": 25,
+        "likes": 315,
+        "bookmarks": 225
       },
       {
         "id": "c109_day2_post_1230",
@@ -958,20 +976,20 @@
         "label": "『アイカツ！人生ゲーム』公開（動画0:15）",
         "posted": "12/27 18:40",
         "snippet": "【無料・登録不要】非公式『アイカツ！人生ゲーム』作りました🎲 ・全36マスに名シーン満載 ・8キャラ固有能力＆50%チャレンジで逆転も熱い ・CPU／同じスマホ／全国オンライン対戦対応 スマホですぐ遊べます↓…",
-        "impressions": 5988,
-        "prevImpressions": 5860,
+        "impressions": 6060,
+        "prevImpressions": 5988,
         "replies": 0,
         "reposts": 2,
         "likes": 47,
-        "bookmarks": 50
+        "bookmarks": 49
       },
       {
         "id": "trade_watermark_mosaic_v2_1225",
         "label": "モザイク＆透かし加工ツール告知（動画0:13・再投稿v2）",
         "posted": "12/25 22:38",
         "snippet": "クリスマスの写真、周りの顔や映り込みをサッと隠したい人へ🎄 アプリ不要・無料で使える「モザイク＆透かし加工ツール」作りました！…",
-        "impressions": 575,
-        "prevImpressions": 529,
+        "impressions": 628,
+        "prevImpressions": 575,
         "replies": 0,
         "reposts": 1,
         "likes": 3,
@@ -1006,12 +1024,12 @@
         "label": "NARUTOカードゲーム スマホで遊べる告知（動画0:29）",
         "posted": "12/23 17:34",
         "snippet": "発売前のNARUTOカードゲーム、スマホで今すぐ遊べるようにしました🍥🔥 体験会に行けなかった人も、登録なしでそのままCPU戦もオンライン対戦もできます！…",
-        "impressions": 13347,
-        "prevImpressions": 13268,
+        "impressions": 13394,
+        "prevImpressions": 13347,
         "replies": 0,
         "reposts": 6,
-        "likes": 87,
-        "bookmarks": 86
+        "likes": 86,
+        "bookmarks": 85
       },
       {
         "id": "aki_arrival_quote_1223",
@@ -1234,24 +1252,24 @@
         "label": "スターライトガチャ公開（固定・動画）",
         "posted": "12/16 17:15頃",
         "snippet": "本日公開の2弾新パラレル8種（ローズボンボン/トロピカルバスケット）も「スターライトガチャ」に追加！✨ ✅ 1・2弾の全193枚（パラレル11種）…",
-        "impressions": 206201,
-        "prevImpressions": 205662,
+        "impressions": 206593,
+        "prevImpressions": 206201,
         "replies": 1,
         "reposts": 152,
-        "likes": 766,
-        "bookmarks": 1153
+        "likes": 768,
+        "bookmarks": 1151
       },
       {
         "id": "starlight_gacha_teaser_1216",
         "label": "スターライトガチャ夕方公開予告（動画）",
         "posted": "12/16 10:18",
         "snippet": "⚠️音量注意 本日夕方頃公開！ 2弾前のシミュレーションガチャ",
-        "impressions": 206201,
-        "prevImpressions": 205662,
+        "impressions": 206593,
+        "prevImpressions": 206201,
         "replies": 1,
         "reposts": 152,
-        "likes": 766,
-        "bookmarks": 1153
+        "likes": 768,
+        "bookmarks": 1151
       },
       {
         "id": "aikatsu_2nd_buy_timing_1215",
@@ -1484,20 +1502,20 @@
         "stats": "開始1hでER 25.3%（8,433imp・詳細78・プロフ241）→ 締切時 33,938imp / 540返信 / 655RP / 944いいね（2026-12-14 00:23 JST時点）"
       }
     ],
-    "followers": 1042,
-    "following": 42,
-    "posts": 299
+    "followers": 1054,
+    "following": 44,
+    "posts": 300
   },
   "note": {
-    "updatedAt": "2026/12/31 05:37 集計",
-    "period": "2026/12/4〜2026/12/31",
+    "updatedAt": "2027/1/1 05:38 集計",
+    "period": "2026/12/5〜2027/1/1",
     "summary": {
-      "impressions": 8580,
-      "pv": 1792,
-      "likes": 48,
+      "impressions": 8584,
+      "pv": 1514,
+      "likes": 54,
       "comments": 8,
       "salesYen": 0,
-      "publishedArticles": 9,
+      "publishedArticles": 10,
       "followerGain": 3
     },
     "history": [
@@ -2458,13 +2476,16 @@
         "likes": 48,
         "comments": 8,
         "memo": "2026/12/31 05:37集計（12/29確定230imp・12/30確定233imp・12/31速報38imp、累計PV1,792、スキ48、コメント8(+0)、フォロワー+3、公開記事9、期間が12/4〜12/31にシフト、12/30にスコアタ記事を新規公開）"
+      },
+      {
+        "date": "01/01 05:38",
+        "impressions": 8584,
+        "pv": 1514,
+        "likes": 54,
+        "memo": "12/31公開の年まとめ記事16imp/2PV、スコアタnote116imp/88PV・3スキ・1コメント、配列ナビ新コメント1件（スコアタ・12/31未返信）"
       }
     ],
     "dailyImpressions": [
-      {
-        "date": "12/4",
-        "impressions": 346
-      },
       {
         "date": "12/5",
         "impressions": 117
@@ -2571,134 +2592,147 @@
       },
       {
         "date": "12/31",
-        "impressions": 38
+        "impressions": 352
+      },
+      {
+        "date": "1/1",
+        "impressions": 36
       }
     ],
     "articles": [
       {
+        "date": "12/31",
+        "title": "2026年ねだん部でつくった無料ツール全部まとめ！2027年もこんな感じで作ります",
+        "views": 0,
+        "pv": 2,
+        "likes": 0,
+        "comments": 0,
+        "impressions": 16
+      },
+      {
         "date": "12/30",
         "title": "スコアタは結局これ着てこの曲（アンコール2弾）",
         "views": 0,
-        "pv": 42,
-        "likes": 2,
+        "pv": 88,
+        "likes": 3,
         "comments": 1,
-        "impressions": 40
+        "impressions": 116
       },
       {
         "date": "12/26",
         "title": "NARUTOカードゲーム 体験ファンGAMEの遊び方",
         "views": 0,
-        "pv": 39,
+        "pv": 45,
         "likes": 1,
         "comments": 0,
-        "impressions": 124
+        "impressions": 156
       },
       {
         "date": "12/21",
         "title": "3ツール統合「稼働＆カード切れレーダー」の見方・使い方",
         "views": 98,
-        "pv": 33,
-        "likes": 2,
+        "pv": 38,
+        "likes": 3,
         "comments": 2,
-        "impressions": 287
+        "impressions": 312
       },
       {
         "date": "12/15",
         "title": "アイカツ第2弾、買い時は1月だった",
         "views": 386,
         "pv": 163,
-        "likes": 7,
+        "likes": 8,
         "comments": 0,
-        "impressions": 517
+        "impressions": 548
       },
       {
         "date": "12/13",
         "title": "便利ツール＆オプチャまとめ🎀",
         "views": 751,
-        "pv": 309,
-        "likes": 5,
+        "pv": 312,
+        "likes": 6,
         "comments": 1,
-        "impressions": 1181
+        "impressions": 1264
       },
       {
         "date": "12/09",
         "title": "1,795件の落札データで出した答え",
         "views": 606,
-        "pv": 413,
-        "likes": 4,
+        "pv": 429,
+        "likes": 5,
         "comments": 1,
-        "impressions": 891
+        "impressions": 911
       },
       {
         "date": "12/07",
         "title": "コミケC109午後入場",
         "views": 1427,
-        "pv": 89,
-        "likes": 5,
+        "pv": 91,
+        "likes": 6,
         "comments": 0,
-        "impressions": 1645
+        "impressions": 1660
       },
       {
         "date": "12/07",
         "title": "コミケC109巡回",
         "views": 1197,
-        "pv": 50,
-        "likes": 4,
+        "pv": 55,
+        "likes": 6,
         "comments": 0,
-        "impressions": 1356
+        "impressions": 1368
       },
       {
         "date": "12/06",
         "title": "無料ツール3つまとめ",
         "views": 581,
-        "pv": 78,
+        "pv": 80,
         "likes": 4,
         "comments": 0,
-        "impressions": 673
+        "impressions": 683
       },
       {
         "date": "12/03",
         "title": "並んで引く vs フリマ",
         "views": 909,
-        "pv": 549,
-        "likes": 7,
+        "pv": 184,
+        "likes": 5,
         "comments": 3,
-        "impressions": 1040
+        "impressions": 970
       },
       {
         "date": "12/03",
         "title": "送料無料25パターン",
         "views": 549,
-        "pv": 13,
+        "pv": 12,
         "likes": 3,
         "comments": 0,
-        "impressions": 429
+        "impressions": 281
       },
       {
         "date": "12/01",
         "title": "送料無料あと500円",
         "views": 497,
-        "pv": 14,
+        "pv": 15,
         "likes": 4,
         "comments": 0,
-        "impressions": 397
+        "impressions": 299
       }
     ],
     "current": {
-      "asOf": "2026/12/31 05:37 集計",
-      "period": "2026/12/4〜2026/12/31",
-      "impressions": 8580,
-      "pv": 1792,
-      "likes": 48,
+      "asOf": "2027/1/1 05:38 集計",
+      "period": "2026/12/5〜2027/1/1",
+      "impressions": 8584,
+      "pv": 1514,
+      "likes": 54,
       "comments": 8,
-      "publishedArticles": 9,
+      "publishedArticles": 10,
       "followerGain": 3,
-      "updatedAt": "2026/12/31 05:37 集計",
-      "impressions28d": 8580,
-      "pv28d": 1792,
-      "likes28d": 48,
+      "updatedAt": "2027/1/1 05:38 集計",
+      "impressions28d": 8584,
+      "pv28d": 1514,
+      "likes28d": 54,
       "comments28d": 8,
-      "todayImpressions": 38
+      "todayImpressions": 36
     }
   }
 }
