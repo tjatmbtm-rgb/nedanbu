@@ -496,93 +496,12 @@
   .pm-more .pm-src{display:block;line-height:1.5}
   .pm-more .pm-sched{margin-top:5px}
 
-  /* ---------- v7: URL・文章から自動読み込み ---------- */
-  .card-import{margin-top:8px;padding:9px 12px 10px}
-  .imp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-  .imp-tabs{display:flex;flex:1 1 auto;min-width:0;background:#EFEDE7;border-radius:10px;padding:2px;gap:2px}
-  .imp-tab{flex:1 1 0;min-width:0;appearance:none;border:none;background:transparent;border-radius:8px;padding:5px 4px;font-size:11px;font-weight:800;color:#6E7572;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
-  .imp-tab.active{background:#fff;color:var(--accent-ink);box-shadow:0 1px 2px rgba(27,33,31,.10)}
-  .imp-free{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.04em}
-  .imp-row{display:flex;gap:6px;align-items:stretch}
-  .imp-row input{flex:1 1 auto;min-width:0;height:42px;border:1.5px solid var(--field-line);border-radius:12px;background:#fff;padding:0 10px;font-size:15px;font-weight:700;color:var(--ink);outline:none;line-height:1.2}
-  .imp-row input:focus,.imp-row textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,123,99,.14)}
-  .imp-row input::placeholder,.imp-row textarea::placeholder{color:#A9AFAC;font-weight:600;font-size:12.5px}
-  .imp-go{flex:0 0 auto;appearance:none;border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:12px;padding:0 14px;min-height:42px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px}
-  .imp-go:disabled{opacity:.65}
-  .imp-go .spinner{width:12px;height:12px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:impSpin .7s linear infinite;display:inline-block}
-  @keyframes impSpin{to{transform:rotate(360deg)}}
-  .imp-clear{flex:0 0 auto;appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink2);border-radius:12px;padding:0 12px;min-height:42px;font-size:12px;font-weight:800}
-  #impPaneText textarea{width:100%;min-height:66px;border:1.5px solid var(--field-line);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink);outline:none;resize:vertical;display:block;margin-bottom:6px;font-family:inherit}
-  .imp-note{margin:7px 1px 0;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.55}
-  .imp-msg{margin-top:7px;border-radius:10px;padding:7px 9px;font-size:11px;font-weight:700;line-height:1.55}
-  .imp-msg.error{background:var(--bad-bg);border:1px solid var(--bad-line);color:var(--bad)}
-  .imp-msg.info{background:var(--accent-soft);border:1px solid var(--good-line);color:var(--accent-ink)}
-  .imp-msg .imp-cta{display:inline-flex;align-items:center;gap:4px;margin-top:5px;appearance:none;border:1.5px solid var(--accent);background:#fff;color:var(--accent-ink);border-radius:9px;padding:5px 10px;font-size:11px;font-weight:800;line-height:1.3}
-  .imp-preview{margin-top:8px;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 10px 9px}
-  .imp-pv-head{display:flex;align-items:center;gap:6px;margin-bottom:5px}
-  .imp-pv-head b{font-size:11.5px;font-weight:800;color:var(--ink)}
-  .imp-badge{margin-left:auto;font-size:9px;font-weight:800;color:var(--mid);background:var(--mid-bg);border:1px solid var(--mid-line);border-radius:999px;padding:0 6px;line-height:1.6}
-  .imp-pv-close{appearance:none;border:none;background:transparent;color:var(--muted);font-size:15px;line-height:1;padding:2px 3px}
-  .imp-pv-grid{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:0;font-size:10.5px;line-height:1.5}
-  .imp-pv-grid dt{color:var(--muted);font-weight:800;white-space:nowrap}
-  .imp-pv-grid dd{margin:0;color:var(--ink);font-weight:800;overflow-wrap:anywhere;min-width:0}
-  .imp-pv-grid dd.is-miss{color:var(--muted);font-weight:700}
-  .imp-pv-items{margin:6px 0 0;padding:5px 0 0;list-style:none;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line2)}
-  .imp-pv-items li{font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.45;overflow-wrap:anywhere}
-  .imp-pv-items li em{font-style:normal;color:var(--muted);font-weight:700;margin-left:4px}
-  .imp-pv-warns{margin:5px 0 0;padding:0;list-style:none;font-size:10px;font-weight:700;color:var(--mid);line-height:1.5}
-  .imp-pv-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px}
-  .imp-pv-note{flex:1 1 100%;margin:0;font-size:9.5px;font-weight:700;color:var(--bad);line-height:1.5}
-  .imp-pv-src{font-size:10.5px;font-weight:800;color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
-
-  .imp-note.is-warn{color:var(--mid);font-weight:700}
-
-  /* ---------- v8: 写真・スクショから読み取り（端末内OCR） ---------- */
-  .imp-photo-drop{position:relative;display:flex;align-items:center;gap:9px;min-height:52px;border:1.5px dashed #A9CFC0;background:var(--accent-soft);border-radius:12px;padding:6px 10px;cursor:pointer;transition:background .15s,border-color .15s}
-  .imp-photo-drop:active,.imp-photo-drop.drag{background:#D3EDE2;border-color:var(--accent)}
-  .imp-photo-drop.busy{opacity:.7}
-  .imp-photo-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
-  .imp-photo-ico{flex:0 0 auto;font-size:22px;line-height:1}
-  .imp-photo-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
-  .imp-photo-txt b{font-size:12.5px;font-weight:800;color:var(--accent-ink);line-height:1.3}
-  .imp-photo-txt em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.4}
-  .imp-ocr{margin-top:7px}
-  .imp-ocr-top{display:flex;align-items:center;gap:8px}
-  .imp-ocr-thumb{flex:0 0 auto;width:42px;height:42px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:#fff}
-  .imp-ocr-meta{flex:1 1 auto;min-width:0}
-  .imp-ocr-status{font-size:10.5px;font-weight:800;color:var(--accent-ink);line-height:1.4;overflow-wrap:anywhere}
-  .imp-ocr-status.err{color:var(--bad)}
-  .imp-ocr-track{margin-top:4px;height:6px;border-radius:999px;background:#E3E9E5;overflow:hidden}
-  .imp-ocr-fill{width:0;height:100%;border-radius:999px;background:var(--accent);transition:width .18s ease}
-  .imp-ocr-track.done .imp-ocr-fill{background:var(--good)}
-  .imp-ocr-textbox{margin-top:7px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:0 9px}
-  .imp-ocr-textbox summary{list-style:none;display:flex;align-items:center;gap:4px;min-height:36px;font-size:11px;font-weight:800;color:var(--accent-ink);cursor:pointer}
-  .imp-ocr-textbox summary::-webkit-details-marker{display:none}
-  .imp-ocr-textbox summary:after{content:"▾";font-size:10px;margin-left:auto}
-  .imp-ocr-textbox[open] summary:after{content:"▴"}
-  .imp-ocr-textbox textarea{display:block;width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 8px;font-size:12px;line-height:1.55;color:var(--ink);background:#fff;resize:vertical;min-height:84px;margin:0 0 6px;outline:none;font-family:inherit}
-  .imp-ocr-textbox textarea:focus{border-color:var(--accent)}
-  .imp-ocr-textbox .imp-row{margin-bottom:8px}
-
-  /* ---------- v8: スマホのファーストビューをコンパクトに（読み込み枠を結果の上へ） ---------- */
-  @media (max-width: 999px){
-    .wrap{padding-top:12px}
-    .head{padding:2px 2px 10px}
-    .head h1{margin:8px 0 3px}
-    .head .lead{font-size:12px;letter-spacing:-.02em}
-    .tabs{margin:0 0 8px}
-    .tab-hint{margin:-3px 2px 8px}
-  }
-
   @media (min-width: 1000px){
     .wrap{max-width:1140px;padding:26px 24px 44px}
     .head h1{font-size:32px}
     .head .lead{font-size:14px}
     .tabs{max-width:520px}
     .tab-hint{max-width:640px}
-    .card-import{max-width:660px}
-    .imp-tabs{flex:0 1 auto}
-    .imp-tab{flex:0 1 auto;padding:5px 12px;font-size:11.5px}
     .layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:24px;align-items:start}
     .col-left{display:block;min-width:0}
     .col-right{display:flex;flex-direction:column;min-width:0}
@@ -622,59 +541,6 @@
     <button type="button" class="tab-btn" id="tabSecret" role="tab" aria-selected="false" aria-controls="panelSecret" data-tab="secret"><span class="t-ico" aria-hidden="true">🎁</span>中身が見えない</button>
   </div>
   <p class="tab-hint" id="tabHint">公開済みの2027福袋プリセットか手入力で、定価と自分の価値から判定。</p>
-
-  <!-- =========================================================
-       v8 : URL・文章・写真から自動読み込み（コンパクト・上部配置）
-  ========================================================= -->
-  <section class="card card-import" id="importCard" aria-label="URL・文章・写真から自動読み込み">
-    <div class="imp-head">
-      <div class="imp-tabs" role="tablist" aria-label="読み込み方法">
-        <button type="button" class="imp-tab active" id="impTabUrl" role="tab" aria-selected="true" aria-controls="impPaneUrl">🔗 URLから</button>
-        <button type="button" class="imp-tab" id="impTabText" role="tab" aria-selected="false" aria-controls="impPaneText">📋 文章コピペ</button>
-        <button type="button" class="imp-tab" id="impTabPhoto" role="tab" aria-selected="false" aria-controls="impPanePhoto">📷 写真から</button>
-      </div>
-      <span class="imp-free">自動読み取り</span>
-    </div>
-    <div id="impPaneUrl" role="tabpanel" aria-labelledby="impTabUrl">
-      <div class="imp-row">
-        <input id="importUrl" type="url" inputmode="url" placeholder="福袋ページのURLを貼る" autocomplete="off" aria-label="福袋ページのURL">
-        <button type="button" class="imp-go" id="importUrlBtn">読み込む</button>
-      </div>
-    </div>
-    <div id="impPaneText" role="tabpanel" aria-labelledby="impTabText" hidden>
-      <textarea id="importText" rows="3" placeholder="福袋の告知文やXポストを貼り付け（例：福袋 3,900円 内容：ドリンクチケット5枚…）" aria-label="福袋の文章"></textarea>
-      <div class="imp-row">
-        <button type="button" class="imp-go" id="importTextBtn">自動で読み取る</button>
-        <button type="button" class="imp-clear" id="importTextClear">クリア</button>
-      </div>
-    </div>
-    <div id="impPanePhoto" role="tabpanel" aria-labelledby="impTabPhoto" hidden>
-      <label class="imp-photo-drop" id="impPhotoDrop" for="importPhotoInput">
-        <input id="importPhotoInput" class="imp-photo-input" type="file" accept="image/*" aria-label="写真・スクリーンショットを選ぶ">
-        <span class="imp-photo-ico" aria-hidden="true">📷</span>
-        <span class="imp-photo-txt"><b>写真・スクショを選ぶ / 撮る</b><em>端末内で文字を読み取ります（画像は送信しません）</em></span>
-      </label>
-      <div class="imp-ocr" id="impOcrBox" hidden>
-        <div class="imp-ocr-top">
-          <img id="impOcrThumb" class="imp-ocr-thumb" alt="選んだ画像のサムネイル" hidden>
-          <div class="imp-ocr-meta">
-            <div class="imp-ocr-status" id="impOcrStatus" role="status" aria-live="polite"></div>
-            <div class="imp-ocr-track" id="impOcrTrack" role="progressbar" aria-label="文字読み取りの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="imp-ocr-fill" id="impOcrFill"></div></div>
-          </div>
-        </div>
-      </div>
-      <details class="imp-ocr-textbox" id="impOcrTextBox" hidden>
-        <summary>読み取ったテキストを表示・修正</summary>
-        <textarea id="impOcrText" rows="4" aria-label="読み取ったテキスト（修正できます）"></textarea>
-        <div class="imp-row">
-          <button type="button" class="imp-go" id="impOcrReRun">このテキストで再解析</button>
-        </div>
-      </details>
-    </div>
-    <p class="imp-note" id="importNote">URLのページから価格・中身を読み取って電卓へ（自動抽出・要確認）。</p>
-    <div class="imp-msg" id="importMsg" hidden role="status" aria-live="polite"></div>
-    <div class="imp-preview" id="importPreview" hidden></div>
-  </section>
 
   <!-- =========================================================
        TAB 1 : 中身がわかる
@@ -727,10 +593,9 @@
       <p class="hero-note" id="heroNote">販売価格を入れると、その場で判定が出ます。</p>
     </section>
 
-
     <section class="presets" aria-label="2027公式プリセット">
       <div class="preset-head">
-        <div class="mini-label">2027 公式プリセット <span class="count" id="presetCount">27</span></div>
+        <div class="mini-label">2027 公式プリセット <span class="count" id="presetCount">52</span></div>
         <button type="button" class="text-clear" id="clearBtn">クリア</button>
       </div>
       <div class="preset-tools">
@@ -752,8 +617,10 @@
         <button type="button" class="filter-chip active" data-filter="all" role="tab" aria-selected="true">すべて</button>
         <button type="button" class="filter-chip" data-filter="buy" role="tab" aria-selected="false">🟢 買える</button>
         <button type="button" class="filter-chip" data-filter="payback" role="tab" aria-selected="false">🎫 券だけで元取れ</button>
-        <button type="button" class="filter-chip" data-filter="cafe" role="tab" aria-selected="false">カフェ</button>
-        <button type="button" class="filter-chip" data-filter="food" role="tab" aria-selected="false">フード</button>
+        <button type="button" class="filter-chip" data-filter="eat" role="tab" aria-selected="false">飲食・カフェ</button>
+        <button type="button" class="filter-chip" data-filter="sweets" role="tab" aria-selected="false">食品・菓子</button>
+        <button type="button" class="filter-chip" data-filter="goods" role="tab" aria-selected="false">雑貨・眼鏡</button>
+        <button type="button" class="filter-chip" data-filter="conv" role="tab" aria-selected="false">コンビニ</button>
         <button type="button" class="filter-chip" data-filter="end" role="tab" aria-selected="false">受付終了</button>
       </div>
       <div class="preset-grid" id="presetChips" role="group" aria-label="2027公式福袋プリセット"></div>
@@ -931,7 +798,7 @@
 
   <footer class="foot">
     <a class="x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">𝕏 ねだん部（@nedanbu）を見る</a>
-    <p class="foot-note">※ 2027福袋のプリセットは各社公式発表ベースの参考値です（2026年12月31日時点）。定価は目安なので、実際の価格・発売状況はお店や公式で確認してね。<br>入力内容はこの端末の中にだけ保存されます（URL読み込み時のみ、貼ったURLをねだん部サーバー経由で取得します）。</p>
+    <p class="foot-note">※ 2027福袋のプリセットは各社公式発表ベースの参考値です（2026年12月31日時点）。定価は目安なので、実際の価格・発売状況はお店や公式で確認してね。<br>入力内容はこの端末の中にだけ保存されます（外部送信なし）。</p>
   </footer>
 </div>
 
@@ -949,8 +816,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./fukubukuro-parse.js"></script>
-<script src="./fukubukuro-ocr.js"></script>
 <script>
 (function () {
   'use strict';
@@ -987,16 +852,7 @@
     $toast = $('toast'),
     $rateFaceChip = $('rateFaceChip'), $secRateChip = $('secRateChip'),
     $presetSearch = $('presetSearch'), $presetSearchClear = $('presetSearchClear'), $presetSort = $('presetSort'),
-    $compareWrap = $('compareWrap'), $compareBar = $('compareBar'), $comparePanel = $('comparePanel'),
-    $importUrl = $('importUrl'), $importUrlBtn = $('importUrlBtn'),
-    $importText = $('importText'), $importTextBtn = $('importTextBtn'), $importTextClear = $('importTextClear'),
-    $impTabUrl = $('impTabUrl'), $impTabText = $('impTabText'), $impTabPhoto = $('impTabPhoto'),
-    $impPaneUrl = $('impPaneUrl'), $impPaneText = $('impPaneText'), $impPanePhoto = $('impPanePhoto'),
-    $importPhotoInput = $('importPhotoInput'), $impPhotoDrop = $('impPhotoDrop'),
-    $impOcrBox = $('impOcrBox'), $impOcrThumb = $('impOcrThumb'), $impOcrStatus = $('impOcrStatus'),
-    $impOcrTrack = $('impOcrTrack'), $impOcrFill = $('impOcrFill'),
-    $impOcrTextBox = $('impOcrTextBox'), $impOcrText = $('impOcrText'), $impOcrReRun = $('impOcrReRun'),
-    $importNote = $('importNote'), $importMsg = $('importMsg'), $importPreview = $('importPreview');
+    $compareWrap = $('compareWrap'), $compareBar = $('compareBar'), $comparePanel = $('comparePanel');
 
   /* ------------------------------------------------------------
    * Presets
@@ -2112,6 +1968,889 @@
         ['ミニバッグ', 3200, 1]
       ],
       meta: ''
+    },
+    yakinikuking5000: {
+      key: 'yakinikuking5000', kind: '2027', genre: 'food',
+      shortName: '焼肉きんぐ福袋 5,000', voucher: 6000,
+      calName: '焼肉きんぐの福袋2027',
+      label: '焼肉きんぐの福袋2027（5,000円）',
+      name: '焼肉きんぐ福袋2027（5,000円）',
+      price: 5000, shipping: 0,
+      keywords: 'やきにくきんぐ 焼肉 クーポン 加湿器 クロスバッグ ミニチャーム アイラップ 入浴剤 抽選',
+      items: [
+        ['福袋限定 特別クーポン 6,000円分（500円×12枚）', 6000, 2, '有効期間 ①2027/1/12〜4/30×6枚 ②2027/5/1〜7/31×6枚｜税込会計3,000円ごとに1枚・1枚500円引き・1会計で枚数上限なし・他の割引券/特典と併用不可・焼肉きんぐ全店', 12, 500],
+        ['焼肉きんぐオリジナル加湿器', 0, 2, '定価非公表｜約W100×H107×D100mm・卓上サイズ｜別途USB電源（ACアダプター等）が必要'],
+        ['肉柄「PPクロスバッグ」', 0, 2, '定価非公表｜約W600×H310×D265mm'],
+        ['KING柄「ミニチャーム」', 0, 2, '定価非公表｜約W90×H70×D30mm・ファスナー付'],
+        ['店舗デザイン「アイラップ」', 0, 2, '定価非公表｜約W210×H350×D40mm・60枚入り'],
+        ['ぐ〜ぐ〜「入浴剤」', 0, 2, '定価非公表｜レモン・セージの香り各1・約W80×H130mm・内容量25g']
+      ],
+      sourceName: '焼肉きんぐ公式',
+      links: [
+        { label: '公式・特設ページ ↗', url: 'https://www.yakiniku-king.jp/lp/fukubukuro2027/' }
+      ],
+      statusRules: [
+        { until: '2027-01-05T23:59:59+09:00', text: '当選者購入期間中（12/25〜1/5・12/31と1/1を除く）', tone: 'open', short: '当選者購入期間' },
+        { until: null, text: '終了（当選者購入期間 〜2027/1/5）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'entry', label: '抽選応募締切', when: '2026/11/17(火) 23:59', sub: '抽選受付 11/4(水)10:00〜11/17(火)23:59（公式アプリまたはWeb・1人1セット）', dt: '2026-11-17T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '抽選応募の締切', calDesc: '焼肉きんぐの福袋2027の抽選応募締切（11/4 10:00〜11/17 23:59）。公式アプリまたはWebマイページ・1人1セット。' },
+        { key: 'announce', label: '当選発表', when: '2026/12/1(火)', sub: 'アプリ通知・Webメールで案内（2027/1/5まで当選結果を確認可）', dt: '2026-12-01T09:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: '当選発表', calDesc: '焼肉きんぐの福袋2027の抽選結果発表（12/1）。アプリ・Webマイページで2027/1/5まで確認できる。' },
+        { key: 'sale', label: '当選者購入期間', when: '2026/12/25(金)〜2027/1/5(火)', sub: '応募時に指定した店舗で支払い・受取｜12/31(木)と1/1(金)は抽選予約販売なし', dt: '2026-12-25T10:00:00+09:00', end: '2027-01-05T23:59:00+09:00', kind: 'range', nowTag: '当選者購入期間', expiredTag: '終了', calTitle: '当選者の購入期間', calDesc: '焼肉きんぐの福袋2027（5,000円）の当選者購入期間（12/25〜2027/1/5）。12/31と1/1は抽選予約販売なし。指定店舗で支払い・受取。' },
+        { key: 'expiry', label: 'クーポン有効期限', when: '第1期 2027/4/30(金)／第2期 2027/7/31(土)', sub: '500円×6枚（1/12〜4/30）＋500円×6枚（5/1〜7/31）', dt: '2027-07-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '特別クーポンの有効期限（最終）', calDesc: '焼肉きんぐの福袋2027の特別クーポン6,000円分（500円×12枚）。前半6枚は2027/1/12〜4/30、後半6枚は5/1〜7/31。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['特別クーポン 6,000円分', '500円×12枚。税込会計3,000円ごとに1枚・1枚で500円引き・1会計で利用枚数上限なし。期間①2027/1/12〜4/30が6枚、②5/1〜7/31が6枚。他の割引券・特典とは併用不可。焼肉きんぐ全店で利用可'],
+        ['グッズ（定価非公表）', 'オリジナル加湿器（約W100×H107×D100mm・USB電源別売）／肉柄PPクロスバッグ（約W600×H310×D265mm）／KING柄ミニチャーム（約W90×H70×D30mm）／店舗デザインアイラップ（60枚入り）／ぐ〜ぐ〜入浴剤（レモン・セージ・25g）'],
+        ['販売方式', '抽選受付 11/4 10:00〜11/17 23:59（終了）→当選発表12/1→当選者購入12/25〜2027/1/5（12/31・1/1を除く）。1人1セット。当選キャンセル分は店舗で一般販売する場合あり'],
+        ['注意', '改装休業中の小山店・津上浜店・高岡店と2026/10/21以降に新規オープンする店舗では販売なし。お一人様1セットまで。福袋はクーポン・その他値引きの対象外'],
+        ['価格', '5,000円（税込）']
+      ]
+    },
+    kappasushi3500: {
+      key: 'kappasushi3500', kind: '2027', genre: 'food',
+      shortName: 'かっぱ寿司福袋 3,500', voucher: 3500,
+      calName: 'かっぱの福袋2027',
+      label: 'かっぱの福袋2027（3,500円）',
+      name: 'かっぱの福袋2027（3,500円）',
+      price: 3500, shipping: 0,
+      keywords: 'かっぱすし 回転寿司 クーポン ミニトート 手ぬぐい 醤油 かっぱ茶 初の福袋',
+      items: [
+        ['特別クーポン 3,500円分（300円OFF×11枚＋200円OFF×1枚）', 3500, 2, '有効期間 2027/2/1(月)〜5/31(月)｜店内飲食のみ（食べ放題除く）・1組1会計につき1枚｜300円券は税込1,500円以上、200円券は税込1,000円以上｜他クーポン併用不可・現金交換/お釣りなし・福袋購入代金には使えない'],
+        ['オリジナルミニトートバッグ（おすし柄）', 0, 2, '定価非公表'],
+        ['オリジナル手ぬぐい', 0, 2, '定価非公表｜まぐろ・サーモン・えび等のおすし柄'],
+        ['オリジナル醤油3本セット', 0, 2, '定価非公表｜店舗により関東仕様（特選醤油・だし醤油・減塩醤油）または関西仕様（寿司醤油・だし醤油・減塩醤油）'],
+        ['かっぱ茶 30g', 0, 2, '定価非公表｜粉末玄米茶']
+      ],
+      sourceName: 'かっぱ寿司公式',
+      links: [
+        { label: '公式・特設ページ ↗', url: 'https://www.kappasushi.jp/2027/kappa-no-fukubukuro' },
+        { label: 'ニュースリリース(11/6)', url: 'https://www.kappa-create.co.jp/blog/wp-content/uploads/2026/11/2m20261106_fukubukuro.pdf' }
+      ],
+      statusRules: [
+        { until: '2027-01-11T23:59:59+09:00', text: '予約受付終了｜予約者の受取期間 12/26〜1/11', tone: 'open', short: '受取期間中' },
+        { until: null, text: '受取終了（〜2027/1/11）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'entry', label: '事前予約締切', when: '2026/11/30(月) 23:59', sub: 'Web予約 11/9(月)11:00〜11/30(月)23:59・約2万袋・1回2袋まで', dt: '2026-11-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '事前予約の締切', calDesc: 'かっぱの福袋2027の事前予約締切（11/9 11:00〜11/30 23:59）。Web予約のみ・1回2袋まで・販売予定約2万袋。' },
+        { key: 'pickup', label: 'お受け取り期間', when: '2026/12/26(土)〜2027/1/11(月・祝)', sub: '予約時に指定した店舗で支払い・受取（配送なし）', dt: '2026-12-26T10:00:00+09:00', end: '2027-01-11T23:59:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: '福袋のお受け取り期間', calDesc: 'かっぱの福袋2027（3,500円）のお受け取り期間（12/26〜2027/1/11）。予約時に指定した店舗で支払い・受取。' },
+        { key: 'expiry', label: 'クーポン有効期限', when: '2027/5/31(月)', sub: '300円OFF×11枚＋200円OFF×1枚（計3,500円分）', dt: '2027-05-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '特別クーポンの有効期限', calDesc: 'かっぱの福袋2027の特別クーポン3,500円分の有効期限。2027/2/1〜5/31。店内飲食のみ（食べ放題除く）・1組1会計につき1枚。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['特別クーポン 3,500円分', '300円OFF×11枚＋200円OFF×1枚の計12枚。有効期間2027/2/1〜5/31。店内飲食（食べ放題除く）のみ。300円券は税込1,500円以上、200円券は税込1,000円以上で1組1会計につき1枚。他クーポン・割引券・サービス券との併用不可、現金交換・お釣りなし、福袋の購入代金には使えない'],
+        ['グッズ・食品（定価非公表）', 'オリジナルミニトートバッグ（おすし柄）／オリジナル手ぬぐい／オリジナル醤油3本セット（関東仕様または関西仕様）／かっぱ茶30g'],
+        ['販売方式', 'かっぱ寿司初の福袋。事前予約 11/9 11:00〜11/30 23:59（終了）→受取 12/26〜2027/1/11。約2万袋・1回2袋まで。受取時に店舗で支払い（配送なし）'],
+        ['価格', '3,500円（税込）']
+      ]
+    },
+    kourakuen3000: {
+      key: 'kourakuen3000', kind: '2027', genre: 'food',
+      shortName: '幸楽苑福袋 3,000', voucher: 3000,
+      calName: '幸楽苑2027年福袋',
+      label: '幸楽苑 2027年福袋（3,000円）',
+      name: '幸楽苑 2027年福袋（3,000円）',
+      price: 3000, shipping: 0,
+      keywords: 'こうらくえん ラーメン お食事券 冷凍生餃子 メンマ ザーサイ アプリ抽選',
+      items: [
+        ['お食事券 3,000円分（500円券×6枚）', 3000, 2, '利用期間 2027/1/5(火)10:00〜3/31(水)各店舗営業終了｜全国の幸楽苑で利用可', 6, 500],
+        ['冷凍生餃子 引換券×2枚（2袋分）', 0, 2, '定価非公表｜お持ち帰り用｜公式の総額4,990円相当に含まれる'],
+        ['メンマ＆ザーサイ 引換券×1枚', 0, 2, '定価非公表｜お持ち帰り用｜公式の総額4,990円相当に含まれる']
+      ],
+      sourceName: '幸楽苑公式',
+      links: [
+        { label: '公式お知らせ ↗', url: 'https://www.kourakuen.co.jp/news/article.html?id=16' }
+      ],
+      statusRules: [
+        { until: '2027-01-07T23:59:59+09:00', text: '抽選受付終了｜当選者の受取期間 12/26〜1/7', tone: 'open', short: '受取期間中' },
+        { until: null, text: '受取終了（〜2027/1/7）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'entry', label: '抽選応募締切', when: '2026/11/25(水) 23:59', sub: '公式アプリ限定 11/16(月)10:00〜11/25(水)23:59・1人3セットまで', dt: '2026-11-25T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '福袋抽選の応募締切', calDesc: '幸楽苑2027年福袋の抽選応募締切（11/16 10:00〜11/25 23:59）。公式アプリ限定・1人3セットまで。' },
+        { key: 'announce', label: '当選発表', when: '2026/11/30(月) 午後', sub: '公式アプリのプッシュ通知・マイページで確認', dt: '2026-11-30T13:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: '当選発表', calDesc: '幸楽苑2027年福袋の抽選結果発表（11/30午後予定）。公式アプリのプッシュ通知とマイページで案内。' },
+        { key: 'pickup', label: 'お支払い・受取期間', when: '2026/12/26(土)〜2027/1/7(木)', sub: '当選者が指定店舗で支払い・受取（指定日時から3日程度の前後可）', dt: '2026-12-26T10:00:00+09:00', end: '2027-01-07T23:59:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: '福袋のお支払い・受取期間', calDesc: '幸楽苑2027年福袋（3,000円）の受取期間（12/26〜2027/1/7）。当選者が指定店舗で支払い・受取。' },
+        { key: 'expiry', label: 'お食事券・引換券の期限', when: '2027/3/31(水) 各店営業終了', sub: 'お食事券3,000円分＋冷凍生餃子引換券2枚＋メンマ＆ザーサイ引換券1枚', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'お食事券・各種引換券の有効期限', calDesc: '幸楽苑2027年福袋のお食事券3,000円分と各種引換券の有効期限。2027/1/5 10:00〜3/31各店営業終了まで。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['公式の総額', '公式表記「総額4,990円相当」。お食事券3,000円分（500円×6枚）＋冷凍生餃子引換券2枚（生餃子2袋分）＋メンマ＆ザーサイ引換券1枚。内訳金額は非公表のため、判定は券面3,000円を確定額として計算'],
+        ['利用期間', 'お食事券・各種引換券とも2027/1/5(火)10:00〜3/31(水)各店舗の営業終了まで（3/31から日付をまたぐ営業の店舗は3/31営業分終了まで）。引換券は対象商品との交換専用で金券ではない'],
+        ['販売方式', '2027年版は公式アプリ限定の抽選販売のみ。抽選受付 11/16 10:00〜11/25 23:59（終了）→当選発表11/30午後→受取12/26〜2027/1/7。元日の店頭先着販売は実施せず。1人3セットまで'],
+        ['注意', '株主優待券・その他優待券・割引券は福袋の購入に使えない。指定店舗以外での受取不可'],
+        ['価格', '3,000円（税込）']
+      ]
+    },
+    wendys5000: {
+      key: 'wendys5000', kind: '2027', genre: 'food',
+      shortName: 'ウェンディーズ福袋 5,000', voucher: 4710,
+      calName: 'ハッピーバッグ2027（ウェンディーズ・ファーストキッチン）',
+      label: 'ウェンディーズ・ファーストキッチン ハッピーバッグ2027（5,000円）',
+      name: 'ウェンディーズ福袋2027（5,000円）',
+      price: 5000, shipping: 0,
+      keywords: 'うぇんでぃーず ふぁーすときっちん ハッピーバッグ 商品無料券 エコバッグ シリコンがま口',
+      items: [
+        ['商品無料券 9枚（最大合計5,190円相当／最小4,710円）', 4710, 2, '有効期限 2027/3/31(水)｜ウェンディーズ・ファーストキッチン全店で利用可｜内訳：バーガー3枚・フレーバーポテトM×3枚・ドリンク系3枚（選ぶドリンクで価値が変動し、安いドリンクだと合計4,710円）'],
+        ['大容量オリジナルエコバッグ（25L）', 0, 2, '定価非公表｜約高さ52×横42×マチ25cm・持ち手含まず・軽量でコンパクトに折りたたみ可'],
+        ['シリコンがま口（全3色からランダム1点）', 0, 2, '定価非公表｜約高さ7×横9×マチ4.5cm・ケチャップ/ピクルス/タピオカの3色ガチャ']
+      ],
+      sourceName: 'ウェンディーズ・ファーストキッチン公式',
+      links: [
+        { label: '公式お知らせ ↗', url: 'https://wendys-firstkitchen.co.jp/news/?nwid=1369' }
+      ],
+      statusRules: [
+        { until: '2027-01-11T23:59:59+09:00', text: '店頭販売中（12/18〜1/11・なくなり次第終了）', tone: 'open', short: '店頭販売中' },
+        { until: null, text: '販売終了（〜2027/1/11）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'reserve', label: '店頭予約・Web販売開始', when: '2026/11/20(金) 10:00〜', sub: '販売店舗74店の店頭予約とWeb販売を同時開始（数量限定・なくなり次第終了）', dt: '2026-11-20T10:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '店頭予約・Web販売スタート', calDesc: 'ウェンディーズ・ファーストキッチン ハッピーバッグ2027（5,000円）の店頭予約とWeb販売開始（11/20 10:00〜・数量限定）。' },
+        { key: 'sale', label: '店頭販売・予約品の引渡し', when: '2026/12/18(金)〜2027/1/11(月)', sub: '店頭販売も同期間（店頭予約で完売する場合あり）', dt: '2026-12-18T10:00:00+09:00', end: '2027-01-11T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '店頭販売・引渡し期間', calDesc: 'ハッピーバッグ2027（5,000円）の店頭販売と予約品引渡し期間（12/18〜2027/1/11）。数量限定・なくなり次第終了。' },
+        { key: 'expiry', label: '商品無料券の有効期限', when: '2027/3/31(水)', sub: '商品無料券9枚（最大合計5,190円相当）', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '商品無料券の有効期限', calDesc: 'ハッピーバッグ2027の商品無料券9枚（最大合計5,190円相当）の有効期限。2027/3/31までに利用。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['商品無料券 9枚', '最大合計5,190円相当（安いドリンクを選ぶと4,710円分）。内訳：ウェンディーズバーガーUSA／ベーコネーターUSAシングル／チキンクラブサンド／フレーバーポテトM×3枚／お好きなドリンクM×2枚／クリームソーダ or コーラフロート もしくはアイスコーヒー or ホットコーヒー。有効期限2027/3/31、ウェンディーズ・ファーストキッチン全店で利用可'],
+        ['判定の扱い', '選ぶドリンクで券の価値が下がるため、確実に取れる最小値4,710円で計算（最大5,190円）。'],
+        ['グッズ（定価非公表）', '大容量オリジナルエコバッグ（25L・約高さ52×横42×マチ25cm・折りたたみ可）／シリコンがま口（約高さ7×横9×マチ4.5cm・ケチャップ/ピクルス/タピオカの3色からランダム）'],
+        ['販売方式', '店頭予約・Web販売 11/20 10:00〜（数量限定・終了済みの可能性あり）→店頭販売・引渡し 12/18〜2027/1/11。販売店舗74店。Web販売は送料一律1,000円・店舗引渡しなし'],
+        ['価格', '5,000円（税込）']
+      ]
+    },
+    tenkaippin1500: {
+      key: 'tenkaippin1500', kind: '2027', genre: 'food',
+      shortName: '天下一品福袋 1,500', voucher: 1500,
+      calName: '天下一品のお得な福袋2027',
+      label: '天下一品のお得な福袋2027（1,500円）',
+      name: '天下一品 福袋2027（1,500円）',
+      price: 1500, shipping: 0,
+      keywords: 'てんかいっぽん ラーメン こってり 冷凍生餃子 クーポン 創業55周年',
+      items: [
+        ['2027福袋クーポン 500円引券×3枚（計1,500円分）', 1500, 2, '有効期間 1枚目:次回ご来店〜2027/1/31｜2枚目:2/1〜2/28｜3枚目:3/1〜3/31｜会計1,000円(税込)ごとに1枚・店内飲食のみ・他の割引券/クーポンと併用不可・日本国内全店', 3, 500],
+        ['冷凍生餃子 1袋（36粒）', 0, 2, '定価非公表｜販売エリア・店舗により40粒の場合あり｜公式は全体で実質2,220円相当お得と案内']
+      ],
+      sourceName: '天下一品公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://www.tenkaippin.co.jp/fukubukuro2027/' },
+        { label: '創業感謝祭特設ページ ↗', url: 'https://www.tenkaippin.co.jp/55th/' }
+      ],
+      statusRules: [
+        { until: '2027-01-05T23:59:59+09:00', text: '店頭販売中（12/26〜1/5・数量限定）', tone: 'open', short: '店頭販売中' },
+        { until: null, text: '販売終了（〜2027/1/5）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'reserve', label: '店頭予約締切', when: '2026/12/25(金)', sub: '店頭または店舗電話にて予約（12/1〜12/25）', dt: '2026-12-25T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '福袋の予約締切', calDesc: '天下一品のお得な福袋2027の予約締切（12/1〜12/25・店頭または店舗電話）。' },
+        { key: 'sale', label: '予約受取・店頭販売', when: '2026/12/26(土)〜2027/1/5(火)', sub: '店頭のみ・数量限定（一部取扱なし店舗あり）', dt: '2026-12-26T10:00:00+09:00', end: '2027-01-05T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '予約受取・店頭販売期間', calDesc: '天下一品のお得な福袋2027（1,500円）の予約受取・店頭販売期間（12/26〜2027/1/5）。数量限定・店頭のみ。' },
+        { key: 'expiry', label: 'クーポン有効期限', when: '1枚目 2027/1/31／2枚目 2/28／3枚目 3/31', sub: '500円引券×3枚（各月1枚ずつ）', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'クーポンの有効期限（最終）', calDesc: '天下一品のお得な福袋2027の500円引券3枚の有効期間。1枚目は次回ご来店〜2027/1/31、2枚目は2/1〜2/28、3枚目は3/1〜3/31。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['クーポン 1,500円分', '500円引券×3枚。お会計1,000円(税込)ごとに1枚。有効期間は1枚目が次回ご来店〜2027/1/31、2枚目が2/1〜2/28、3枚目が3/1〜3/31。他の割引券・クーポンとの併用不可、店内飲食のみ、日本国内全店で利用可'],
+        ['冷凍生餃子', '1袋（36粒・店舗により40粒）。公式表記は「実質2,220円相当お得」。餃子の定価は非公表のため0円で計算'],
+        ['販売方式', '創業55周年「創業感謝祭」の第3弾。予約 12/1〜12/25（店頭・店舗電話）→予約受取・店頭販売 12/26〜2027/1/5。数量限定・店頭のみ・一部取扱なし店舗あり'],
+        ['価格', '1,500円（税込）']
+      ]
+    },
+    subway5000: {
+      key: 'subway5000', kind: '2027', genre: 'food',
+      shortName: 'サブウェイ福袋 5,000', voucher: 5000,
+      calName: '2027年 サブウェイ福袋',
+      label: '2027年 サブウェイ福袋（5,000円）',
+      name: '2027年 サブウェイ福袋（5,000円）',
+      price: 5000, shipping: 0,
+      keywords: 'さぶうぇい サンドイッチ 割引チケット Tabio コラボソックス 巾着 ステッカー',
+      items: [
+        ['サンドイッチ割引チケット 500円×10枚（計5,000円分）', 5000, 2, '有効期限 2027/3/31(水)｜レギュラーサイズのサンドイッチ1個につき1枚・セット/単品問わず・サンド単品価格から500円引き・500円未満でもお釣りなし｜セットメニュー・サイド・ドリンク・フットロング・サラダは対象外・他割引/モバイルオーダー/デリバリー不可', 10, 500],
+        ['オリジナル巾着バッグ', 0, 2, '定価非公表｜ニット素材'],
+        ['サブウェイ×Tabio コラボソックス', 0, 2, '定価非公表｜ユニセックス 24〜26cm'],
+        ['オリジナルステッカー', 0, 2, '定価非公表']
+      ],
+      sourceName: 'サブウェイ公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://subway.co.jp/campaign/fukubukuro/' },
+        { label: 'ニュースリリース(11/6)', url: 'https://subway.co.jp/news/9p61j8ilw/' }
+      ],
+      statusRules: [
+        { until: null, text: '店頭販売中（12/28〜・なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '店頭販売', when: '2026/12/28(月)〜（なくなり次第終了）', sub: '全国のサブウェイ（一部店舗除く）・予約/取り置き不可・1人5個まで', dt: '2026-12-28T10:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '福袋の販売開始', calDesc: '2027年 サブウェイ福袋（5,000円）の店頭販売開始（12/28〜・数量限定・なくなり次第終了）。予約不可・1人5個まで。' },
+        { key: 'expiry', label: '割引チケット有効期限', when: '2027/3/31(水)', sub: 'サンドイッチ割引チケット 500円×10枚', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'サンドイッチ割引チケットの有効期限', calDesc: '2027年 サブウェイ福袋のサンドイッチ割引チケット（500円×10枚）の有効期限。2027/3/31まで。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['サンドイッチ割引チケット', '500円×10枚で計5,000円分（販売価格と同額）。レギュラーサイズのサンドイッチ1個につき1枚使用可（セット・単品注文問わず）。割引はサンドイッチ単品価格から。サイド・ドリンク単品、フットロング、サラダ、セットメニューは割引対象外。500円未満でもお釣りなし。昼得・朝サブ・NIGHTバリュー・キッズセット、他割引/クーポン/無料券と併用不可、モバイルオーダー・デリバリー不可。有効期限2027/3/31'],
+        ['グッズ（定価非公表）', 'オリジナル巾着バッグ／サブウェイ×Tabio コラボソックス（24〜26cm）／オリジナルステッカー'],
+        ['販売方式', '12/28(月)から全国のサブウェイ（一部店舗除く）で数量限定販売。予約・取り置き不可。1人5個まで。店頭のみ（オンライン・デリバリー・モバイルオーダーなし）'],
+        ['価格', '5,000円（税込）']
+      ]
+    },
+    hamasushi4000: {
+      key: 'hamasushi4000', kind: '2027', genre: 'food',
+      shortName: 'はま寿司しろたん福箱 4,000', voucher: 3500,
+      calName: 'はま寿司のしろたん福箱2027',
+      label: 'はま寿司のしろたん福箱2027（4,000円）',
+      name: 'はま寿司 しろたん福箱2027（4,000円）',
+      price: 4000, shipping: 0,
+      keywords: 'はますし しろたん 福箱 タンブラー アンブレラマーカー タオルハンカチ お食事ご優待券 抽選',
+      items: [
+        ['はま寿司 お食事ご優待券 3,500円分（500円×7枚）', 3500, 2, '有効期間 2027/9/30(木)まで｜1枚で飲食代金(税込)から500円引き・1会計で複数枚可・会計総額から値引き', 7, 500],
+        ['しろたん オリジナルタンブラー', 0, 2, '定価非公表｜約H18.5×直径8.5cm・飲み口2.5cm・約625ml'],
+        ['はま寿司ユニフォームしろたん アンブレラマーカー', 0, 2, '定価非公表｜約W4×H4cm'],
+        ['しろたん オリジナルタオルハンカチ', 0, 2, '定価非公表｜約W20×H20cm']
+      ],
+      sourceName: 'はま寿司公式',
+      links: [
+        { label: '公式・特設ページ ↗', url: 'https://www.hama-sushi.co.jp/special/sirotann_fukubako/' }
+      ],
+      statusRules: [
+        { until: '2027-01-13T10:00:00+09:00', text: '抽選受付終了｜当選者の受取は2027/1/13〜1/19', tone: 'pre', short: '抽選終了・1/13〜受取' },
+        { until: '2027-01-19T23:59:59+09:00', text: '当選者受取期間中（1/13〜1/19）', tone: 'open', short: '受取期間中' },
+        { until: null, text: '受取終了｜1/20以降に店頭販売する場合あり', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'entry', label: '抽選応募締切', when: '2026/12/21(月) 15:00', sub: '公式アプリから 12/15(火)10:00〜12/21(月)15:00・1人2個まで', dt: '2026-12-21T15:00:00+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'しろたん福箱の抽選応募締切', calDesc: 'はま寿司のしろたん福箱2027の抽選応募締切（12/15 10:00〜12/21 15:00）。はま寿司公式アプリから・1人2個まで。' },
+        { key: 'announce', label: '抽選結果発表', when: '2026/12/23(水) 14:00頃', sub: '当選者に案内（当選発表後の指定店舗で支払い・受取）', dt: '2026-12-23T14:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: '抽選結果発表', calDesc: 'はま寿司のしろたん福箱2027の抽選結果発表（12/23 14:00頃）。' },
+        { key: 'pickup', label: 'お受け取り期間', when: '2027/1/13(水)〜1/19(火)', sub: '抽選応募時に指定した全国のはま寿司700店舗で支払い・受取', dt: '2027-01-13T10:00:00+09:00', end: '2027-01-19T23:59:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: 'しろたん福箱のお受け取り期間', calDesc: 'はま寿司のしろたん福箱2027（4,000円）のお受け取り期間（2027/1/13〜1/19）。指定店舗で支払い・受取。' },
+        { key: 'expiry', label: 'お食事ご優待券の有効期限', when: '2027/9/30(木)', sub: '3,500円分（500円×7枚）', dt: '2027-09-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'お食事ご優待券の有効期限', calDesc: 'はま寿司のしろたん福箱2027の「はま寿司お食事ご優待券」3,500円分（500円×7枚）の有効期限。2027/9/30まで。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['お食事ご優待券 3,500円分', '500円×7枚。有効期間2027/9/30まで。1枚で飲食代金（税込）から500円引き。1回のお会計で複数枚利用可、会計総額から値引き。全国のはま寿司で利用可'],
+        ['グッズ（定価非公表）', 'しろたん オリジナルタンブラー（約H18.5×直径8.5cm・約625ml）／はま寿司ユニフォームしろたん アンブレラマーカー（約W4×H4cm）／しろたん オリジナルタオルハンカチ（約W20×H20cm）'],
+        ['販売方式', '公式アプリ抽選 12/15 10:00〜12/21 15:00（終了）→結果発表12/23→受取 2027/1/13〜1/19。1人2個まで。受取期間内に受け取らないと当選無効、1/20以降に店頭販売する場合あり（数量限定）'],
+        ['注意', '福袋の購入にはお食事ご優待券・金券類・各種値引きクーポンは使えない（株主優待券は利用可）。当選権利の譲渡・転売禁止'],
+        ['価格', '4,000円（税込）']
+      ]
+    },
+    bigboy4500: {
+      key: 'bigboy4500', kind: '2027', genre: 'food',
+      shortName: 'ビッグボーイ福袋 4,500', voucher: 4000,
+      calName: 'ビッグボーイ冬の福袋2027',
+      label: 'ビッグボーイ冬の福袋2027（4,500円）',
+      name: 'ビッグボーイ冬の福袋2027（4,500円）',
+      price: 4500, shipping: 0,
+      keywords: 'びっぐぼーい ヴィクトリアステーション 大俵ハンバーグ お食事券 コーデュロイトート メラミンプレート ブランケット ハンドタオル',
+      items: [
+        ['お食事券 4,000円分（500円×8枚）', 4000, 2, '有効期間 2026/12/24(木)〜2027/6/23(水)｜1枚で飲食代金(税抜)から500円引き・1会計で複数枚可・お釣りなし・テイクアウト可（デリバリー・店頭商品は不可）', 8, 500],
+        ['コーデュロイトートバッグ', 0, 2, '定価非公表｜約W260×H330×D85mm・持ち手全長約500mm・ポリエステル'],
+        ['メラミンプレート 2枚セット', 0, 2, '定価非公表｜約Φ150×H12mm・メラミン'],
+        ['ブランケット', 0, 2, '定価非公表｜約W740×H1,000mm・ポリエステル'],
+        ['ハンドタオル', 0, 2, '定価非公表｜約W200×H200mm・ポリエステル・綿']
+      ],
+      sourceName: 'ビッグボーイ公式',
+      links: [
+        { label: '公式ニュース(12/2) ↗', url: 'https://www.bigboyjapan.co.jp/news/campaign/6605.html' },
+        { label: '特設ページ ↗', url: 'https://www.bigboyjapan.co.jp/special/bb-winter-fukubukuro2027/' },
+        { label: 'プレスリリース(11/24)', url: 'https://prtimes.jp/main/html/rd/p/000001215.000097263.html' }
+      ],
+      statusRules: [
+        { until: '2027-01-03T23:59:59+09:00', text: '当選者受取期間中（12/24〜1/3）', tone: 'open', short: '当選者受取期間' },
+        { until: null, text: '受取終了（〜2027/1/3）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'entry', label: '抽選予約締切', when: '2026/12/9(水) 23:59', sub: '特設ページの抽選予約 11/25(水)10:00〜12/9(水)23:59・1人1回', dt: '2026-12-09T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '福袋の抽選予約締切', calDesc: 'ビッグボーイ冬の福袋2027の抽選予約締切（11/25 10:00〜12/9 23:59）。1人1回まで。' },
+        { key: 'announce', label: '抽選結果発表', when: '2026/12/16(水) 16:00〜18:00頃', sub: '当落メールを配信', dt: '2026-12-16T16:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: '抽選結果発表', calDesc: 'ビッグボーイ冬の福袋2027の抽選結果発表（12/16 16:00〜18:00頃に当落メール）。' },
+        { key: 'pickup', label: '店頭受取期間', when: '2026/12/24(木) 10:00〜2027/1/3(日)', sub: '応募時に選んだビッグボーイ・ヴィクトリアステーション店舗で支払い・受取', dt: '2026-12-24T10:00:00+09:00', end: '2027-01-03T23:59:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: 'ビッグボーイ冬の福袋2027の店頭受取期間', calDesc: 'ビッグボーイ冬の福袋2027（4,500円）の店頭受取期間（12/24 10:00〜2027/1/3）。指定店舗で支払い・受取。' },
+        { key: 'expiry', label: 'お食事券の有効期限', when: '2027/6/23(水)', sub: 'お食事券4,000円分（500円×8枚）', dt: '2027-06-23T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'お食事券の有効期限', calDesc: 'ビッグボーイ冬の福袋2027のお食事券4,000円分（500円×8枚）の有効期限。2026/12/24〜2027/6/23。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['お食事券 4,000円分', '500円×8枚。有効期間2026/12/24〜2027/6/23。1枚で飲食代金（税抜）から500円引き、1会計で複数枚利用可、お釣りなし。全国のビッグボーイ・ヴィクトリアステーションで利用可、テイクアウトでも使える（デリバリー・店頭商品は不可）'],
+        ['グッズ（定価非公表）', 'コーデュロイトートバッグ（約W260×H330×D85mm）／メラミンプレート2枚セット（約Φ150×H12mm）／ブランケット（約W740×H1,000mm）／ハンドタオル（約W200×H200mm）'],
+        ['販売方式', '抽選販売 11/25 10:00〜12/9 23:59（終了）→結果発表12/16→受取 12/24 10:00〜2027/1/3。受取店舗は全国166店舗。抽選販売数が予定数に満たない場合のみ店頭販売あり（なくなり次第終了）'],
+        ['価格', '4,500円（税込）']
+      ]
+    },
+    karubitaisho3800: {
+      key: 'karubitaisho3800', kind: '2027', genre: 'food',
+      shortName: 'カルビ大将福袋 3,800', voucher: 6000,
+      calName: 'カルビ大将 新春福袋2027',
+      label: 'カルビ大将 新春福袋2027（3,800円）',
+      name: 'カルビ大将 新春福袋2027（3,800円）',
+      price: 3800, shipping: 0,
+      keywords: 'かるびたいしょう 焼肉 クーポン トートバッグ タンブラー タオル シール たれ 抽選',
+      items: [
+        ['500円OFF特別クーポン券 12枚（6,000円分）', 6000, 2, '有効期間 ①2027/1/4〜2/28×6枚 ②2027/3/1〜4/30×6枚｜会計3,000円ごとに1枚・店内飲食限定・他サービス/クーポン券併用不可｜カルビ大将全店＋がんこ亭恵那店（名寄店・高山店除く）', 12, 500],
+        ['オリジナルトートバッグ', 0, 2, '定価非公表｜お弁当も入るランチトート・オリジナルネーム入り'],
+        ['ダスティブルーのタンブラー', 0, 2, '定価非公表｜牛・トング・網・ライス柄'],
+        ['タオル2枚セット', 0, 2, '定価非公表｜ハンドタオルサイズ 250×250mm・ロゴ柄＋牛柄'],
+        ['シール', 0, 2, '定価非公表｜黒毛和牛カルビ・上牛タン塩・トング・元祖こってりたれ等'],
+        ['カルビ大将のたれ', 0, 2, '定価非公表']
+      ],
+      sourceName: 'ステーキ宮・カルビ大将公式',
+      links: [
+        { label: '公式・新春福袋2027ページ ↗', url: 'https://fuku-atom.com/' }
+      ],
+      statusRules: [
+        { until: '2027-01-05T23:59:59+09:00', text: '当選者受取・一般販売中（12/15〜1/5・なくなり次第終了）', tone: 'open', short: '一般販売中' },
+        { until: null, text: '販売終了（〜2027/1/5）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'entry', label: 'WEB抽選予約締切', when: '2026/11/24(火) 23:59', sub: 'WEB抽選予約 11/10(火)9:00〜11/24(火)23:59', dt: '2026-11-24T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'カルビ大将 新春福袋の抽選締切', calDesc: 'カルビ大将 新春福袋2027のWEB抽選予約締切（11/10 9:00〜11/24 23:59）。' },
+        { key: 'announce', label: '抽選結果発表', when: '2026/11/30(月) 順次', sub: '指定メールアドレスへ連絡', dt: '2026-11-30T10:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: 'カルビ大将 新春福袋の抽選結果', calDesc: 'カルビ大将 新春福袋2027の抽選結果を11/30に順次メールで連絡。' },
+        { key: 'pickup', label: 'ご予約分の引換・受取', when: '2026/12/15(火)〜2027/1/5(火)', sub: '応募時に指定した店舗で当選番号を提示して購入・受取', dt: '2026-12-15T10:00:00+09:00', end: '2027-01-05T23:59:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: 'カルビ大将 新春福袋の受取期間', calDesc: 'カルビ大将 新春福袋2027（3,800円）の予約分引換・受取期間（12/15〜2027/1/5）。指定店舗で当選番号を提示。' },
+        { key: 'expiry', label: 'クーポン有効期限', when: '①2027/2/28(日)／②2027/4/30(金)', sub: '500円OFF×6枚（1/4〜2/28）＋500円OFF×6枚（3/1〜4/30）', dt: '2027-04-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '特別クーポン券の有効期限（最終）', calDesc: 'カルビ大将 新春福袋2027の500円OFF特別クーポン券12枚（6,000円分）。前半6枚は2027/1/4〜2/28、後半6枚は3/1〜4/30。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['特別クーポン 6,000円分', '500円OFF×12枚（6,000円分）。2027/1/4〜2/28に使える6枚と3/1〜4/30に使える6枚。会計3,000円ごとに1枚・店内飲食限定・他サービス/クーポン券との併用不可。カルビ大将全店およびがんこ亭恵那店で利用可（名寄店・高山店除く）'],
+        ['グッズ（定価非公表）', 'オリジナルトートバッグ／タンブラー／タオル2枚セット（250×250mm）／シール／カルビ大将のたれ'],
+        ['販売方式', 'WEB抽選予約 11/10 9:00〜11/24 23:59（終了）→結果発表11/30→受取 12/15〜2027/1/5。12/15から店頭での一般販売もスタート（店舗ごとなくなり次第終了・在庫は各店確認）。全店3,000個（名寄店・高山店は販売なし）'],
+        ['価格', '3,800円（税込）']
+      ]
+    },
+    steakmiya3800: {
+      key: 'steakmiya3800', kind: '2027', genre: 'food',
+      shortName: 'ステーキ宮福袋 3,800', voucher: 1500,
+      calName: 'ステーキ宮 新春福袋2027',
+      label: 'ステーキ宮 新春福袋2027（3,800円）',
+      name: 'ステーキ宮 新春福袋2027（3,800円）',
+      price: 3800, shipping: 0,
+      keywords: 'すてーきみや ステーキ 宮のたれ 割引クーポン スープボトル タンブラー トートバッグ も〜たろー 抽選',
+      items: [
+        ['割引クーポン券 3枚（500円×3枚・計1,500円分）', 1500, 2, '会計1,500円(税込)ごとに1枚・店内飲食または店頭会計のテイクアウト｜他の割引・サービスと併用可｜おせち・ギフト・福袋・宮袋は対象外｜お釣りなし', 3, 500],
+        ['宮のたれ引換券 1枚', 0, 2, '定価非公表｜1回限り・全国のステーキ宮で交換可（カフェ＆ビヤレストラン宮 羽田空港店は対象外）'],
+        ['オリジナルスープボトル', 0, 2, '定価非公表｜持参でスープバー1杯持ち帰り可（2027/1/1〜12/31・店内飲食/店内精算のテイクアウトで1人1,000円(税込)以上・冷製スープ除く）'],
+        ['ステンレスタンブラー', 0, 2, '定価非公表｜持参でドリンクバー1杯持ち帰り可（同期間・同条件）'],
+        ['オリジナルトートバッグ', 0, 2, '定価非公表｜無地トート・サイドポケット付き']
+      ],
+      sourceName: 'ステーキ宮・カルビ大将公式',
+      links: [
+        { label: '公式・新春福袋2027ページ ↗', url: 'https://fuku-atom.com/' }
+      ],
+      statusRules: [
+        { until: '2027-01-05T23:59:59+09:00', text: '当選者受取期間中（12/15〜1/5）', tone: 'open', short: '当選者受取期間' },
+        { until: null, text: '受取終了（〜2027/1/5）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'entry', label: 'WEB抽選予約締切', when: '2026/11/24(火) 23:59', sub: 'WEB抽選予約 11/10(火)9:00〜11/24(火)23:59', dt: '2026-11-24T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'ステーキ宮 新春福袋の抽選締切', calDesc: 'ステーキ宮 新春福袋2027のWEB抽選予約締切（11/10 9:00〜11/24 23:59）。' },
+        { key: 'announce', label: '抽選結果発表', when: '2026/11/30(月) 順次', sub: '指定メールアドレスへ連絡', dt: '2026-11-30T10:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: 'ステーキ宮 新春福袋の抽選結果', calDesc: 'ステーキ宮 新春福袋2027の抽選結果を11/30に順次メールで連絡。' },
+        { key: 'pickup', label: 'ご予約分の引換・受取', when: '2026/12/15(火)〜2027/1/5(火)', sub: '応募時に指定した店舗で当選番号を提示して購入・受取', dt: '2026-12-15T10:00:00+09:00', end: '2027-01-05T23:59:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: 'ステーキ宮 新春福袋の受取期間', calDesc: 'ステーキ宮 新春福袋2027（3,800円）の予約分引換・受取期間（12/15〜2027/1/5）。指定店舗で当選番号を提示。' }
+      ],
+      notes: [
+        ['割引クーポン券 1,500円分', '500円×3枚。店内飲食または店頭会計のテイクアウトで会計1,500円(税込)ごとに1枚。他の割引・サービス（JAF・子育て支援を含む）と併用可。おせち・ギフト・福袋・宮袋は対象外、お釣りなし。カフェ＆ビヤレストラン宮 羽田空港店は対象外'],
+        ['グッズ（定価非公表）', 'オリジナルトートバッグ／ステンレスタンブラー／オリジナルスープボトル／宮のたれ引換券1枚。タンブラー・スープボトルを持参すると店内飲食か店内精算のテイクアウトで1人1,000円(税込)以上の会計時にドリンクバー/スープバーを1杯持ち帰り可（2027/1/1〜12/31・冷製スープ除く）'],
+        ['5,000円版との違い', '5,000円の福袋には公式キャラクター「も〜たろー」のぬいぐるみチャーム付き（限定1,500個）。3,800円版は限定4,000個'],
+        ['販売方式', 'WEB抽選予約 11/10 9:00〜11/24 23:59（終了）→結果発表11/30→受取 12/15〜2027/1/5。指定店舗で購入'],
+        ['価格', '3,800円（税込）']
+      ]
+    },
+    jollypasta5000: {
+      key: 'jollypasta5000', kind: '2027', genre: 'food',
+      shortName: 'ジョリーパスタ福袋 5,000', voucher: 4000,
+      calName: 'ジョリーパスタ 冬の福袋2027',
+      label: 'ジョリーパスタ 冬の福袋〜食卓ほっこりセット〜（5,000円）',
+      name: 'ジョリーパスタ福袋2027（5,000円）',
+      price: 5000, shipping: 0,
+      keywords: 'じょりーぱすた パスタ お食事券 グラタン皿 チャーム 鍋敷き 木製スプーン パスタケース カトラリーレスト スパゲッティ 抽選',
+      items: [
+        ['ジョリーパスタお食事券 4,000円分（500円×8枚）', 4000, 2, '有効期間 2027/1/1〜5/31｜1枚で飲食代金(税抜)から500円引き・1回のお食事で複数枚利用可・売店商品は除く｜全国のジョリーパスタ', 8, 500],
+        ['グラタン皿', 0, 2, '定価非公表｜約Φ145×H50mm・磁器・耐熱（オーブン/電子レンジ可）'],
+        ['フードモチーフ ランダムチャーム', 0, 2, '定価非公表｜全5種・アクリル・約W40×H40mm以内'],
+        ['2Way鍋敷き', 0, 2, '定価非公表｜約W220×H220mm（ループ含めH260mm）・鍋つかみにもなる'],
+        ['木製スプーン', 0, 2, '定価非公表｜全長約183×幅約35mm'],
+        ['ジップバッグ パスタケース（3枚セット）', 0, 2, '定価非公表｜約W145×H315×マチ60mm'],
+        ['カトラリーレスト', 0, 2, '定価非公表｜約W72×H30×D15mm・トマトモチーフ'],
+        ['ジョリーパスタ スパゲッティ（100g×5束）', 0, 2, '定価非公表｜デュラム小麦100%・結束タイプ']
+      ],
+      sourceName: 'ジョリーパスタ公式',
+      links: [
+        { label: '公式・冬の福袋ページ ↗', url: 'https://www.jolly-pasta.co.jp/special/fukubukuro_winter_01' }
+      ],
+      statusRules: [
+        { until: '2026-12-31T21:00:00+09:00', text: '当選者受取期間中（12/21 11:00〜本日12/31 21:00まで）', tone: 'open', short: '受取期間中（本日21時まで）' },
+        { until: null, text: '受取終了（〜2026/12/31 21:00）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'entry', label: '抽選受付締切（第2次）', when: '2026/11/23(月) 18:00', sub: '第1次 11/4 10:00〜11/15 18:00／第2次 11/17 10:00〜11/23 18:00', dt: '2026-11-23T18:00:00+09:00', kind: 'deadline', passedTag: '終了', calTitle: '冬の福袋の抽選受付締切', calDesc: 'ジョリーパスタ冬の福袋の抽選受付締切（第2次 11/17 10:00〜11/23 18:00）。' },
+        { key: 'pickup', label: '店頭受取期間', when: '2026/12/21(月) 11:00〜12/31(木) 21:00', sub: '当選者が指定の店舗で受取（宅配受取は12月中旬より順次発送）', dt: '2026-12-21T11:00:00+09:00', end: '2026-12-31T21:00:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: '冬の福袋の店頭受取期間', calDesc: 'ジョリーパスタ冬の福袋（5,000円・店頭受取）の受取期間（12/21 11:00〜12/31 21:00）。' },
+        { key: 'expiry', label: 'お食事券の有効期限', when: '2027/5/31(月)', sub: 'お食事券 4,000円分', dt: '2027-05-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'お食事券の有効期限', calDesc: 'ジョリーパスタ冬の福袋のお食事券4,000円分の有効期限。2027/1/1〜5/31。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['お食事券 4,000円分', '500円×8枚。有効期間2027/1/1〜5/31。1枚で飲食代金（税抜）から500円引き（売店商品は除く）。1回のお食事で複数枚利用可。全国のジョリーパスタで利用可'],
+        ['グッズ（定価非公表）', 'グラタン皿／フードモチーフ ランダムチャーム（全5種）／2Way鍋敷き／木製スプーン／ジップバッグ パスタケース（3枚セット）／カトラリーレスト／ジョリーパスタ スパゲッティ（100g×5束）'],
+        ['販売方式', '抽選販売（第1次 11/4〜11/15・第2次 11/17〜11/23・終了）。店頭受取 5,000円（1個）／宅配受取 5,500円（1個）。受取は店頭 12/21 11:00〜12/31 21:00、宅配は12月中旬より順次発送'],
+        ['価格', '5,000円（税込・店頭受取）／5,500円（税込・宅配受取）']
+      ]
+    },
+    pisola5000: {
+      key: 'pisola5000', kind: '2027', genre: 'food',
+      shortName: 'PISOLA福袋 5,000', voucher: 5000,
+      calName: 'PISOLA福袋2027',
+      label: 'PISOLA福袋2027（5,000円）',
+      name: 'PISOLA福袋2027（5,000円）',
+      price: 5000, shipping: 0,
+      keywords: 'ぴそら PISOLA ピッツァ パスタ お食事券 トートバッグ ブランケット ドレッシング amsu tea 初の福袋',
+      items: [
+        ['PISOLAお食事券 5,000円分（1,000円×5枚）', 5000, 2, '有効期間 ①2027/1/4〜3/31×2枚 ②2027/4/1〜6/30×3枚｜1会計につき1枚（1,000円分）・お釣りなし・他割引クーポン併用不可・テイクアウト不可・PISOLA全店', 5, 1000],
+        ['オリジナルトートバッグ', 0, 2, '定価非公表｜約W470×H325×D120mm（持ち手含まず）'],
+        ['オリジナルブランケット', 0, 2, '定価非公表｜約70×100cm・付属ポーチ約27×28cm（ミニクッションにもなる）'],
+        ['オリジナルすりおろし野菜ドレッシング', 0, 2, '定価非公表｜195ml'],
+        ['amsu tea ティーバッグ（全4種から1種）', 0, 2, '定価非公表｜アップルガーデン/ローズヒップピーチ/アールグレイ/ダージリン・ティーバッグ5個入']
+      ],
+      sourceName: 'PISOLA公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://pisola.jp/fukubukuro2027-2' },
+        { label: 'プレスリリース(11/12)', url: 'https://prtimes.jp/main/html/rd/p/000000033.000175373.html' }
+      ],
+      statusRules: [
+        { until: '2027-01-10T23:59:59+09:00', text: '店頭販売中（12/26〜1/10・予約分は完売）', tone: 'open', short: '店頭販売中' },
+        { until: null, text: '受取終了（〜2027/1/10）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'pickup', label: '受取期間（店頭販売）', when: '2026/12/26(土)〜2027/1/10(日)', sub: '予約分は完売｜店頭当日販売は店舗在庫のみ（真美ヶ丘店・河内長野店は店頭販売のみ）', dt: '2026-12-26T09:00:00+09:00', end: '2027-01-10T23:59:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: 'PISOLA福袋2027の受取期間', calDesc: 'PISOLA福袋2027（5,000円）の受取期間（12/26〜2027/1/10）。予約分は完売、店頭販売は店舗在庫のみ。' },
+        { key: 'expiry', label: 'お食事券の有効期限', when: '前期 2027/3/31／後期 2027/6/30', sub: '1,000円×2枚（1/4〜3/31）＋1,000円×3枚（4/1〜6/30）', dt: '2027-06-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'PISOLAお食事券の有効期限（最終）', calDesc: 'PISOLA福袋2027のお食事券5,000円分の有効期限。2枚は2027/1/4〜3/31、3枚は4/1〜6/30。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['PISOLAお食事券 5,000円分', '1,000円分×5枚。2枚は2027/1/4〜3/31、3枚は4/1〜6/30。1会計につき1枚（1,000円分）・お釣りなし・他割引クーポン併用不可・テイクアウト不可。PISOLA全店で利用可（グループ全員がセレクトランチ注文時のみ割勘で複数枚可）'],
+        ['グッズ（定価非公表）', 'オリジナルトートバッグ／オリジナルブランケット（ポーチ付き）／オリジナルすりおろし野菜ドレッシング195ml／amsu teaティーバッグ5個入（全4種から1種）'],
+        ['販売方式', 'PISOLA初の福袋。予約販売 11/15〜（予約分は完売）→受取・店頭販売 12/26〜2027/1/10。真美ヶ丘店・河内長野店は12/26以降の店頭販売のみ。数量限定・なくなり次第終了'],
+        ['価格', '5,000円（税込）']
+      ]
+    },
+    pronto6000: {
+      key: 'pronto6000', kind: '2027', genre: 'cafe',
+      shortName: 'PRONTOふくぶくろ 6,000', voucher: 4800,
+      calName: 'PRONTO 2027ふくぶくろ',
+      label: 'PRONTO 2027ふくぶくろ（6,000円）',
+      name: 'PRONTO 2027ふくぶくろ（6,000円）',
+      price: 6000, shipping: 0,
+      keywords: 'ぷろんと PRONTO パンどろぼう ふくぶくろ チケット キルティングトート コインケース ポーチ',
+      items: [
+        ['ドリンク300円OFFチケット×8枚', 2400, 2, '使用期日 2027年6月末日｜カフェタイム限定', 8, 300],
+        ['お好きなパン引き換えチケット×8枚', 2400, 2, '使用期日 2027年6月末日｜ドリンクご注文のお客様限定｜公式表記「総額4,800円分のチケット」', 8, 300],
+        ['ふっくらキルティングトート', 0, 2, '定価非公表｜パンどろぼうコラボ・焼きたてのパンをイメージ'],
+        ['ゆらゆらコインケース', 0, 2, '定価非公表｜カラビナ付き'],
+        ['くるくるポーチ', 0, 2, '定価非公表｜パン屋さんの紙袋をイメージしたクラフト紙風素材'],
+        ['パンどろぼうデザイン スペシャルプロントカード', 0, 2, '定価非公表｜チャージして利用可']
+      ],
+      sourceName: 'PRONTO公式',
+      links: [
+        { label: '公式・予約特設サイト ↗', url: 'https://www.pronto.co.jp/special/pandorobo-anime/' },
+        { label: 'ニュースリリース(11/13)', url: 'https://www.pronto.co.jp/news/news_file/file/261113%E9%85%8D%E4%BF%A1_%E3%81%B5%E3%81%8F%E3%81%B6%E3%81%8F%E3%82%8D%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9.pdf' }
+      ],
+      statusRules: [
+        { until: '2027-02-15T23:59:59+09:00', text: '店頭販売中（12/26〜2/15・カフェタイム限定）', tone: 'open', short: '店頭販売中' },
+        { until: null, text: '販売終了（〜2027/2/15）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'reserve', label: '事前予約締切', when: '2026/12/20(日)', sub: '事前予約 11/15(日)10:00〜12/20(日)・予約分は完売', dt: '2026-12-20T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '2027ふくぶくろの事前予約締切', calDesc: 'PRONTO 2027ふくぶくろの事前予約締切（11/15 10:00〜12/20）。予約分の数量に届き次第終了。' },
+        { key: 'sale', label: '店頭販売', when: '2026/12/26(土)〜2027/2/15(月)', sub: 'カフェタイム限定（サカバタイム除く）・一部店舗を除くPRONTO全店', dt: '2026-12-26T10:00:00+09:00', end: '2027-02-15T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '2027ふくぶくろの店頭販売期間', calDesc: 'PRONTO 2027ふくぶくろ（6,000円）の店頭販売期間（12/26〜2027/2/15）。カフェタイム限定。' },
+        { key: 'expiry', label: 'チケット有効期限', when: '2027/6/30(水)', sub: 'ドリンク300円OFF×8枚＋お好きなパン引換×8枚', dt: '2027-06-30T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'PRONTOチケットの有効期限', calDesc: 'PRONTO 2027ふくぶくろのチケット（ドリンク300円OFF×8枚・お好きなパン引換×8枚）の有効期限。2027年6月末日まで。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['チケット 総額4,800円分', 'ドリンク300円OFFチケット×8枚（2,400円分）＋お好きなパン引き換えチケット×8枚（ドリンクご注文のお客様限定・2,400円分）。使用期日は2027年6月末日。カフェタイム限定'],
+        ['グッズ（定価非公表）', 'ふっくらキルティングトート／ゆらゆらコインケース／くるくるポーチ／パンどろぼうデザイン スペシャルプロントカード（チャージして利用可）'],
+        ['販売方式', '事前予約 11/15 10:00〜12/20（予約分は完売）→店頭販売 12/26〜2027/2/15。カフェタイム限定（サカバタイム除く）・一部店舗を除くPRONTO全店'],
+        ['価格', '6,000円（税込）']
+      ]
+    },
+    veloce4980: {
+      key: 'veloce4980', kind: '2027', genre: 'cafe',
+      shortName: 'ベローチェ福袋 4,980', voucher: 1750,
+      calName: 'カフェ・ベローチェ 冬の黒ねこハッピーバッグ2027',
+      label: 'カフェ・ベローチェ 40周年記念 冬の黒ねこハッピーバッグ2027（4,980円）',
+      name: 'ベローチェ 黒ねこ福袋2027（4,980円）',
+      price: 4980, shipping: 0,
+      keywords: 'べろーちぇ 黒ねこ 40周年 ハッピーバッグ フードメニュー引換券 トートバッグ サンドイッチポーチ ステンレススプーン',
+      items: [
+        ['フードメニュー引換券 3枚（最大1,750円相当）', 1750, 2, '有効期限 2027/3/31(水)｜サンドイッチ・焼きたてドッグ・サンド・パスタ 各1枚（各単品1品と引換）｜選ぶメニューで最大合計1,750円相当｜焼きたてドッグ・パスタは11時以降・パスタ取扱なし店はドッグ等に変更可'],
+        ['黒ねこ 40周年記念トートバッグ', 0, 2, '定価非公表｜横約28×高さ35cm・ハンドル約20cm｜ベローチェレッド/シャノアールブラックから選べる（オンライン限定オールブラック）'],
+        ['黒ねこ ぴったりサンドイッチポーチ', 0, 2, '定価非公表｜サンドイッチにしがみつく黒ねこぬいぐるみ付き（取り外し可）'],
+        ['黒ねこ ステンレススプーン', 0, 2, '定価非公表｜40周年記念デザイン・化粧箱入り'],
+        ['ミニガイド', 0, 2, '定価非公表｜店頭販売分のみ']
+      ],
+      sourceName: 'カフェ・ベローチェ（C-United）公式',
+      links: [
+        { label: '公式プレスリリース(PDF) ↗', url: 'https://c-united.co.jp/veloce/pdf/ve261105.pdf' },
+        { label: '40周年特設ページ ↗', url: 'https://c-united.co.jp/veloce/qr/40th/' }
+      ],
+      statusRules: [
+        { until: null, text: '販売中（12/3〜・なくなり次第終了）', tone: 'open', short: '販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '販売開始', when: '2026/12/3(木)〜（店頭）／同日20:00〜（オンライン）', sub: '数量限定・なくなり次第終了', dt: '2026-12-03T10:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: '冬の黒ねこハッピーバッグ2027 販売開始', calDesc: 'カフェ・ベローチェ 冬の黒ねこハッピーバッグ2027（4,980円）の販売開始（12/3店頭・同日20:00オンライン）。数量限定。' },
+        { key: 'expiry', label: 'フードメニュー引換券の有効期限', when: '2027/3/31(水)', sub: 'フードメニュー引換券3枚（最大1,750円相当）', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'フードメニュー引換券の有効期限', calDesc: 'カフェ・ベローチェ 冬の黒ねこハッピーバッグ2027（店頭版）のフードメニュー引換券3枚の有効期限。2027/3/31まで。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['フードメニュー引換券3枚', 'サンドイッチ・焼きたてドッグ・サンド・パスタから好きなメニューを各1品選べる。組み合わせにより最大合計1,750円相当。有効期限2027/3/31。焼きたてドッグ・サンドとパスタは午前11時以降。パスタを扱わない店舗ではパスタ引換券を焼きたてドッグ・サンド等に利用可'],
+        ['オンライン販売分', '引換券3枚の代わりにドリップバッグ1箱（5杯分）が付く。トートはオンライン限定のオールブラックも選べる。送料無料（北海道・離島など一部地域除く）、1人各色4個まで。ミニガイドなし'],
+        ['グッズ（定価非公表）', '黒ねこ 40周年記念トートバッグ（横約28×高さ35cm・ハンドル約20cm）／黒ねこ ぴったりサンドイッチポーチ（取り外せる黒ねこぬいぐるみ付き）／黒ねこ ステンレススプーン（化粧箱入り）'],
+        ['販売方式', '店頭・オンラインストア 12/3〜（オンラインは同日20:00〜）。数量限定・なくなり次第終了。予約・抽選なし'],
+        ['価格', '4,980円（税込）']
+      ]
+    },
+    crie4980: {
+      key: 'crie4980', kind: '2027', genre: 'cafe',
+      shortName: 'カフェ・ド・クリエ福袋 4,980', voucher: 2380,
+      calName: 'カフェ・ド・クリエ×ポムポムプリン ハッピーバッグ2027',
+      label: 'カフェ・ド・クリエ×ポムポムプリン ハッピーバッグ2027（4,980円）',
+      name: 'カフェ・ド・クリエ福袋2027（4,980円）',
+      price: 4980, shipping: 0,
+      keywords: 'かふぇどくりえ ぽむぽむぷりん サンリオ ハッピーバッグ 商品引換券 アプリチケット キルティングバッグ ブランケット',
+      items: [
+        ['商品引換券 3枚（1,980円相当）', 1980, 2, '有効期限 2027/3/31(水)｜パスタ(単品)・ケーキ(単品)・からだハピネスドリンク(単品) 各1枚'],
+        ['200円引きアプリチケット 2枚（400円相当）', 400, 2, '公式アプリにコード入力で発行・店舗で利用可｜1コードにつき200円引きチケット1枚', 2, 200],
+        ['キルティングバッグ', 0, 2, '定価非公表｜プリンイエロー/モカプリン 2色から選べる'],
+        ['ブランケット', 0, 2, '定価非公表｜ポムポムプリン オリジナルデザイン'],
+        ['ブランケットポーチ', 0, 2, '定価非公表｜トレードマークのベレー帽をファー仕様にしたポーチ']
+      ],
+      sourceName: 'カフェ・ド・クリエ（C-United）公式',
+      links: [
+        { label: '公式・コラボ特設ページ ↗', url: 'https://c-united.co.jp/crie/campaign/2026-winter/' },
+        { label: 'サンリオ公式ニュース(11/4)', url: 'https://www.sanrio.co.jp/news/goods/pn-crie-happybag-20261104/' }
+      ],
+      statusRules: [
+        { until: '2027-03-02T23:59:59+09:00', text: '店頭販売中（12/2〜2027/3/2・なくなり次第終了｜オンラインは完売）', tone: 'open', short: '店頭販売中' },
+        { until: null, text: '販売終了（〜2027/3/2）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'reserve', label: '事前予約締切', when: '2026/12/1(火)', sub: '店頭予約 11/5(木)〜12/1(火)・受渡し 12/2〜12/8', dt: '2026-12-01T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'ハッピーバッグの事前予約締切', calDesc: 'カフェ・ド・クリエ×ポムポムプリン ハッピーバッグの店頭予約締切（11/5〜12/1）。' },
+        { key: 'sale', label: '店頭販売期間', when: '2026/12/2(水)〜2027/3/2(火)', sub: '全国のカフェ・ド・クリエ・メゾン・ド・ヴェール（一部除外あり）｜オンライン分は完売', dt: '2026-12-02T10:00:00+09:00', end: '2027-03-02T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: 'ハッピーバッグの店頭販売期間', calDesc: 'カフェ・ド・クリエ×ポムポムプリン ハッピーバッグ（4,980円）の店頭販売期間（12/2〜2027/3/2）。数量限定。' },
+        { key: 'expiry', label: '商品引換券の有効期限', when: '2027/3/31(水)', sub: '商品引換券3枚（1,980円相当）＋アプリチケット2枚', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '商品引換券の有効期限', calDesc: 'カフェ・ド・クリエ×ポムポムプリン ハッピーバッグ（店頭販売分）の商品引換券3枚の有効期限。2027/3/31まで。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['特典 合計2,380円相当', '商品引換券3枚（1,980円相当・パスタ単品/ケーキ単品/からだハピネスドリンク単品）＋200円引きアプリチケット2枚（400円相当）。有効期限2027/3/31。一部店舗で対象メニューが異なる場合あり'],
+        ['オンライン販売分', '商品引換券・アプリチケットの代わりにオリジナルブレンド ドリップバッグ1箱が付く（オンラインは完売・再入荷未定）。送料無料（北海道・離島等除く）、1人4個まで'],
+        ['グッズ（定価非公表）', 'キルティングバッグ（プリンイエロー/モカプリン）／ブランケット／ブランケットポーチ'],
+        ['販売方式', '店頭予約 11/5〜12/1（終了）→店頭販売 12/2〜2027/3/2（なくなり次第終了）。オンラインは12/2 20:00〜（完売）'],
+        ['価格', '4,980円（税込）']
+      ]
+    },
+    beardpapa3100: {
+      key: 'beardpapa3100', kind: '2027', genre: 'sweets',
+      shortName: 'ビアードパパ福袋 3,100', voucher: 2500,
+      calName: 'ビアードパパの福袋2027',
+      label: 'ビアードパパの福袋2027（3,100円）',
+      name: 'ビアードパパの福袋2027（3,100円）',
+      price: 3100, shipping: 0,
+      keywords: 'びあーどぱぱ シュークリーム パイシュー 贅沢いちご 割引券 トートバッグ',
+      items: [
+        ['特別割引券 2,500円分（500円×5枚）', 2500, 2, '有効期間 2027/1/6(水)〜2/28(日)｜全国のビアードパパ（一部店舗除く）｜1回の会計で複数枚可・お釣りなし・デリバリー不可', 5, 500],
+        ['パイシュークリーム（カスタード）×3個', 750, 2, '公式単品価格 250円×3（税込）', 3, 250],
+        ['贅沢いちご×2個', 600, 2, '公式単品価格 300円×2（税込）｜期間限定 2027/1/1〜2/28予定', 2, 300],
+        ['オリジナルトートバッグ', 0, 2, '定価非公表']
+      ],
+      sourceName: 'ビアードパパ公式',
+      links: [
+        { label: '公式ブランドサイト ↗', url: 'https://www.beardpapa.jp/' },
+        { label: 'ニュースリリース(11/30)', url: 'https://prtimes.jp/main/html/rd/p/000000447.000007024.html' }
+      ],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜2027/1/1(金)から店頭販売（〜1/5・数量限定）', tone: 'pre', short: '発売前' },
+        { until: '2027-01-05T23:59:59+09:00', text: '店頭販売中（1/1〜1/5・なくなり次第終了）', tone: 'open', short: '店頭販売中' },
+        { until: null, text: '販売終了（〜2027/1/5）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'sale', label: '店頭販売', when: '2027/1/1(金)〜1/5(火)', sub: '数量限定・なくなり次第終了（一部店舗は発売日/期間が異なる）', dt: '2027-01-01T10:00:00+09:00', end: '2027-01-05T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: 'ビアードパパの福袋2027 販売期間', calDesc: 'ビアードパパの福袋2027（3,100円）の店頭販売期間（2027/1/1〜1/5）。数量限定・なくなり次第終了。' },
+        { key: 'expiry', label: '特別割引券の有効期限', when: '2027/2/28(日)', sub: '特別割引券 2,500円分（500円×5枚）', dt: '2027-02-28T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '特別割引券の有効期限', calDesc: 'ビアードパパの福袋2027の特別割引券2,500円分（500円×5枚）の有効期限。2027/1/6〜2/28。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['特別割引券 2,500円分', '500円×5枚。有効期間2027/1/6〜2/28。全国のビアードパパ（一部店舗除く）で利用可。1回の会計で複数枚使用可・お釣りなし・デリバリー不可・他割引/クーポン併用不可（モバイルアプリクーポン・eGiftを除く）'],
+        ['シュークリーム・価格', 'パイシュークリーム（カスタード）250円×3個＝750円／贅沢いちご300円×2個＝600円。公式表記「合計3,850円相当」を特別価格3,100円（税込）'],
+        ['販売方式', '2027/1/1〜1/5・全国のビアードパパ（一部店舗除く）で数量限定。なくなり次第終了、例年完売続出。福袋はモバイルアプリポイント付与対象'],
+        ['価格', '3,100円（税込）']
+      ]
+    },
+    saintmarc3000: {
+      key: 'saintmarc3000', kind: '2027', genre: 'cafe',
+      shortName: 'サンマルク チョコクロチケット福袋 3,000', voucher: 3000,
+      calName: 'サンマルクカフェ福袋2027 チョコクロチケット福袋',
+      label: 'チョコクロチケット福袋（3,000円）',
+      name: 'サンマルクカフェ福袋2027【竹】チョコクロチケット福袋（3,000円）',
+      price: 3000, shipping: 0,
+      keywords: 'さんまるくかふぇ チョコクロ チケット 福袋 竹 500円チケット',
+      items: [
+        ['500円チケット 6枚（計3,000円相当）', 3000, 2, '有効期限 2026/12/26〜2027/3/31(水)｜全国のサンマルクカフェで利用可｜換金/再発行不可・500円未満お釣りなし・デリバリー不可・福袋購入不可', 6, 500],
+        ['チョコクロチケット 5枚（1枚でチョコクロ1個と引換）', 0, 2, '有効期限 2026/12/26〜2027/3/31(水)｜ただし2026/12/31〜2027/1/3は使用不可｜差額支払いでもプレミアムチョコクロには引換不可｜デリバリー不可']
+      ],
+      sourceName: 'サンマルクカフェ公式',
+      links: [
+        { label: '公式お知らせ(11/12) ↗', url: 'https://www.saint-marc-hd.com/saintmarccafe/news/1612/' },
+        { label: 'オンライン販売サイト ↗', url: 'https://saintmarc-cafe-happybag.com' }
+      ],
+      statusRules: [
+        { until: '2027-01-07T23:59:59+09:00', text: '販売中（店頭12/26〜1/7・オンライン12/1〜1/11）', tone: 'open', short: '販売中' },
+        { until: '2027-01-11T23:59:59+09:00', text: 'オンライン販売中（〜1/11）', tone: 'open', short: 'オンライン販売中' },
+        { until: null, text: '販売終了（〜2027/1/11）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'sale_online', label: 'オンライン販売', when: '2026/12/1(火) 10:00〜2027/1/11(月)', sub: '冬の福袋では初のオンライン先行販売（チョコクロBOX福袋を除く3商品）', dt: '2026-12-01T10:00:00+09:00', end: '2027-01-11T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: 'チョコクロチケット福袋のオンライン販売期間', calDesc: 'サンマルクカフェ福袋2027 チョコクロチケット福袋（3,000円）のオンライン販売期間（12/1 10:00〜2027/1/11）。' },
+        { key: 'sale_store', label: '店頭販売', when: '2026/12/26(土)〜2027/1/7(木)', sub: '全国のサンマルクカフェ（一部店舗を除く）・数量限定', dt: '2026-12-26T10:00:00+09:00', end: '2027-01-07T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: 'チョコクロチケット福袋の店頭販売期間', calDesc: 'サンマルクカフェ福袋2027 チョコクロチケット福袋（3,000円）の店頭販売期間（12/26〜2027/1/7）。数量限定。' },
+        { key: 'expiry', label: '500円チケット・チョコクロチケット有効期限', when: '2027/3/31(水)', sub: '500円チケット6枚＋チョコクロチケット5枚（チョコクロチケットは12/31〜1/3使用不可）', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'チケットの有効期限', calDesc: 'サンマルクカフェ福袋2027 チョコクロチケット福袋の500円チケット6枚とチョコクロチケット5枚の有効期限。2026/12/26〜2027/3/31（チョコクロチケットは12/31〜1/3使用不可）。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['500円チケット 3,000円分', '500円チケット6枚（販売価格と同額）。有効期限2026/12/26〜2027/3/31。全国のサンマルクカフェで利用可。換金・払い戻し・再発行不可、500円未満のお釣りなし、デリバリー不可、福袋・オープン記念セットの購入には使えない。株主優待カードと併用可'],
+        ['チョコクロチケット 5枚', '1枚でチョコクロ1個と引き換え。有効期限2026/12/26〜2027/3/31（2026/12/31〜2027/1/3は使用不可）。差額を払ってもプレミアムチョコクロには引換不可、デリバリー不可'],
+        ['販売方式', '全4種のうち【竹】の1つ。オンライン 12/1 10:00〜2027/1/11、店頭 12/26〜2027/1/7。数量限定。渋谷公園通り店・イオンモール多摩平の森店は販売なし'],
+        ['他の種類', '【松】サンマルクカフェ福袋 5,000円（別プリセット）／【竹】オリジナルゆず茶福袋 3,000円／【梅】チョコクロBOX福袋 2,000円'],
+        ['価格', '3,000円（税込）']
+      ]
+    },
+    seven3850: {
+      key: 'seven3850', kind: '2027', genre: 'convenience',
+      shortName: 'セブン-イレブン福袋 3,850', voucher: 3500,
+      calName: 'セブン-イレブン 福袋2027',
+      label: 'セブン-イレブン 福袋2027（3,850円）',
+      name: 'セブン-イレブン 福袋2027（3,850円）',
+      price: 3850, shipping: 0,
+      keywords: 'せぶんいれぶん コンビニ 電子クーポン 店舗型デジタルクロック ハンドタオル スタッキングマグ アンブレラマーカー QUOカードPay',
+      items: [
+        ['電子クーポン 35枚（合計3,500円引き相当）', 3500, 2, '利用期間 2026/12/23〜2027/3/31(水)｜100円引き×35枚（セブンカフェ・スムージー12枚／税抜400円以下のおにぎり・寿司13枚／オリジナルスイーツ5枚／サンドイッチ・ロールパン5枚）｜専用LINEアカウントから電子クーポン受取'],
+        ['セブン-イレブン 店舗型デジタルクロック', 0, 2, '定価非公表｜約W125×H87×D106mm・ABS/ガラス・単3電池2本別売・アラームなし'],
+        ['セブンカフェ風 ハンドタオル（全3種からランダム）', 0, 2, '定価非公表｜約200×200mm・綿100%'],
+        ['スタッキングマグ（全3種からランダム）', 0, 2, '定価非公表｜約直径80×H90mm・ポリプロピレン｜パントビスコ氏コラボ'],
+        ['アンブレラマーカー（全5種からランダム）', 0, 2, '定価非公表｜シリコンリング全8色'],
+        ['デジタルくじ（10%の確率でQUOカードPay 500円分）', 0, 2, '定価非公表｜同封の引換券から参加・QUOカードPay有効期限 2027/3/31']
+      ],
+      sourceName: 'セブン-イレブン（セブンネットショッピング）公式',
+      links: [
+        { label: 'セブンネット商品ページ ↗', url: 'https://7net.omni7.jp/detail/2190053447.html' }
+      ],
+      statusRules: [
+        { until: null, text: '販売中（セブンネット／7NOWで予約受付・受取 12/24〜順次）', tone: 'open', short: '販売中' }
+      ],
+      events: [
+        { key: 'reserve', label: '予約受付開始', when: '2026/11/19(木) 14:00〜（セブンネット）／11/20(金) 10:00〜（7NOW）', sub: '店頭予約なし・数量限定・なくなり次第終了', dt: '2026-11-19T14:00:00+09:00', kind: 'start', nowTag: '受付中', calTitle: 'セブン-イレブン 福袋2027 予約受付開始', calDesc: 'セブン-イレブン 福袋2027の予約受付開始（セブンネット11/19 14:00、7NOW 11/20 10:00）。店頭予約なし。' },
+        { key: 'pickup', label: '受け取り開始', when: '2026/12/24(木) 8:00〜順次（7NOWは12/25 11:30〜順次）', sub: '予約したセブン-イレブン店舗で受取（宅配は送料550円）', dt: '2026-12-24T08:00:00+09:00', kind: 'start', nowTag: '受取受付中', calTitle: 'セブン-イレブン 福袋2027 受け取り開始', calDesc: 'セブン-イレブン 福袋2027の受け取り開始（セブンネット12/24 8:00〜・7NOW12/25 11:30〜）。' },
+        { key: 'expiry', label: '電子クーポン有効期限', when: '2027/3/31(水)', sub: '電子クーポン35枚（合計3,500円引き相当）', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '電子クーポンの有効期限', calDesc: 'セブン-イレブン 福袋2027の電子クーポン35枚の有効期限。2026/12/23〜2027/3/31。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['電子クーポン 3,500円引き相当', '100円引き×35枚（セブンカフェ・スムージー12枚／税抜400円以下のおにぎり・寿司13枚／オリジナルスイーツ5枚／サンドイッチ・ロールパン5枚）。利用期間2026/12/23〜2027/3/31。専用LINEアカウント「セブンドリームキャンペーン受付」から受取。全国のセブン-イレブン（一部店舗除く）・無人レジでは使えない。他クーポン併用不可'],
+        ['グッズ（定価非公表）', '店舗型デジタルクロック（約W125×H87×D106mm・単3電池2本別売）／セブンカフェ風ハンドタオル（約200×200mm・綿100%・全3種）／スタッキングマグ（約直径80×H90mm・全3種）／アンブレラマーカー（全5種）'],
+        ['デジタルくじ', '同封の引換券の二次元コードから参加。10%の確率でセブン-イレブン専用QUOカードPay 500円分（有効期限2027/3/31）。当選金額は判定に含めていない'],
+        ['販売方式', 'セブンネットショッピング（11/19 14:00〜）と7NOWアプリ/LINEミニアプリ（11/20 10:00〜）の先着予約。店頭予約なし・数量限定。受取はセブンネット12/24 8:00〜順次、7NOW12/25 11:30〜順次'],
+        ['価格', '3,850円（税込）／宅配は別途送料550円']
+      ]
+    },
+    famima4649: {
+      key: 'famima4649', kind: '2027', genre: 'convenience',
+      shortName: 'ファミマ氣志團福袋 4,649', voucher: 5000,
+      calName: '氣志團×ファミリーマート 新年4649福袋',
+      label: '氣志團×ファミリーマート 新年4649福袋（4,649円）',
+      name: 'ファミマ 氣志團福袋2027（4,649円）',
+      price: 4649, shipping: 0,
+      keywords: 'ふぁみりーまーと ファミマ 氣志團 4649 福袋 ファミペイクーポン ファミマオンライン クッション タンブラー',
+      items: [
+        ['ファミペイクーポン（店頭用）2,500円相当', 2500, 2, '有効期間 2027/1/1〜3/31｜2027/1/1にファミペイアプリへ配信｜ファミチキ200円引×5枚・おむすび100円引×5枚・スイーツ100円引×5枚・ベーカリー100円引×5枚｜1商品1枚まで・お釣りなし'],
+        ['ファミマオンラインクーポン 2,500円相当', 2500, 2, '有効期間 2027/1/1〜5/31｜500円引×5枚・1商品に複数枚可・一部対象外あり｜2027/1/1にファミマオンラインのマイページへ配信', 5, 500],
+        ['もちもちクッション', 0, 2, '定価非公表｜約30cm四方・氣志團メンバー監修'],
+        ['生徒手帳風メモ帳', 0, 2, '定価非公表｜氣志團メンバー監修'],
+        ['ステンレスタンブラー', 0, 2, '定価非公表｜氣志團メンバー監修'],
+        ['めじるしアクリルチャーム', 0, 2, '定価非公表｜氣志團メンバー監修']
+      ],
+      sourceName: 'ファミリーマート公式',
+      links: [
+        { label: '公式ニュースリリース(11/6) ↗', url: 'https://www.family.co.jp/company/news_releases/2026/20261106_01.html' }
+      ],
+      statusRules: [
+        { until: '2027-01-01T10:00:00+09:00', text: '抽選受付終了｜当選者の受取は2027/1/1(金)10:00〜1/14(木)23:59', tone: 'pre', short: '抽選終了・1/1〜受取' },
+        { until: '2027-01-14T23:59:59+09:00', text: '当選者受取期間中（1/1 10:00〜1/14 23:59）', tone: 'open', short: '受取期間中' },
+        { until: null, text: '受取終了（〜2027/1/14）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'entry', label: '抽選申込締切', when: '2026/11/23(月) 23:59', sub: 'ファミマオンライン抽選 11/6(金)9:00〜11/23(月)23:59・1人1回1個まで', dt: '2026-11-23T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '新年4649福袋の抽選申込締切', calDesc: '氣志團×ファミリーマート 新年4649福袋の抽選申込締切（11/6 9:00〜11/23 23:59）。ファミマオンライン限定・1人1回1個まで。' },
+        { key: 'announce', label: '当選結果通知', when: '2026/11/25(水)〜順次', sub: '当選者へメールで連絡', dt: '2026-11-25T09:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: '新年4649福袋の当選結果通知', calDesc: '新年4649福袋の当選結果が11/25から順次メールで届く。' },
+        { key: 'pickup', label: '商品受取期間', when: '2027/1/1(金) 10:00〜1/14(木) 23:59', sub: '申し込み時に指定したファミリーマート店舗で受取', dt: '2027-01-01T10:00:00+09:00', end: '2027-01-14T23:59:00+09:00', kind: 'range', nowTag: '受取期間中', expiredTag: '終了', calTitle: '新年4649福袋の商品受取期間', calDesc: '氣志團×ファミリーマート 新年4649福袋（4,649円）の商品受取期間（2027/1/1 10:00〜1/14 23:59）。指定店舗で受取。' },
+        { key: 'expiry', label: 'デジタルクーポン有効期限', when: '店頭用 2027/3/31(水)／オンライン用 2027/5/31(月)', sub: 'ファミペイクーポン2,500円相当＋ファミマオンラインクーポン2,500円相当', dt: '2027-05-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'デジタルクーポンの有効期限（最終）', calDesc: '新年4649福袋のデジタルクーポンの有効期限。店頭用ファミペイクーポンは2027/1/1〜3/31、オンライン用は2027/1/1〜5/31。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['デジタルクーポン 合計5,000円相当', '①店頭用ファミペイクーポン2,500円相当（ファミチキ200円引×5枚・おむすび100円引×5枚・ファミマルスイーツ100円引×5枚・ファミマルベーカリー100円引×5枚・2027/1/1〜3/31・1商品1枚まで）②ファミマオンライン用クーポン2,500円相当（500円引×5枚・2027/1/1〜5/31・1商品に複数枚可・一部対象外あり）。どちらも2027/1/1に配信。店頭だけ使う場合は実質2,500円分'],
+        ['グッズ（定価非公表）', '氣志團メンバー監修の限定グッズ4点（もちもちクッション約30cm四方／生徒手帳風メモ帳／ステンレスタンブラー／めじるしアクリルチャーム）'],
+        ['販売方式', 'ファミマオンライン限定の抽選 11/6 9:00〜11/23 23:59（終了）→当選通知11/25〜→受取 2027/1/1 10:00〜1/14 23:59。1人1回1個まで・一部受取不可の地域/店舗あり'],
+        ['価格', '4,649円（税込）']
+      ]
+    },
+    lawson100_1620: {
+      key: 'lawson100_1620', kind: '2027', genre: 'convenience',
+      shortName: 'ローソンストア100福袋 1,620', voucher: 1500,
+      calName: 'ローソンストア100 福袋2027',
+      label: 'ローソンストア100 福袋2027（1,620円）',
+      name: 'ローソンストア100福袋（1,620円）',
+      price: 1620, shipping: 0,
+      keywords: 'ろーそんすとあ100 ローソン100 コンビニ 福袋 クーポン たまご 食パン お菓子 カップ麺',
+      items: [
+        ['クーポン 42枚（合計1,500円相当）', 1500, 2, '無料引換券4枚（たまご6個入・食パン等）＋値引券38枚｜利用期間 前半2027/1/4〜1/17・後半1/18〜1/31｜ローソンストア100店頭のみ・利用条件あり'],
+        ['お菓子・カップ麺 計7品', 0, 2, '定価非公表｜個別商品名は公式発表に記載なし']
+      ],
+      sourceName: 'ローソンストア100公式',
+      links: [
+        { label: '公式トピックス(12/21) ↗', url: 'https://store100.lawson.co.jp/newentry/topics/detail/1534058_5006.html' },
+        { label: 'プレスリリース(12/21)', url: 'https://prtimes.jp/main/html/rd/p/000000607.000025635.html' }
+      ],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜2027/1/1(金)0:00から店頭販売（数量限定・1人1点限り）', tone: 'pre', short: '発売前' },
+        { until: null, text: '店頭販売中（1/1 0:00〜・なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '店頭販売開始', when: '2027/1/1(金) 0:00〜（数量限定）', sub: 'ローソンストア100の店頭のみ・1人1点限り・なくなり次第終了', dt: '2027-01-01T00:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'ローソンストア100 福袋2027 販売開始', calDesc: 'ローソンストア100 福袋2027（1,620円）の店頭販売開始（2027/1/1 0:00〜）。数量限定・1人1点限り。' },
+        { key: 'expiry', label: 'クーポン利用期間（後半終了）', when: '2027/1/31(日)', sub: '前半 1/4〜1/17／後半 1/18〜1/31', dt: '2027-01-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '福袋クーポンの利用期間（最終）', calDesc: 'ローソンストア100 福袋2027のクーポン42枚の利用期間。前半2027/1/4〜1/17、後半1/18〜1/31。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['クーポン 42枚・1,500円相当', '無料引換券4枚（たまご6個入・食パンなど）＋値引券38枚。利用期間は前半2027/1/4〜1/17、後半1/18〜1/31。ローソンストア100の店頭販売価格（税込）からの値引き。条件は券面による'],
+        ['食品', 'お菓子とカップ麺 計7品（個別商品名は公式発表になし・定価非公表）'],
+        ['販売方式', '2027/1/1(金)0:00からローソンストア100の店頭で数量限定販売。1人1点限り・なくなり次第終了。通常のローソン・ナチュラルローソン・Lミニマートでは実施しない'],
+        ['価格', '本体1,500円（税込1,620円）']
+      ]
+    },
+    jins6600: {
+      key: 'jins6600', kind: '2027', genre: 'eyewear',
+      shortName: 'JINS福袋 6,600', voucher: 12027,
+      calName: 'JINS 2027福袋',
+      label: 'JINS 2027福袋（6,600円）',
+      name: 'JINS 2027福袋（6,600円）',
+      price: 6600, shipping: 0,
+      keywords: 'じんず JINS メガネ 福袋 メガネ購入優待券 2027円引き 優待券',
+      items: [
+        ['メガネ購入優待券 10,000円分（当たりは14,000円分）', 10000, 2, '利用期間 2027/1/4(月)〜2/28(日)｜JINS店舗でのメガネ購入に利用可（対象外店舗あり）｜通常10,000円分・当たりは14,000円分'],
+        ['2027年1年間使える優待券（会計から2,027円引き＋お連れ様メガネ購入10%オフ）', 2027, 2, '利用期間 2027/1/4(月)〜12/31(金)｜JINS店舗でのお買い物に利用可（対象外店舗あり）']
+      ],
+      sourceName: 'JINS公式',
+      links: [
+        { label: '公式FAQ・2027福袋 ↗', url: 'https://faq-jp.jins.com/jp/faq/glasses/faq_detail.html?id=202701' }
+      ],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜2027/1/1(金)から第2弾を店頭販売（数量限定・1人1点）', tone: 'pre', short: '発売前（1/1〜）' },
+        { until: null, text: '店頭販売中（1/1〜・なくなり次第終了）', tone: 'open', short: '店頭販売中' }
+      ],
+      events: [
+        { key: 'sale', label: '第2弾 店頭販売開始', when: '2027/1/1(金)〜（数量限定）', sub: '1人1点・取り置き不可｜一部店舗は当日整理券を配布｜予約分の受取は1/1〜1/11', dt: '2027-01-01T10:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'JINS 2027福袋 第2弾店頭販売', calDesc: 'JINS 2027福袋（6,600円）の第2弾店頭販売開始（2027/1/1〜・数量限定）。1人1点。' },
+        { key: 'expiry1', label: 'メガネ購入優待券の利用期限', when: '2027/2/28(日)', sub: '10,000円分（当たり14,000円分）', dt: '2027-02-28T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'メガネ購入優待券の利用期限', calDesc: 'JINS 2027福袋のメガネ購入優待券（10,000円分・当たり14,000円分）の利用期間。2027/1/4〜2/28。', alarms: 'expiry' },
+        { key: 'expiry2', label: '1年間優待の利用期限', when: '2027/12/31(金)', sub: '会計から2,027円引き＋お連れ様メガネ購入10%オフ', dt: '2027-12-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '2027年1年間使える優待の利用期限', calDesc: 'JINS 2027福袋の2027年1年間使える優待（会計から2,027円引き・お連れ様10%オフ）の利用期間。2027/1/4〜12/31。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['メガネ購入優待券', '10,000円(税込)分のJINS店舗でのメガネ購入に使える優待券。通常10,000円だが「当たり」は14,000円分。利用期間2027/1/4〜2/28。全店舗では使えない（対象外店舗あり）'],
+        ['2027年1年間使える優待券', 'JINS店舗でのお買い物で「お会計から2,027円引き」＋「お連れ様のメガネ購入10%オフ」。利用期間2027/1/4〜12/31'],
+        ['購入方法', '①オンラインショップで購入し自宅配送 ②オンラインショップで予約し店舗受取（店舗で支払い） ③店頭で購入（予約不要）。どこで買っても内容は同じ。オンラインは会員登録が必要、同じメールアドレスで購入できる福袋は1つ'],
+        ['販売状況', '予約受付 11/4 10:00〜11/23 23:59（終了）・予約分の受取 1/1〜1/11。一部店舗で12/3に始めた第1弾は完売。第2弾を2027/1/1から数量限定で店頭販売（1人1点・取り置き不可）'],
+        ['価格', '6,600円（税込）']
+      ]
+    },
+    zoff6600: {
+      key: 'zoff6600', kind: '2027', genre: 'eyewear',
+      shortName: 'Zoff×LISA LARSON福袋 6,600', voucher: 10000,
+      calName: 'Zoff×LISA LARSON 福袋2027',
+      label: 'Zoff×LISA LARSON 福袋2027（6,600円）',
+      name: 'Zoff×LISA LARSON 福袋2027（6,600円）',
+      price: 6600, shipping: 0,
+      keywords: 'ぞふ Zoff LISA LARSON リサラーソン マイキー メガネ 福袋 メガネ券 調光レンズ ラグ',
+      items: [
+        ['メガネ券 10,000円分', 10000, 2, '有効期間 2027/1/4(月)〜3/31(水)｜全国のZoff店舗で利用可（公式オンラインストア・Zolita TOKYO等除く）｜1会計1枚・10,000円未満のお釣りなし・差額支払いで利用可・他クーポン併用不可'],
+        ['調光レンズ20%OFFチケット', 0, 2, '有効期間 2027/4/1(木)〜5/31(月)｜すべての調光レンズ商品対象・フレームは対象外｜1会計1枚・国内Zoff店舗のみ'],
+        ['ひつじマイキーデザイン メガネラグ（全5色からランダム）', 0, 2, '定価非公表｜200×80.2mm・ポリエステル/TPR・対象年齢6歳以上']
+      ],
+      sourceName: 'Zoff公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://www.zoff.co.jp/shop/contents/fukubukuro.aspx' }
+      ],
+      statusRules: [
+        { until: null, text: '販売中（オンライン10/30〜／店頭は1/1初営業日〜・なくなり次第終了）', tone: 'open', short: '販売中' }
+      ],
+      events: [
+        { key: 'sale_online', label: 'オンライン販売開始', when: '2026/10/30(金) 11:00〜', sub: 'Zoff公式オンラインストア（数量限定・予定数量に達し次第終了）', dt: '2026-10-30T11:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'Zoff×LISA LARSON 福袋2027 オンライン販売開始', calDesc: 'Zoff×LISA LARSON 福袋2027（6,600円）のオンライン販売開始（10/30 11:00〜）。' },
+        { key: 'sale_store', label: '店頭販売開始', when: '2027/1/1(金)〜各店の初営業日（順次）', sub: '一部店舗で取扱なし・電話での取り置き/予約不可', dt: '2027-01-01T10:00:00+09:00', kind: 'start', nowTag: '販売中', calTitle: 'Zoff×LISA LARSON 福袋2027 店頭販売', calDesc: 'Zoff×LISA LARSON 福袋2027の店頭販売開始（2027/1/1から各店の初営業日に順次）。' },
+        { key: 'expiry', label: 'メガネ券の有効期限', when: '2027/3/31(水)', sub: 'メガネ券 10,000円分', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'Zoffメガネ券の有効期限', calDesc: 'Zoff×LISA LARSON 福袋2027のメガネ券10,000円分の有効期限。2027/1/4〜3/31。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['メガネ券 10,000円分', '有効期間2027/1/4〜3/31。全国のZoff店舗で利用可（公式オンラインストア・Zoff楽天市場店・ZOZOTOWN店・i LUMINE・Amazon・Yahoo!ショッピング・and ST・Zolita TOKYO・海外Zoffでは不可）。1会計1枚、10,000円未満のお釣りなし、差額支払いで利用可。レンズのみの購入・サングラス・パッケージ商品・雑貨・コンタクトにも利用可。他クーポン併用不可'],
+        ['調光レンズ20%OFFチケット', '有効期間2027/4/1〜5/31。すべての調光レンズ商品（ブルーライトカット付き調光・カラー調光・可視光調光含む）が対象。フレーム・完成品の調光サングラス・加工料金は対象外'],
+        ['グッズ（定価非公表）', 'ひつじマイキーデザイン「メガネラグ」（200×80.2mm・ポリエステル/TPR・全5色からランダム）'],
+        ['販売方式', '公式オンラインストア 10/30 11:00〜販売中。店頭は2027/1/1から各店の初営業日に順次発売（一部店舗取扱なし・予約/取り置き不可）。数量限定'],
+        ['価格', '6,600円（税込）']
+      ]
+    },
+    owndays6600: {
+      key: 'owndays6600', kind: '2027', genre: 'eyewear',
+      shortName: 'OWNDAYS福袋 6,600', voucher: 10000,
+      calName: 'OWNDAYS福袋2027',
+      label: 'OWNDAYS福袋2027（6,600円）',
+      name: 'OWNDAYS福袋2027（6,600円）',
+      price: 6600, shipping: 0,
+      keywords: 'おんでーず OWNDAYS メガネ 福袋 メガネ購入優待券 クーポンコード',
+      items: [
+        ['メガネ購入優待券 10,000円分', 10000, 2, 'ご利用期間 2027/1/6(水)〜3/31(水)｜6,000円(税込)以上のOWNDAYSオリジナルメガネ・サングラス・レンズ交換が対象｜1会計1枚・お釣りなし・全国店舗またはオンラインのいずれか一方で1回限り・一部店舗除外']
+      ],
+      sourceName: 'OWNDAYS公式',
+      links: [
+        { label: '公式特設ページ ↗', url: 'https://www.owndays.com/jp/ja/news/fukubukuro' },
+        { label: 'プレスリリース(11/2)', url: 'https://prtimes.jp/main/html/rd/p/000000310.000005214.html' }
+      ],
+      statusRules: [
+        { until: '2027-01-05T23:59:59+09:00', text: '販売中（オンライン11/2〜1/5・店頭12/28〜1/5）', tone: 'open', short: '販売中' },
+        { until: null, text: '販売終了（〜2027/1/5）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'sale_online', label: 'オンライン先行販売開始', when: '2026/11/2(月) 10:00〜2027/1/5(火)', sub: '数量限定・1人2点まで', dt: '2026-11-02T10:00:00+09:00', end: '2027-01-05T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: 'OWNDAYS福袋2027 オンライン販売期間', calDesc: 'OWNDAYS福袋2027（6,600円）のオンライン先行販売期間（11/2 10:00〜2027/1/5）。' },
+        { key: 'sale_store', label: '店頭販売期間', when: '2026/12/28(月)〜2027/1/5(火)', sub: '全国のOWNDAYS店舗（一部除外）・1人2点まで', dt: '2026-12-28T10:00:00+09:00', end: '2027-01-05T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: 'OWNDAYS福袋2027 店頭販売期間', calDesc: 'OWNDAYS福袋2027の店頭販売期間（12/28〜2027/1/5）。' },
+        { key: 'expiry', label: 'メガネ購入優待券の利用期限', when: '2027/3/31(水)', sub: 'メガネ購入優待券 10,000円分（利用開始1/6）', dt: '2027-03-31T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: 'OWNDAYSメガネ購入優待券の利用期限', calDesc: 'OWNDAYS福袋2027のメガネ購入優待券10,000円分の利用期間。2027/1/6〜3/31。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['メガネ購入優待券 10,000円分', 'ご利用期間2027/1/6〜3/31（購入直後は使えない）。6,000円(税込)以上のOWNDAYSオリジナルメガネ・サングラス・レンズ交換が対象。1会計1枚・お釣りなし・差額支払いで利用可。店舗またはオンラインストアのいずれか一方で1回限り。雑貨小物・他社ブランド・コラボ商品・コンタクトは対象外、他割引/クーポン/免税併用不可'],
+        ['販売方式', 'オンライン先行販売 11/2 10:00〜2027/1/5、店頭販売 12/28〜2027/1/5。1人2点まで・数量限定。対象外店舗：OWNDAYS KADENA AIR BASE店、OWNDAYS FOSTER CONSESSIONS MALL店'],
+        ['価格', '6,600円（税込）']
+      ]
+    },
+    meganeichiba11000: {
+      key: 'meganeichiba11000', kind: '2027', genre: 'eyewear',
+      shortName: '眼鏡市場福袋 11,000', voucher: 13200,
+      calName: '眼鏡市場 福袋2027（店舗限定）',
+      label: '眼鏡市場 福袋2027 店舗限定（11,000円）',
+      name: '眼鏡市場 福袋2027（11,000円）',
+      price: 11000, shipping: 0,
+      keywords: 'めがねいちば 眼鏡市場 ひつじのショーン 福袋 メガネ券 トートバッグ ブランケット',
+      items: [
+        ['メガネ券 13,200円分', 13200, 2, '有効期限 2027/2/28(日)｜福袋を購入した店舗のみで利用可｜メガネ・サングラス・スマートグラス・有料レンズ交換が対象｜1会計1枚・お釣りなし・各種クーポン併用不可｜コンタクト・補聴器・備品は対象外'],
+        ['ひつじのショーン トートバッグ', 0, 2, '定価非公表｜300×230×120mm・ボア素材｜ショーン／ビッツァー／ティミーのボールチェーンキーホルダー付き']
+      ],
+      sourceName: '眼鏡市場公式',
+      links: [
+        { label: '公式・福袋2027ページ ↗', url: 'https://www.meganeichiba.jp/lp/fukubukuro2027' },
+        { label: 'ニュースリリース(11/2)', url: 'https://prtimes.jp/main/html/rd/p/000000289.000033942.html' }
+      ],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '発売前｜2027年の各店舗営業開始日〜1/31(日)・店頭限定（宮城県と一部店舗は取扱なし）', tone: 'pre', short: '発売前（2027年初売り〜）' },
+        { until: '2027-01-31T23:59:59+09:00', text: '店頭販売中（2027年各店の営業開始日〜1/31・数量限定）', tone: 'open', short: '店頭販売中' },
+        { until: null, text: '販売終了（〜2027/1/31）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'sale', label: '店頭販売期間', when: '2027年各店舗の営業開始日〜2027/1/31(日)', sub: '全国の眼鏡市場（宮城県内・一部店舗除く）・先着・予約/取り置き不可', dt: '2027-01-01T10:00:00+09:00', end: '2027-01-31T23:59:00+09:00', kind: 'range', nowTag: '販売中', expiredTag: '終了', calTitle: '眼鏡市場 福袋2027（店舗限定）販売期間', calDesc: '眼鏡市場 福袋2027 店舗限定（11,000円）の販売期間（2027年各店の営業開始日〜1/31）。数量限定・なくなり次第終了。' },
+        { key: 'expiry', label: 'メガネ券の有効期限', when: '2027/2/28(日)', sub: 'メガネ券 13,200円分', dt: '2027-02-28T23:59:59+09:00', kind: 'deadline', passedTag: '終了', calTitle: '眼鏡市場メガネ券の有効期限', calDesc: '眼鏡市場 福袋2027のメガネ券13,200円分の有効期限。2027/2/28まで。', alarms: 'expiry' }
+      ],
+      notes: [
+        ['メガネ券 13,200円分', '有効期限2027/2/28。福袋を購入した店舗でのみ利用可。メガネ・サングラス・スマートグラス・有料レンズ交換に使える（他店購入品のレンズ交換も対象）。1会計1枚・お釣りなし・他クーポン/値引き併用不可・免税対象外。眼鏡市場オンラインショップでは不可'],
+        ['グッズ（定価非公表）', 'ひつじのショーン トートバッグ（300×230×120mm・ボア素材・ショーン/ビッツァー/ティミーのボールチェーンキーホルダー付き）'],
+        ['オンライン限定版', '9,900円・12,100円分メガネ券＋ひつじのショーンのブランケット。応募 11/2 12:00〜11/23 23:59（抽選・終了）、受取は2027年営業開始日〜1/31に応募時に選んだ店舗'],
+        ['販売方式', '店舗限定は2027年の各店舗の営業開始日から1/31まで数量限定で先着販売。予約・取り置き不可。宮城県内と一部店舗は取扱なし'],
+        ['価格', '11,000円（税込）']
+      ]
+    },
+    muji2027: {
+      key: 'muji2027', kind: '2027', genre: 'goods',
+      shortName: '無印良品 福缶 2,027', voucher: 2027,
+      calName: '無印良品 2027 福缶',
+      label: '無印良品 2027 福缶（2,027円）',
+      name: '無印良品 2027 福缶（2,027円）',
+      price: 2027, shipping: 0,
+      keywords: 'むじるし 無印良品 福缶 縁起物 ギフトカード 抽選券 店頭抽選',
+      items: [
+        ['MUJI GIFT CARD 2,027円分', 2027, 2, '無印良品のお買い物で利用可｜縁起物1点とセット', 1, 2027],
+        ['縁起物 1点（何が入っているかはお楽しみ）', 0, 2, '定価非公表｜日本各地で昔から親しまれている手づくりの縁起物から1点']
+      ],
+      sourceName: '無印良品公式',
+      links: [
+        { label: '公式・福缶特設ページ ↗', url: 'https://www.muji.com/jp/ja/special-feature/store-top/fukukan/' },
+        { label: '2027年 福缶のよくある質問 ↗', url: 'https://faq.muji.com/2027%E5%B9%B4%20%E7%A6%8F%E7%BC%B6%E3%81%AE%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F-6720413950a87db3e7c381ab' }
+      ],
+      statusRules: [
+        { until: '2027-01-01T00:00:00+09:00', text: '抽選券配布中（12/28〜各店の年内最終営業日・1人1枚・なくなり次第終了）', tone: 'open', short: '抽選券配布中' },
+        { until: '2027-01-06T10:00:00+09:00', text: '抽選券配布終了｜当選発表は2027/1/6(水) 10:00ごろ', tone: 'pre', short: '当選発表待ち' },
+        { until: '2027-01-17T23:59:59+09:00', text: '当選者購入期間中（1/6〜1/17・抽選券を受け取った店舗のみ）', tone: 'open', short: '当選者購入期間' },
+        { until: null, text: '受取終了（〜2027/1/17）', tone: 'end', short: '終了' }
+      ],
+      events: [
+        { key: 'ticket', label: '抽選券配布期間', when: '2026/12/28(月)〜各店の年内最終営業日', sub: '対象店舗で1人1枚・1店舗のみ・予定枚数に達し次第終了（会員登録・買い物不要）', dt: '2026-12-28T10:00:00+09:00', end: '2026-12-31T23:59:00+09:00', kind: 'range', nowTag: '配布中', expiredTag: '配布終了', calTitle: '無印良品 2027 福缶 抽選券配布', calDesc: '無印良品 2027 福缶の抽選券配布（12/28〜各店の年内最終営業日）。1人1枚・1店舗のみ・なくなり次第終了。' },
+        { key: 'announce', label: '当選結果発表', when: '2027/1/6(水) 10:00ごろ', sub: '公式特設ページまたは店頭で当たりの漢字を確認', dt: '2027-01-06T10:00:00+09:00', kind: 'moment', passedTag: '発表済', calTitle: '無印良品 2027 福缶 当選発表', calDesc: '無印良品 2027 福缶の当選結果発表（2027/1/6 10:00ごろ）。公式特設ページまたは店頭で確認。' },
+        { key: 'pickup', label: '当選者購入期間', when: '2027/1/6(水)〜1/17(日)', sub: '抽選券を受け取った店舗で、当選した抽選券の原本を提示して購入', dt: '2027-01-06T10:00:00+09:00', end: '2027-01-17T23:59:00+09:00', kind: 'range', nowTag: '購入期間中', expiredTag: '終了', calTitle: '無印良品 2027 福缶 当選者購入期間', calDesc: '無印良品 2027 福缶（2,027円）の当選者購入期間（2027/1/6〜1/17）。抽選券を受け取った店舗のみ。' }
+      ],
+      notes: [
+        ['福缶の内容', '日本各地の手づくりの縁起物1点（何が入っているかはお楽しみ）＋2,027円分のMUJI GIFT CARD 1枚。価格は2,027円（税込）'],
+        ['抽選方法', '2027年はネットストアの抽選なし。12/28から各店の年内最終営業日まで、対象店舗で抽選券を配布（1人1枚・1店舗のみ・会員登録や買い物は不要）。抽選券にはランダムな漢字が1文字書かれており、1/6 10:00ごろ公式ページ/店頭で当たりの漢字を発表'],
+        ['購入', '当選者は2027/1/6〜1/17に、抽選券を受け取った店舗で抽選券の原本を提示して購入。他店舗での受取・配送・購入店舗変更は不可。期間内に購入しないと自動キャンセル'],
+        ['注意', '抽選券の紛失・写真/コピーは無効、再発行なし。代理で複数の当選券を引き換えることは不可。ネットストアはシステムメンテナンス中のため今年は店頭抽選のみ'],
+        ['対象店舗', '無印良品・無印良品500・MUJI・Found MUJI・MUJI to GO・MUJI com（一部除外店舗あり）'],
+        ['価格', '2,027円（税込）']
+      ]
     }
   };
 
@@ -3673,8 +4412,10 @@
       if (presetFilter === 'buy') { if (r.st.tone === 'end') return false; }
       else if (presetFilter === 'payback') { if (!(r.p.voucher && r.p.voucher >= r.p.price)) return false; }
       else if (presetFilter === 'end') { if (r.st.tone !== 'end') return false; }
-      else if (presetFilter === 'cafe') { if (r.p.genre !== 'cafe') return false; }
-      else if (presetFilter === 'food') { if (r.p.genre !== 'food') return false; }
+      else if (presetFilter === 'eat') { if (r.p.genre !== 'cafe' && r.p.genre !== 'food') return false; }
+      else if (presetFilter === 'sweets') { if (r.p.genre !== 'sweets') return false; }
+      else if (presetFilter === 'goods') { if (r.p.genre !== 'goods' && r.p.genre !== 'eyewear' && r.p.genre !== 'electronics' && r.p.genre !== 'hobby') return false; }
+      else if (presetFilter === 'conv') { if (r.p.genre !== 'convenience') return false; }
       if (q) {
         var hay = normSearch([r.p.shortName, r.p.label, r.p.name, r.p.keywords, r.p.sourceName].join(' '));
         if (hay.indexOf(q) < 0) return false;
@@ -3982,481 +4723,6 @@
   window.addEventListener('resize', function () { onScroll(); autoGrowAll(); });
 
   /* ------------------------------------------------------------
-   * v7: URL・文章から自動読み込み
-   * ------------------------------------------------------------ */
-  var importTab = 'url';
-  var importBusy = false;
-
-  function setImportTab(tab, focus) {
-    importTab = (tab === 'text' || tab === 'photo') ? tab : 'url';
-    var isUrl = importTab === 'url', isText = importTab === 'text', isPhoto = importTab === 'photo';
-    $impTabUrl.classList.toggle('active', isUrl);
-    $impTabText.classList.toggle('active', isText);
-    $impTabPhoto.classList.toggle('active', isPhoto);
-    $impTabUrl.setAttribute('aria-selected', isUrl ? 'true' : 'false');
-    $impTabText.setAttribute('aria-selected', isText ? 'true' : 'false');
-    $impTabPhoto.setAttribute('aria-selected', isPhoto ? 'true' : 'false');
-    $impPaneUrl.hidden = !isUrl;
-    $impPaneText.hidden = !isText;
-    $impPanePhoto.hidden = !isPhoto;
-    $importNote.classList.toggle('is-warn', isPhoto);
-    $importNote.textContent = isPhoto
-      ? '※画像からの自動読み取りは誤認識が起きやすいです。金額・枚数・期限を必ずご確認ください。'
-      : (isText
-        ? '告知文やXポストを貼って価格・中身・期限を電卓へ（自動抽出・要確認）。'
-        : 'URLのページから価格・中身を読み取って電卓へ。取れないページは「文章コピペ」へ（自動抽出・要確認）。');
-    if (isPhoto) preloadOcrEngine();
-    if (focus) {
-      try { (isText ? $importText : (isUrl ? $importUrl : $importPhotoInput)).focus(); } catch (e) {}
-    }
-  }
-
-  function hideImportMsg() {
-    $importMsg.hidden = true;
-    $importMsg.textContent = '';
-  }
-
-  function showImportMsg(kind, text, ctaLabel) {
-    $importMsg.hidden = false;
-    $importMsg.className = 'imp-msg ' + kind;
-    $importMsg.textContent = '';
-    var span = document.createElement('span');
-    span.textContent = text;
-    $importMsg.appendChild(span);
-    if (ctaLabel) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'imp-cta';
-      b.textContent = ctaLabel;
-      b.addEventListener('click', function () {
-        setImportTab('text', false);
-        try { $importText.focus(); $importText.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
-      });
-      $importMsg.appendChild(document.createElement('br'));
-      $importMsg.appendChild(b);
-    }
-  }
-
-  function setImportBusy(busy) {
-    importBusy = !!busy;
-    $importUrlBtn.disabled = importBusy;
-    $importTextBtn.disabled = importBusy;
-    if (importTab === 'url') {
-      if (importBusy) {
-        $importUrlBtn.textContent = '';
-        var sp = document.createElement('span'); sp.className = 'spinner'; sp.setAttribute('aria-hidden', 'true');
-        $importUrlBtn.appendChild(sp);
-        $importUrlBtn.appendChild(document.createTextNode('読み込み中…'));
-      } else {
-        $importUrlBtn.textContent = '読み込む';
-      }
-    } else {
-      $importTextBtn.textContent = importBusy ? '読み取り中…' : '自動で読み取る';
-    }
-  }
-
-  function safeHttpUrl(u) {
-    var s = String(u == null ? '' : u).trim();
-    if (!s) return '';
-    try {
-      var x = new URL(s, location.href);
-      if (x.protocol === 'http:' || x.protocol === 'https:') return x.href;
-    } catch (e) {}
-    return '';
-  }
-
-  function applyImportData(data, sourceUrl) {
-    var items = [];
-    var list = Array.isArray(data.items) ? data.items : [];
-    for (var i = 0; i < list.length; i++) {
-      var it = list[i];
-      if (!it || !it.name) continue;
-      var nm = String(it.name).replace(/\s+/g, ' ').trim().slice(0, 60);
-      var note = it.note ? String(it.note).slice(0, 120) : '';
-      if (it.qty && it.unitPrice) {
-        items.push(newItem(nm, '', 2, note, it.qty, it.unitPrice, it.unitLabel || '枚'));
-      } else {
-        var p = (typeof it.price === 'number' && it.price > 0) ? fmtComma(it.price) : '';
-        items.push(newItem(nm, p, 2, note));
-      }
-    }
-    if (!items.length && data.voucher > 0) {
-      items.push(newItem((data.voucherLabel || '商品券・クーポン') + ' ' + fmt(data.voucher) + '分', fmtComma(data.voucher), 2, data.deadline ? ('有効期限 ' + data.deadline + '（自動抽出・要確認）') : ''));
-    }
-    var title = String(data.title || '').replace(/\s+/g, ' ').trim().slice(0, 40);
-    if (state.tab === 'secret') setTab('known');
-    state.name = title;
-    state.price = (typeof data.price === 'number' && data.price > 0) ? fmtComma(data.price) : '';
-    state.shipping = (typeof data.shipping === 'number' && data.shipping >= 0) ? fmtComma(data.shipping) : '';
-    state.items = items;
-    state.presetId = null;
-    renderPresetGrid();
-    syncKnownInputs();
-    renderItems();
-    markPreset();
-    update();
-    renderImportPreview(data, sourceUrl);
-    toast('読み込みました。内容は要確認！');
-  }
-
-  function renderImportPreview(data, sourceUrl) {
-    var box = $importPreview;
-    box.textContent = '';
-    box.hidden = false;
-
-    var head = document.createElement('div');
-    head.className = 'imp-pv-head';
-    var isPhotoSrc = !!(data && data.source === 'photo');
-    var hb = document.createElement('b'); hb.textContent = isPhotoSrc ? '📷 読み取った内容（写真）' : '📥 読み取った内容';
-    var badge = document.createElement('span'); badge.className = 'imp-badge'; badge.textContent = '要確認';
-    var close = document.createElement('button');
-    close.type = 'button'; close.className = 'imp-pv-close'; close.setAttribute('aria-label', '読み取り結果を閉じる'); close.textContent = '×';
-    close.addEventListener('click', function () { box.hidden = true; box.textContent = ''; });
-    head.appendChild(hb); head.appendChild(badge); head.appendChild(close);
-    box.appendChild(head);
-
-    var dl = document.createElement('dl');
-    dl.className = 'imp-pv-grid';
-    function addRow(label, value, miss) {
-      var dt = document.createElement('dt'); dt.textContent = label;
-      var dd = document.createElement('dd'); dd.textContent = value;
-      if (miss) dd.className = 'is-miss';
-      dl.appendChild(dt); dl.appendChild(dd);
-    }
-    var hasPrice = (typeof data.price === 'number' && data.price > 0);
-    addRow('福袋名', data.title ? String(data.title) : '取得できず（手入力でお願いします）', !data.title);
-    addRow('販売価格', hasPrice ? fmt(data.price) + (data.priceCandidates && data.priceCandidates.length > 1 ? '（候補' + data.priceCandidates.length + '件・要確認）' : '（要確認）') : '取得できず（手入力でお願いします）', !hasPrice);
-    addRow('送料', (typeof data.shipping === 'number') ? (data.shipping === 0 ? '無料' : fmt(data.shipping)) : '未取得（手入力でお願いします）', !(typeof data.shipping === 'number'));
-    if (data.voucher > 0) addRow('商品券・クーポン', fmt(data.voucher) + '分' + (data.voucherLabel ? '（' + data.voucherLabel + '）' : ''), false);
-    addRow('期限', data.deadline ? String(data.deadline) : '取得できず（要確認）', !data.deadline);
-    if (data.saleDate) addRow('販売日', String(data.saleDate), false);
-    box.appendChild(dl);
-
-    var items = Array.isArray(data.items) ? data.items : [];
-    if (items.length) {
-      var ul = document.createElement('ul'); ul.className = 'imp-pv-items';
-      var maxShow = 6;
-      for (var i = 0; i < Math.min(items.length, maxShow); i++) {
-        var it = items[i];
-        var li = document.createElement('li');
-        var val = (typeof it.price === 'number' && it.price > 0) ? fmt(it.price) : '金額未取得・要確認';
-        li.textContent = '・' + String(it.name);
-        var em = document.createElement('em'); em.textContent = '（' + val + '）';
-        li.appendChild(em);
-        ul.appendChild(li);
-      }
-      if (items.length > maxShow) {
-        var more = document.createElement('li');
-        more.textContent = '… 他 ' + (items.length - maxShow) + '件（下の「中身アイテム」に全部入っています）';
-        ul.appendChild(more);
-      }
-      box.appendChild(ul);
-    }
-
-    if (Array.isArray(data.warnings) && data.warnings.length) {
-      var wl = document.createElement('ul'); wl.className = 'imp-pv-warns';
-      for (var w = 0; w < Math.min(data.warnings.length, 4); w++) {
-        var wli = document.createElement('li'); wli.textContent = '⚠ ' + String(data.warnings[w]); wl.appendChild(wli);
-      }
-      box.appendChild(wl);
-    }
-
-    var foot = document.createElement('div'); foot.className = 'imp-pv-foot';
-    var note = document.createElement('p'); note.className = 'imp-pv-note';
-    note.textContent = isPhotoSrc
-      ? '※ 画像からの自動読み取りは誤認識が起きやすいです。金額・枚数・期限を必ずご確認ください。'
-      : '※ 自動抽出のため、必ず内容・価格・期限をご確認・修正してください（◎◯△は仮に「◎」です）。';
-    foot.appendChild(note);
-    var safe = safeHttpUrl(sourceUrl || data.finalUrl || data.url || '');
-    if (safe) {
-      var a = document.createElement('a'); a.className = 'imp-pv-src'; a.href = safe; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.textContent = '元のページを開く ↗';
-      foot.appendChild(a);
-    }
-    box.appendChild(foot);
-  }
-
-  function handleImportError(data) {
-    var msg = (data && data.error && data.error.message) ? data.error.message : '読み込みに失敗しました。';
-    if (!/[。．.!！?？]$/.test(msg)) msg += '。';
-    showImportMsg('error', '⚠ ' + msg + ' ページの文字をコピーして貼るだけでも読み取れます。', '📋 文章コピペに切り替える');
-  }
-
-  function runUrlImport() {
-    if (importBusy) return;
-    var raw = $importUrl.value.trim();
-    if (!raw) { showImportMsg('error', 'URLを貼ってください。', ''); try { $importUrl.focus(); } catch (e) {} return; }
-    if (!/^https?:\/\//i.test(raw)) { showImportMsg('error', 'http:// または https:// で始まるURLを貼ってください。', ''); try { $importUrl.focus(); } catch (e) {} return; }
-    hideImportMsg();
-    $importPreview.hidden = true; $importPreview.textContent = '';
-    setImportBusy(true);
-    var ctl = new AbortController();
-    var to = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 15000);
-    fetch('/api/fukubukuro-import', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: raw }),
-      credentials: 'omit',
-      signal: ctl.signal
-    }).then(function (res) {
-      return res.text().then(function (txt) {
-        var data = null;
-        try { data = JSON.parse(txt); } catch (e) {}
-        return { res: res, data: data };
-      });
-    }).then(function (r) {
-      clearTimeout(to);
-      setImportBusy(false);
-      if (r.res.ok && r.data && r.data.ok) {
-        var d = r.data;
-        var usable = (typeof d.price === 'number' && d.price > 0) || (Array.isArray(d.items) && d.items.length > 0) || (d.voucher > 0);
-        if (!usable) {
-          var wm = (d.warnings && d.warnings[0]) ? String(d.warnings[0]) : 'ページから価格や中身を読み取れませんでした。';
-          if (!/[。．.!！?？]$/.test(wm)) wm += '。';
-          showImportMsg('error', '⚠ ' + wm + ' ページの文字をコピーして貼るだけでも読み取れます。', '📋 文章コピペに切り替える');
-          return;
-        }
-        applyImportData(d, d.finalUrl || raw);
-      } else {
-        handleImportError(r.data);
-      }
-    }).catch(function (e) {
-      clearTimeout(to);
-      setImportBusy(false);
-      if (ctl.signal.aborted) showImportMsg('error', '⚠ 読み込みに時間がかかりすぎました（タイムアウト）。ページの文字をコピーして貼るだけでも読み取れます。', '📋 文章コピペに切り替える');
-      else showImportMsg('error', '⚠ 読み込みに失敗しました。通信環境を確認するか、ページの文字をコピーして貼ってみてください。', '📋 文章コピペに切り替える');
-    });
-  }
-
-  function runTextImport() {
-    if (importBusy) return;
-    var txt = $importText.value;
-    if (!txt || txt.trim().length < 4) { showImportMsg('error', '福袋の告知文やポストの文章を貼り付けてください。', ''); try { $importText.focus(); } catch (e) {} return; }
-    var P = window.FukubukuroParse;
-    if (!P) { showImportMsg('error', '読み取り機能を読み込めませんでした。ページを再読み込みしてください。', ''); return; }
-    hideImportMsg();
-    $importPreview.hidden = true; $importPreview.textContent = '';
-    var r;
-    try { r = P.extractFromText(txt, { source: 'text' }); }
-    catch (e) { showImportMsg('error', '文章を読み取れませんでした。もう一度お試しください。', ''); return; }
-    var usable = (typeof r.price === 'number' && r.price > 0) || (r.items && r.items.length > 0) || (r.voucher > 0);
-    if (!usable) {
-      showImportMsg('error', '⚠ 価格や中身を読み取れませんでした。福袋の価格（例：3,900円）や中身が書かれた文を貼ってみてください。', '');
-      return;
-    }
-    applyImportData(r, '');
-  }
-
-  /* ------------------------------------------------------------
-   * v8: 写真・スクショから文字読み取り（端末内OCR / 遅延読み込み）
-   * ------------------------------------------------------------ */
-  var ocrBusy = false;
-  var ocrToken = 0;
-  var ocrEngineLoading = false;
-  var ocrEngineReady = false;
-  var ocrThumbUrl = '';
-
-  function ocrSetBusy(busy) {
-    ocrBusy = !!busy;
-    $importPhotoInput.disabled = ocrBusy;
-    $impPhotoDrop.classList.toggle('busy', ocrBusy);
-    $impOcrReRun.disabled = ocrBusy;
-  }
-
-  function ocrRenderProgress(percent, label, stateName) {
-    var pct = Math.max(0, Math.min(100, Math.round(percent || 0)));
-    $impOcrBox.hidden = false;
-    $impOcrStatus.classList.toggle('err', stateName === 'err');
-    $impOcrStatus.textContent = label + (stateName === 'done' || stateName === 'err' ? '' : ' ' + pct + '%');
-    $impOcrFill.style.width = pct + '%';
-    $impOcrTrack.setAttribute('aria-valuenow', String(pct));
-    $impOcrTrack.classList.toggle('done', stateName === 'done');
-  }
-
-  function ocrEngineFailMsg(err) {
-    var code = err && err.code;
-    var msg = '読み取りエンジンを読み込めませんでした（通信環境をご確認ください）。「📋 文章コピペ」か手入力でどうぞ。';
-    if (code === 'timeout') msg = '読み取りエンジンの準備に時間がかかりすぎました（タイムアウト）。通信環境をご確認のうえ、もう一度お試しください。';
-    showImportMsg('error', '⚠ ' + msg, '📋 文章コピペに切り替える');
-  }
-
-  // 「📷 写真から」タブを開いたときだけ、エンジン（Tesseract.js）をCDNから遅延読み込み
-  function preloadOcrEngine() {
-    var O = window.FukubukuroOcr;
-    if (!O || ocrEngineReady || ocrEngineLoading || ocrBusy) return;
-    ocrEngineLoading = true;
-    O.setProgressHandler(function (st) {
-      if (ocrBusy) return;
-      if (st.phase === 'done') return;
-      $impOcrThumb.hidden = true;
-      ocrRenderProgress(st.percent, st.label, 'run');
-    });
-    O.ensureEngine().then(function () {
-      ocrEngineLoading = false;
-      ocrEngineReady = true;
-      if (!ocrBusy) { $impOcrBox.hidden = true; $impOcrStatus.classList.remove('err'); $impOcrStatus.textContent = ''; }
-    }).catch(function (err) {
-      ocrEngineLoading = false;
-      if (ocrBusy) return;
-      $impOcrBox.hidden = true;
-      ocrEngineFailMsg(err);
-    });
-  }
-
-  function revokeThumb() {
-    if (ocrThumbUrl) { try { URL.revokeObjectURL(ocrThumbUrl); } catch (e) {} ocrThumbUrl = ''; }
-  }
-
-  function ocrUsable(r) {
-    return !!r && ((typeof r.price === 'number' && r.price > 0) || (r.items && r.items.length > 0) || (r.voucher > 0));
-  }
-
-  function runPhotoImport(file) {
-    if (ocrBusy) return;
-    if (!file) return;
-    var typeOk = /^image\//i.test(file.type || '') || /\.(png|jpe?g|webp|gif|bmp|heic|heif)$/i.test(file.name || '');
-    if (!typeOk) {
-      showImportMsg('error', '⚠ 画像ファイルを選んでください（JPG・PNG・スクリーンショットなど）。', '');
-      return;
-    }
-    var O = window.FukubukuroOcr;
-    if (!O) {
-      showImportMsg('error', '⚠ 読み取り機能を読み込めませんでした。ページを再読み込みしてください。', '');
-      return;
-    }
-    hideImportMsg();
-    $importPreview.hidden = true; $importPreview.textContent = '';
-    $impOcrTextBox.hidden = true; $impOcrTextBox.open = false; $impOcrText.value = '';
-    revokeThumb();
-    try { ocrThumbUrl = URL.createObjectURL(file); $impOcrThumb.src = ocrThumbUrl; } catch (e) {}
-    $impOcrThumb.hidden = false;
-    ocrSetBusy(true);
-    var myToken = ++ocrToken;
-    $impOcrTrack.classList.remove('done');
-    ocrRenderProgress(2, '画像を準備中', 'run');
-    O.setProgressHandler(function (st) {
-      if (myToken !== ocrToken) return;
-      if (st.phase === 'done') return;
-      ocrRenderProgress(st.percent, st.label, 'run');
-    });
-    O.recognize(file).then(function (res) {
-      if (myToken !== ocrToken) return;
-      ocrSetBusy(false);
-      ocrEngineReady = true;
-      var sec = ((res.ms || 0) / 1000).toFixed(1);
-      var txt = res.text || '';
-      var confTxt = (res.confidence != null) ? ('・確信度' + res.confidence + '%') : '';
-      $impOcrText.value = txt;
-      if (!txt || txt.replace(/\s/g, '').length < 2) {
-        ocrRenderProgress(100, '文字が見つかりませんでした（' + sec + '秒）', 'err');
-        $impOcrTextBox.hidden = true;
-        showImportMsg('error', '⚠ 画像から文字を読み取れませんでした。文字がはっきり写った写真・スクショで試すか、「📋 文章コピペ」・手入力でどうぞ。', '📋 文章コピペに切り替える');
-        return;
-      }
-      var P = window.FukubukuroParse;
-      if (!P) {
-        ocrRenderProgress(100, '読み取り機能を読み込めませんでした', 'err');
-        showImportMsg('error', '⚠ 読み取り機能を読み込めませんでした。ページを再読み込みしてください。', '');
-        return;
-      }
-      var r;
-      try { r = P.extractFromText(txt, { source: 'photo' }); }
-      catch (e) {
-        ocrRenderProgress(100, '読み取り完了（' + sec + '秒）／解析できませんでした', 'err');
-        showImportMsg('error', '⚠ 読み取ったテキストを解析できませんでした。手入力で入れてください。', '');
-        return;
-      }
-      $impOcrTextBox.hidden = false;
-      if (!ocrUsable(r)) {
-        ocrRenderProgress(100, '読み取り完了（' + sec + '秒）／価格・中身は見つかりませんでした', 'err');
-        $impOcrTextBox.open = true;
-        showImportMsg('error', '⚠ 価格や中身を自動で読み取れませんでした。下の「読み取ったテキスト」を直して「再解析」するか、手入力してください。', '');
-        try { $impOcrTextBox.scrollIntoView({ block: 'nearest' }); } catch (e) {}
-        return;
-      }
-      ocrRenderProgress(100, '読み取り完了（' + sec + '秒' + confTxt + '）', 'done');
-      applyImportData(r, '');
-    }).catch(function (err) {
-      if (myToken !== ocrToken) return;
-      ocrSetBusy(false);
-      ocrRenderProgress(100, '読み取れませんでした', 'err');
-      var code = err && err.code;
-      if (code === 'decode') {
-        showImportMsg('error', '⚠ 画像を読み込めませんでした。JPG・PNGの写真かスクリーンショットを選んでください。', '');
-      } else if (code === 'timeout') {
-        showImportMsg('error', '⚠ 文字の読み取りに時間がかかりすぎました（タイムアウト）。もう一度お試しいただくか、「📋 文章コピペ」か手入力でどうぞ。', '📋 文章コピペに切り替える');
-      } else if (code === 'network' || code === 'engine' || code === 'recognize') {
-        showImportMsg('error', '⚠ 読み取りエンジンを読み込めませんでした（通信環境をご確認ください）。「📋 文章コピペ」か手入力でどうぞ。', '📋 文章コピペに切り替える');
-      } else {
-        showImportMsg('error', '⚠ 写真からの読み取りに失敗しました。「📋 文章コピペ」か手入力でどうぞ。', '📋 文章コピペに切り替える');
-      }
-    });
-  }
-
-  function runOcrReparse() {
-    if (ocrBusy) return;
-    var txt = $impOcrText.value;
-    if (!txt || txt.trim().length < 2) {
-      showImportMsg('error', 'テキストを入力してから「再解析」を押してください。', '');
-      return;
-    }
-    var P = window.FukubukuroParse;
-    if (!P) {
-      showImportMsg('error', '読み取り機能を読み込めませんでした。ページを再読み込みしてください。', '');
-      return;
-    }
-    hideImportMsg();
-    var r;
-    try { r = P.extractFromText(txt, { source: 'photo' }); }
-    catch (e) { showImportMsg('error', 'テキストを読み取れませんでした。もう一度お試しください。', ''); return; }
-    if (!ocrUsable(r)) {
-      showImportMsg('error', '⚠ 価格や中身を読み取れませんでした。金額（例：3,900円）や中身が分かるように直してみてください。', '');
-      return;
-    }
-    $impOcrTrack.classList.add('done');
-    $impOcrStatus.classList.remove('err');
-    $impOcrStatus.textContent = '修正したテキストで再解析しました';
-    applyImportData(r, '');
-  }
-
-  $impTabUrl.addEventListener('click', function () { setImportTab('url'); });
-  $impTabText.addEventListener('click', function () { setImportTab('text'); });
-  $impTabPhoto.addEventListener('click', function () { setImportTab('photo'); });
-  $importPhotoInput.addEventListener('change', function () {
-    var f = $importPhotoInput.files && $importPhotoInput.files[0];
-    if (f) runPhotoImport(f);
-    try { $importPhotoInput.value = ''; } catch (e) {}
-  });
-  $impOcrReRun.addEventListener('click', runOcrReparse);
-  (function () {
-    var drop = $impPhotoDrop;
-    if (!drop) return;
-    ['dragenter', 'dragover'].forEach(function (ev) {
-      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('drag'); });
-    });
-    ['dragleave', 'dragend'].forEach(function (ev) {
-      drop.addEventListener(ev, function () { drop.classList.remove('drag'); });
-    });
-    drop.addEventListener('drop', function (e) {
-      e.preventDefault();
-      drop.classList.remove('drag');
-      var dt = e.dataTransfer;
-      var f = dt && dt.files && dt.files[0];
-      if (f) { setImportTab('photo'); runPhotoImport(f); }
-    });
-  })();
-  $importUrlBtn.addEventListener('click', runUrlImport);
-  $importUrl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runUrlImport(); } });
-  $importTextBtn.addEventListener('click', runTextImport);
-  $importTextClear.addEventListener('click', function () {
-    $importText.value = '';
-    hideImportMsg();
-    $importPreview.hidden = true; $importPreview.textContent = '';
-    try { $importText.focus(); } catch (e) {}
-  });
-  setImportTab('url');
-
-  /* ------------------------------------------------------------
    * Init
    * ------------------------------------------------------------ */
   var saved = loadState();
@@ -4478,13 +4744,7 @@
     state: function () { return state; },
     presets: function () { return PRESETS; },
     toggleCompare: toggleCompare,
-    presetFace: presetFace,
-    applyImportData: applyImportData,
-    setImportTab: setImportTab,
-    runTextImport: runTextImport,
-    runPhotoImport: runPhotoImport,
-    runOcrReparse: runOcrReparse,
-    importTab: function () { return importTab; }
+    presetFace: presetFace
   };
 })();
 </script>
