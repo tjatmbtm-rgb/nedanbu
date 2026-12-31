@@ -496,6 +496,45 @@
   .pm-more .pm-src{display:block;line-height:1.5}
   .pm-more .pm-sched{margin-top:5px}
 
+  /* ---------- v7: URL・文章から自動読み込み ---------- */
+  .card-import{margin-top:10px;padding:10px 12px 11px;order:1}
+  .imp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .imp-tabs{display:inline-flex;background:#EFEDE7;border-radius:10px;padding:2px;gap:2px}
+  .imp-tab{appearance:none;border:none;background:transparent;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:800;color:#6E7572;line-height:1.2;white-space:nowrap}
+  .imp-tab.active{background:#fff;color:var(--accent-ink);box-shadow:0 1px 2px rgba(27,33,31,.10)}
+  .imp-free{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+  .imp-row{display:flex;gap:6px;align-items:stretch}
+  .imp-row input{flex:1 1 auto;min-width:0;height:42px;border:1.5px solid var(--field-line);border-radius:12px;background:#fff;padding:0 10px;font-size:15px;font-weight:700;color:var(--ink);outline:none;line-height:1.2}
+  .imp-row input:focus,.imp-row textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,123,99,.14)}
+  .imp-row input::placeholder,.imp-row textarea::placeholder{color:#A9AFAC;font-weight:600;font-size:12.5px}
+  .imp-go{flex:0 0 auto;appearance:none;border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:12px;padding:0 14px;min-height:42px;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+  .imp-go:disabled{opacity:.65}
+  .imp-go .spinner{width:12px;height:12px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:impSpin .7s linear infinite;display:inline-block}
+  @keyframes impSpin{to{transform:rotate(360deg)}}
+  .imp-clear{flex:0 0 auto;appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink2);border-radius:12px;padding:0 12px;min-height:42px;font-size:12px;font-weight:800}
+  #impPaneText textarea{width:100%;min-height:66px;border:1.5px solid var(--field-line);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink);outline:none;resize:vertical;display:block;margin-bottom:6px;font-family:inherit}
+  .imp-note{margin:7px 1px 0;font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.55}
+  .imp-msg{margin-top:7px;border-radius:10px;padding:7px 9px;font-size:11px;font-weight:700;line-height:1.55}
+  .imp-msg.error{background:var(--bad-bg);border:1px solid var(--bad-line);color:var(--bad)}
+  .imp-msg.info{background:var(--accent-soft);border:1px solid var(--good-line);color:var(--accent-ink)}
+  .imp-msg .imp-cta{display:inline-flex;align-items:center;gap:4px;margin-top:5px;appearance:none;border:1.5px solid var(--accent);background:#fff;color:var(--accent-ink);border-radius:9px;padding:5px 10px;font-size:11px;font-weight:800;line-height:1.3}
+  .imp-preview{margin-top:8px;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 10px 9px}
+  .imp-pv-head{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+  .imp-pv-head b{font-size:11.5px;font-weight:800;color:var(--ink)}
+  .imp-badge{margin-left:auto;font-size:9px;font-weight:800;color:var(--mid);background:var(--mid-bg);border:1px solid var(--mid-line);border-radius:999px;padding:0 6px;line-height:1.6}
+  .imp-pv-close{appearance:none;border:none;background:transparent;color:var(--muted);font-size:15px;line-height:1;padding:2px 3px}
+  .imp-pv-grid{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:0;font-size:10.5px;line-height:1.5}
+  .imp-pv-grid dt{color:var(--muted);font-weight:800;white-space:nowrap}
+  .imp-pv-grid dd{margin:0;color:var(--ink);font-weight:800;overflow-wrap:anywhere;min-width:0}
+  .imp-pv-grid dd.is-miss{color:var(--muted);font-weight:700}
+  .imp-pv-items{margin:6px 0 0;padding:5px 0 0;list-style:none;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line2)}
+  .imp-pv-items li{font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.45;overflow-wrap:anywhere}
+  .imp-pv-items li em{font-style:normal;color:var(--muted);font-weight:700;margin-left:4px}
+  .imp-pv-warns{margin:5px 0 0;padding:0;list-style:none;font-size:10px;font-weight:700;color:var(--mid);line-height:1.5}
+  .imp-pv-foot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px}
+  .imp-pv-note{flex:1 1 100%;margin:0;font-size:9.5px;font-weight:700;color:var(--bad);line-height:1.5}
+  .imp-pv-src{font-size:10.5px;font-weight:800;color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+
   @media (min-width: 1000px){
     .wrap{max-width:1140px;padding:26px 24px 44px}
     .head h1{font-size:32px}
@@ -591,6 +630,35 @@
         </div>
       </div>
       <p class="hero-note" id="heroNote">販売価格を入れると、その場で判定が出ます。</p>
+    </section>
+
+    <!-- =========================================================
+         v7 : URL・文章から自動読み込み（コンパクト）
+    ========================================================= -->
+    <section class="card card-import" id="importCard" aria-label="URL・文章から自動読み込み">
+      <div class="imp-head">
+        <div class="imp-tabs" role="tablist" aria-label="読み込み方法">
+          <button type="button" class="imp-tab active" id="impTabUrl" role="tab" aria-selected="true" aria-controls="impPaneUrl">🔗 URLから</button>
+          <button type="button" class="imp-tab" id="impTabText" role="tab" aria-selected="false" aria-controls="impPaneText">📋 文章コピペ</button>
+        </div>
+        <span class="imp-free">自動読み取り</span>
+      </div>
+      <div id="impPaneUrl" role="tabpanel" aria-labelledby="impTabUrl">
+        <div class="imp-row">
+          <input id="importUrl" type="url" inputmode="url" placeholder="福袋ページのURLを貼る" autocomplete="off" aria-label="福袋ページのURL">
+          <button type="button" class="imp-go" id="importUrlBtn">読み込む</button>
+        </div>
+      </div>
+      <div id="impPaneText" role="tabpanel" aria-labelledby="impTabText" hidden>
+        <textarea id="importText" rows="3" placeholder="福袋の告知文やXポストを貼り付け（例：福袋 3,900円 内容：ドリンクチケット5枚…）" aria-label="福袋の文章"></textarea>
+        <div class="imp-row">
+          <button type="button" class="imp-go" id="importTextBtn">自動で読み取る</button>
+          <button type="button" class="imp-clear" id="importTextClear">クリア</button>
+        </div>
+      </div>
+      <p class="imp-note" id="importNote">URLのページから価格・中身を読み取って電卓に入れます。取れないページは「文章コピペ」へ（自動抽出なので要確認）。</p>
+      <div class="imp-msg" id="importMsg" hidden role="status" aria-live="polite"></div>
+      <div class="imp-preview" id="importPreview" hidden></div>
     </section>
 
     <section class="presets" aria-label="2027公式プリセット">
@@ -796,7 +864,7 @@
 
   <footer class="foot">
     <a class="x-link" href="https://x.com/nedanbu" target="_blank" rel="noopener noreferrer">𝕏 ねだん部（@nedanbu）を見る</a>
-    <p class="foot-note">※ 2027福袋のプリセットは各社公式発表ベースの参考値です（2026年12月31日時点）。定価は目安なので、実際の価格・発売状況はお店や公式で確認してね。<br>入力内容はこの端末の中にだけ保存されます（外部送信なし）。</p>
+    <p class="foot-note">※ 2027福袋のプリセットは各社公式発表ベースの参考値です（2026年12月31日時点）。定価は目安なので、実際の価格・発売状況はお店や公式で確認してね。<br>入力内容はこの端末の中にだけ保存されます（URL読み込み時のみ、貼ったURLをねだん部サーバー経由で取得します）。</p>
   </footer>
 </div>
 
@@ -814,6 +882,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="./fukubukuro-parse.js"></script>
 <script>
 (function () {
   'use strict';
@@ -850,7 +919,11 @@
     $toast = $('toast'),
     $rateFaceChip = $('rateFaceChip'), $secRateChip = $('secRateChip'),
     $presetSearch = $('presetSearch'), $presetSearchClear = $('presetSearchClear'), $presetSort = $('presetSort'),
-    $compareWrap = $('compareWrap'), $compareBar = $('compareBar'), $comparePanel = $('comparePanel');
+    $compareWrap = $('compareWrap'), $compareBar = $('compareBar'), $comparePanel = $('comparePanel'),
+    $importUrl = $('importUrl'), $importUrlBtn = $('importUrlBtn'),
+    $importText = $('importText'), $importTextBtn = $('importTextBtn'), $importTextClear = $('importTextClear'),
+    $impTabUrl = $('impTabUrl'), $impTabText = $('impTabText'), $impPaneUrl = $('impPaneUrl'), $impPaneText = $('impPaneText'),
+    $importNote = $('importNote'), $importMsg = $('importMsg'), $importPreview = $('importPreview');
 
   /* ------------------------------------------------------------
    * Presets
@@ -3836,6 +3909,275 @@
   window.addEventListener('resize', function () { onScroll(); autoGrowAll(); });
 
   /* ------------------------------------------------------------
+   * v7: URL・文章から自動読み込み
+   * ------------------------------------------------------------ */
+  var importTab = 'url';
+  var importBusy = false;
+
+  function setImportTab(tab, focus) {
+    importTab = tab === 'text' ? 'text' : 'url';
+    var isText = importTab === 'text';
+    $impTabUrl.classList.toggle('active', !isText);
+    $impTabText.classList.toggle('active', isText);
+    $impTabUrl.setAttribute('aria-selected', isText ? 'false' : 'true');
+    $impTabText.setAttribute('aria-selected', isText ? 'true' : 'false');
+    $impPaneUrl.hidden = isText;
+    $impPaneText.hidden = !isText;
+    $importNote.textContent = isText
+      ? 'Xポストや公式ページの告知文を貼ると、価格・中身・期限を読み取って電卓に入れます（自動抽出なので要確認）。'
+      : 'URLのページから価格・中身を読み取って電卓に入れます。取れないページは「文章コピペ」へ（自動抽出なので要確認）。';
+    if (focus) {
+      try { (isText ? $importText : $importUrl).focus(); } catch (e) {}
+    }
+  }
+
+  function hideImportMsg() {
+    $importMsg.hidden = true;
+    $importMsg.textContent = '';
+  }
+
+  function showImportMsg(kind, text, ctaLabel) {
+    $importMsg.hidden = false;
+    $importMsg.className = 'imp-msg ' + kind;
+    $importMsg.textContent = '';
+    var span = document.createElement('span');
+    span.textContent = text;
+    $importMsg.appendChild(span);
+    if (ctaLabel) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'imp-cta';
+      b.textContent = ctaLabel;
+      b.addEventListener('click', function () {
+        setImportTab('text', false);
+        try { $importText.focus(); $importText.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+      });
+      $importMsg.appendChild(document.createElement('br'));
+      $importMsg.appendChild(b);
+    }
+  }
+
+  function setImportBusy(busy) {
+    importBusy = !!busy;
+    $importUrlBtn.disabled = importBusy;
+    $importTextBtn.disabled = importBusy;
+    if (importTab === 'url') {
+      if (importBusy) {
+        $importUrlBtn.textContent = '';
+        var sp = document.createElement('span'); sp.className = 'spinner'; sp.setAttribute('aria-hidden', 'true');
+        $importUrlBtn.appendChild(sp);
+        $importUrlBtn.appendChild(document.createTextNode('読み込み中…'));
+      } else {
+        $importUrlBtn.textContent = '読み込む';
+      }
+    } else {
+      $importTextBtn.textContent = importBusy ? '読み取り中…' : '自動で読み取る';
+    }
+  }
+
+  function safeHttpUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    if (!s) return '';
+    try {
+      var x = new URL(s, location.href);
+      if (x.protocol === 'http:' || x.protocol === 'https:') return x.href;
+    } catch (e) {}
+    return '';
+  }
+
+  function applyImportData(data, sourceUrl) {
+    var items = [];
+    var list = Array.isArray(data.items) ? data.items : [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (!it || !it.name) continue;
+      var nm = String(it.name).replace(/\s+/g, ' ').trim().slice(0, 60);
+      var note = it.note ? String(it.note).slice(0, 120) : '';
+      if (it.qty && it.unitPrice) {
+        items.push(newItem(nm, '', 2, note, it.qty, it.unitPrice, it.unitLabel || '枚'));
+      } else {
+        var p = (typeof it.price === 'number' && it.price > 0) ? fmtComma(it.price) : '';
+        items.push(newItem(nm, p, 2, note));
+      }
+    }
+    if (!items.length && data.voucher > 0) {
+      items.push(newItem((data.voucherLabel || '商品券・クーポン') + ' ' + fmt(data.voucher) + '分', fmtComma(data.voucher), 2, data.deadline ? ('有効期限 ' + data.deadline + '（自動抽出・要確認）') : ''));
+    }
+    var title = String(data.title || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (state.tab === 'secret') setTab('known');
+    state.name = title;
+    state.price = (typeof data.price === 'number' && data.price > 0) ? fmtComma(data.price) : '';
+    state.shipping = (typeof data.shipping === 'number' && data.shipping >= 0) ? fmtComma(data.shipping) : '';
+    state.items = items;
+    state.presetId = null;
+    renderPresetGrid();
+    syncKnownInputs();
+    renderItems();
+    markPreset();
+    update();
+    renderImportPreview(data, sourceUrl);
+    toast('読み込みました。内容は要確認！');
+  }
+
+  function renderImportPreview(data, sourceUrl) {
+    var box = $importPreview;
+    box.textContent = '';
+    box.hidden = false;
+
+    var head = document.createElement('div');
+    head.className = 'imp-pv-head';
+    var hb = document.createElement('b'); hb.textContent = '📥 読み取った内容';
+    var badge = document.createElement('span'); badge.className = 'imp-badge'; badge.textContent = '要確認';
+    var close = document.createElement('button');
+    close.type = 'button'; close.className = 'imp-pv-close'; close.setAttribute('aria-label', '読み取り結果を閉じる'); close.textContent = '×';
+    close.addEventListener('click', function () { box.hidden = true; box.textContent = ''; });
+    head.appendChild(hb); head.appendChild(badge); head.appendChild(close);
+    box.appendChild(head);
+
+    var dl = document.createElement('dl');
+    dl.className = 'imp-pv-grid';
+    function addRow(label, value, miss) {
+      var dt = document.createElement('dt'); dt.textContent = label;
+      var dd = document.createElement('dd'); dd.textContent = value;
+      if (miss) dd.className = 'is-miss';
+      dl.appendChild(dt); dl.appendChild(dd);
+    }
+    var hasPrice = (typeof data.price === 'number' && data.price > 0);
+    addRow('福袋名', data.title ? String(data.title) : '取得できず（手入力でお願いします）', !data.title);
+    addRow('販売価格', hasPrice ? fmt(data.price) + (data.priceCandidates && data.priceCandidates.length > 1 ? '（候補' + data.priceCandidates.length + '件・要確認）' : '（要確認）') : '取得できず（手入力でお願いします）', !hasPrice);
+    addRow('送料', (typeof data.shipping === 'number') ? (data.shipping === 0 ? '無料' : fmt(data.shipping)) : '未取得（手入力でお願いします）', !(typeof data.shipping === 'number'));
+    if (data.voucher > 0) addRow('商品券・クーポン', fmt(data.voucher) + (data.voucherLabel ? '（' + data.voucherLabel + '）' : '') + '分', false);
+    addRow('期限', data.deadline ? String(data.deadline) : '取得できず（要確認）', !data.deadline);
+    if (data.saleDate) addRow('販売日', String(data.saleDate), false);
+    box.appendChild(dl);
+
+    var items = Array.isArray(data.items) ? data.items : [];
+    if (items.length) {
+      var ul = document.createElement('ul'); ul.className = 'imp-pv-items';
+      var maxShow = 6;
+      for (var i = 0; i < Math.min(items.length, maxShow); i++) {
+        var it = items[i];
+        var li = document.createElement('li');
+        var val = (typeof it.price === 'number' && it.price > 0) ? fmt(it.price) : '金額未取得・要確認';
+        li.textContent = '・' + String(it.name);
+        var em = document.createElement('em'); em.textContent = '（' + val + '）';
+        li.appendChild(em);
+        ul.appendChild(li);
+      }
+      if (items.length > maxShow) {
+        var more = document.createElement('li');
+        more.textContent = '… 他 ' + (items.length - maxShow) + '件（下の「中身アイテム」に全部入っています）';
+        ul.appendChild(more);
+      }
+      box.appendChild(ul);
+    }
+
+    if (Array.isArray(data.warnings) && data.warnings.length) {
+      var wl = document.createElement('ul'); wl.className = 'imp-pv-warns';
+      for (var w = 0; w < Math.min(data.warnings.length, 4); w++) {
+        var wli = document.createElement('li'); wli.textContent = '⚠ ' + String(data.warnings[w]); wl.appendChild(wli);
+      }
+      box.appendChild(wl);
+    }
+
+    var foot = document.createElement('div'); foot.className = 'imp-pv-foot';
+    var note = document.createElement('p'); note.className = 'imp-pv-note';
+    note.textContent = '※ 自動抽出のため、必ず内容・価格・期限をご確認・修正してください。';
+    foot.appendChild(note);
+    var safe = safeHttpUrl(sourceUrl || data.finalUrl || data.url || '');
+    if (safe) {
+      var a = document.createElement('a'); a.className = 'imp-pv-src'; a.href = safe; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = '元のページを開く ↗';
+      foot.appendChild(a);
+    }
+    box.appendChild(foot);
+  }
+
+  function handleImportError(data) {
+    var msg = (data && data.error && data.error.message) ? data.error.message : '読み込みに失敗しました。';
+    if (!/[。．.!！?？]$/.test(msg)) msg += '。';
+    showImportMsg('error', '⚠ ' + msg + ' ページの文字をコピーして貼るだけでも読み取れます。', '📋 文章コピペに切り替える');
+  }
+
+  function runUrlImport() {
+    if (importBusy) return;
+    var raw = $importUrl.value.trim();
+    if (!raw) { showImportMsg('error', 'URLを貼ってください。', ''); try { $importUrl.focus(); } catch (e) {} return; }
+    if (!/^https?:\/\//i.test(raw)) { showImportMsg('error', 'http:// または https:// で始まるURLを貼ってください。', ''); try { $importUrl.focus(); } catch (e) {} return; }
+    hideImportMsg();
+    $importPreview.hidden = true; $importPreview.textContent = '';
+    setImportBusy(true);
+    var ctl = new AbortController();
+    var to = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 15000);
+    fetch('/api/fukubukuro-import', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: raw }),
+      credentials: 'omit',
+      signal: ctl.signal
+    }).then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = JSON.parse(txt); } catch (e) {}
+        return { res: res, data: data };
+      });
+    }).then(function (r) {
+      clearTimeout(to);
+      setImportBusy(false);
+      if (r.res.ok && r.data && r.data.ok) {
+        var d = r.data;
+        var usable = (typeof d.price === 'number' && d.price > 0) || (Array.isArray(d.items) && d.items.length > 0) || (d.voucher > 0);
+        if (!usable) {
+          var wm = (d.warnings && d.warnings[0]) ? String(d.warnings[0]) : 'ページから価格や中身を読み取れませんでした。';
+          if (!/[。．.!！?？]$/.test(wm)) wm += '。';
+          showImportMsg('error', '⚠ ' + wm + ' ページの文字をコピーして貼るだけでも読み取れます。', '📋 文章コピペに切り替える');
+          return;
+        }
+        applyImportData(d, d.finalUrl || raw);
+      } else {
+        handleImportError(r.data);
+      }
+    }).catch(function (e) {
+      clearTimeout(to);
+      setImportBusy(false);
+      if (ctl.signal.aborted) showImportMsg('error', '⚠ 読み込みに時間がかかりすぎました（タイムアウト）。ページの文字をコピーして貼るだけでも読み取れます。', '📋 文章コピペに切り替える');
+      else showImportMsg('error', '⚠ 読み込みに失敗しました。通信環境を確認するか、ページの文字をコピーして貼ってみてください。', '📋 文章コピペに切り替える');
+    });
+  }
+
+  function runTextImport() {
+    if (importBusy) return;
+    var txt = $importText.value;
+    if (!txt || txt.trim().length < 4) { showImportMsg('error', '福袋の告知文やポストの文章を貼り付けてください。', ''); try { $importText.focus(); } catch (e) {} return; }
+    var P = window.FukubukuroParse;
+    if (!P) { showImportMsg('error', '読み取り機能を読み込めませんでした。ページを再読み込みしてください。', ''); return; }
+    hideImportMsg();
+    $importPreview.hidden = true; $importPreview.textContent = '';
+    var r;
+    try { r = P.extractFromText(txt, { source: 'text' }); }
+    catch (e) { showImportMsg('error', '文章を読み取れませんでした。もう一度お試しください。', ''); return; }
+    var usable = (typeof r.price === 'number' && r.price > 0) || (r.items && r.items.length > 0) || (r.voucher > 0);
+    if (!usable) {
+      showImportMsg('error', '⚠ 価格や中身を読み取れませんでした。福袋の価格（例：3,900円）や中身が書かれた文を貼ってみてください。', '');
+      return;
+    }
+    applyImportData(r, '');
+  }
+
+  $impTabUrl.addEventListener('click', function () { setImportTab('url'); });
+  $impTabText.addEventListener('click', function () { setImportTab('text'); });
+  $importUrlBtn.addEventListener('click', runUrlImport);
+  $importUrl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runUrlImport(); } });
+  $importTextBtn.addEventListener('click', runTextImport);
+  $importTextClear.addEventListener('click', function () {
+    $importText.value = '';
+    hideImportMsg();
+    $importPreview.hidden = true; $importPreview.textContent = '';
+    try { $importText.focus(); } catch (e) {}
+  });
+  setImportTab('url');
+
+  /* ------------------------------------------------------------
    * Init
    * ------------------------------------------------------------ */
   var saved = loadState();
@@ -3857,7 +4199,10 @@
     state: function () { return state; },
     presets: function () { return PRESETS; },
     toggleCompare: toggleCompare,
-    presetFace: presetFace
+    presetFace: presetFace,
+    applyImportData: applyImportData,
+    setImportTab: setImportTab,
+    runTextImport: runTextImport
   };
 })();
 </script>
